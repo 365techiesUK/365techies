@@ -357,7 +357,7 @@ OFFICE_PAGES = [
     "text": "Microsoft 365 subscribers can use Settings &gt; Restore your OneDrive to rewind the whole drive up to 30 days. If nothing has worked, a remote session, usually &pound;60, gets an experienced check before you pay for recovery software &mdash; call 01202 775566."
    }
   ],
-  "crossLinksHtml": "<ul><li><a href=\"/onedrive-problems/\">OneDrive problems &mdash; the full triage hub</a></li><li><a href=\"/onedrive-moved-my-desktop-and-documents/\">OneDrive moved my Desktop and Documents</a></li><li><a href=\"/onedrive-full-cant-send-email/\">OneDrive is full (and now email won&rsquo;t send)</a></li><li><a href=\"/stop-using-onedrive-without-losing-files/\">Stop using OneDrive without losing files</a></li><li><a href=\"/microsoft-365-backup-do-you-need-it/\">Do you need Microsoft 365 backup?</a></li><li><a href=\"/microsoft-365-support/\">Microsoft 365 support &amp; management</a></li><li><a href=\"/is-it-down/\">Is it down? Free outage checker</a></li></ul>",
+  "crossLinksHtml": "<ul><li><a href=\"/onedrive-problems/\">OneDrive problems &mdash; the full triage hub</a></li><li><a href=\"/recover-unsaved-word-document/\">Closed Word or Excel without saving? Where the hidden copies are</a></li><li><a href=\"/onedrive-moved-my-desktop-and-documents/\">OneDrive moved my Desktop and Documents</a></li><li><a href=\"/onedrive-full-cant-send-email/\">OneDrive is full (and now email won&rsquo;t send)</a></li><li><a href=\"/stop-using-onedrive-without-losing-files/\">Stop using OneDrive without losing files</a></li><li><a href=\"/microsoft-365-backup-do-you-need-it/\">Do you need Microsoft 365 backup?</a></li><li><a href=\"/microsoft-365-support/\">Microsoft 365 support &amp; management</a></li><li><a href=\"/is-it-down/\">Is it down? Free outage checker</a></li></ul>",
   "crumbName": "Files Missing From OneDrive",
   "primaryCta": [
    "Get It Fixed Remotely",
@@ -1111,7 +1111,7 @@ OFFICE_PAGES = [
     "text": "We phone before we connect, then work on the file over a secure remote session while you watch. Bigger rebuilds get a plain quote first, and we finish with honest advice on stopping it happening again."
    }
   ],
-  "crossLinksHtml": "<p>Related help: <a href=\"/excel-onedrive-sync-conflicts/\">Excel &amp; OneDrive sync conflicts</a> &middot; <a href=\"/onedrive-problems/\">OneDrive problems &amp; fixes</a> &middot; <a href=\"/microsoft-365-support/\">Microsoft 365 support</a> &middot; <a href=\"/microsoft-365-backup-do-you-need-it/\">Do you need Microsoft 365 backup?</a> &middot; <a href=\"/monthly-it-support/\">Monthly IT support plans</a> &middot; <a href=\"/how-to-secure-your-microsoft-365-account/\">Secure your Microsoft 365 account</a></p>",
+  "crossLinksHtml": "<p>Related help: <a href=\"/excel-onedrive-sync-conflicts/\">Excel &amp; OneDrive sync conflicts</a> &middot; <a href=\"/recover-unsaved-word-document/\">Recover an unsaved Excel or Word file</a> &middot; <a href=\"/onedrive-problems/\">OneDrive problems &amp; fixes</a> &middot; <a href=\"/microsoft-365-support/\">Microsoft 365 support</a> &middot; <a href=\"/microsoft-365-backup-do-you-need-it/\">Do you need Microsoft 365 backup?</a> &middot; <a href=\"/monthly-it-support/\">Monthly IT support plans</a> &middot; <a href=\"/how-to-secure-your-microsoft-365-account/\">Secure your Microsoft 365 account</a></p>",
   "crumbName": "Excel Spreadsheet Rescue",
   "primaryCta": [
    "Talk to a Techie",
@@ -1237,7 +1237,7 @@ OFFICE_PAGES = [
     "text": "Go to Settings &gt; Apps &gt; Installed apps &gt; Microsoft 365 &gt; Modify. Try Quick Repair first, then Online Repair if Word still fails. Neither touches your documents. Still stuck? Remote help, usually &pound;60, on 01202 775566."
    }
   ],
-  "crossLinksHtml": "<p>Related guides: <a href=\"/stop-word-saving-to-onedrive/\">Stop Word saving to OneDrive</a> &middot; <a href=\"/sage-50-wont-email-invoices-outlook/\">Sage 50 won&rsquo;t email invoices through Outlook</a> &middot; <a href=\"/microsoft-office-unlicensed-product-error/\">Office &ldquo;Unlicensed Product&rdquo; error</a> &middot; <a href=\"/onedrive-problems/\">OneDrive problems</a> &middot; <a href=\"/outlook-problems/\">Outlook problems</a> &middot; <a href=\"/microsoft-365-support/\">Microsoft 365 support</a></p>",
+  "crossLinksHtml": "<p>Related guides: <a href=\"/stop-word-saving-to-onedrive/\">Stop Word saving to OneDrive</a> &middot; <a href=\"/recover-unsaved-word-document/\">Recover an unsaved Word document</a> &middot; <a href=\"/sage-50-wont-email-invoices-outlook/\">Sage 50 won&rsquo;t email invoices through Outlook</a> &middot; <a href=\"/microsoft-office-unlicensed-product-error/\">Office &ldquo;Unlicensed Product&rdquo; error</a> &middot; <a href=\"/onedrive-problems/\">OneDrive problems</a> &middot; <a href=\"/outlook-problems/\">Outlook problems</a> &middot; <a href=\"/microsoft-365-support/\">Microsoft 365 support</a></p>",
   "crumbName": "Word Won&rsquo;t Open",
   "primaryCta": [
    "Get It Fixed Remotely",
@@ -1358,7 +1358,7 @@ OFFICE_PAGES = [
     "text": "Check File &gt; Account to see which account Word uses, sign into that account at onedrive.com, and look for date-named documents in the top level. Open each one and use File &gt; Save a Copy &gt; This PC to bring it home."
    }
   ],
-  "crossLinksHtml": "<p>Related help: <a href=\"/onedrive-problems/\">OneDrive problems &amp; fixes</a> &middot; <a href=\"/onedrive-moved-my-desktop-and-documents/\">OneDrive moved my Desktop and Documents</a> &middot; <a href=\"/files-missing-from-onedrive/\">Files missing from OneDrive</a> &middot; <a href=\"/microsoft-word-wont-open/\">Microsoft Word won&rsquo;t open</a> &middot; <a href=\"/microsoft-365-backup-do-you-need-it/\">Is OneDrive a backup?</a> &middot; <a href=\"/microsoft-365-support/\">Microsoft 365 support</a> &middot; <a href=\"/remote-support/\">Remote support, usually &pound;60</a></p>",
+  "crossLinksHtml": "<p>Related help: <a href=\"/onedrive-problems/\">OneDrive problems &amp; fixes</a> &middot; <a href=\"/onedrive-moved-my-desktop-and-documents/\">OneDrive moved my Desktop and Documents</a> &middot; <a href=\"/recover-unsaved-word-document/\">Recover an unsaved Word document</a> &middot; <a href=\"/files-missing-from-onedrive/\">Files missing from OneDrive</a> &middot; <a href=\"/microsoft-word-wont-open/\">Microsoft Word won&rsquo;t open</a> &middot; <a href=\"/microsoft-365-backup-do-you-need-it/\">Is OneDrive a backup?</a> &middot; <a href=\"/microsoft-365-support/\">Microsoft 365 support</a> &middot; <a href=\"/remote-support/\">Remote support, usually &pound;60</a></p>",
   "crumbName": "Stop Word Saving to OneDrive",
   "primaryCta": [
    "Get It Fixed Remotely",
