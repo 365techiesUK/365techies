@@ -1,7 +1,7 @@
 {
- "ver": "0.24.0",
- "url": "https://365techies.co.uk/downloads/t1/TechiesOneMail-Setup-0.24.0.exe",
- "sha256": "fea02fc9b70dfa73df0c37a25f44b713bd56ee5e74ed0c6aef0132574be1b632",
- "size": 28334208,
- "notes": "New in 0.24: Techies One can scan. Scan a letter or a photo from your scanner, or from a Wi-Fi printer that scans, and keep it as a PDF or a picture, or copy the words out of it. Albums can trim a video to the bits you want, make a video smaller to send, copy the words out of a photo and get photos ready for Facebook. Calendar finds what is due to renew from your emails. Search everything looks in your emails, contacts, letters, calendar and photos together. Choose your own colour. Signed by 365 Techies Ltd."
+ "ver": "0.25.0",
+ "url": "https://365techies.co.uk/downloads/t1/TechiesOneMail-Setup-0.25.0.exe",
+ "sha256": "5b9a5fd33bf54e0cc8f42dd6c87b4d57f62047c9b58f56c75ab5c3d969bd7b4e",
+ "size": 28351040,
+ "notes": "New in 0.25: open Excel, Word, CSV and text files from File Explorer. Right-click a file, choose Open with, then Techies One: a copy opens in Sums or Letters and your file stays as it was. Older .xls and LibreOffice .ods spreadsheets open too. Signed by 365 Techies Ltd."
 }
