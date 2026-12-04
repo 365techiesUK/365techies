@@ -26481,6 +26481,19 @@ def write_portal_page():
   #p365app .pin-msg { margin:.55rem 0 0; }
   #p365app .pin-msg summary { cursor:pointer; color:var(--pcyan); font-size:.95rem; padding:.55rem 0; }
   #p365app .pin-msg p { margin:.2rem 0 .2rem; white-space:pre-line; font-size:.95rem; line-height:1.45; color:var(--pwhite); overflow-wrap:anywhere; }
+  /* 4 Dec 2026: David's follow-ups - his Google Calendar of call-backs (filled by his HubSpot tasks), read-only, under Call these back */
+  #p365app .fu-card { border-left:4px solid #4aa3ff; }
+  #p365app .fu-day { margin:.85rem 0 .1rem; font-size:.85rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--psoft); }
+  #p365app .fu-day:first-child { margin-top:.2rem; }
+  #p365app .fu-it { padding:.6rem 0 .65rem; }
+  #p365app .fu-time { display:inline-block; min-width:3.5rem; font-variant-numeric:tabular-nums; font-weight:700; color:var(--pcyan); }
+  #p365app .fu-time--due { color:#ffcf8a; }
+  #p365app .fu-title { overflow-wrap:anywhere; }
+  #p365app .fu-who { margin:.25rem 0 0; font-size:.95rem; color:var(--pwhite); overflow-wrap:anywhere; }
+  #p365app .fu-note { margin:.25rem 0 0; font-size:.95rem; line-height:1.45; color:var(--psoft); white-space:pre-line; overflow-wrap:anywhere; }
+  #p365app .fu-foot { margin:.75rem 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .8rem; font-size:.88rem; line-height:1.5; color:var(--pmut); }
+  #p365app .fu-foot button { margin:0; min-height:44px; }
+  #p365app .fu-bad { color:#ffb3a4; }
   #p365app .nc-dlg { max-width:720px; }
   #p365app #ncmask { padding-bottom:11rem; }   /* the site's cookie banner (fixed, z 1200, outside <main>'s stacking layer) can sit over Save until it is answered: room to scroll Save clear of it */
   #p365app .nc-top { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; }
@@ -30794,7 +30807,8 @@ def write_portal_page():
         m365 = cardOf('m365card'),   // 9 Oct 2026: Microsoft 365 orders, on Today under the sign-ins (shown only while one waits)
         shopc = cardOf('shopcard'),   // 14 Oct 2026: the refurbished Dells for sale + their QuickBooks entries, on its own Shop tab
         plans = cardOf('plancard'),   // 27 Oct 2026: who we invited to a support plan + their GoCardless status, on its own Plans tab
-        pin = cardOf('pinbox');   // 29 Oct 2026: "Call these back" - unanswered website enquiries, pinned under New job
+        pin = cardOf('pinbox'),   // 29 Oct 2026: "Call these back" - unanswered website enquiries, pinned under New job
+        fu = cardOf('fubox');   // 4 Dec 2026: David's follow-ups from his calendar, under Call these back
     Array.prototype.forEach.call(root.querySelectorAll('.card > h2'), function (h2) { if (/PC Manager licences/.test(h2.textContent)) lic = h2.parentNode; });
     // 14 Oct 2026 (owner: the shop card was "right down the bottom ... you can barely find it"): its own Shop tab
     // 27 Oct 2026 (owner: "an icon in the portal where we can manage it easily"): Plans, beside Invoices
@@ -30821,6 +30835,7 @@ def write_portal_page():
     // 12 Oct 2026 (owner, for David): New job, for a job taken on a phone call - the first thing on Today
     var njb = document.getElementById('njbar'); if (njb) panels.today.appendChild(njb);
     if (pin) panels.today.appendChild(pin);   // 29 Oct 2026: the enquiries to ring back, straight under New job
+    if (fu) panels.today.appendChild(fu);
     panels.today.appendChild(lstrip); panels.today.appendChild(kp);
     if (sos) panels.today.appendChild(sos);
     if (psg) panels.today.appendChild(psg);   // 8 Oct 2026: sign-ins waiting for approval (shown only while one waits)
@@ -31423,6 +31438,10 @@ def write_portal_page():
       h += '<div class="card cm-card pin-card" id="pincard" style="display:none"><div class="cm-head"><h2>\\ud83d\\udccc Call these back <span class="cm-open" id="pinopen"></span></h2></div>'
         + '<p class="quiet pin-sub">Website enquiries and call-back requests nobody has answered yet, newest first, with what they want in plain words. Press Done once you\\u2019ve spoken to them \\u2014 it ticks the Slack post too.</p>'
         + '<div id="pinbox"></div></div>';
+      // 4 Dec 2026 (owner: David's Google Calendar of call-backs "into our portal"): his follow-ups for today (other
+      // days behind a button), read-only from the calendar his HubSpot tasks fill (api/comms-followups-lib.php). renderFu() fills it.
+      h += '<div class="card cm-card fu-card" id="fucard" style="display:none"><div class="cm-head"><h2>\\ud83d\\uddd3 David\\u2019s follow-ups <span class="cm-open" id="fuopen"></span></h2></div>'
+        + '<div id="fubox"></div></div>';
       h += '<div class="card"><h2>\\ud83d\\udcc5 Diary <span class="dlive" id="dlive" title="Booking statuses update automatically \\u2013 no need to refresh"><i></i>Live</span></h2>'
         + '<button class="nbbtn" id="nbopen">\\u2795 Book a new job</button>'
         + '<div class="nbwiz" id="nbwiz" style="display:none"></div>'
@@ -31545,7 +31564,7 @@ def write_portal_page():
       el.innerHTML = h;
       bindOut();
       nxStaffLayout();
-      loadDiary(); loadFleet(); loadInstalls(); loadT1Installs(); loadPlus(); loadShop(); cmBind(); loadComms('list');
+      loadDiary(); loadFleet(); loadInstalls(); loadT1Installs(); loadPlus(); loadShop(); cmBind(); loadComms('list'); loadFu();
       lookoverFromHash();   // 9 Oct 2026: the Slack card's "Open the report" link
       loadM365(m365FromHash);   // 9 Oct 2026: Microsoft 365 orders (+ the Slack card's "Open the order" link)
       loadSosq();
@@ -31569,6 +31588,7 @@ def write_portal_page():
         if (!document.getElementById('cmcard')) { clearInterval(cmiv); return; }
         if (document.hidden) return;
         loadComms('list', null, true);
+        loadFu();   // 4 Dec 2026: David's follow-ups - asks at most every five minutes
       }, 90000);
       // keep the inbox fresh while the console is open; the interval dies with the card
       var sqiv = setInterval(function () {
@@ -34115,6 +34135,97 @@ def write_portal_page():
     box.innerHTML = show.map(function (w) { return pinItem(w, d); }).join('')
       + (open.length > show.length ? '<button type="button" class="sm ghost cm-more" id="pinmore">Show all ' + open.length + '</button>' : '');
   }
+  /* 4 Dec 2026 (owner: "David has a Google Calendar, which he's got all the callbacks and all the appointment things on
+     ... how can we integrate his Google Calendar basically into our portal"): David's follow-ups. The calendar is the
+     one his HubSpot tasks fill; the server reads its private feed (comms-api do=followups, comms-followups-lib.php) and
+     this card shows today, with the days ahead and the week behind each behind a button. READ-ONLY: nothing here changes
+     the calendar or HubSpot, and a feed cannot say a task was ticked off - so earlier days are folded and say so. */
+  var FU = { d: null, busy: false, at: 0, old: false, later: false, all: false, html: '' };
+  function loadFu(fresh) {
+    if (FU.busy || !document.getElementById('fubox')) return;
+    if (!fresh && FU.at && Date.now() - FU.at < 300000) return;
+    FU.busy = true;
+    var cb = document.getElementById('fucheck');   // only the button changes while it looks, so an open note stays open
+    if (fresh && cb) { cb.disabled = true; cb.textContent = 'Checking\\u2026'; }
+    post('/api/comms-api.php', { stoken: S.stoken, machine: mid(), do: 'followups', fresh: fresh ? 1 : 0 })
+      .then(function (d) { FU.busy = false; FU.at = Date.now(); if (d && d.ok) FU.d = d; renderFu(); })
+      .catch(function () { FU.busy = false; FU.at = Date.now(); renderFu(); });
+  }
+  function fuDayName(day) {
+    var p = String(day || '').split('-'); if (p.length !== 3) return '';
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+  }
+  function fuNextDay(day) {
+    var p = String(day || '').split('-'), t = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + 1));
+    return t.getUTCFullYear() + '-' + ('0' + (t.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + t.getUTCDate()).slice(-2);
+  }
+  function fuNameKey(s) { return String(s || '').toLowerCase().replace(/\\([^)]*\\)/g, ' ').replace(/[^a-z0-9' ]+/g, ' ').replace(/\\s+/g, ' ').trim(); }
+  function fuItem(x, today, pins) {
+    var hm = x.allday ? 'All day' : String(x.at || '').slice(11, 16);
+    var due = !x.allday && x.day === today && Date.parse(x.at) < Date.now();
+    var tel = x.n ? '+44' + String(x.n).slice(1) : '';
+    var pinned = (tel && pins.n[pinKey(tel)]) || (x.who && pins.w[fuNameKey(x.who)]);
+    var note = String(x.note || ''), cut = note.length > 200;
+    var task = /^https:\\/\\/[a-z0-9.\\-]*hubspot\\.com\\//i.test(x.task || '') ? x.task : '';
+    return '<div class="cm-th fu-it"><div class="cm-hd"><span class="fu-time' + (due ? ' fu-time--due' : '') + '">' + esc(hm) + '</span><b class="fu-title">' + esc(x.title) + '</b>'
+      + (x.recur ? '<span class="cm-tag cm-tag--soft">repeats</span>' : '')
+      + (pinned ? '<span class="cm-tag">\\ud83d\\udccc also in Call these back</span>' : '') + '</div>'
+      + (x.who ? '<p class="fu-who">' + esc(x.who) + (x.company ? ' \\u00b7 ' + esc(x.company) : '') + '</p>' : '')
+      + (note ? (cut ? '<p class="fu-note">' + esc(note.slice(0, 200)) + '\\u2026</p><details class="pin-msg"><summary>Read the whole note</summary><p>' + esc(note) + '</p></details>'
+        : '<p class="fu-note">' + esc(note) + '</p>') : '')
+      + ((tel || task) ? '<div class="cm-act">' + (tel ? '<a class="btn sm" href="tel:' + esc(tel) + '">\\ud83d\\udcde Call ' + esc(pinUk(tel)) + '</a>' : '')
+        + (task ? '<a class="btn sm ghost" href="' + esc(task) + '" target="_blank" rel="noopener noreferrer">Open in HubSpot</a>' : '') + '</div>' : '')
+      + '</div>';
+  }
+  function renderFu() {
+    var card = document.getElementById('fucard'), box = document.getElementById('fubox'), cnt = document.getElementById('fuopen'); if (!card || !box) return;
+    var d = FU.d;
+    if (!d || !d.ok) { card.style.display = 'none'; return; }
+    card.style.display = '';
+    if (!card.getAttribute('data-bound')) {
+      card.setAttribute('data-bound', '1');
+      card.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('button') : null; if (!b || !card.contains(b)) return;
+        if (b.id === 'fucheck') { loadFu(true); return; }
+        if (b.id === 'fuold') FU.old = !FU.old; else if (b.id === 'fulater') FU.later = !FU.later; else if (b.id === 'fuall') FU.all = !FU.all; else return;
+        renderFu();
+      });
+    }
+    var h = '';
+    if (!d.configured) {
+      if (cnt) cnt.textContent = 'not connected';
+      h = '<p class="quiet">Not connected yet. Steve needs to put the calendar\\u2019s secret address in api/followups-ical.php on the server (the steps are in followups-ical.php.example).</p>';
+    } else {
+      var today = d.today, tom = fuNextDay(today), g = { old: [], today: [], tom: [], later: [] };
+      (d.items || []).forEach(function (x) { (x.day < today ? g.old : x.day === today ? g.today : x.day === tom ? g.tom : g.later).push(x); });
+      var pins = { n: {}, w: {} };
+      ((CM.d && CM.d.ok && CM.d.webs) || []).forEach(function (w) { if (w.done) return; var k = pinKey(w.n); if (k) pins.n[k] = 1; var nk = fuNameKey(w.who); if (nk.indexOf(' ') > 0) pins.w[nk] = 1; });
+      var row = function (x) { return fuItem(x, today, pins); };
+      var days = function (list) {   // a heading per day, for the folded lists
+        var out = '', last = '';
+        list.forEach(function (x) { if (x.day !== last) { last = x.day; out += '<p class="fu-day">' + esc(fuDayName(x.day)) + '</p>'; } out += row(x); });
+        return out;
+      };
+      if (cnt) { cnt.textContent = g.today.length ? g.today.length + ' today' : 'nothing today'; cnt.className = 'cm-open' + (g.today.length ? '' : ' cm-open--ok'); }
+      // today is what the card is for: the first five, the rest and the other days behind a button each, so Today stays short
+      var shown = FU.all ? g.today : g.today.slice(0, 5), next = g.tom.concat(g.later);
+      h += '<p class="fu-day">Today \\u00b7 ' + esc(fuDayName(today)) + '</p>'
+        + (g.today.length ? shown.map(row).join('') : '<p class="quiet">Nothing in the calendar for today.</p>')
+        + (g.today.length > 5 ? '<button type="button" class="sm ghost cm-more" id="fuall">' + (FU.all ? 'Show fewer' : 'Show all ' + g.today.length + ' for today') + '</button>' : '');
+      if (next.length) h += '<button type="button" class="sm ghost cm-more" id="fulater">' + (FU.later ? 'Hide' : 'Show') + ' tomorrow and the next two weeks (' + next.length + ')</button>'
+        + (FU.later ? (g.tom.length ? '<p class="fu-day">Tomorrow \\u00b7 ' + esc(fuDayName(tom)) + '</p>' + g.tom.map(row).join('') : '') + days(g.later) : '');
+      if (g.old.length) h += '<button type="button" class="sm ghost cm-more" id="fuold">' + (FU.old ? 'Hide' : 'Show') + ' the last seven days (' + g.old.length + ')</button>'
+        + (FU.old ? '<p class="quiet">The calendar can\\u2019t tell us what has been ticked off in HubSpot, so some of these may already be done.</p>' + days(g.old.slice().reverse()) : '');
+    }
+    var read = d.at ? new Date(d.at * 1000) : null;
+    h += '<p class="fu-foot"><span>From the \\u201cHubspot Task\\u201d Google Calendar' + (read ? ', read at ' + ('0' + read.getHours()).slice(-2) + ':' + ('0' + read.getMinutes()).slice(-2) : '')
+      + '. Look only \\u2014 tick tasks off in HubSpot as you do now.</span>'
+      + (d.error ? '<span class="fu-bad">Could not read it just now (' + esc(d.error) + ') \\u2014 this is the last list we got.</span>' : '')
+      + (d.configured ? '<button type="button" class="sm ghost" id="fucheck">Check now</button>' : '') + '</p>';
+    if (h !== FU.html) { FU.html = h; box.innerHTML = h; }   // an unchanged list is left alone, so an open note stays open
+    var cb = document.getElementById('fucheck');
+    if (cb) { cb.disabled = FU.busy; cb.textContent = FU.busy ? 'Checking\\u2026' : 'Check now'; }
+  }
   // 2 Oct 2026 (owner: "yes add the emails too"): emails from people in the company mailboxes. Reply opens a new email to
   // them in this PC's email program; a reply sent from Outlook itself marks the email done here on the next look.
   function cmMail(m) {
@@ -34727,6 +34838,7 @@ def write_portal_page():
       return;
     }
     renderPinned(d);   // 29 Oct 2026: the unanswered enquiries, pinned at the top of Today
+    renderFu();   // 4 Dec 2026: a follow-up for someone pinned above says so
     nxKpi('kMsg', d.open || 0);
     var openM = (d.open_texts || 0) + (d.open_webs || 0) + (d.open_mails || 0);
     if (ot) { ot.textContent = openM ? openM + ' to answer' : 'all answered'; ot.className = 'cm-open' + (openM ? '' : ' cm-open--ok'); }

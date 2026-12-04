@@ -168,6 +168,10 @@ api/pcm-ack.off
 # Sent emails (7 Oct 2026): what the website emailed people
 api/pcm-sentlog.json
 api/pcm-sentlog.json.*
+# David's follow-ups (4 Dec 2026): the calendar's secret feed address, and the kept copy of the list
+api/followups-ical.php
+api/comms-followups.json
+api/comms-followups.json.*
 # The paid app abroad (8 Oct 2026): Unlock keys + buyers' emails, and the owner's stop file
 api/pcm-plus.json
 api/pcm-plus.json.*

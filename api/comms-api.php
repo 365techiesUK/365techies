@@ -30,6 +30,9 @@
  *              to: [{name, addr, cust}], subject, snip}], boxes: [{box, folders, total, shown, error}], auto_since}.
  *              q searches who it went to, the subject and the text. Answers on its own (no inbox list).
  *   do=sentmsg {box, folder, uid} | {auto: id} -> one of those in full: {msg: {to, cc, subject, at, wrote, full, attach}}
+ *   do=followups {fresh?} -> 4 Dec 2026, David's follow-ups from his Google Calendar (comms-followups-lib.php), read-only:
+ *              {configured, at, error, today, items: [{id, at, day, allday, title, who, company, note, task, n, recur}]}.
+ *              Answers on its own (no inbox list).
  * GET ?a=<recording>&e=<expiry>&s=<signature> -> the recording itself (comms_stream_audio), for the card's players.
  *   The link is signed with the server-only admin secret and lasts 3 hours, so an <audio> element needs no cookie.
  *
@@ -62,6 +65,12 @@ if (!is_array($in)) $in = array();
 if (!vis_staff_ok($in, __DIR__)) { http_response_code(403); ca_out(array('ok' => false, 'error' => 'auth')); }
 
 $do = (string)($in['do'] ?? 'list');
+// 4 Dec 2026 (owner: David's Google Calendar of call-backs "into our portal"): his follow-ups, read-only from the
+// calendar's private feed (comms-followups-lib.php). Answered on its own; nothing here touches the inbox or sends anything.
+if ($do === 'followups') {
+    require_once __DIR__ . '/comms-followups-lib.php';
+    ca_out(fu_load(!empty($in['fresh'])));
+}
 // 7 Oct 2026 (owner, for David): Sent emails - read-only, and answered on its own, before anything below touches the inbox
 if ($do === 'sent' || $do === 'sentmsg') {
     require_once __DIR__ . '/comms-sent-lib.php';

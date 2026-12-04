@@ -1,0 +1,15 @@
+<?php
+/*
+ * David's follow-ups on the portal's Today tab (comms-followups-lib.php).
+ *
+ * Copy this file to api/followups-ical.php ON THE SERVER (SiteGround > Site Tools > File Manager) and paste the
+ * calendar's secret address between the quotes. It is never in git and can't be opened from the web.
+ *
+ * Where to find the address: Google Calendar on a computer > the cog > Settings > under "Settings for my calendars"
+ * pick the "Hubspot Task" calendar > "Integrate calendar" > "Secret address in iCal format" > copy.
+ * It starts https://calendar.google.com/calendar/ical/ and ends /basic.ics
+ *
+ * Anyone holding that address can read the calendar, so treat it like a password. "Reset" beside it in Google makes a
+ * new one (and stops the old one working): paste the new one here if you ever do that.
+ */
+$FU_ICAL_URL = 'PASTE-THE-SECRET-ADDRESS-HERE';

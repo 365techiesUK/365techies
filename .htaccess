@@ -380,6 +380,12 @@ ErrorDocument 404 /404.html
 <FilesMatch "^comms-brief-(lib|test)\.php$">
   Require all denied
 </FilesMatch>
+# David's follow-ups (4 Dec 2026): followups-ical.php holds the calendar's secret feed address (server-only, made by
+# the owner, never in git); the library is include-only (comms-api.php), the test CLI-only, and comms-followups.json
+# (+ .tmp) is the kept copy of the list, with customers' names in it. Nothing here is a URL.
+<FilesMatch "^(followups-ical\.php(\.example)?|comms-followups-(lib|test)\.php|comms-followups\.json(\..*)?)$">
+  Require all denied
+</FilesMatch>
 # The paid app abroad, "Unlock everything" (8 Oct 2026): the library is include-only, the test CLI-only; pcm-plus.json holds
 # the Unlock keys (hashed) and buyers' emails; pcm-buy-config.php (switch, checkout link) and pcm-buy-prices.php (the
 # prices, server-only since 29 Oct 2026) are read as data, and
