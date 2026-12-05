@@ -2331,7 +2331,10 @@ UPDATEALL = {
     'sections': [
         {'eyebrow': '/01 &mdash; WHY IT MATTERS', 'h2': 'Why your other programs need updating too',
          'html': '<p>Windows Update looks after Windows, Microsoft Defender and, if you tick the option, Microsoft Office. It doesn&rsquo;t touch the other programs you&rsquo;ve installed. Browsers like Chrome and Firefox update themselves; many others only update when you open them and say yes, or never.</p>'
-                 '<p>Each update fixes problems, and many fix security holes that attackers already know about. An old PDF reader, media player or zip program is a common way in. Keeping everything current is one of the five controls of the UK&rsquo;s <a href="/cyber-essentials/">Cyber Essentials</a> scheme for exactly that reason.</p>'},
+                 '<p>Each update fixes problems, and many fix security holes that attackers already know about. An old PDF reader, media player or zip program is a common way in. Keeping everything current is one of the five controls of the UK&rsquo;s <a href="/cyber-essentials/">Cyber Essentials</a> scheme for exactly that reason.</p>'
+                 '<h3>Why it matters more now</h3>'
+                 '<p>In May 2026 the UK&rsquo;s National Cyber Security Centre (NCSC) warned of a &ldquo;vulnerability patch wave&rdquo;. AI tools are finding old flaws in software far faster than before, so software makers are releasing many more fixes, and attackers can use the same tools to find the PCs that haven&rsquo;t installed them. You can see it in Windows: Microsoft&rsquo;s monthly updates in autumn 2026 were reported as the largest it has ever released.</p>'
+                 '<p>The NCSC&rsquo;s advice is written for organisations, but it fits a home PC just as well: &ldquo;update by default&rdquo;, as soon as you can and ideally automatically, and replace anything that no longer gets updates. The rest of this page is how to do that for every program, not just Windows. More on the news: <a href="/cyber-threats/">cyber attacks in the UK</a>.</p>'},
         {'eyebrow': '/02 &mdash; THE BUILT-IN WAY', 'h2': 'Update them all with Windows&rsquo; own winget',
          'html': '<p>Windows 11 and recent Windows 10 include Microsoft&rsquo;s own app installer, <strong>winget</strong>. It can see which of your programs have a newer version and update them.</p>'
                  '<ol>'
@@ -2343,17 +2346,26 @@ UPDATEALL = {
                  '<p><strong>Close the programs first</strong>: an update can&rsquo;t finish while the program is open. And winget only knows programs in Microsoft&rsquo;s community list; a few won&rsquo;t show, so check those from their own Help menu (Help, Check for updates).</p>'},
         {'eyebrow': '/03 &mdash; STORE APPS', 'h2': 'Microsoft Store apps',
          'html': '<p>Apps from the Microsoft Store update themselves by default. To check: open the <strong>Microsoft Store</strong>, click <strong>Library</strong> at the bottom left, then <strong>Get updates</strong>.</p>'},
-        {'eyebrow': '/04 &mdash; FREE TOOLS', 'h2': 'Ninite and Patch My PC',
+        {'eyebrow': '/04 &mdash; WINDOWS AND YOUR BROWSER', 'h2': 'Check for updates to Windows, Chrome and Edge',
+         'html': '<p>Windows and your web browser are the two things attackers go for first, so check them before anything else. Both update themselves, but only finish after a restart, and that is the step people put off.</p>'
+                 '<ul>'
+                 '<li><strong>Windows 11:</strong> Settings, <strong>Windows Update</strong>, <strong>Check for updates</strong>. Install what it offers and restart when it asks. (Windows 10: Settings, Update &amp; Security, Windows Update.) Microsoft releases the main security update on the second Tuesday of each month.</li>'
+                 '<li><strong>Chrome:</strong> the three dots at the top right, <strong>Help</strong>, <strong>About Google Chrome</strong>. It checks and downloads the update by itself; click <strong>Relaunch</strong> to finish. Your tabs come back.</li>'
+                 '<li><strong>Edge:</strong> the three dots, <strong>Help and feedback</strong>, <strong>About Microsoft Edge</strong>, then <strong>Restart</strong>.</li>'
+                 '<li><strong>Firefox:</strong> the three lines, <strong>Help</strong>, <strong>About Firefox</strong>, then <strong>Restart to update Firefox</strong>.</li>'
+                 '</ul>'
+                 '<p>If a browser has been open for weeks, it is very likely waiting for that restart. Worried an update will break something? See <a href="/how-to-update-windows-safely/">how to update Windows safely</a>, and if Windows Update won&rsquo;t finish, <a href="/windows-update-stuck/">Windows Update stuck</a>.</p>'},
+        {'eyebrow': '/05 &mdash; FREE TOOLS', 'h2': 'Ninite and Patch My PC',
          'html': '<p>If you&rsquo;d rather click than type, two long-standing tools do the same job, free for home use:</p>'
                  '<ul>'
                  '<li><strong>Ninite</strong> (ninite.com): tick the popular programs you want, download one installer, and running it again later updates them all. It covers its own set list of programs, not everything on your PC.</li>'
                  '<li><strong>Patch My PC Home Updater</strong> (patchmypc.com): scans for a long list of common programs and updates the ones that are out of date.</li>'
                  '</ul>'
                  '<p>Download them only from their own websites. Avoid &ldquo;driver updater&rdquo; and &ldquo;PC booster&rdquo; programs that promise to update everything for a subscription: Windows Update already handles drivers.</p>'},
-        {'eyebrow': '/05 &mdash; TOO OLD TO UPDATE', 'h2': 'Programs that no longer get updates',
+        {'eyebrow': '/06 &mdash; TOO OLD TO UPDATE', 'h2': 'Programs that no longer get updates',
          'html': '<p>Some programs have simply stopped: their maker no longer releases security fixes. Updating doesn&rsquo;t help; replacing them does. Common ones on older PCs are Adobe Flash Player (it ended in 2020), Office 2016 and Office 2019 (their support ended in October 2025) and programs whose maker&rsquo;s website no longer offers a download. Uninstall them in Settings, Apps, and use a supported alternative.</p>'},
-        {'eyebrow': '/06 &mdash; THE QUICK WAY', 'h2': 'Let our free app do it with one button', 'html': '__APP_BOX_APPUPD__'},
-        {'eyebrow': '/07 &mdash; WHEN TO CALL US', 'h2': 'When to call us',
+        {'eyebrow': '/07 &mdash; THE QUICK WAY', 'h2': 'Let our free app do it with one button', 'html': '__APP_BOX_APPUPD__'},
+        {'eyebrow': '/08 &mdash; WHEN TO CALL US', 'h2': 'When to call us',
          'html': _CALL.format(extra=' On a <a href="/home-it-support-plans/">support plan</a> every program is brought up to date at each six-weekly service, and the written report lists what changed.')},
     ],
     'howToName': 'How to update all your programs at once on Windows',
@@ -2367,6 +2379,8 @@ UPDATEALL = {
     'faqs': [
         {'q': 'How do I update all my programs at once?', 'a': '<p>Open Terminal (right-click Start), type winget upgrade --all and press Enter. Windows&rsquo; own app installer updates every program it knows that has a newer version. For Microsoft Store apps, open the Store, Library, Get updates.</p>'},
         {'q': 'Does Windows Update update my programs?', 'a': '<p>No. It updates Windows, Microsoft Defender and, if you switch on the option, Microsoft Office. Other programs need updating separately.</p>'},
+        {'q': 'How do I check for updates on my computer?', 'a': '<p>For Windows: Settings, Windows Update, Check for updates, then restart when it asks. For Chrome: the three dots, Help, About Google Chrome, then Relaunch. For your other programs: open Terminal and type winget upgrade to list the ones with a newer version.</p>'},
+        {'q': 'Why are there so many updates lately?', 'a': '<p>AI tools are finding old flaws in software much faster than before, so software makers are releasing more fixes. The UK&rsquo;s National Cyber Security Centre calls it a &ldquo;vulnerability patch wave&rdquo; and advises updating by default, ideally automatically. More updates is the fix working, not a sign that something is wrong with your PC.</p>'},
         {'q': 'Is winget safe?', 'a': '<p>Yes. It&rsquo;s Microsoft&rsquo;s own tool, built into Windows, and it installs the programs&rsquo; official versions. It only updates programs you already have unless you ask it to install something new.</p>'},
         {'q': 'Is Ninite free?', 'a': '<p>Ninite is free for home use and updates the programs on its own list. Patch My PC Home Updater is free for home use too.</p>'},
         {'q': 'What is a good Ninite alternative?', 'a': '<p>Windows&rsquo; own winget (winget upgrade --all), Patch My PC Home Updater, or our free 365 PC Manager, which uses winget behind a button.</p>'},

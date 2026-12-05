@@ -12,6 +12,12 @@ Facts checked 13 Nov 2026 and what is NOT claimed:
 - Microsoft's support page: the new Outlook syncs Gmail and Yahoo accounts to the Microsoft Cloud.
 - Techies One Mail cannot reach an Outlook.com / Hotmail / Microsoft 365 mailbox while Microsoft is down. Said on the page.
 - Colours are tokens only, so the light and dark themes both hold.
+- 5 Dec 2026: widened to "is Microsoft down" (Bing UK, 3 months to 2 Dec: microsoft outage 53.1K, is microsoft down 12.9K,
+  microsoft 365 outage 1.9K; before the outage they were 616 and 715). New "Is Microsoft down?" and "Was it AI patching?"
+  sections + 2 FAQs. The live feed row already reads Microsoft 365 as a whole (services.m365), so the wider claim is true.
+  AI-patching: news reports linked November's outages to rushed fixes for AI-found flaws; Microsoft's final report (20 Nov,
+  as reported - the report itself sits behind the admin centre sign-in) blames a latent defect from a July Windows update on
+  its gateway servers and says it was not related to cyber or AI. Never state the AI link as fact; name no other company.
 """
 import yt_watch
 import techies_one_boxes as t1b
@@ -95,6 +101,14 @@ VIDEO = '''    <section class="section" aria-label="Why a plan B helps" id="iod-
 '''
 
 INNER = '''
+<h2 id="microsoft">Is Microsoft down? Teams, OneDrive and the rest</h2>
+<p>The first line of the check above reads Microsoft&rsquo;s status feed for Microsoft 365 as a whole, not only Outlook. So it answers &ldquo;is Microsoft down?&rdquo; for <strong>Outlook, Teams, OneDrive, SharePoint, Word and Excel on the web, and Copilot</strong> too: they share the same sign-in and many of the same servers, which is why a big Microsoft outage usually takes several of them out together.</p>
+<ul>
+  <li><strong>One Microsoft service failing, the others fine?</strong> It is more likely that service, or your own account or PC, than a Microsoft-wide outage.</li>
+  <li><strong>Everything Microsoft failing at once, other websites fine?</strong> That is the pattern of a real outage. Leave your settings alone and follow the steps below.</li>
+  <li><strong>Something else, like your bank or another website?</strong> Our <a href="/is-it-down/">Is It Down?</a> page checks 30 more services.</li>
+</ul>
+
 <h2 id="if-down">If Microsoft is down: what to do</h2>
 <ol>
   <li><strong>Leave your settings alone.</strong> Don&rsquo;t change your password, remove your account or reinstall Outlook. None of that helps while the fault is at Microsoft&rsquo;s end, and it can leave you with a second problem once the service is back.</li>
@@ -131,15 +145,23 @@ INNER = '''
 </ul>
 <p><strong>Watch for scams that use the outage.</strong> After a big outage, fake &ldquo;Microsoft security alert&rdquo; emails ask people to &ldquo;verify&rdquo; their account. Never sign in through a link in an email like that: open Outlook, or type outlook.com into your browser yourself. For the bigger picture, see <a href="/cyber-threats/">cyber attacks in the UK: what&rsquo;s happening</a>.</p>
 
+<h2 id="ai-patching">Are the outages caused by AI?</h2>
+<p><strong>Not this one, according to Microsoft.</strong> In November 2026 several news reports linked a run of big-name outages to companies rushing out fixes for security flaws that AI tools had found. For the Microsoft 365 outage, Microsoft&rsquo;s own final report, published on 20 November, gave a different cause: a hidden fault that arrived with a Windows update to its own connection servers in July, which only showed itself under heavy load. Microsoft said it was a technical issue, not related to a cyber attack or to AI.</p>
+<p>What is true is that there are far more security updates than there used to be. The UK&rsquo;s National Cyber Security Centre calls it a &ldquo;vulnerability patch wave&rdquo;: AI tools are finding old flaws in software much faster, so software makers are releasing many more fixes, and more changes mean more chances for one to go wrong.</p>
+<p><strong>That is not a reason to switch updates off.</strong> An unpatched PC is a far bigger risk than an update that misbehaves. Keep automatic updates on, and see <a href="/how-to-update-windows-safely/">how to update Windows safely</a>, <a href="/why-windows-updates-break-things/">why updates sometimes break things</a> and <a href="/update-all-your-programs/">how to update all your other programs at once</a>.</p>
+
 <h2 id="nov-2026">The outage of 12 and 13 November 2026</h2>
 <p>On Thursday 12 November 2026, from around midday US Eastern time, Outlook, Teams, SharePoint, OneDrive and Copilot began failing for Microsoft 365 users around the world. Problems ran into Friday 13 November, at least 18 hours for some people, before Microsoft reported that email delivery was returning to normal.</p>
 <p>Microsoft&rsquo;s explanation was that the part of its servers that handles secure connections became overwhelmed and stopped processing requests. It said it had found no malicious activity behind the outage. It applied a configuration change and restarted the affected servers to recover.</p>
+<p>Its final report, on 20 November, traced the overload to a fault that had arrived months earlier, with a Windows update to those servers in July 2026, and said the outage was not related to a cyber attack or to AI.</p>
 <p>We&rsquo;ll keep this section as a dated record. The live check at the top of the page is the one to trust for today.</p>
 '''
 
 FAQS = [
     ("Is Outlook down right now?",
      "The check at the top of this page reads Microsoft&rsquo;s own status feed and tests Outlook on the web from your connection, so it answers for this minute. Microsoft&rsquo;s public feed lists widespread incidents only: a fault with one account or one organisation won&rsquo;t appear there."),
+    ("Is Microsoft down right now?",
+     "The first line of the check at the top of this page reads Microsoft&rsquo;s status feed for Microsoft 365 as a whole, so it covers Outlook, Teams, OneDrive, SharePoint and Copilot. If it reports no widespread problem and only one of them is failing for you, the cause is more likely your account, your PC or your connection."),
     ("Will I lose emails sent to me while Outlook is down?",
      "It is very unlikely. When a mail service can&rsquo;t accept a message, the sender&rsquo;s system keeps trying, usually for several days. Messages sent to you during an outage normally arrive once the service recovers, sometimes late and out of order."),
     ("Can I still read my Gmail if Outlook is down?",
@@ -150,6 +172,8 @@ FAQS = [
      "Most are over within a few hours. The outage that began on 12 November 2026 was unusually long, lasting at least 18 hours for some users before Microsoft reported that service was returning to normal."),
     ("Has Microsoft been hacked?",
      "No. Microsoft said the outage of 12 and 13 November 2026 had no malicious activity behind it. Its explanation was that the part of its servers handling secure connections became overwhelmed and stopped processing requests."),
+    ("Was the Microsoft outage caused by AI?",
+     "Microsoft says not. Its final report on the outage of 12 and 13 November 2026 blamed a hidden fault from a Windows update to its own servers in July, and said it was not related to a cyber attack or to AI. Separately, AI tools are finding software flaws faster, so there are many more security updates than before. Keep automatic updates switched on."),
     ("How can I tell an outage from my account being hacked?",
      "An outage stops the service for everyone and nothing in your account changes. Signs that your own account has been hacked are a password that suddenly stops working, sign-in alerts you didn&rsquo;t cause, sent emails you didn&rsquo;t write, new forwarding rules, or friends getting odd messages from you."),
 ]
@@ -159,10 +183,10 @@ def add(info_page):
     info_page(
         slug=SLUG, crumb_name="Is Outlook Down?", eyebrow="OUTLOOK STATUS",
         h1='Is Outlook down, <em class="grad grad--green">or is it just you?</em>',
-        title="Is Outlook Down? Live Microsoft 365 Status and What to Do",
-        og_title="Is Outlook down, or is it just you? A live check",
-        lede="A live check of Microsoft&rsquo;s own status feed, and of Outlook from your connection. Then what to do either way: when the fault is Microsoft&rsquo;s, and when it&rsquo;s your account or your PC.",
-        desc="Is Outlook down right now? A live check of Microsoft's status feed and of Outlook from your own connection, what to do during a Microsoft 365 outage, and the fixes if it's just you.",
+        title="Is Outlook Down? Is Microsoft 365 Down? Live Status Check",
+        og_title="Is Outlook or Microsoft 365 down, or is it just you? A live check",
+        lede="A live check of Microsoft&rsquo;s own status feed for Outlook, Teams, OneDrive and the rest of Microsoft 365, and of Outlook from your connection. Then what to do either way: when the fault is Microsoft&rsquo;s, and when it&rsquo;s your account or your PC.",
+        desc="Is Outlook or Microsoft 365 down right now? A live check of Microsoft's status feed and of Outlook from your own connection, and what to do in an outage.",
         chips=["Live check", "Microsoft&rsquo;s own feed", "Free, no sign-up"],
         hero_cta1=("See the live check", "#iod-live"), hero_cta2=("Call 01202 775566", "tel:+441202775566"),
         pre=LIVE + VIDEO, inner=INNER, faqs=FAQS)

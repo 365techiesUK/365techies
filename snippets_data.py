@@ -1302,7 +1302,7 @@ SNIPPETS_2026_11_16 = {
     "how-we-price": {"desc": "A plain-English explanation of how 365 Techies prices IT support: one predictable monthly fee, what drives the cost and what's always included."},
     "how-we-rebuilt-our-website": {"desc": "We replaced our WordPress site with a hand-built static site in June 2026. Real before-and-after PageSpeed numbers, and what broke on the way."},
     "is-my-ruckus-r510-too-old": {"desc": "RUCKUS supports the R510 until 31 December 2028. What that means, the four things that make an R510 estate a problem, and how to tell."},
-    "is-outlook-down": {"desc": "Is Outlook down right now? A live check of Microsoft's status feed and of Outlook from your own connection, and what to do during an outage."},
+    "is-outlook-down": {"desc": "Is Outlook or Microsoft 365 down right now? A live check of Microsoft's status feed and of Outlook from your own connection, and what to do in an outage."},   # 5 Dec 2026: + Microsoft 365
     "it-health-check-tool": {"desc": "Free, instant IT and cyber security health check for homes and businesses. Answer a few questions and get a score out of 100 on screen."},
     "it-jargon-buster/operating-system": {"desc": "What is an operating system? A plain-English guide for non-techies: Windows and Android explained simply, and why updates matter."},
     "it-support-for-care-homes": {"desc": "Reliable IT support for care homes: care management systems, resident records, Wi-Fi, staff devices and communications kept working."},

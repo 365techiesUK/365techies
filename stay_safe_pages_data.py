@@ -410,13 +410,23 @@ CT_DESC = ('Cyber attacks in the UK, explained: what a cyber attack is, the late
            'the eight steps that keep you safe.')
 CT_OG = 'Cyber attacks in the UK: what&rsquo;s happening, and how to stay safe'
 CT_H1 = 'Cyber attacks in the UK: <em class="grad grad--green">what&rsquo;s happening, and how to stay safe</em>'
-CT_LEDE = ('Cyber attacks are in the news almost every week: shops, car makers, airports and, this month, supermarket '
+CT_LEDE = ('Cyber attacks are in the news almost every week: shops, car makers, airports and, in November, supermarket '
            'freezers. Here&rsquo;s what a cyber attack actually is, what has been happening in the UK, what it means for '
-           'you at home or at work, and the handful of steps that protect you from nearly all of it. Updated 19 November '
+           'you at home or at work, and the handful of steps that protect you from nearly all of it. Updated 5 December '
            '2026.')
-CT_CHIPS = ['Updated 19 November 2026', 'Plain English', 'Home &amp; business']
+CT_CHIPS = ['Updated 5 December 2026', 'Plain English', 'Home &amp; business']
 
 _CT_LATEST = [
+    ('Late November 2026', 'NCSC: AI hacking tools are getting in through old, basic weaknesses',
+     'The National Cyber Security Centre said it had seen a rise in attacks run by AI &ldquo;agent&rdquo; tools that hunt for '
+     'systems left open to the internet and try weak or easy-to-guess passwords. It said none of the weaknesses were new: '
+     'they came from &ldquo;years of technical debt&rdquo;, and AI &ldquo;does not make established cyber security controls '
+     'obsolete&rdquo;. In plain English: the basics below still stop it.'),
+    ('2026', 'The &ldquo;patch wave&rdquo;: far more security updates',
+     'In May the NCSC warned that AI tools are finding old flaws in software much faster, and told everyone to expect a '
+     '&ldquo;vulnerability patch wave&rdquo;. It has arrived: Microsoft&rsquo;s monthly Windows updates in autumn 2026 were '
+     'reported as the largest it has ever released. Its advice is to &ldquo;update by default&rdquo;, ideally automatically. '
+     'See <a href="/update-all-your-programs/">how to update all your programs at once</a>.'),
     ('19 November 2026', 'GTA VI is out, on consoles only',
      'Grand Theft Auto VI launched on PS5 and Xbox Series X|S, with no PC version. Fake &ldquo;GTA 6 PC&rdquo; downloads, demos '
      'and betas carrying password stealers are everywhere. See <a href="/is-gta-6-on-pc/">is GTA 6 on PC?</a> for how to spot '
@@ -460,7 +470,7 @@ CT_LATEST_HTML = ('''    <section class="section" aria-label="What is happening 
         .ctl p{margin:0;line-height:1.55}
         .ctl a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px}
         </style>
-        <p class="eyebrow mono" data-reveal>// LATEST &middot; UPDATED 19 NOVEMBER 2026</p>
+        <p class="eyebrow mono" data-reveal>// LATEST &middot; UPDATED 5 DECEMBER 2026</p>
         <h2 class="section-title" data-title>What&rsquo;s been happening<span class="title-underline"></span></h2>
         <ol class="ctl" data-reveal>
 ''' + "\n".join('          <li><span class="ctl__d">' + d + '</span><span class="ctl__t">' + t + '</span><p>' + x + '</p></li>'
@@ -484,7 +494,7 @@ CT_GUIDE_HTML = '''    <section class="section section--alt" aria-label="What a 
           or money. Most big attacks start this way, often by fooling a member of staff.
           <a href="/phishing/">More on phishing</a>.</li>
           <li><strong>Knocking services offline:</strong> flooding a website until it falls over, or tampering with
-          connected equipment, like this month&rsquo;s supermarket freezers.</li>
+          connected equipment, like November&rsquo;s supermarket freezers.</li>
         </ul>
         <p><strong>Two kinds reach you.</strong> Attacks on companies you use (you can&rsquo;t prevent those, but you can
         stop them spreading to your other accounts), and attacks aimed at you directly through scams and weak passwords
@@ -508,7 +518,11 @@ CT_GUIDE_HTML = '''    <section class="section section--alt" aria-label="What a 
           <li><strong>Cloned voices.</strong> A few seconds of someone&rsquo;s voice from a video is enough to fake a call
           from a relative asking for money. Agree a family safe word, and call back on the number you know.</li>
           <li><strong>Unpatched systems found faster.</strong> Attackers use AI to find computers and devices that have
-          missed security updates. Automatic updates matter more than ever.</li>
+          missed security updates, or that still have a weak password. Automatic updates matter more than ever.</li>
+          <li><strong>Many more updates.</strong> The same tools help software makers find and fix old flaws, so there are
+          far more security updates than there used to be. The NCSC calls it a &ldquo;vulnerability patch wave&rdquo;. Install
+          them: <a href="/update-all-your-programs/">update all your programs at once</a>, and
+          <a href="/how-to-update-windows-safely/">update Windows safely</a>.</li>
         </ul>
         <p>The defences don&rsquo;t change: updates, passkeys or two-step sign-in, backups, and checking anything urgent
         through a number or website you already know. Our <a href="/using-ai-safely/">using AI safely</a> guide covers the
@@ -567,7 +581,8 @@ CT_FAQS = [
      'devices that no longer get security updates, back up your files and test a restore, and pause before acting on '
      'anything urgent.'),
     ('Is AI being used in cyber attacks?',
-     'Yes. Criminals use AI to write convincing scam messages, clone voices and find unpatched systems faster. The same '
+     'Yes. Criminals use AI to write convincing scam messages, clone voices and find unpatched systems and weak passwords '
+     'faster. In late November 2026 the NCSC said the weaknesses these tools use are old, basic ones. The same '
      'defences still work: updates, passkeys or two-step sign-in, backups, and checking urgent requests through a number '
      'you already know.'),
     ('Has Microsoft been hacked?',
