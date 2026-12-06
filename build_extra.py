@@ -24097,7 +24097,8 @@ def virgin_move_v2(d, crumbs):
             '<a href="/' + JUNARA_SLUG + '/#s3">keep your Virgin address with Junara</a> &middot; '
             '<a href="/' + JUNARA_SLUG + '/#s6">is this Junara email real?</a> &middot; '
             '<a href="#s2">what&rsquo;s happening, in full</a> &middot; <a href="#s8">no Virgin app password?</a> &middot; '
-            '<a href="#left-virgin">already left Virgin?</a> &middot; <a href="#who-we-are">who we are</a>')
+            '<a href="#left-virgin">already left Virgin?</a> &middot; <a href="#who-we-are">who we are</a> &middot; '
+            '<a href="#outlook-too">use Outlook?</a>')
     # 1 Oct 2026: the GBP 60 move leads on the two Virgin search pages (the funnel read's one change for October)
     # 6 Dec 2026 (owner: "Yes, start"): under the two cards, the box for people who have left Virgin and who we are.
     return head + "\n" + _VL.virgin_choices(PCM_SETUP_V30, also_html=also, paid_first=True) + "\n" + _VL.virgin_trust_html(), ""
@@ -24134,7 +24135,8 @@ def junara_v2(d, crumbs):
     also = ('Rather keep your Virgin address? <a href="#s3">What Junara costs</a> &middot; <a href="#s4">your deadline</a> &middot; '
             '<a href="#s5">keep it or move it?</a> &middot; <a href="#s6">is this Junara email real?</a> &middot; '
             '<a href="/move-virgin-media-email-to-gmail/">move it to Gmail by hand</a> &middot; '
-            '<a href="#left-virgin">already left Virgin?</a> &middot; <a href="#who-we-are">who we are</a>')
+            '<a href="#left-virgin">already left Virgin?</a> &middot; <a href="#who-we-are">who we are</a> &middot; '
+            '<a href="#outlook-too">use Outlook?</a>')
     # 19 Oct 2026 (owner: "publish the private Junara Short and add it to the page"): its button sat under the facts table.
     # 25 Oct 2026 (owner: "that's a long way down the page ... we want to get as many views on that"): moved to the top, in
     # the same row as interior.js's "Share this page" (inserted straight after the byline, so it lands before this) - on a

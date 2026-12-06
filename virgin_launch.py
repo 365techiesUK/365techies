@@ -344,7 +344,10 @@ _VTR_CSS = (".vtr{padding-top:0}.vtr .dh-in{max-width:1180px}"
             ".vtr__list small{font-size:.8rem;color:var(--hp-soft)}"
             ".vtr a:not(.button){color:var(--cyan-soft)}.vtr__list small a{color:var(--hp-soft)}"
             ".vtr__cta{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin:1rem 0 0}.vtr__cta .button{margin:0}"
-            "@media (max-width:860px){.vtr__grid{grid-template-columns:1fr}}"
+            ".vtr__card--wide{grid-column:1/-1}"
+            ".vtr__list--cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem 1.4rem}"
+            ".vtr__small{margin:.9rem 0 0;font-size:.86rem;line-height:1.5;color:var(--hp-soft)}"
+            "@media (max-width:860px){.vtr__grid{grid-template-columns:1fr}.vtr__list--cols{grid-template-columns:1fr}}"
             "@media (max-width:600px){.vtr__card{padding:1rem 1rem 1.05rem;border-radius:20px}"
             ".vtr__cta .button{flex:1 1 100%;justify-content:center;text-align:center}}")
 
@@ -376,11 +379,41 @@ def _vtr_left_card(h):
         </div>'''
 
 
+# 6 Dec 2026 (owner: "we're Microsoft Office specialists ... Outlook or Outlook Classic, 365 or any older versions ... set
+# up their backup ... import emails from older mail clients like Windows Mail, Windows Live Mail ... Outlook Express"):
+# the part of a move no website can do - the mail program on the PC, and email that was only ever on the PC. "Microsoft
+# Partner" and "since 1995" are the /accreditations/ page's own words. No price here: it is agreed before we start (the
+# owner sets prices). Windows PCs only - remote, like the rest of our PC work.
+VM_OUTLOOK = (
+    ("Outlook set up with your new address",
+     "The new Outlook, classic Outlook, Microsoft 365, or an older version you already own. Your folders are there when you open it."),
+    ("Email that was only ever on your PC",
+     'Older programs often keep email on the computer, not on Virgin&rsquo;s server, so nothing online can copy it. We bring it '
+     'across from <a href="/windows-live-mail-not-working/">Windows Live Mail</a>, Windows Mail and Outlook Express.'),
+    ("A backup, so it can&rsquo;t be lost",
+     'We set up a <a href="/backup-support/">backup</a> of your email, so one failed PC doesn&rsquo;t take it all with it.'),
+)
+
+
+def _vtr_outlook_card(h):
+    rows = "\n".join("            <li><b>%s</b>%s</li>" % (a, b) for a, b in VM_OUTLOOK)
+    return f'''        <div class="vtr__card vtr__card--wide" id="outlook-too">
+          <p class="vtr__k">Use Outlook, or an older mail program, on a Windows PC?</p>
+          <{h} class="vtr__h">We set up Outlook too, and bring your old email with it</{h}>
+          <p class="vtr__d">We&rsquo;re a <a href="/accreditations/">Microsoft Partner</a> and have supported Microsoft Office since 1995, so your move doesn&rsquo;t have to stop at a web page.</p>
+          <ul class="vtr__list vtr__list--cols">
+{rows}
+          </ul>
+          <p class="vtr__small">On Windows PCs, by remote connection. Tell us when you <a href="sms:+447520615332">text</a> or <a href="tel:+441202775566">ring</a>: the price is agreed before we start.</p>
+        </div>'''
+
+
 def virgin_trust_html(left=True, heading_level=2):
-    """Who we are (always) and, beside it, the box for people who have left Virgin. Goes under virgin_choices() on the two
-    Virgin search pages; the any-device steps page shows the who-we-are card alone (left=False)."""
+    """Who we are (always) and, beside it, the box for people who have left Virgin; under them, full width, the Outlook
+    card. Goes under virgin_choices() on the two Virgin search pages; the any-device steps page shows the who-we-are
+    card alone (left=False)."""
     h = "h%d" % heading_level
-    cards = ([_vtr_left_card(h)] if left else []) + [_vtr_trust_card(h)]
+    cards = ([_vtr_left_card(h)] if left else []) + [_vtr_trust_card(h)] + ([_vtr_outlook_card(h)] if left else [])
     return f'''    <section class="dh dh-sec vtr" aria-label="{"Already left Virgin Media, and who we are" if left else "Who we are"}">
       <div class="dh-in">
         <div class="vtr__grid{"" if left else " vtr__grid--one"}">
