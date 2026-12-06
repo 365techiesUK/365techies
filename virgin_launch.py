@@ -383,8 +383,8 @@ def _vtr_left_card(h):
 # up their backup ... import emails from older mail clients like Windows Mail, Windows Live Mail ... Outlook Express"):
 # the part of a move no website can do - the mail program on the PC, and email that was only ever on the PC. "Microsoft
 # Partner" and "since 1995" are the /accreditations/ page's own words. Owner, 6 Dec 2026: "the old email import is
-# included on the GBP 60". He has not said the same of the Outlook set-up or the backup, so those stay "agreed before we
-# start". Windows PCs only - remote, like the rest of our PC work.
+# included on the GBP 60", then "Outlook set-up and backup are included in the GBP 60 too" - so the card says all three
+# are in the price. Windows PCs only - remote, like the rest of our PC work.
 VM_OUTLOOK = (
     ("Outlook set up with your new address",
      "The new Outlook, classic Outlook, Microsoft 365, or an older version you already own. Your folders are there when you open it."),
@@ -405,7 +405,7 @@ def _vtr_outlook_card(h):
           <ul class="vtr__list vtr__list--cols">
 {rows}
           </ul>
-          <p class="vtr__small"><b>Bringing your old email across is included in the &pound;60 move.</b> Setting up Outlook and a backup: tell us when you <a href="sms:+447520615332">text</a> or <a href="tel:+441202775566">ring</a>, and the price is agreed before we start. On Windows PCs, by remote connection.</p>
+          <p class="vtr__small"><b>All included in the &pound;60 move: your old email brought across, Outlook set up, and the backup.</b> On Windows PCs, by remote connection. Just tell us when you <a href="sms:+447520615332">text</a> or <a href="tel:+441202775566">ring</a>.</p>
         </div>'''
 
 
