@@ -514,6 +514,7 @@ NAV_MENUS = [
         [("Email changes", [
             ("Virgin Media Email Changes", "/virgin-media-email-moving-to-junara/"),
             ("Move Virgin Email to Gmail", "/move-virgin-media-email-to-gmail/"),
+            ("We Move Your Virgin Email &mdash; any device", "/move-my-virgin-email/"),   # 6 Dec 2026: Google had never found the page (3 links in)
             ("Free Virgin Email Mover", "/virgin-email-mover/"),
             ("Plusnet Email Closing", "/move-plusnet-email-to-gmail/"),
         ]), ("Plans", [

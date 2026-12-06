@@ -426,7 +426,7 @@ NEW_PAGES.append({
                  '</ul>'
                  '<p>Still open but changing: <a href="/virgin-media-email-moving-to-junara/">Virgin Media</a>, '
                  '<a href="/madasafish-freenetname-email-greenby/">Madasafish, Freenetname and Globalnet</a> and '
-                 '<a href="/keep-bt-email-when-leaving-bt/">BT when you leave</a>. If yours is one of those, act before the deadline.</p>'
+                 '<a href="/keep-bt-email-when-leaving-bt/">BT when you leave</a>. If yours is one of those, act before the deadline. For a Virgin Media address, <a href="/move-my-virgin-email/">we move it to Gmail for you from any device</a>.</p>'
                  '<p ' + _SRC + '>Sources: <a href="' + _NASSTAR + '"' + _EXT + '>Nasstar</a>, <a href="' + _VGE + '"' + _EXT + '>The Very Good '
                  'Email Company</a>, <a href="' + _EE2017 + '"' + _EXT + '>ISPreview (EE, 2017)</a>, TalkTalk and Manx Telecom; checked 3 November 2026.</p>'},
         {'eyebrow': '/02 &mdash; LOOK FOR COPIES', 'h2': 'Look for copies on your own computer first',

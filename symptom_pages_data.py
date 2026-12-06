@@ -1045,7 +1045,7 @@ NTLWORLD = {
                  '</ul>'},
         {'eyebrow': '/05 &mdash; RATHER NOT DEPEND ON IT?', 'h2': 'Move it to Gmail, and keep every email',
          'html': '<p>If you&rsquo;ve left Virgin, have several old addresses in the house, or just want an address that doesn&rsquo;t depend on your broadband, you can move to a free Gmail address and take your emails and folders with you, while the old mailbox is still open.</p>'
-                 '<p>Our free 365 PC Manager app does the copying on a Windows PC, or we do the whole move for &pound;60 per email address, agreed before we start: see <a href="/move-virgin-media-email-to-gmail/">move Virgin Media email to Gmail</a>.</p>'},
+                 '<p>Our free 365 PC Manager app does the copying on a Windows PC, or <a href="/move-my-virgin-email/">we do the whole move for &pound;60 per email address</a>, from any device, agreed before we start: see <a href="/move-virgin-media-email-to-gmail/">move Virgin Media email to Gmail</a>.</p>'},
         {'eyebrow': '/06 &mdash; WATCH OUT', 'h2': 'Fake &ldquo;your email is closing&rdquo; messages',
          'html': '<p>Scammers know older ntlworld and Blueyonder addresses belong to people who&rsquo;d hate to lose them. Expect emails and texts saying your account closes today unless you click, pay or &ldquo;verify&rdquo;.</p>'
                  '<ul>'
