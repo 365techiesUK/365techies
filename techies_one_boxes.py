@@ -8,7 +8,8 @@ honest alternative. Left out on purpose:
   - /new-outlook-blank-screen/: Techies One draws its window with the same Edge engine as the new Outlook, so a graphics
     fault that blanks one could blank the other;
   - every Virgin Media page: 365 PC Manager and the Email Mover add-on already do that move, signed and with no app
-    password - a second app for the same job would confuse people;
+    password - a second app for the same job would confuse people (6 Dec 2026, owner: the Virgin pages' Outlook card
+    now names Techies One as the program to READ email in afterwards - virgin_launch.VM_OUTLOOK - still not as a mover);
   - phone, Mac, account, server, business-admin and scam-emergency pages: it can't help there, or it would look
     opportunistic.
 

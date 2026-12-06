@@ -345,7 +345,7 @@ _VTR_CSS = (".vtr{padding-top:0}.vtr .dh-in{max-width:1180px}"
             ".vtr a:not(.button){color:var(--cyan-soft)}.vtr__list small a{color:var(--hp-soft)}"
             ".vtr__cta{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin:1rem 0 0}.vtr__cta .button{margin:0}"
             ".vtr__card--wide{grid-column:1/-1}"
-            ".vtr__list--cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem 1.4rem}"
+            ".vtr__list--cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.6rem}"
             ".vtr__small{margin:.9rem 0 0;font-size:.9rem;line-height:1.5;color:var(--hp-soft)}.vtr__small b{color:var(--hp-ink)}"
             "@media (max-width:860px){.vtr__grid{grid-template-columns:1fr}.vtr__list--cols{grid-template-columns:1fr}}"
             "@media (max-width:600px){.vtr__card{padding:1rem 1rem 1.05rem;border-radius:20px}"
@@ -385,17 +385,30 @@ def _vtr_left_card(h):
 # Partner" and "since 1995" are the /accreditations/ page's own words. Owner, 6 Dec 2026: "the old email import is
 # included on the GBP 60", then "Outlook set-up and backup are included in the GBP 60 too" - so the card says all three
 # are in the price. Windows PCs only - remote, like the rest of our PC work.
+T1_STORE = "https://apps.microsoft.com/detail/XP8BVNHVZVMW0D?mode=direct"   # Techies One in the Microsoft Store (techies_one_page.py)
 VM_OUTLOOK = (
     ("Outlook set up with your new address",
      "The new Outlook, classic Outlook, Microsoft 365, or an older version you already own. Your folders are there when you open it."),
     ("Email that was only ever on your PC",
      'Older programs often keep email on the computer, not on Virgin&rsquo;s server, so nothing online can copy it. We bring it '
-     'across from <a href="/windows-live-mail-not-working/">Windows Live Mail</a>, Windows Mail and Outlook Express.'),
+     'across from <a href="/windows-live-mail-not-working/">Windows Live Mail</a>, Windows Mail and Outlook Express, and '
+     'recover old emails from an old backup too.'),
     ("A backup, so it can&rsquo;t be lost",
      'We set up a <a href="/backup-support/">backup</a> of your email, so one failed PC doesn&rsquo;t take it all with it.'),
+    # owner, 6 Dec 2026: "Outlook Express is no longer supported, and the Outlook New is quite basic, we have our own
+    # Techies One Mail program ... free ... word processor, spreadsheet ... albums like the equivalent of Picasa ...
+    # downloadable from the Microsoft Store, and it's Windows only". Here it is the program to READ email in afterwards,
+    # never a second way to do the move (techies_one_boxes.py keeps its mover box off the Virgin pages for that reason).
+    # Its parts and what it brings in are techies_one_page.py's own words; the Store id is that page's too.
+    ("Or our own free program, Techies One",
+     'Outlook Express and Windows Live Mail are no longer supported, and the new Outlook is fairly basic, so we built our '
+     'own. <a href="/techies-one-mail/">Techies One</a> is free for Windows 10 and 11: simple email, photo albums for '
+     'everyone who misses Picasa, a word processor and a spreadsheet. It&rsquo;s '
+     '<a href="' + T1_STORE + '" ' + _EXT_LATE + '>in the Microsoft Store</a>.'),
 )
 
 
+# (The last-but-one question, Techies One, was added the same day with the card's fourth point.)
 # 6 Dec 2026 (owner: "Yes, add them"): the three boxes above as questions, on the Gmail and Junara pages and in their
 # FAQPage data - the form search engines and AI answers quote. Same facts and sources as the boxes; plain answers with
 # no <p>, like the rest of those two pages' lists (new_pages_data.py appends this list to both).
@@ -414,8 +427,13 @@ VM_EXTRA_FAQS = [
     {'q': 'My old emails are in Windows Live Mail or Outlook Express. Can you move those too?',
      'a': 'Yes. Older email programs often downloaded your email and kept it only on the PC, so it is no longer on '
           'Virgin&rsquo;s server and nothing online can copy it. On a Windows PC we bring it across from '
-          '<a href="/windows-live-mail-not-working/">Windows Live Mail</a>, Windows Mail and Outlook Express, and it is '
-          'included in our &pound;60 move.'},
+          '<a href="/windows-live-mail-not-working/">Windows Live Mail</a>, Windows Mail and Outlook Express, and we can '
+          'recover old emails from an old backup too. It is included in our &pound;60 move.'},
+    {'q': 'What can I use instead of Outlook Express or Windows Live Mail?',
+     'a': 'Neither is supported any more, and the new Outlook is fairly basic, so we built our own. '
+          '<a href="/techies-one-mail/">Techies One</a> is a free program for Windows 10 and 11 PCs, made by 365 Techies: '
+          'simple email, photo albums for everyone who misses Picasa, a word processor and a spreadsheet. It is free from the '
+          'Microsoft Store. If you would rather have Outlook, we set that up for you as part of the move.'},
     {'q': 'Who are 365 Techies, and is it safe to give you my email codes?',
      'a': '365 Techies Limited is a registered UK company, number ' + COMPANY_NO + ', family-run since 1995, and people answer '
           'the phone on 01202 775566, Monday to Friday, 9 to 5. We never ask for your Virgin or Google password. The codes we '
