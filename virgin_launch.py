@@ -60,7 +60,7 @@ VM_FORM_OK = "&#10003; Got it, thank you. We&rsquo;ll ring you, Mon&ndash;Fri 9&
 # Junara's free year (one enquirer texted back exactly that), so the GBP 60 card now says who it is worth doing NOW for -
 # the people who pay Junara from day one or several times over, or who are out of time. After the buttons, so the Text
 # button stays on a phone's first screen. Those waiting out the free year get the reminder box (junara_reminder_box).
-VM_NOW_LINES = ("<b>You&rsquo;ve already left Virgin.</b> Junara charges from the first day.",
+VM_NOW_LINES = ("<b>You&rsquo;ve already left Virgin.</b> No free year: Junara charges from the first day. <a href=\"#left-virgin\">What to do</a>.",
                 "<b>There&rsquo;s more than one Virgin address in the house.</b> Each one is its own sign-up and its own bill.",
                 "<b>Your date is close.</b> Copying the mail out is far easier while the mailbox is fully open.")
 VM_NOW_CSS = (".vmc__nowh{margin:.15rem 0 .4rem;font-weight:600;color:var(--hp-ink)}"
@@ -282,6 +282,113 @@ INDEPENDENT_SERVICE = ('An independent service from the <a href="/meet-the-team/
 def independent_byline(head, sentence):
     assert head.count(BYLINE_BY) == 1, 'task_head byline changed'
     return head.replace(BYLINE_BY, sentence + ' &middot; ')
+
+
+# ============================================================ who we are + already left Virgin (6 Dec 2026)
+# Owner, 6 Dec 2026 ("Yes, start"), after reading a new GBP 14.99 self-service site that takes both codes on a web form
+# from an unnamed sole trader: say plainly who the customer is handing their codes to, and speak to the people with a
+# real deadline now - those who have left Virgin and so get no free year. Never names another firm. Every line is a
+# fact we can show:
+#   company number            build_extra's terms page (365 Techies Limited, 11073501)
+#   Virgin code never saved   tools/mail-mover/MailMover.ps1: $script:vPass "in memory for this run only, never saved"
+#   signed app, Store         PCM_STORE_BADGE above; the installer's Authenticode name is 365 Techies Ltd
+#   invoice when finished     virgin_phone_page.py's "We send the invoice when the move is finished"
+#   left Virgin = paid        JUNARA_FACTS "Already left Virgin" (Virgin Media O2), deadline rows (Virgin Media)
+# Both boxes sit UNDER the two cards, so the first-screen measurements in build_extra (Text button above the bar) hold.
+COMPANY_NO = "11073501"
+COMPANIES_HOUSE = "https://find-and-update.company-information.service.gov.uk/company/" + COMPANY_NO
+_EXT_LATE = 'rel="noopener" target="_blank"'   # the same words as _EXT, which is defined further down
+VM_TRUST = (
+    ("A registered UK company",
+     "365 Techies Limited, company number " + COMPANY_NO + '. <a href="' + COMPANIES_HOUSE + '" ' + _EXT_LATE + '>Look us up at Companies House</a>.'),
+    ("A phone that people answer",
+     'Ring <a href="tel:+441202775566">01202 775566</a>, Monday to Friday, 9 to 5. Family-run since 1995 and '
+     '<a href="/reviews/">rated 4.9 on Google</a>.'),
+    ("Codes, never your passwords",
+     "We never ask for your Virgin or Google password. The codes we use only work in email programs: they can&rsquo;t sign in "
+     "to your accounts or change anything, and you cancel both when the move is done."),
+    ("Your Virgin code is never saved",
+     "We use it once to copy your email. Nothing in your Virgin mailbox is deleted, moved or marked as read."),
+    ("Software with our name on it",
+     'Our free app is signed by 365 Techies Ltd and is <a href="https://apps.microsoft.com/detail/XP99J1CFV8W876?mode=direct" '
+     + _EXT_LATE + '>in the Microsoft Store</a>.'),
+    ("You pay when it&rsquo;s finished",
+     "No fix, no fee. We send the invoice once every folder has arrived, and you pay by bank transfer."),
+)
+VM_LEFT = (
+    ("There&rsquo;s no free year for you",
+     "The 12 free months are for people who still have Virgin broadband, TV or a landline. If you&rsquo;ve left, Junara is a "
+     "paid plan from the first day, for each address.", "_SRC_VMO2"),
+    ("Your date is already in Virgin&rsquo;s email",
+     "You get at least 45 days from Virgin&rsquo;s first email. Miss the date and the mailbox is suspended; 120 days after "
+     "that it is deleted for good.", "_SRC_VM"),
+    ("Moving it costs nothing each year",
+     'Gmail is free. On a Windows PC, <a href="/' + VIRGIN_TOOL_SLUG + '/">our free app moves it</a>; on any device, '
+     '<a href="' + MOVE_STEPS + '">we move it for &pound;60 per address</a>.', ""),
+    ("Can&rsquo;t get into the My Virgin Media app any more?",
+     "Text us before you try anything else. If you can still read your email at mail.virginmedia.com on a Windows PC, we can "
+     "still move it.", ""),
+)
+_VTR_CSS = (".vtr{padding-top:0}.vtr .dh-in{max-width:1180px}"
+            ".vtr__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;align-items:start}"
+            ".vtr__grid--one{grid-template-columns:minmax(0,1fr);max-width:860px}"
+            ".vtr__card{padding:1.3rem 1.4rem 1.25rem;border-radius:24px;border:1px solid var(--hp-edge);background:var(--hp-card);scroll-margin-top:90px}"
+            ".vtr__k{margin:0 0 .45rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;line-height:1.35;text-transform:uppercase;color:var(--hp-soft)}"
+            ".vtr__h{font-family:var(--font-display);font-weight:600;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.18;margin:0 0 .5rem;color:var(--hp-ink);text-wrap:balance}"
+            ".vtr__d{margin:0;color:var(--hp-body);font-size:1rem;line-height:1.5}"
+            ".vtr__list{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.7rem}"
+            ".vtr__list li{position:relative;padding-left:1.6rem;font-size:.96rem;line-height:1.5;color:var(--hp-body);overflow-wrap:anywhere}"
+            ".vtr__list li::before{content:\"\\2713\";position:absolute;left:0;top:0;color:#39d353;font-weight:700}"
+            ".vtr__list--left li::before{content:\"\\2192\";color:var(--cyan-soft)}"
+            ".vtr__list b{display:block;color:var(--hp-ink)}"
+            ".vtr__list small{font-size:.8rem;color:var(--hp-soft)}"
+            ".vtr a:not(.button){color:var(--cyan-soft)}.vtr__list small a{color:var(--hp-soft)}"
+            ".vtr__cta{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin:1rem 0 0}.vtr__cta .button{margin:0}"
+            "@media (max-width:860px){.vtr__grid{grid-template-columns:1fr}}"
+            "@media (max-width:600px){.vtr__card{padding:1rem 1rem 1.05rem;border-radius:20px}"
+            ".vtr__cta .button{flex:1 1 100%;justify-content:center;text-align:center}}")
+
+
+def _vtr_trust_card(h):
+    rows = "\n".join("            <li><b>%s</b>%s</li>" % (a, b) for a, b in VM_TRUST)
+    return f'''        <div class="vtr__card" id="who-we-are">
+          <p class="vtr__k">Before you give anyone your email codes</p>
+          <{h} class="vtr__h">Who you&rsquo;re giving your codes to</{h}>
+          <p class="vtr__d">Moving a mailbox means letting someone into it, so check who they are first. This is who we are.</p>
+          <ul class="vtr__list">
+{rows}
+          </ul>
+        </div>'''
+
+
+def _vtr_left_card(h):
+    src = {"_SRC_VMO2": _SRC_VMO2, "_SRC_VM": _SRC_VM, "": ""}
+    rows = "\n".join("            <li><b>%s</b>%s%s</li>" % (a, b, (" <small>(" + src[c] + ")</small>") if c else "")
+                     for a, b, c in VM_LEFT)
+    return f'''        <div class="vtr__card" id="left-virgin">
+          <p class="vtr__k">No Virgin broadband, TV or landline now</p>
+          <{h} class="vtr__h">Already left Virgin Media?</{h}>
+          <p class="vtr__d">Then this is worth sorting now, while the mailbox is still open.</p>
+          <ul class="vtr__list vtr__list--left">
+{rows}
+          </ul>
+          <p class="vtr__cta"><a class="button primary" href="sms:+447520615332">Text 07520 615332</a><a class="button secondary" href="tel:+441202775566">Call 01202 775566</a></p>
+        </div>'''
+
+
+def virgin_trust_html(left=True, heading_level=2):
+    """Who we are (always) and, beside it, the box for people who have left Virgin. Goes under virgin_choices() on the two
+    Virgin search pages; the any-device steps page shows the who-we-are card alone (left=False)."""
+    h = "h%d" % heading_level
+    cards = ([_vtr_left_card(h)] if left else []) + [_vtr_trust_card(h)]
+    return f'''    <section class="dh dh-sec vtr" aria-label="{"Already left Virgin Media, and who we are" if left else "Who we are"}">
+      <div class="dh-in">
+        <div class="vtr__grid{"" if left else " vtr__grid--one"}">
+{chr(10).join(cards)}
+        </div>
+      </div>
+      <style>{_VTR_CSS}</style>
+    </section>'''
 
 # ============================================================ Junara: what it costs (coordinator's SEO brief, 29 Sep 2026)
 # Searchers ask "how much does Junara email cost" far more than anything else (Search Console, 24 h to 29 Sep 2026).

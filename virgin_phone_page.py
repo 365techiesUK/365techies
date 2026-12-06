@@ -21,7 +21,8 @@ Facts, read 31 Oct 2026:
   A mailbox already moved to Junara uses imap.junara.com and the Junara password - a different conversation, so "text us first".
 """
 import build_pages as bp
-from virgin_launch import TASK_TRUST, TASK_PHONE_CSS, ADDR_SLUG, JUNARA, MOVE_STEPS, independent_byline, INDEPENDENT_SERVICE
+from virgin_launch import (TASK_TRUST, TASK_PHONE_CSS, ADDR_SLUG, JUNARA, MOVE_STEPS, independent_byline, INDEPENDENT_SERVICE,
+                           virgin_trust_html)
 
 SLUG = MOVE_STEPS.strip("/")   # /move-my-virgin-email/
 # The owner's price for this move (GBP per email address). Empty: the page says the price is agreed first.
@@ -142,7 +143,7 @@ def virgin_phone_page():
         <ul class="vr-check">
           <li>Your address ends in <b>virginmedia.com, blueyonder.co.uk, ntlworld.com or virgin.net</b>.</li>
           <li>It&rsquo;s the <b>main email on your Virgin Media account</b>. Virgin won&rsquo;t make the code we need for an extra mailbox on the account, so if yours is an extra one, text us first.</li>
-          <li>You can <b>sign in to the My Virgin Media app</b>. Virgin only makes the code in that app.</li>
+          <li>You can <b>sign in to the My Virgin Media app</b>. Virgin only makes the code in that app. Left Virgin and can&rsquo;t sign in any more? Text us first.</li>
           <li>Your mailbox <b>hasn&rsquo;t moved to Junara</b> yet. If it has, text us first: it still works, but the steps are different.</li>
           <li>You have a <b>mobile phone</b> for Google&rsquo;s security texts.</li>
         </ul>
@@ -283,7 +284,9 @@ def virgin_phone_page():
         '''        </ol>
       </div>
     </section>'''])
-    content = "\n".join([head, CSS, overview, part1, part2, part3, changelist, part4, bp.faq_html(FAQS),
+    # 6 Dec 2026 (owner: "Yes, start"): who the two codes go to, straight after "text us both codes" and what we do with them
+    who = virgin_trust_html(left=False)
+    content = "\n".join([head, CSS, overview, part1, part2, part3, who, changelist, part4, bp.faq_html(FAQS),
                          bp.cta("Stuck on a step?", "Stop where you are and text or ring us. Real people answer, Monday to Friday, 9 to 5.",
                                 primary=(f"Text us: {SMS_SHOW}", f"sms:{SMS}"), secondary=(f"Call {TEL_SHOW}", f"tel:{TEL}"))])
 
