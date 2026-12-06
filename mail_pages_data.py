@@ -75,7 +75,13 @@ WLM = {
                  '<li><strong>Just a few important emails?</strong> Drag them from Windows Live Mail into a folder in File Explorer: each is saved as its own file that you can open later.</li>'
                  '</ul>'},
         {'eyebrow': '/05 &mdash; WHEN TO CALL US', 'h2': 'When to call us',
-         'html': '<p>If your emails are only on this PC, or you&rsquo;d rather not risk losing them, ring <strong>01202 775566</strong> or text 07520 615332, Monday to Friday, 9 to 5. With your permission we connect to your Windows PC, check it for free, tell you the price before we start, and move your emails and contacts to the new program while you watch.</p>'},
+         'html': '<p>If your emails are only on this PC, or you&rsquo;d rather not risk losing them, ring <strong>01202 775566</strong> or text 07520 615332, Monday to Friday, 9 to 5. With your permission we connect to your Windows PC, check it for free, tell you the price before we start, and move your emails and contacts to the new program while you watch.</p>'
+                 # 6 Dec 2026 (owner: "Yes, add them"): Virgin addresses in Windows Live Mail are the people the Virgin
+                 # move's Outlook card is for - it brings the emails on this PC across as part of the GBP 60 move.
+                 '<p><strong>Is it a Virgin Media, blueyonder, ntlworld or virgin.net address?</strong> Virgin&rsquo;s email is '
+                 'moving to Junara, a paid service, so this is a good moment to move it. Our '
+                 '<a href="/move-virgin-media-email-to-gmail/#outlook-too">Virgin email move</a> brings the emails on this PC '
+                 'across too, sets up Outlook and a backup, and costs &pound;60 per address.</p>'},
     ],
     'howToName': 'How to move off Windows Live Mail without losing your emails',
     'howToSteps': [

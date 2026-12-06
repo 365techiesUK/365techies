@@ -6884,6 +6884,11 @@ NEW_PAGES.append({
 # neither Virgin nor Junara publishes one.
 from virgin_launch import MANX_COST_HTML, MANX_FAQ_TAIL, MANX_WHO_TAIL   # 29 Sep 2026: the one published Junara price, attributed
 from virgin_launch import MSE_COST_HTML, MSE_FAQ_TAIL   # 23 Nov 2026: what Virgin customers are being quoted (MSE, attributed)
+from virgin_launch import VM_EXTRA_FAQS   # 6 Dec 2026: left Virgin, Outlook set-up, old mail on the PC, who we are
+# ... on the Gmail how-to too (its page is one long line in the list above, so its questions are added here)
+_vm_gmail = [p for p in NEW_PAGES if p['slug'] == 'move-virgin-media-email-to-gmail']
+assert len(_vm_gmail) == 1, 'the Virgin to Gmail page has moved'
+_vm_gmail[0]['faqs'] = _vm_gmail[0]['faqs'] + VM_EXTRA_FAQS
 NEW_PAGES.append({
  'slug': 'virgin-media-email-moving-to-junara',
  'title': 'Virgin Media Email Moving to Junara: Keep It or Move It?',
@@ -7031,6 +7036,6 @@ NEW_PAGES.append({
   {'q': 'What happens if I do nothing?', 'a': 'When your date passes, the mailbox is suspended: you can still see old mail, but sending and receiving stop. You then have 120 more days to sign up with Junara and reactivate it. After that it is deleted, and Virgin says a deleted mailbox cannot be recovered.'},
   {'q': 'Can I move my Virgin email to Gmail for free?', 'a': 'Yes. Gmail is free, and our free 365 PC Manager app for Windows checks your Virgin mailbox and moves it into Gmail for you, without a Virgin app password. You need a Gmail account with a Google app password. <a href="/virgin-email-mover/">How it works</a>. Or we do it for you for &pound;60 per address, including a full PC service.'},
   {'q': 'Can you move my Virgin email to Gmail for me?', 'a': 'Yes. We copy every message and folder into Gmail, set up forwarding while the old address still works, and check it on your computer and phone, remotely while you watch. We can do it even if Virgin won&rsquo;t give you an app password, with our own 365 Mail Mover. It costs &pound;60 per email address, agreed before we start, and it includes a full service of your computer with a written report on its health. Call 01202 775566.'},
- ],
+ ] + VM_EXTRA_FAQS,
  'crossLinksHtml': '<p><strong>Related guides:</strong> <a href="/virgin-email-mover/">Move Virgin email to Gmail free, with our app</a> &middot; <a href="/move-virgin-media-email-to-gmail/">Moving Virgin Media email to Gmail, step by step</a> &middot; <a href="/change-your-email-address-everywhere/">Change your email address everywhere</a> &middot; <a href="/virgin-media-email-wont-add-to-new-outlook/">Virgin Media email and the new Outlook</a> &middot; <a href="/move-plusnet-email-to-gmail/">Plusnet email is closing too</a> &middot; <a href="/email-support/">Email support</a> &middot; <a href="/email-migration/">Email migration</a></p>',
 })

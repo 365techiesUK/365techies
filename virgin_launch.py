@@ -396,6 +396,35 @@ VM_OUTLOOK = (
 )
 
 
+# 6 Dec 2026 (owner: "Yes, add them"): the three boxes above as questions, on the Gmail and Junara pages and in their
+# FAQPage data - the form search engines and AI answers quote. Same facts and sources as the boxes; plain answers with
+# no <p>, like the rest of those two pages' lists (new_pages_data.py appends this list to both).
+VM_EXTRA_FAQS = [
+    {'q': 'I have left Virgin Media. Do I still get the free year with Junara?',
+     'a': 'No. Virgin says the 12 free months are for people who still have Virgin broadband, TV or a landline. If you have '
+          'left, Junara is a paid plan from the first day, for each address. You get at least 45 days from Virgin&rsquo;s '
+          'first email to decide; miss the date and the mailbox is suspended, then deleted for good 120 days later. Gmail is '
+          'free: on a Windows PC <a href="/' + VIRGIN_TOOL_SLUG + '/">our free app moves your email</a>, or on any device '
+          '<a href="' + MOVE_STEPS + '">we move it for &pound;60 per address</a>.'},
+    {'q': 'Can you set up Outlook with my new email address?',
+     'a': 'Yes. On a Windows PC we set up the new Outlook, classic Outlook, Microsoft 365 or an older version of Outlook you '
+          'already own with your new address, by remote connection, and set up a backup of your email. It is all included in '
+          'our &pound;60 move. We are a <a href="/accreditations/">Microsoft Partner</a> and have supported Microsoft Office '
+          'since 1995.'},
+    {'q': 'My old emails are in Windows Live Mail or Outlook Express. Can you move those too?',
+     'a': 'Yes. Older email programs often downloaded your email and kept it only on the PC, so it is no longer on '
+          'Virgin&rsquo;s server and nothing online can copy it. On a Windows PC we bring it across from '
+          '<a href="/windows-live-mail-not-working/">Windows Live Mail</a>, Windows Mail and Outlook Express, and it is '
+          'included in our &pound;60 move.'},
+    {'q': 'Who are 365 Techies, and is it safe to give you my email codes?',
+     'a': '365 Techies Limited is a registered UK company, number ' + COMPANY_NO + ', family-run since 1995, and people answer '
+          'the phone on 01202 775566, Monday to Friday, 9 to 5. We never ask for your Virgin or Google password. The codes we '
+          'use are app passwords: they only work in email programs, they can&rsquo;t sign in to your accounts or change '
+          'anything, and you cancel both when the move is done. Your Virgin code is never saved, and nothing in your Virgin '
+          'mailbox is deleted, moved or marked as read. You pay when the move is finished.'},
+]
+
+
 def _vtr_outlook_card(h):
     rows = "\n".join("            <li><b>%s</b>%s</li>" % (a, b) for a, b in VM_OUTLOOK)
     return f'''        <div class="vtr__card vtr__card--wide" id="outlook-too">
