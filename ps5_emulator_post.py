@@ -149,7 +149,8 @@ PS5_EMULATOR_POST = dict(
     'removal</a> and <a href="/gaming-pc-tune-up/">remote gaming PC tune-up</a> are exactly this job &mdash; done '
     'while you watch, with nothing wiped. A gaming PC that has turned sluggish is often one of the '
     '<a href="/gaming-pc-slow-wont-load-games/">seven usual causes</a>, and a &ldquo;free&rdquo; download is one of '
-    'them.</p>'
+    'them. The same trick is played with games that are not out on PC yet: see '
+    '<a href="/is-gta-6-on-pc/">is GTA 6 on PC, and the fake downloads to avoid</a>.</p>'
 
     '<h2>The real ways to play PS5 games on a PC</h2>'
     '<p><strong>Buy the PC version.</strong> Many of Sony&rsquo;s own PlayStation games are sold for PC on Steam and '

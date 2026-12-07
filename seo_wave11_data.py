@@ -61,7 +61,7 @@ SEO_WAVE11_PAGES = [
   'primaryCta': ['Call 01202 775566', 'tel:+441202775566'],
   'secondaryCta': ['Text 07520 615332', 'sms:07520615332'],
   'schemaKind': 'service',
-  'crossLinksHtml': '<p><strong>Related:</strong> <a href="/gaming-pc-slow-wont-load-games/">Gaming PC suddenly slow or won&rsquo;t load games? The causes, in order</a> &middot; <a href="/computer-tune-up/">Computer tune-up</a> &middot; <a href="/slow-computer-repair/">Slow computer repair</a> &middot; <a href="/pc-benchmark/">Free PC speed test</a> &middot; <a href="/custom-pc-builder/">PC build budget tool</a> &middot; <a href="/gaming-pcs/">Custom gaming PCs</a></p>'},
+  'crossLinksHtml': '<p><strong>Related:</strong> <a href="/gaming-pc-slow-wont-load-games/">Gaming PC suddenly slow or won&rsquo;t load games? The causes, in order</a> &middot; <a href="/computer-tune-up/">Computer tune-up</a> &middot; <a href="/slow-computer-repair/">Slow computer repair</a> &middot; <a href="/pc-benchmark/">Free PC speed test</a> &middot; <a href="/custom-pc-builder/">PC build budget tool</a> &middot; <a href="/gaming-pcs/">Custom gaming PCs</a> &middot; <a href="/is-gta-6-on-pc/">Is GTA 6 on PC? The fake downloads to avoid</a></p>'},
 
  {'slug': 'gaming-pc-slow-wont-load-games',
   'title': 'Gaming PC Suddenly Slow or Won&rsquo;t Load Games? Causes in Order',
@@ -106,5 +106,5 @@ SEO_WAVE11_PAGES = [
   'primaryCta': ['Call 01202 775566', 'tel:+441202775566'],
   'secondaryCta': ['Remote gaming PC tune-up', '/gaming-pc-tune-up/'],
   'schemaKind': 'service',
-  'crossLinksHtml': '<p><strong>Related:</strong> <a href="/gaming-pc-tune-up/">Remote gaming PC tune-up</a> &middot; <a href="/why-is-my-computer-slow/">Why is my computer slow?</a> &middot; <a href="/how-to-speed-up-a-slow-computer/">How to speed up a slow computer</a> &middot; <a href="/how-to-know-if-computer-has-virus/">How to know if a computer has a virus</a> &middot; <a href="/pc-benchmark/">Free PC speed test</a></p>'},
+  'crossLinksHtml': '<p><strong>Related:</strong> <a href="/gaming-pc-tune-up/">Remote gaming PC tune-up</a> &middot; <a href="/why-is-my-computer-slow/">Why is my computer slow?</a> &middot; <a href="/how-to-speed-up-a-slow-computer/">How to speed up a slow computer</a> &middot; <a href="/how-to-know-if-computer-has-virus/">How to know if a computer has a virus</a> &middot; <a href="/is-gta-6-on-pc/">Is GTA 6 on PC? The fake downloads to avoid</a> &middot; <a href="/pc-benchmark/">Free PC speed test</a></p>'},
 ]
