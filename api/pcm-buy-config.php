@@ -32,6 +32,10 @@ $PP_COUNTRIES = 'US,CA,AU,NZ,NO,JP,SG,HK';
 //             'on'    the app offers it too, beside the plans (build 39 on; older builds keep showing the plans alone)
 // Its price ($UK_GBP, $UK_PRICE) is in api/pcm-buy-prices.php, server-only.
 $BUY_UK = 'on';
+// 10 Dec 2026 (PC Manager build 52): the support plans' "from" price, sent to the app with each UK check-in so the figure is
+// never typed into the program (a price change used to need a new signed release). The same figure as the website's plans
+// page. Empty = the app says "a support plan" with no figure.
+$PLAN_FROM = '£18.25';
 // 13 Oct 2026 (owner: "Yes, automatic"): every NEW UK install that isn't linked to a customer gets the free month once -
 // first seen by its check-ins on or after this date (installs already counted before it are left to staff, as before).
 // '' = off. Our own PCs are never given one.

@@ -70,6 +70,9 @@ function plus_config($file = null) {
         // 13 Oct 2026: the UK key ('off' | 'page' | 'on'), its price in pounds, and the automatic free month's start date
         'uk' => in_array(strtolower($g('BUY_UK')), array('page', 'on'), true) ? strtolower($g('BUY_UK')) : 'off',
         'uk_gbp' => $usd('UK_GBP'), 'uk_price' => plus_cut($g('UK_PRICE'), 40),
+        // 10 Dec 2026 (PC Manager build 52): the support plans' "from" price for the app's own wording - a pound sign and a
+        // figure, nothing else ('' = the app shows no figure). Public already: it is on the website's plans page.
+        'plan_from' => preg_match('/^\x{A3}\d{1,4}(\.\d{2})?$/u', $g('PLAN_FROM')) ? $g('PLAN_FROM') : '',
         'trial_uk_from' => preg_match('/^\d{4}-\d{2}-\d{2}$/', $g('TRIAL_AUTO_UK_FROM')) ? $g('TRIAL_AUTO_UK_FROM') : '',
         // 18 Oct 2026: the same automatic free month outside the UK, from its own start date ('' = off)
         'trial_abroad_from' => preg_match('/^\d{4}-\d{2}-\d{2}$/', $g('TRIAL_AUTO_ABROAD_FROM')) ? $g('TRIAL_AUTO_ABROAD_FROM') : '',

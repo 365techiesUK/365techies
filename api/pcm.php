@@ -236,6 +236,14 @@ if ($action === 'activate') {
 
 if ($action === 'checkin') {
     $upd = pcm_update_info();   // latest app build (ver/url/sha) - sent to every check-in, keyed or not
+    // 10 Dec 2026 (PC Manager build 52): the support plans' "from" price rides along, in the UK only (no UK plan prices
+    // abroad) - pcm-buy-config.php $PLAN_FROM. Older builds ignore it.
+    try {
+        if (function_exists('plus_config') && function_exists('plus_is_uk')) {
+            $pfCc = geo_cc((string)($_SERVER['REMOTE_ADDR'] ?? '')); $pfCfg = plus_config();
+            if (($pfCc === '' || plus_is_uk($pfCc)) && ($pfCfg['plan_from'] ?? '') !== '') $upd['plan_from'] = $pfCfg['plan_from'];
+        }
+    } catch (Throwable $e) { }
     // 1 Oct 2026: count the install, linked or not (pcm-installs-lib.php) - at most one write a day per install, and
     // never in the way of the answer
     try {
