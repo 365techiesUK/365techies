@@ -17009,6 +17009,26 @@ _PRIVACY_BODY = """          <p class="mono" style="color:var(--cyan)">%s</p>
             <li>The person you name in Settings, Help (&ldquo;If you get stuck, who helps you?&rdquo;) is kept on your computer and never sent to us.</li>
           </ul>
 
+          <h2>Techies One Mail: Dictate and the optional writing helper</h2>
+          <p>Two features in our Techies One Mail program send information to another company to do their job. Neither sends anything to 365 Techies, and neither does anything until you use it.</p>
+          <p><strong>Dictate (talk instead of typing)</strong></p>
+          <ul>
+            <li><strong>What is sent:</strong> the sound from your microphone while Dictate is listening, so it can be turned into words. Nothing else from the program goes with it: not your emails, your contacts or your passwords.</li>
+            <li><strong>Who receives it and why:</strong> Microsoft, whose online speech service turns the speech into text. It is the speech recognition built into Microsoft Edge, which Techies One uses on your PC. We do not receive or keep the sound or the words.</li>
+            <li><strong>How you switch it on:</strong> it listens only after you click the <strong>Dictate</strong> button in a writing area, and a &ldquo;listening&rdquo; line shows while it is on.</li>
+            <li><strong>How you stop it:</strong> click <strong>Stop</strong>, or close the writing window, and it stops at once. To stop it being possible at all, turn off microphone access for desktop apps in Windows (Settings, Privacy &amp; security, Microphone). Dictate is never needed: everything can be typed.</li>
+            <li><strong>Microsoft&rsquo;s terms:</strong> Microsoft handles the sound under the <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">Microsoft Privacy Statement</a>, which sets out how long it is kept and how to ask for it to be deleted.</li>
+          </ul>
+          <p><strong>The optional writing helper (&ldquo;Help me write&rdquo; and &ldquo;Explain this&rdquo;)</strong></p>
+          <ul>
+            <li><strong>What is sent:</strong> the email you ask about and, when you ask for a reply to be drafted, your last few emails with that person, up to a fixed length. It is sent only at the moment you press one of the helper&rsquo;s buttons.</li>
+            <li><strong>Who receives it and why:</strong> Anthropic, the company that makes the Claude AI, which writes the draft or the plain English explanation. It goes straight from your PC to Anthropic, using your own Anthropic account and key. It does not pass through 365 Techies and we never see it.</li>
+            <li><strong>How you switch it on:</strong> the helper is off when the program is installed. It works only after you open Settings, make your own key with Anthropic and paste it in. The key is kept on your PC, locked by Windows, and is never sent to us.</li>
+            <li><strong>How you switch it off:</strong> in Settings choose <strong>Switch off and remove the key</strong>. Nothing more is sent after that. You can also delete the key in your Anthropic account.</li>
+            <li><strong>Anthropic&rsquo;s terms:</strong> because it is your own account, Anthropic handles what is sent under its own terms and its <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Privacy Policy</a>, which set out how long it is kept and how to ask for it to be deleted.</li>
+            <li>A draft is only ever a draft: it comes back into the email window for you to read and change. No email is sent to anyone until you press Send yourself.</li>
+          </ul>
+
           <h2>Our free games</h2>
           <p>Our <a href="/games/">free games</a> keep your scores and settings in your browser on your own computer &mdash; they are never sent to us unless you choose to put a score in the Hall of Fame or ask for <strong>My code</strong> (both below). Opening a game is counted like any other page (see the live count above), once a day for each game.</p>
           <ul>
