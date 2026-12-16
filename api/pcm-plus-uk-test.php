@@ -131,7 +131,7 @@ echo "G  the shipped config and wiring\n";
 $src = (string)file_get_contents(__DIR__ . '/pcm-buy-config.php');
 check(preg_match("/^\\\$TRIAL_AUTO_ABROAD_FROM = '2026-10-18';/m", $src) === 1, "shipped: the automatic free month abroad, for installs first seen from 18 Oct 2026");
 $pcmSrc = (string)file_get_contents(__DIR__ . '/pcm.php');
-check(strpos($pcmSrc, "plus_trial_auto_abroad(\$auId, \$auCc, (int)\$in['ver'], \$auD['m'][\$auId])") !== false, 'wired: a keyless check-in from abroad may be given its month');
+check(strpos($pcmSrc, "plus_trial_auto_abroad(\$auId, \$auCc, (int)\$in['ver'], \$auD['m'][\$auId]") !== false, 'wired: a keyless check-in from abroad may be given its month');
 $loSrc = (string)file_get_contents(__DIR__ . '/pcm-lookover.php');
 check(strpos($loSrc, "if (!\$ukk && \$loCc !== '' && !plus_is_uk(\$loCc)) lo_fail('abroad');") !== false, 'wired: no free look-over for a free month outside the UK (a UK-bought key still may)');
 // 17 Oct 2026 (owner: "do step 1"): 'page' - the buy page sells it so the owner can buy one and refund it.

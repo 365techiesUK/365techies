@@ -216,6 +216,10 @@ $TW = inst_trial_summary($TD, $TT2, array(), $N);
 check($TW['all']['ran'] === 2 && $TS['all']['ran'] === 0 && $TW['all']['ended_ran'] === 1, 'ran a full service: 2 of those who had the month (none before); 1 of them ended unpaid', json_encode($TW['all']));
 check($TW['uk']['ran'] + $TW['abroad']['ran'] === 2, 'split UK and abroad');
 check($TW['why'] === array('price' => 2, 'need' => 1) && $TS['why'] === array(), 'the answers are counted: price 2, need 1', json_encode($TW['why']));
+// 16 Dec 2026: kept free where the key isn't sold - counted apart, not as "in their month"; a PC since linked stays paid
+$TT3 = $TT; $TT3['aaaaaaaaaaaaaaa1']['free'] = $N - 86400; $TT3['aaaaaaaaaaaaaaa4']['free'] = $N - 86400;
+$TF = inst_trial_summary($TD, $TT3, array(), $N);
+check($TF['kept_free'] === 1 && $TF['all']['running'] === 0 && $TF['all']['plan'] === $TS['all']['plan'] && $TS['kept_free'] === 0, 'kept free: 1, no longer "in their month"; the linked one still counts as paid', json_encode($TF));
 $T0 = inst_trial_summary($TD, array(), array(), $N);
 check($T0['given'] === 0 && $T0['all']['rate'] === null && $T0['next_end'] === 0, 'no free months at all: zeros, no rate');
 

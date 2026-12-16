@@ -35133,6 +35133,8 @@ def write_portal_page():
     h += '<p class="quiet" style="margin:.5rem 0 0">\\ud83d\\udee0 <b>Ran the full service in their month</b>: <b>' + n(a.ran) + ' of ' + n(a.had) + '</b>' + pc(a.ran, n(a.had))
       + ' \\u2014 UK ' + n((s.uk || {}).ran) + ' of ' + n((s.uk || {}).had) + ', abroad ' + n((s.abroad || {}).ran) + ' of ' + n((s.abroad || {}).had)
       + '. Month over, ran one, still not paid: <b>' + n(a.ended_ran) + '</b>.</p>';
+    // 16 Dec 2026 (owner: free in every country where the key isn't sold): those PCs are counted here, not in the tiles above
+    if (n(s.kept_free)) h += '<p class="quiet" style="margin:.5rem 0 0">\\ud83c\\udf0d <b>Kept free where the key isn\\u2019t sold</b>: <b>' + n(s.kept_free) + '</b> PCs abroad (not counted in the tiles above; nothing to buy there).</p>';
     var w = s.why || {}, wl = [['need', 'Didn\\u2019t need the full service'], ['notyet', 'Never got round to running it'], ['price', 'The price'], ['cantbuy', 'Couldn\\u2019t buy it where they live'], ['other', 'Something else']];
     var wn = 0; wl.forEach(function (x) { wn += n(w[x[0]]); });
     if (wn) h += '<p class="quiet" style="margin:.5rem 0 0">\\ud83d\\udcac <b>What stopped them</b> (' + wn + ' answered when their month ended): '

@@ -44,6 +44,12 @@ $TRIAL_AUTO_UK_FROM = '2026-10-13';
 // month for a NEW install outside the UK (never in a country we can't sell to at all). Software only there: no report
 // look-over abroad (owner's choice). '' = off.
 $TRIAL_AUTO_ABROAD_FROM = '2026-10-18';
+
+// 16 Dec 2026 (owner: "give them 365 PC Manager for free ... just cover every other country where the key isn't sold"):
+// where the key can't be bought (not the UK, not a $PP_COUNTRIES country, FastSpring not live), an unlinked PC's free key
+// simply carries on - the full service stays free there. Never a PLUS_NO_SALE country. Set it to false to stop: the
+// keys then run out within 60 days and those PCs go back to the free health check.
+$FREE_WHERE_NOT_SOLD = true;
 // FastSpring (12 Oct 2026, owner: "take it over and do it"): a merchant of record - IT is the seller and pays the VAT / sales
 // tax - so it sells everywhere PayPal does not (never the UK or the no-sale countries). pcm-plus-fs-lib.php has the rules.
 // The popup checkout: "365techies.test.onfastspring.com/popup-365techies" while TESTING (pretend money - the app offers

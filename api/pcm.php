@@ -255,13 +255,18 @@ if ($action === 'checkin') {
     // 8 Oct 2026: an "Unlock everything" key - good for this PC: 'plus'; expired, refunded or never activated here: 'free'
     // with the reason, so the app can say so. Offered nothing.
     if ($key !== '' && !isset($db['customers'][$key]) && function_exists('plus_is_key') && plus_is_key($key)) {
+        // 16 Dec 2026 (owner: free in every country where the key isn't sold): there, a free-month key carries on - topped
+        // up BEFORE it is checked, so a month that had ended comes back (pcm-plus-lib.php plus_trial_keep_free)
+        $cc = geo_cc((string)($_SERVER['REMOTE_ADDR'] ?? ''));
+        $freeC = false;
+        try { if (function_exists('plus_free_country') && plus_free_country($cc)) $freeC = plus_trial_keep_free($key) > 0; } catch (Throwable $e) { }
         $pr = plus_check($key, $machine, false);
         // 9 Oct 2026: a free month (staff gave it in the portal) says so - and when it is over, where this PC is decides what's
         // offered next: our plans in the UK (always), "Unlock everything" abroad where the paid app is switched on
-        $cc = geo_cc((string)($_SERVER['REMOTE_ADDR'] ?? ''));
         $tri = plus_trial_of($key);
         $trOut = $tri ? array('trial'=>1, 'trial_until'=>(int)$tri['until'], 'region'=>($cc === '' || in_array($cc, array('GB','IM','JE','GG'), true)) ? 'uk' : 'abroad') : array();
         if ($tri && !$pr['ok'] && $pr['error'] === 'expired') $trOut['trial_ended'] = 1;
+        if ($tri && $freeC && $pr['ok']) $trOut['trial_free'] = 1;   // build 53 on: "free in your country", no end date shown
         // (a key that has run out is offered "Unlock everything" again - to renew - where the paid app is offered at all)
         // 18 Oct 2026 (owner: the free month's last-days reminders should mention the key too): a free month that is still
         // running is sent the offer as well, so the app knows the key and its price for that reminder. The app never sells
@@ -293,13 +298,16 @@ if ($action === 'checkin') {
                 // 18 Oct 2026: and abroad (plus_trial_auto_abroad - from $TRIAL_AUTO_ABROAD_FROM, never a no-sale country)
                 $auD = @json_decode((string)@file_get_contents(inst_file()), true);
                 $auId = plus_mhash($machine);
-                if ($auId !== '' && is_array($auD) && isset($auD['m'][$auId])) plus_trial_auto_abroad($auId, $auCc, (int)$in['ver'], $auD['m'][$auId]);
+                // 16 Dec 2026: where the key isn't sold, an install from before the start date gets its free key too
+                if ($auId !== '' && is_array($auD) && isset($auD['m'][$auId])) plus_trial_auto_abroad($auId, $auCc, (int)$in['ver'], $auD['m'][$auId], null, null, null,
+                    function_exists('plus_free_country') && plus_free_country($auCc));
             }
         } catch (Throwable $e) { }
     }
     $trHand = ($key === '' && $rk === '' && function_exists('plus_trial_handover')) ? plus_trial_handover(plus_mhash($machine), (int)($in['ver'] ?? 0)) : null;
     if ($key === '' || !isset($db['customers'][$key])) out(array('ok'=>true,'tier'=>'free') + $upd + pcm_news_out($db, 'free') + pcm_prog_ver() + pcm_mm_addon_out()
-        + ($trHand ? array('trial_key'=>$trHand['key'], 'trial_until'=>$trHand['until'], 'trial_days'=>$trHand['days']) : array())
+        + ($trHand ? array('trial_key'=>$trHand['key'], 'trial_until'=>$trHand['until'], 'trial_days'=>$trHand['days'])
+            + ((function_exists('plus_free_country') && plus_free_country(geo_cc((string)($_SERVER['REMOTE_ADDR'] ?? '')))) ? array('trial_free'=>1) : array()) : array())
         + ($rk !== '' ? array('relink_key'=>$rk) : array())
         // 8 Oct 2026: abroad, with the paid app switched on: "Unlock everything" in place of our UK plans (nothing while off)
         + (function_exists('plus_offer_out') ? plus_offer_out(geo_cc((string)($_SERVER['REMOTE_ADDR'] ?? '')), plus_mhash($machine)) : array())); // key gone => downgrade

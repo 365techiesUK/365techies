@@ -252,7 +252,9 @@ function inst_trial_summary(array $d, array $trials, array $bought = array(), $n
         // _paid = paid since, _open = still in their (extra) time
         'test' => array('ext' => 0, 'ext_paid' => 0, 'ext_open' => 0, 'ctl' => 0, 'ctl_paid' => 0, 'ctl_open' => 0),
         // 16 Dec 2026: the month-end question's answers (pcm-plus-lib.php plus_trial_why): answer => how many PCs
-        'why' => array());
+        'why' => array(),
+        // 16 Dec 2026: PCs kept free where the key isn't sold (plus_trial_keep_free) - counted apart, never as "in their month"
+        'kept_free' => 0);
     foreach ($trials as $id => $t) {
         if (!is_array($t)) continue;
         $out['given']++;
@@ -260,6 +262,7 @@ function inst_trial_summary(array $d, array $trials, array $bought = array(), $n
         if (!empty($e['o'])) { $out['given']--; continue; }   // one of our own PCs: never a figure
         if (!(int)(isset($t['got']) ? $t['got'] : 0)) { $out['not_reached']++; continue; }
         $until = (int)(isset($t['until']) ? $t['until'] : 0);
+        if (!empty($t['free']) && $until > $now && (!isset($t['state']) || $t['state'] !== 'off') && empty($e['p']) && empty($e['k'])) { $out['kept_free']++; continue; }
         $over = $until <= $now || (isset($t['state']) && $t['state'] === 'off');
         $paid = (!empty($e['p']) || !empty($e['k'])) ? 'plan' : (isset($bought[$id]) ? 'bought' : '');
         $c = strtoupper((string)(isset($e['c']) ? $e['c'] : ''));

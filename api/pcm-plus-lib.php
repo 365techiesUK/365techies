@@ -75,6 +75,8 @@ function plus_config($file = null) {
         'plan_from' => preg_match('/^\x{A3}\d{1,4}(\.\d{2})?$/u', $g('PLAN_FROM')) ? $g('PLAN_FROM') : '',
         'trial_uk_from' => preg_match('/^\d{4}-\d{2}-\d{2}$/', $g('TRIAL_AUTO_UK_FROM')) ? $g('TRIAL_AUTO_UK_FROM') : '',
         // 18 Oct 2026: the same automatic free month outside the UK, from its own start date ('' = off)
+        // 16 Dec 2026: free where the key isn't sold (plus_free_country below)
+        'free_unsold' => (bool)preg_match('/^[ \t]*\$FREE_WHERE_NOT_SOLD\s*=\s*true\s*;/mi', $src),
         'trial_abroad_from' => preg_match('/^\d{4}-\d{2}-\d{2}$/', $g('TRIAL_AUTO_ABROAD_FROM')) ? $g('TRIAL_AUTO_ABROAD_FROM') : '',
         'fs_storefront' => preg_match('#^[a-z0-9-]+(\.test)?\.onfastspring\.com/[a-z0-9-]+$#', $fsf) ? $fsf : '', 'fs_product' => $fsp('FS_PRODUCT'), 'fs_product_low' => $fsp('FS_PRODUCT_LOW'));
 }
@@ -535,13 +537,14 @@ function plus_trial_auto_uk($mhash, $country, $ver, $inst, $now = null, $file = 
 // share it out to their friends"): the same automatic free month for a NEW install OUTSIDE the UK - first seen on or after
 // $TRIAL_AUTO_ABROAD_FROM, country known, never where we can't sell at all (PLUS_NO_SALE), never ours / linked / on a plan,
 // one month per PC ever. Abroad it is software only: no report look-over (pcm-lookover.php), as the owner chose.
-function plus_trial_auto_abroad($mhash, $country, $ver, $inst, $now = null, $file = null, $config = null) {
+// 16 Dec 2026: $anyAge (a country where the key isn't sold, plus_free_country) - an install from before the start date too
+function plus_trial_auto_abroad($mhash, $country, $ver, $inst, $now = null, $file = null, $config = null, $anyAge = false) {
     $c = strtoupper(trim((string)$country));
     if (!plus_is_mhash($mhash) || $c === '' || plus_is_uk($c) || plus_no_sale($c) || (int)$ver < PLUS_TRIAL_MIN_VER || !is_array($inst)) return null;
     $from = plus_config($config)['trial_abroad_from'];
     if ($from === '' || !empty($inst['o']) || !empty($inst['k']) || !empty($inst['p'])) return null;
     $f = (string)($inst['f'] ?? '');
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $f) || strcmp($f, $from) < 0) return null;
+    if (!$anyAge && (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $f) || strcmp($f, $from) < 0)) return null;
     $d = plus_load($file);
     if ($d && isset($d['trials'][$mhash])) return null;   // had one already
     $r = plus_trial_give($mhash, 'auto (abroad)', $now, $file);
@@ -600,7 +603,7 @@ function plus_trial_states($now = null, $file = null) {
         $state = $off ? 'off' : ((int)$t['until'] <= $now ? 'ended' : ((int)$t['got'] ? 'has_it' : 'waiting'));
         $o[$mh] = array('state' => $state, 'until' => (int)$t['until'], 'at' => (int)$t['at'], 'by' => (string)$t['by'], 'sent' => (int)$t['sent'], 'got' => (int)$t['got'], 'id' => (string)$t['id'],
             'ext' => (int)($t['ext'] ?? 0), 'ctl' => (int)($t['ctl'] ?? 0),   // 29 Oct 2026: the extra-week test (below)
-            'runs' => $runs, 'why' => (string)($t['why'] ?? ''));              // 16 Dec 2026: full services run; the month-end answer (below)
+            'runs' => $runs, 'why' => (string)($t['why'] ?? ''), 'free' => (int)($t['free'] ?? 0));   // free: kept free where the key isn't sold              // 16 Dec 2026: full services run; the month-end answer (below)
     }
     return $o;
 }
@@ -621,6 +624,49 @@ function plus_trial_why($key, $why, $now = null, $file = null) {
         return true;
     }, $file) === true;
 }
+/* 16 Dec 2026 (owner: "As we can't charge anyone in the EU due to the VAT ... give them 365 PC Manager for free", then "just
+   cover every other country where the key isn't sold ... India, for example"). A country is FREE when it is known, not the
+   UK, not a no-sale country, the paid app is switched on, pcm-buy-config.php says $FREE_WHERE_NOT_SOLD = true, and nothing
+   is offered there (plus_offer_out: not a PayPal country, FastSpring not live). If we start selling there, it stops being
+   free by itself. */
+function plus_free_country($country, $off = null, $config = null) {
+    $c = strtoupper(trim((string)$country));
+    if ($c === '' || plus_is_uk($c) || plus_no_sale($c)) return false;
+    if (!plus_config($config)['free_unsold'] || !plus_enabled($off, $config)) return false;
+    return !isset(plus_offer_out($c, '', $off, $config)['offer']);
+}
+/* A check-in from a free country with a FREE-MONTH key (pcm.php): the key carries on. Topped up to PLUS_FREE_DAYS ahead
+   whenever fewer than PLUS_FREE_TOPUP days are left (so about one write a month per PC, and an app from before build 53
+   never reaches its "last days" reminder) - a month that had already ended comes back the same way. Never a key staff
+   switched off, never a bought key. The free month's record is marked 'free'. -> the key's end date, or 0. */
+if (!defined('PLUS_FREE_DAYS')) define('PLUS_FREE_DAYS', 60);
+if (!defined('PLUS_FREE_TOPUP')) define('PLUS_FREE_TOPUP', 30);
+function plus_trial_keep_free($key, $now = null, $file = null) {
+    $now = $now === null ? time() : (int)$now;
+    if (!plus_is_key($key)) return 0;
+    $h = plus_hash($key); $d = plus_load($file);
+    $ok = function ($d) use ($h) {
+        if (!$d || !isset($d['keys'][$h]) || ($d['keys'][$h]['provider'] ?? '') !== 'trial' || ($d['keys'][$h]['status'] ?? '') !== 'active') return '';
+        $mh = (string)($d['keys'][$h]['install'] ?? '');
+        return ($mh !== '' && isset($d['trials'][$mh])) ? $mh : '';
+    };
+    $mh = $ok($d);
+    if ($mh === '') return 0;
+    $exp = (int)$d['keys'][$h]['expires'];
+    if (!empty($d['trials'][$mh]['free']) && $exp >= $now + PLUS_FREE_TOPUP * 86400) return $exp;   // the usual case: no write
+    $out = 0;
+    plus_locked(function (&$d) use ($h, $ok, $now, &$out) {
+        $mh = $ok($d);
+        if ($mh === '') return false;
+        $exp = (int)$d['keys'][$h]['expires'];
+        if ($exp < $now + PLUS_FREE_TOPUP * 86400) $exp = $now + PLUS_FREE_DAYS * 86400;
+        $d['keys'][$h]['expires'] = $exp; $d['trials'][$mh]['until'] = $exp;
+        if (empty($d['trials'][$mh]['free'])) $d['trials'][$mh]['free'] = $now;
+        $out = $exp;
+        return true;
+    }, $file);
+    return $out;
+}
 /* 29 Oct 2026 (owner: "[buy] page and the extra week test"): one more week, free, for a KEEN user whose free month is about
    to end without paying - for half of them (the install id's last digit even), so the installs card can compare the halves
    (pcm-installs-lib.php inst_trial_summary). Keen = used on PLUS_EXTRA_MIN_DAYS or more different days and seen in the last
@@ -639,7 +685,7 @@ function plus_trial_extra_week($inst, $now = null, $file = null) {
     plus_locked(function (&$d) use ($inst, $now, $seen, $bought, &$res) {
         $ch = false;
         foreach ((isset($d['trials']) && is_array($d['trials'])) ? $d['trials'] : array() as $mh => $t) {
-            if (!empty($t['ext']) || !empty($t['ctl']) || !(int)($t['got'] ?? 0)) continue;
+            if (!empty($t['ext']) || !empty($t['ctl']) || !empty($t['free']) || !(int)($t['got'] ?? 0)) continue;
             $until = (int)$t['until'];
             if ($until <= $now || $until > $now + 2 * 86400) continue;
             $e = (isset($inst['m'][$mh]) && is_array($inst['m'][$mh])) ? $inst['m'][$mh] : null;
