@@ -206,7 +206,7 @@ if (($_POST['do'] ?? '') === 'news') {
     $title = trim(preg_replace('/\s+/', ' ', strip_tags((string)($_POST['news_title'] ?? ''))));
     $text  = trim(preg_replace('/\s+/', ' ', strip_tags((string)($_POST['news_text'] ?? ''))));
     $url   = trim((string)($_POST['news_url'] ?? ''));
-    $who   = (($_POST['news_who'] ?? 'all') === 'pro') ? 'pro' : 'all';
+    $who   = in_array(($_POST['news_who'] ?? 'all'), array('pro', 'free'), true) ? $_POST['news_who'] : 'all';
     $untilIn = trim((string)($_POST['news_until'] ?? ''));
     $until = 0;
     if ($untilIn !== '' && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $untilIn, $um)) $until = mktime(23, 59, 59, (int)$um[2], (int)$um[3], (int)$um[1]);
@@ -219,7 +219,7 @@ if (($_POST['do'] ?? '') === 'news') {
     else {
         $db['news'] = array('id' => time(), 'title' => $title, 'text' => $text, 'url' => $url, 'who' => $who, 'until' => $until, 'set' => gmdate('Y-m-d H:i'));
         save($DATA,$db);
-        $msg = 'Notice saved. Apps pick it up at their next hourly check-in' . ($who === 'pro' ? ' (support-plan customers only)' : '') . ($until ? ', and it stops showing after ' . date('j M Y', $until) : '') . '.';
+        $msg = 'Notice saved. Apps pick it up at their next hourly check-in' . ($who === 'pro' ? ' (support-plan customers only)' : ($who === 'free' ? ' (everyone NOT on a support plan)' : '')) . ($until ? ', and it stops showing after ' . date('j M Y', $until) : '') . '.';
     }
 }
 if (($_POST['do'] ?? '') === 'newsclear') {
@@ -847,7 +847,7 @@ tbody tr:hover td{background:rgba(29,151,227,.04)}
   </p>
   <?php if ($news): ?>
     <div style="background:#0b1226;border:1px solid #2a3b63;border-radius:10px;padding:.7rem .9rem;margin-bottom:.8rem">
-      <div style="font-size:.75rem;color:<?= $newsLive ? '#39d353' : '#e0b341' ?>"><?= $newsLive ? 'SHOWING NOW' : 'ENDED - no longer sent' ?> &middot; <?= ($news['who'] ?? 'all') === 'pro' ? 'support-plan customers' : 'everyone' ?><?= !empty($news['until']) ? ' &middot; until ' . h(date('j M Y', (int)$news['until'])) : '' ?> &middot; saved <?= h($news['set'] ?? '') ?> UTC</div>
+      <div style="font-size:.75rem;color:<?= $newsLive ? '#39d353' : '#e0b341' ?>"><?= $newsLive ? 'SHOWING NOW' : 'ENDED - no longer sent' ?> &middot; <?= ($news['who'] ?? 'all') === 'pro' ? 'support-plan customers' : (($news['who'] ?? 'all') === 'free' ? 'everyone not on a support plan' : 'everyone') ?><?= !empty($news['until']) ? ' &middot; until ' . h(date('j M Y', (int)$news['until'])) : '' ?> &middot; saved <?= h($news['set'] ?? '') ?> UTC</div>
       <div style="font-weight:700;margin-top:.3rem"><?= h($news['title'] ?? '') ?></div>
       <div style="color:#c9d6ea;font-size:.9rem"><?= h($news['text'] ?? '') ?></div>
       <?php if (!empty($news['url'])): ?><div style="font-size:.8rem;margin-top:.2rem"><a href="<?= h($news['url']) ?>" target="_blank" rel="noopener"><?= h($news['url']) ?></a></div><?php endif; ?>
@@ -860,7 +860,7 @@ tbody tr:hover td{background:rgba(29,151,227,.04)}
     <textarea name=news_text maxlength=240 rows=3 placeholder="The notice (up to 240 characters, plain text)" style="background:#0b1226;color:#fff;border:1px solid #2a3b63;border-radius:8px;padding:.5rem;font:inherit"><?= h($news['text'] ?? '') ?></textarea>
     <input name=news_url placeholder="Optional link - a page on https://365techies.co.uk/" value="<?= h($news['url'] ?? '') ?>">
     <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
-      <select name=news_who><option value=all<?= ($news['who'] ?? 'all') === 'all' ? ' selected' : '' ?>>Everyone with the app</option><option value=pro<?= ($news['who'] ?? '') === 'pro' ? ' selected' : '' ?>>Support-plan customers only</option></select>
+      <select name=news_who><option value=all<?= ($news['who'] ?? 'all') === 'all' ? ' selected' : '' ?>>Everyone with the app</option><option value=pro<?= ($news['who'] ?? '') === 'pro' ? ' selected' : '' ?>>Support-plan customers only</option><option value=free<?= ($news['who'] ?? '') === 'free' ? ' selected' : '' ?>>Everyone NOT on a support plan</option></select>
       <label style="color:#9fb5d3;font-size:.8rem">Stop showing after <input type=date name=news_until value="<?= !empty($news['until']) ? h(date('Y-m-d', (int)$news['until'])) : '' ?>"></label>
       <button>Save the notice</button>
     </div>

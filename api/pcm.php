@@ -154,6 +154,7 @@ function pcm_news_out($db, $tier) {
     if (!$n || empty($n['id']) || (string)($n['title'] ?? '') === '') return array();
     if (!empty($n['until']) && intval($n['until']) < time()) return array();
     if (($n['who'] ?? 'all') === 'pro' && $tier !== 'pro') return array();
+    if (($n['who'] ?? 'all') === 'free' && $tier === 'pro') return array();   // 16 Dec 2026: 'free' = everyone NOT on a support plan (their service is done by us)
     return array('news_id' => (string)intval($n['id']), 'news_title' => (string)$n['title'],
                  'news_text' => (string)($n['text'] ?? ''), 'news_url' => (string)($n['url'] ?? ''));
 }
