@@ -1,11 +1,11 @@
 {
-  "ver": 52,
-  "version": "1.0.52",
-  "url": "https://365techies.co.uk/downloads/pcm/pcm-v52.exe",
-  "sha256": "e354090368be2fa63df961b79921d5ffbd9bab8c195cbe358ecb2abbfa9d9bf3",
-  "notes": "Version 36.10: a clearer start and a calmer Home. The welcome says what the app is for, anything urgent sits at the top, and a link explains your health score. The full service shows on Home while it runs and when it has finished, makes a Windows restore point first and keeps a copy of each report in your Documents folder. Clear junk files now leaves alone folders that are still in use and the working folders of AI and developer tools. The health report can be printed. Signed by 365 Techies Ltd.",
+  "ver": 53,
+  "version": "1.0.53",
+  "url": "https://365techies.co.uk/downloads/pcm/pcm-v53.exe",
+  "sha256": "c74b4bcf1fd29096dceaeca63cf420f6fa6727bccecf4a97a641650020c8913a",
+  "notes": "Version 36.11: your free month, made clearer. Home says when the full service hasn't been run yet, and one notice reminds you a few days in. When a free-month service finishes, its card has a plain button to keep the service afterwards. When a month ends, one optional question asks what stopped you. In countries where the key isn't on sale, the full service now simply stays free. Signed by 365 Techies Ltd.",
   "installer": {
-    "url": "https://365techies.co.uk/downloads/pcm/365-pc-manager-setup-v52.exe",
-    "sha256": "32c4fd805364fc37ce5a91a014dd786164c72cd36bf6cd0b30cf02ce58603981"
+    "url": "https://365techies.co.uk/downloads/pcm/365-pc-manager-setup-v53.exe",
+    "sha256": "b4d9844f1662d76de46d628d62ef74580c8f63169bc7fbdc77da7a43f6b4f638"
   }
 }
