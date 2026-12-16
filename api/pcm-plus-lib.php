@@ -595,13 +595,31 @@ function plus_trial_states($now = null, $file = null) {
     $now = $now === null ? time() : (int)$now;
     $d = plus_load($file); $o = array();
     foreach (($d && isset($d['trials']) && is_array($d['trials'])) ? $d['trials'] : array() as $mh => $t) {
-        $off = false;
-        foreach ($d['keys'] as $e) if (($e['id'] ?? '') === ($t['id'] ?? '-')) $off = ($e['status'] ?? '') !== 'active';
+        $off = false; $runs = 0;
+        foreach ($d['keys'] as $e) if (($e['id'] ?? '') === ($t['id'] ?? '-')) { $off = ($e['status'] ?? '') !== 'active'; $runs = (int)($e['runs'] ?? 0); }
         $state = $off ? 'off' : ((int)$t['until'] <= $now ? 'ended' : ((int)$t['got'] ? 'has_it' : 'waiting'));
         $o[$mh] = array('state' => $state, 'until' => (int)$t['until'], 'at' => (int)$t['at'], 'by' => (string)$t['by'], 'sent' => (int)$t['sent'], 'got' => (int)$t['got'], 'id' => (string)$t['id'],
-            'ext' => (int)($t['ext'] ?? 0), 'ctl' => (int)($t['ctl'] ?? 0));   // 29 Oct 2026: the extra-week test (below)
+            'ext' => (int)($t['ext'] ?? 0), 'ctl' => (int)($t['ctl'] ?? 0),   // 29 Oct 2026: the extra-week test (below)
+            'runs' => $runs, 'why' => (string)($t['why'] ?? ''));              // 16 Dec 2026: full services run; the month-end answer (below)
     }
     return $o;
+}
+/* 16 Dec 2026 (owner: "research what we have to do ... so people pay", then "build the 1 to 3"): nobody had bought, and four
+   in five free months ended without one full service. When a month ends the app asks ONE optional question - what stopped
+   you? - and sends the answer here with the PC's own free-month key (pcm-why.php). Kept on the free month's record: one
+   answer per PC, the last one wins, no name and nothing typed. The installs card counts them (inst_trial_summary). */
+if (!defined('PLUS_WHY')) define('PLUS_WHY', 'need,notyet,price,cantbuy,other');
+function plus_trial_why($key, $why, $now = null, $file = null) {
+    $now = $now === null ? time() : (int)$now;
+    if (!plus_is_key($key) || !in_array((string)$why, explode(',', PLUS_WHY), true)) return false;
+    $h = plus_hash($key);
+    return plus_locked(function (&$d) use ($h, $why, $now) {
+        if (!isset($d['keys'][$h]) || ($d['keys'][$h]['provider'] ?? '') !== 'trial') return false;
+        $mh = (string)($d['keys'][$h]['install'] ?? '');
+        if ($mh === '' || !isset($d['trials'][$mh])) return false;
+        $d['trials'][$mh]['why'] = (string)$why; $d['trials'][$mh]['why_at'] = $now;
+        return true;
+    }, $file) === true;
 }
 /* 29 Oct 2026 (owner: "[buy] page and the extra week test"): one more week, free, for a KEEN user whose free month is about
    to end without paying - for half of them (the install id's last digit even), so the installs card can compare the halves

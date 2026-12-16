@@ -35127,7 +35127,17 @@ def write_portal_page():
     var t = s.test || {};
     if (n(t.ext) || n(t.ctl)) h += '<p class="quiet" style="margin:.5rem 0 0">\\u23f3 <b>Extra-week test</b> (keen users whose month was ending unpaid, split in two): given 7 more days <b>' + n(t.ext) + '</b>, paid <b>' + n(t.ext_paid) + '</b>' + (n(t.ext_open) ? ' (' + n(t.ext_open) + ' still in their extra week)' : '')
       + ' \\u00b7 not given it <b>' + n(t.ctl) + '</b>, paid <b>' + n(t.ctl_paid) + '</b>. Give it a few weeks before reading much into it.</p>';
-    return h + '<details class="nx-how" style="margin-top:.4rem"><summary>How it\\u2019s counted</summary><p class="quiet" style="font-size:.9rem;margin:.2rem 0 0">Only PCs that received their free month count. <b>Plan / linked</b> = the PC is now on a plan or linked to a customer (a free month only ever goes to a PC that was neither). <b>Bought</b> = an Unlock everything key that wasn\\u2019t a free month is used on it; a refunded key doesn\\u2019t count. Either can happen before the month is over. <b>Kept free</b> = seen after its month ended; <b>stopped</b> = not seen since. <b>Paid</b> = paid, out of those whose month is over or who paid early. UK = Great Britain, Northern Ireland, the Isle of Man and the Channel Islands. Abroad can only buy where Buy is on.</p></details></div>';
+    // 16 Dec 2026 (owner: "build the 1 to 3"): the number that matters first - did they run the full service at all? - and
+    // what people said when the app asked what stopped them (api/pcm-why.php; the app asks from build 53)
+    var pc = function (x, of) { return of ? ' (' + Math.round(100 * n(x) / of) + '%)' : ''; };
+    h += '<p class="quiet" style="margin:.5rem 0 0">\\ud83d\\udee0 <b>Ran the full service in their month</b>: <b>' + n(a.ran) + ' of ' + n(a.had) + '</b>' + pc(a.ran, n(a.had))
+      + ' \\u2014 UK ' + n((s.uk || {}).ran) + ' of ' + n((s.uk || {}).had) + ', abroad ' + n((s.abroad || {}).ran) + ' of ' + n((s.abroad || {}).had)
+      + '. Month over, ran one, still not paid: <b>' + n(a.ended_ran) + '</b>.</p>';
+    var w = s.why || {}, wl = [['need', 'Didn\\u2019t need the full service'], ['notyet', 'Never got round to running it'], ['price', 'The price'], ['cantbuy', 'Couldn\\u2019t buy it where they live'], ['other', 'Something else']];
+    var wn = 0; wl.forEach(function (x) { wn += n(w[x[0]]); });
+    if (wn) h += '<p class="quiet" style="margin:.5rem 0 0">\\ud83d\\udcac <b>What stopped them</b> (' + wn + ' answered when their month ended): '
+      + wl.filter(function (x) { return n(w[x[0]]); }).map(function (x) { return x[1] + ' <b>' + n(w[x[0]]) + '</b>'; }).join(' \\u00b7 ') + '.</p>';
+    return h +'<details class="nx-how" style="margin-top:.4rem"><summary>How it\\u2019s counted</summary><p class="quiet" style="font-size:.9rem;margin:.2rem 0 0">Only PCs that received their free month count. <b>Plan / linked</b> = the PC is now on a plan or linked to a customer (a free month only ever goes to a PC that was neither). <b>Bought</b> = an Unlock everything key that wasn\\u2019t a free month is used on it; a refunded key doesn\\u2019t count. Either can happen before the month is over. <b>Kept free</b> = seen after its month ended; <b>stopped</b> = not seen since. <b>Paid</b> = paid, out of those whose month is over or who paid early. UK = Great Britain, Northern Ireland, the Isle of Man and the Channel Islands. Abroad can only buy where Buy is on.</p></details></div>';
   }
   function instTrialHtml(d) {
     var rows = d.rows || [], days = d.trial_days || 30, minv = d.trial_min_ver || 37;

@@ -210,6 +210,12 @@ check($TS['uk']['had'] === 5 && $TS['uk']['plan'] === 2 && $TS['uk']['free'] ===
 check($TS['abroad']['had'] === 3 && $TS['abroad']['bought'] === 1 && $TS['abroad']['stopped'] === 2 && $TS['abroad']['rate'] === 33, 'abroad: 3 had it, 1 bought of 3 = 33%', json_encode($TS['abroad']));
 check($TS['next_end'] === $N + 5 * 86400 && $TS['ends7'] === 1, 'the next to end, and how many end in the coming week (a PC that already paid is not waiting to end)');
 check($TS['test'] === array('ext' => 2, 'ext_paid' => 0, 'ext_open' => 1, 'ctl' => 1, 'ctl_paid' => 0, 'ctl_open' => 0), 'the extra-week test: 2 given a week (1 still in it), 1 comparison', json_encode($TS['test']));
+// 16 Dec 2026: who ran the full service in their month, and the month-end answers
+$TT2 = $TT; $TT2['aaaaaaaaaaaaaaa1']['runs'] = 2; $TT2['aaaaaaaaaaaaaaa3']['runs'] = 1; $TT2['aaaaaaaaaaaaaaa3']['why'] = 'price'; $TT2['aaaaaaaaaaaaaaa8']['why'] = 'price'; $TT2['aaaaaaaaaaaaaaaa']['why'] = 'need';
+$TW = inst_trial_summary($TD, $TT2, array(), $N);
+check($TW['all']['ran'] === 2 && $TS['all']['ran'] === 0 && $TW['all']['ended_ran'] === 1, 'ran a full service: 2 of those who had the month (none before); 1 of them ended unpaid', json_encode($TW['all']));
+check($TW['uk']['ran'] + $TW['abroad']['ran'] === 2, 'split UK and abroad');
+check($TW['why'] === array('price' => 2, 'need' => 1) && $TS['why'] === array(), 'the answers are counted: price 2, need 1', json_encode($TW['why']));
 $T0 = inst_trial_summary($TD, array(), array(), $N);
 check($T0['given'] === 0 && $T0['all']['rate'] === null && $T0['next_end'] === 0, 'no free months at all: zeros, no rate');
 

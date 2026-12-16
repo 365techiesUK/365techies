@@ -257,6 +257,12 @@ $ex = plus_check($trialKey, 'aaaaaaaa11111111', false, $now + 31 * 86400);
 check($ex['ok'] === false && $ex['error'] === 'expired', 'after 30 days: expired');
 check(plus_trial_handover($mhA, 37, $now + 31 * 86400) === null, 'and not handed over again');
 check(plus_trial_states($now + 31 * 86400)[$mhA]['state'] === 'ended', 'the portal sees it: ended');
+// 16 Dec 2026: the month-end question (plus_trial_why) and the runs the installs card counts
+check(plus_trial_states($now + 400)[$mhA]['runs'] === 0 && plus_trial_states($now + 400)[$mhA]['why'] === '', 'no full service yet, no answer yet');
+check(plus_note_run($trialKey, $now + 500) === true && plus_trial_states($now + 600)[$mhA]['runs'] === 1, 'a full service with the free-month key is counted on its month');
+check(plus_trial_why($trialKey, 'price', $now + 31 * 86400) === true && plus_trial_states($now + 31 * 86400)[$mhA]['why'] === 'price', 'the answer is kept on the month, after it has ended too');
+check(plus_trial_why($trialKey, 'cantbuy', $now + 31 * 86400) === true && plus_trial_states($now + 31 * 86400)[$mhA]['why'] === 'cantbuy', 'a second answer replaces the first (one per PC)');
+check(plus_trial_why($trialKey, 'free text <b>', $now) === false && plus_trial_why('UNLK-2222-2222-2222', 'price', $now) === false && plus_trial_why('nonsense', 'price', $now) === false, 'refused: an answer not on the list, an unknown key, not a key');
 check(plus_trial_tidy($now + 32 * 86400) === true, 'tidy: the key itself is no longer kept once the month is over');
 $raw = (string)file_get_contents(PLUS_FILE);
 check(strpos($raw, $trialKey) === false, 'the key is gone from the store (only its hash and last four stay)');
