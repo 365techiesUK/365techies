@@ -3262,7 +3262,7 @@ def symptom_pages(setup_url):
         # the PC makers' apps "fine to keep"
         '__APP_BOX_CCLEANER__': pfp._app_box('programs', 'Programs check: what&rsquo;s worth keeping on your PC',
             '<p style="margin:0">It looks through your installed programs and names the ones the PC doesn&rsquo;t need &mdash; tune-up and registry cleaners (CCleaner included), driver updaters, adware and programs that no longer get security fixes &mdash; each with the reason in plain English. '
-            'It also says which security program is protecting the PC, and warns when two are running at once. It doesn&rsquo;t clean anything itself: you remove things in Settings, or we can do it with you.</p>', setup_url),
+            'It also says which security program is protecting the PC, and warns when two are running at once. It doesn&rsquo;t clean anything itself: you remove things in Settings, or we can do it with you. The app&rsquo;s separate <strong>Clear junk files</strong> button empties Windows&rsquo; temporary files and leaves alone any folder that is still in use.</p>', setup_url),
         '__APP_BOX_MAKERAPP__': pfp._app_box('programs', 'Programs check: what&rsquo;s worth keeping on your PC',
             '<p style="margin:0">It looks through your installed programs and says which are fine to keep &mdash; the PC maker&rsquo;s own app, HP&rsquo;s, Lenovo&rsquo;s or Dell&rsquo;s, is one of them &mdash; and which the PC doesn&rsquo;t need: tune-up tools, driver updaters, adware and programs that no longer get security fixes, each with the reason. '
             'It also says which security program is protecting the PC. It only reads: you remove things in Settings.</p>', setup_url),
