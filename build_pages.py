@@ -397,164 +397,53 @@ def ico(name, cls="tile__ico"):
 # A menu is (label, href, panel). panel None = a plain link. Otherwise {"cols": [[group, ...], ...]} with an optional
 # "all": (text, href) link across the top; one column = an ordinary dropdown, three = the wide panel.
 # A group is (heading or None, [(text, href), ...]). Text is HTML (entities, not raw ampersands).
+# 19 Dec 2026 (owner: "slim the menu down like the critic suggested"): the audit's ease-of-use critic counted 8 top items
+# and about 120 links, "Dell" first, the Virgin mover three times and five app links twice - too much for an older
+# customer on a phone. Now 7 top items, at most 6 links under each, named by the problem the customer has. Everything
+# that left the menu is still reached from its hub (All Services, All Free Tools, All Guides, the home and business
+# pages) and the footer; the old list is in git (b5e4de74). A page that needs a menu home goes in ONE group of six:
+# swap something out, do not grow the list.
 NAV_MENUS = [
-    ("Dell", "/dell-it-support-dorset/", None),
-    ("For Home", "/home-it-support-subscriptions/", {"cols": [[(None, [
-        ("Home IT Support", "/home-it-support-subscriptions/"),
-        ("Home Support Plans", "/home-it-support-plans/"),
-        ("Free PC Health Check &mdash; 365 PC Manager", "/free-pc-health-check/"),   # 30 Oct 2026 (owner): was "365 PC Manager &mdash; free app"
-        ("Techies One Mail &mdash; free email app", "/techies-one-mail/"),   # 10 Oct 2026
-        ("Techies PDF &mdash; free PDF app", "/techies-pdf/"),   # 18 Oct 2026
-        ("Techies Move &mdash; free PC move app", "/techies-move/"),   # 22 Oct 2026
-        ("Help for Seniors", "/computer-help-for-seniors/"),
-        ("Families", "/family-it-support/"),
-        ("Home Workers", "/it-support-for-home-workers/"),
-        ("Retired Users", "/it-support-for-retired-users/"),
-        ("Disabled People", "/it-support-for-disabled-people/"),
-        ("Free Courses", "/free-courses/"),
+    ("Fix My Computer", "/services/", {"all": ("All Services", "/services/"), "cols": [[(None, [
+        ("Remote Fix &mdash; usually &pound;60", "/remote-it-support/"),
+        ("Computer Repairs", "/computer-repairs/"),
+        ("Been Scammed?", "/ive-been-scammed-what-to-do/"),
+        ("Printer Problems", "/printer-support/"),
+        ("Wi-Fi &amp; Broadband", "/wifi-support/"),
+        ("Windows 11 Upgrade", "/windows-11-upgrade-service/"),
+    ])]]}),
+    ("Email Help", "/email-support/", {"all": ("All Guides &amp; Advice", "/it-advice/"), "cols": [[(None, [
+        ("Email Support", "/email-support/"),
+        ("Virgin Media Email Changes", "/virgin-media-email-moving-to-junara/"),
+        ("We Move Your Virgin Email", "/move-my-virgin-email/"),
+        ("Junara Email Login", "/junara-email-login/"),
+        ("Outlook Problems", "/outlook-problems/"),
+        ("Microsoft 365", "/microsoft-365-support/"),
+    ])]]}),
+    ("Plans &amp; Prices", "/pricing/", {"cols": [[(None, [
+        ("Prices", "/pricing/"),
+        ("Home Plans", "/home-it-support-plans/"),
+        ("Business Plans", "/business-it-support-plans/"),
+        ("Plan Finder", "/plan-finder/"),
+        ("Refurbished Dells", "/dell-hardware/"),
+        ("Pay Us", "/pay/"),
+    ])]]}),
+    ("For Business", "/business-it-support-subscriptions/", None),
+    ("Free Tools", "/free-tools/", {"cols": [[(None, [
+        ("Free PC Health Check &mdash; 365 PC Manager", "/free-pc-health-check/"),
+        ("PC Spec Checker", "/computer-spec-checker/"),
+        ("Broadband Speed Test", "/broadband-speed-checker/"),
+        ("Wi-Fi Signal Test", "/wifi-signal-test/"),
         ("Free Games &mdash; no adverts", "/games/"),
-        ("Parents&rsquo; Online Safety Guide", "/parents-guide-online-safety/"),
+        ("All Free Tools &#8594;", "/free-tools/"),
     ])]]}),
-    ("For Business", "/business-it-support-subscriptions/", {"cols": [[(None, [
-        ("Business IT Support", "/business-it-support-subscriptions/"),
-        ("Business Support Plans", "/business-it-support-plans/"),
-        ("Small Businesses", "/small-business-it-support/"),
-        ("Sole Traders", "/it-support-for-sole-traders/"),
-        ("Schools &amp; Education", "/it-support-for-education/"),
-        ("IT Support by Industry", "/it-support-by-industry/"),
-        ("Cyber Essentials", "/cyber-essentials/"),   # 16 Nov 2026 (owner: "is it in the nav?")
-        ("Cyber Essentials Questions", "/cyber-essentials-questions/"),
-        ("Business WiFi", "/business-wifi-installation/"),
-        ("Broadband Emergency Plan", "/business-continuity-internet/"),
-        ("Business Continuity Plan", "/disaster-recovery/"),   # 18 Nov 2026: free template
-        ("Switching to Us", "/switching-it-provider/"),
+    ("About", "/about/", {"mobile": "About &amp; Trust", "cols": [[(None, [
+        ("About 365 Techies", "/about/"),
+        ("Reviews", "/reviews/"),
+        ("Meet the Team", "/meet-the-team/"),
+        ("Our Guarantees", "/our-guarantees/"),
+        ("Areas Covered", "/areas-covered/"),
     ])]]}),
-    ("Services", "/services/", {"all": ("All Services", "/services/"), "cols": [
-        [("Everyday support", [
-            ("Remote IT Support", "/remote-it-support/"),
-            ("Computer Repairs", "/computer-repairs/"),
-            ("Preventative Maintenance", "/preventative-maintenance/"),
-            ("Cybersecurity", "/cybersecurity-support/"),
-            ("Backup Support", "/backup-support/"),
-            ("Printer Support", "/printer-support/"),
-            ("Windows 11 Upgrade", "/windows-11-upgrade-service/"),
-            ("Windows Reinstall", "/windows-reinstall/"),
-        ])],
-        [("Email &amp; Microsoft 365", [
-            ("Email Support", "/email-support/"),
-            ("Microsoft 365", "/microsoft-365-support/"),
-            ("Virgin Media Email Move", "/move-virgin-media-email-to-gmail/"),
-            ("Email Migration", "/email-migration/"),
-        ]), ("Computers", [
-            ("Dell Laptops &amp; Desktops", "/dell-hardware/"),
-            ("Custom-Built PCs", "/custom-pc-builds/"),
-        ])],
-        [("Wi-Fi &amp; internet", [
-            ("Wi-Fi Support", "/wifi-support/"),
-            ("Starlink Internet", "/starlink-internet/"),
-            ("365 Emergency Internet", "/emergency-internet/"),
-        ]), ("Web, AI &amp; off-grid", [
-            ("AI &amp; Automation", "/ai/"),
-            ("Website Design &amp; Hosting", "/web-design-hosting/"),
-            ("365 Web Care", "/web-care/"),
-            ("Off-Grid &amp; Victron Energy", "/off-grid-victron-energy/"),
-            ("Custom VRM Dashboards", "/custom-vrm-dashboards/"),
-        ])],
-    ]}),
-    ("Free Tools", "/free-tools/", {"all": ("All Free Tools", "/free-tools/"), "cols": [
-        [("Games", [
-            ("Free Games &mdash; no adverts", "/games/"),   # 4 Oct 2026, owner: "put the games page in the nav"
-        ]), ("Check your computer", [
-            ("PC Spec Checker", "/computer-spec-checker/"),
-            ("PC Speed Test", "/pc-benchmark/"),
-            ("Laptop Battery Health Check", "/how-to-check-laptop-battery-health/"),   # 19 Oct 2026 (app first, then the report checker)
-            ("Free PC Health Check &mdash; 365 PC Manager", "/free-pc-health-check/"),   # 30 Oct 2026 (owner): was "365 PC Manager &mdash; free app"
-            ("PC Build Budget Planner", "/custom-pc-builder/"),
-        ]), ("Local &amp; specialist", [
-            ("Bournemouth Live Map", "/bournemouth/live-map/"),
-            ("Victron Cable &amp; Fuse Sizer", "/victron-system-builder/"),
-        ])],
-        [("Internet &amp; signal", [
-            ("Broadband Speed Test", "/broadband-speed-checker/"),
-            ("Wi-Fi Signal Test", "/wifi-signal-test/"),
-            ("Wi-Fi QR Code Maker", "/wifi-qr-code-generator/"),
-            ("Check Your Mobile Signal", "/mobile-signal-check/"),
-            ("Campervan 4G/5G Map", "/van-signal-map/"),
-            ("Is It Down? Live Status", "/is-it-down/"),
-            ("Website Speed Checker", "/website-checker/"),
-        ]), ("Documents", [
-            ("Techies PDF &mdash; free PDF app", "/techies-pdf/"),   # 18 Oct 2026
-        ]), ("New computer", [
-            ("Techies Move &mdash; free PC move app", "/techies-move/"),   # 22 Oct 2026
-        ])],
-        [("Stay safe online", [
-            ("Email Security Checker", "/email-security-checker/"),
-            ("Password Breach Checker", "/password-breach-checker/"),
-            ("Link Safety Checker", "/link-safety-checker/"),
-            ("Spot the Scam Quiz", "/spot-the-scam/"),
-            ("Free Online Safety Course", "/online-safety-course/"),
-        ]), ("Email", [
-            ("Techies One Mail &mdash; free email app", "/techies-one-mail/"),   # 10 Oct 2026
-            ("Free Virgin Email Mover", "/virgin-email-mover/"),
-        ]), ("On the road", [
-            ("UK Fuel Prices", "/fuel-prices/"),   # 4 Oct 2026, owner: "go public"
-        ])],
-    ]}),
-    ("Get Help", "/book-service/", {"all": ("Contact Us", "/contact/"), "cols": [
-        [("Help right now", [
-            ("I&rsquo;ve Been Scammed &mdash; What To Do", "/ive-been-scammed-what-to-do/"),
-            ("Start Remote Support", "/remote-support/"),
-            ("Emergency IT Help", "/emergency-it-help/"),
-            ("Scam Pop-up Help", "/scam-pop-up-help-poole/"),
-        ]), ("Book &amp; pay", [
-            ("Book a Service", "/book-service/"),
-            ("Book a Collection", "/book-a-collection/"),
-            ("Quick Quote", "/quick-quote/"),
-            ("Pay Us", "/pay/"),
-        ])],
-        [("Email changes", [
-            ("Virgin Media Email Changes", "/virgin-media-email-moving-to-junara/"),
-            ("Junara Email Login", "/junara-email-login/"),   # 19 Dec 2026: the biggest Junara search we had no page for
-            ("Move Virgin Email to Gmail", "/move-virgin-media-email-to-gmail/"),
-            ("We Move Your Virgin Email &mdash; any device", "/move-my-virgin-email/"),   # 6 Dec 2026: Google had never found the page (3 links in)
-            ("Free Virgin Email Mover", "/virgin-email-mover/"),
-            ("Plusnet Email Closing", "/move-plusnet-email-to-gmail/"),
-        ]), ("Plans", [
-            ("Monthly IT Support", "/monthly-it-support/"),
-            ("Plan Finder", "/plan-finder/"),
-        ]), ("Stay safe &amp; be ready", [   # 18 Nov 2026 (owner: "really easy to get to and navigate")
-            ("Be Ready: 3-Day Digital Checklist", "/be-ready-digital-checklist/"),
-            ("Cyber Attacks in the UK", "/cyber-threats/"),
-            ("Found in a Data Breach?", "/data-breaches/"),
-            ("I Think I&rsquo;ve Been Hacked", "/i-think-ive-been-hacked/"),
-        ])],
-        [("Fix it yourself", [
-            ("Printer Problems", "/printer-support/"),
-            ("Outlook Problems", "/outlook-problems/"),
-            ("OneDrive Problems", "/onedrive-problems/"),
-            ("Windows 11 Help", "/windows-11-support/"),
-            ("Windows 11 26H2 Update", "/windows-11-26h2-update/"),   # 16 Nov 2026 (owner: "in our nav")
-            ("What Is a Passkey?", "/what-is-a-passkey/"),
-            ("Slow Wi-Fi?", "/wifi-troubleshooting/"),
-            ("Broadband Down?", "/broadband-down/"),
-            ("All Guides &amp; Advice &#8594;", "/it-advice/"),
-        ])],
-    ]}),
-    ("Pricing", "/pricing/", None),
-    ("About", "/about/", {"mobile": "About &amp; Trust", "cols": [[
-        ("Who we are", [
-            ("About 365 Techies", "/about/"),
-            ("Meet the Team", "/meet-the-team/"),
-            ("Why Choose Us", "/why-choose-365-techies/"),
-        ]), ("Proof", [
-            ("Reviews", "/reviews/"),
-            ("Case Studies", "/case-studies/"),
-            ("Our Guarantees", "/our-guarantees/"),
-            ("Accreditations", "/accreditations/"),
-        ]), ("Where we work", [
-            ("Areas Covered", "/areas-covered/"),
-        ]),
-    ]]}),
     ("Contact", "/contact/", None),
 ]
 _NAV_CARET = '<svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
@@ -698,8 +587,8 @@ HEADER = '''  <header class="site-header">
     <p class="mobile-menu__label mono">// NAVIGATION</p>
     <nav class="mobile-menu__nav" aria-label="Mobile">
       <a href="/">Home</a>
-      <a href="/dell-it-support-dorset/">Dell</a>
-      <a href="/pricing/">Pricing</a>
+      <a href="/business-it-support-subscriptions/">For Business</a>
+      <a href="/pricing/">Prices</a>
       <a href="/contact/">Contact</a>
       <a href="/portal/" class="m-signin">Sign in or join free</a>
 ''' + nav_mobile_groups() + '''
