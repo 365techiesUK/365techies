@@ -3382,7 +3382,7 @@ ERRCODES = {
                  '<ol>'
                  '<li><strong>Restart and retry.</strong> When it is a Microsoft Defender or .NET update, it very often goes on at the second try.</li>'
                  '<li><strong>Run the troubleshooter:</strong> Settings, System, Troubleshoot, Other troubleshooters, Windows Update.</li>'
-                 '<li><strong>Check the update&rsquo;s name.</strong> If it mentions the <strong>Recovery Environment</strong> (WinRE), the hidden recovery partition is too small for it. That one needs the partition resizing, which is not a job to try from a web page: ring us.</li>'
+                 '<li><strong>Check the update&rsquo;s name.</strong> If it mentions the <strong>Recovery Environment</strong> (WinRE), the hidden recovery partition is too small for it, and no amount of retrying will get it on. The fix is to make that partition bigger. <strong>We do that for you remotely:</strong> we back up first, resize the partition, then see the update install. Ring <strong>01202 775566</strong>.</li>'
                  '</ol>'
                  '<p><strong>Likely to need a reinstall?</strong> Rarely.</p>'},
         {'eyebrow': '/04 &mdash; 0x80070002', 'h2': '0x80070002: an update file is missing',
@@ -3449,7 +3449,7 @@ ERRCODES = {
     'faqs': [
         {'q': 'What do Windows update error codes mean?', 'a': '<p>Each code names the reason an update failed. Roughly: 0x80070002 and 0x80070643 are problems with that one update&rsquo;s download or installer; 0x800f081f, 0x800f0831 and 0x80073712 mean Windows&rsquo; own files are missing or damaged; 0x800f0922 is usually a full start-up partition; 0xC1900101 is a driver blocking the big yearly update.</p>'},
         {'q': 'Which Windows update errors need a reinstall?', 'a': '<p>The ones that point at Windows&rsquo; own files, when DISM and SFC can&rsquo;t repair them: 0x800f081f, 0x800f0831 and 0x80073712. It is a repair reinstall, which keeps your files, programs and settings.</p>'},
-        {'q': 'How do I fix error 0x80070643?', 'a': '<p>Restart and try the update again: it often goes on the second time. Then run the Windows Update troubleshooter. If the update&rsquo;s name mentions the Recovery Environment, the hidden recovery partition is too small and needs resizing.</p>'},
+        {'q': 'How do I fix error 0x80070643?', 'a': '<p>Restart and try the update again: it often goes on the second time. Then run the Windows Update troubleshooter. If the update&rsquo;s name mentions the Recovery Environment, the hidden recovery partition is too small and needs making bigger, which we do remotely: ring 01202 775566.</p>'},
         {'q': 'How do I fix error 0x80070002?', 'a': '<p>Check the date and time are right, then run the Windows Update troubleshooter, which clears the damaged download so Windows fetches the update again.</p>'},
         {'q': 'How do I fix error 0x80073712?', 'a': '<p>Back up, then run DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow in Terminal (Admin). If the update still fails, use Reinstall now in Settings, System, Recovery, which keeps your files and programs.</p>'},
         {'q': 'Will reinstalling Windows delete my files?', 'a': '<p>Not the repair kind. Reinstall now, under Fix problems using Windows Update, keeps your files, programs and settings. Reset this PC is different: it removes programs and can remove files. Back up before either.</p>'},
