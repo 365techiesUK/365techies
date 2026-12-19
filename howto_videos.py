@@ -283,7 +283,7 @@ VIDEOS = {
         tools=[]),
     # 19 Dec 2026 (owner: "add it to the page"): the 34-second "we do it for you" Short, a tall film in the wide box
     'virgin-dfy': dict(
-        id='Nm3XC0hz6hA', secs=34, uploaded='2026-12-19', poster='/images/howto-virgin-dfy-poster-v1.jpg',
+        id='Nm3XC0hz6hA', secs=34, uploaded='2026-12-19', poster='/images/howto-virgin-dfy-tall-v1.jpg', tall=True,
         name='Virgin Media Email Moving to Junara? We Move It to Gmail for You',
         desc='A 34-second summary from 365 Techies: you make two codes on your phone and text them to us, never your password, and we copy every folder of your Virgin Media email into Gmail for £60 per address, paid when the move is finished.',
         cap='34 s &middot; a spoken summary with captions &middot; the mailbox shown is made up',
@@ -437,17 +437,18 @@ def _inner(slug, v, intro, heading):
             '        <p style="margin:0 0 1rem;color:var(--muted)">%s</p>\n' % (heading, intro)) if heading else \
            '        <p class="hvf-intro">%s</p>\n' % intro
     gated = "live" in v
+    tall = v.get("tall")   # a Short: a tall box, or YouTube's Shorts player crops the film to fit a wide one
     ld = json.dumps(_node(slug, v))
     if gated:   # the structured data goes BEFORE the script, which must find it already parsed
         ld = ('<script type="application/ld+json">%s</script>' if _is_live(v) else
               '<script type="text/plain" class="hvf-ld">%s</script>') % ld
     return (head +
-        '        <div class="hvf-film" data-hvf="%s" data-title="%s"%s>\n'
-        % (v["id"], v["name"], ' data-live="%s" data-out="%s"' % (v["live"], v["out"]) if gated else "") +
+        '        <div class="hvf-film"%s data-hvf="%s" data-title="%s"%s>\n'
+        % (' style="aspect-ratio:9/16;max-width:360px;margin:0 auto"' if tall else "", v["id"], v["name"], ' data-live="%s" data-out="%s"' % (v["live"], v["out"]) if gated else "") +
         '          <button class="hvf-play" type="button" aria-label="Play the %s video: %s">' % (m, v["name"]) +
-        '<img src="%s" width="1280" height="720" alt="" loading="lazy" decoding="async">' % v["poster"] +
+        '<img src="%s" width="%s" alt="" loading="lazy" decoding="async">' % (v["poster"], '720" height="1280' if tall else '1280" height="720') +
         '<span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#00ce1b"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg>'
-        '<b class="l">Watch the video (%s)</b><b class="s">Watch (%s)</b></span></button>\n' % (m, m) +
+        '<b class="l">%s (%s)</b><b class="s">Watch (%s)</b></span></button>\n' % ("Watch" if tall else "Watch the video", m, m) +
         '        </div>\n'
         '        <p class="hvf-cap">%s &middot; <a%s href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener">Watch on YouTube</a></p>\n'
         % (v["cap"], ' class="hvf-yt"' if gated else "", v["id"]) + more + v.get("extra", "") +
