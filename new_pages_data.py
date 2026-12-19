@@ -68,6 +68,9 @@ NEW_PAGES = [{'slug': 'windows-11-upgrade-service',
            {'q': 'Can you upgrade Windows 7, 8 or 8.1 to Windows 11?',
             'a': 'Yes, on most PCs. Microsoft gives no one-step route from those versions, so we either step the PC up through Windows 10 or install Windows 11 fresh, then put your files back and '
                  'reinstall your programs. It takes longer than a Windows 10 upgrade and is still £60. We check first that the PC is up to it, and whether it needs a Windows licence, and tell you before you pay anything.'},
+           {'q': 'Can you install Windows 11 on an unsupported PC?',
+            'a': 'Usually, yes. When the only thing Microsoft objects to is an older processor, most PCs still run Windows 11 well, and we put the latest version on for £60, keeping your files and programs. '
+                 'Microsoft doesn’t officially support it, so we explain what that means first. If the PC is too old or too short of memory to run it properly, we say so before you pay anything.'},
            {'q': 'How long does a Windows 11 upgrade take?',
             'a': 'Anything from a couple of hours to most of a day, depending on how fast the PC and its internet connection are and how much there is to back up. The price stays at £60 however long it takes. '
                  'You can leave us to it; we just need the PC on, online, and someone nearby for the restarts.'},

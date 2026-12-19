@@ -388,7 +388,7 @@ UPDATES = {
                  '</ol>'},
         {'eyebrow': '/03 &mdash; FAILS AGAIN AND AGAIN', 'h2': 'An update fails again and again',
          'html': '<ol>'
-                 '<li><strong>Find the error code:</strong> Settings, Windows Update, <strong>Update history</strong> shows each failed update with a code such as 0x800f0922. Microsoft&rsquo;s help pages explain most codes.</li>'
+                 '<li><strong>Find the error code:</strong> Settings, Windows Update, <strong>Update history</strong> shows each failed update with a code such as 0x800f0922. What the common ones mean: <a href="/windows-update-error-codes/">Windows update error codes</a>.</li>'
                  '<li><strong>Back up your important files</strong> to a USB drive or OneDrive first.</li>'
                  '<li><strong>Repair Windows&rsquo; own files:</strong> right-click Start, choose <strong>Terminal (Admin)</strong> and say Yes. Run <strong>DISM /Online /Cleanup-Image /RestoreHealth</strong>, which fetches good copies of damaged Windows files from Windows Update (stay online), then <strong>sfc /scannow</strong>, which checks every Windows file and puts back any that are damaged. Each can take a while, often 10 to 30 minutes; let them finish. Microsoft suggests this order (<a href="https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e" rel="noopener" target="_blank">Microsoft</a>). If SFC still says it &ldquo;found corrupt files but was unable to fix some of them&rdquo;, go on to the next step.</li>'
                  '<li><strong>Use Windows 11&rsquo;s own repair:</strong> Settings, System, Recovery, <strong>Fix problems using Windows Update</strong>, then <strong>Reinstall now</strong>. It reinstalls the version of Windows you already have, repairs Windows&rsquo; own files, and keeps your files, apps and settings (<a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/fix-issues-by-reinstalling-the-current-version-of-windows" rel="noopener" target="_blank">Microsoft</a>). Keep the PC plugged in and online until it finishes. It may not appear on PCs managed by a work or school.</li>'
@@ -405,14 +405,9 @@ UPDATES = {
         {'eyebrow': '/04 &mdash; DECEMBER 2026: ERROR 0x800f081f', 'h2': 'Error 0x800f081f: do you really have to reinstall Windows?',
          'html': '<p>In December 2026 the news reported that Microsoft recommends reinstalling Windows 11 to fix update error <strong>0x800f081f</strong>. It sounds drastic. It isn&rsquo;t a wipe: the reinstall Microsoft means keeps your files, programs and settings, and many PCs won&rsquo;t need it at all.</p>'
                  '<p><strong>What&rsquo;s going on:</strong> on some Windows 11 PCs (versions 24H2, 25H2 and 26H2) the December 2026 security update, <strong>KB5135566</strong>, downloads and then fails with 0x800f081f, sometimes after reaching 99%. Microsoft says it happens on PCs that had the October 2026 preview update (KB5127936) installed, and that it will fix the cause in a future update, with no date given yet (<a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2" rel="noopener" target="_blank">Microsoft, read 19 December 2026</a>).</p>'
-                 '<ol>'
-                 '<li><strong>Restart, then Check for updates again.</strong> Microsoft now repairs affected PCs automatically through Windows Update, so the update may simply go on at the next try. Give it a day and try once more before doing anything bigger.</li>'
-                 '<li><strong>Back up your important files</strong> to a USB drive or OneDrive.</li>'
-                 '<li><strong>If it still fails,</strong> use Microsoft&rsquo;s repair: Settings, System, Recovery, <strong>Fix problems using Windows Update</strong>, then <strong>Reinstall now</strong>. Windows downloads a fresh copy of the version you already have and installs it over the top. Your files, programs and settings stay. Keep the PC plugged in and online; it restarts more than once and can take an hour or two.</li>'
-                 '<li><strong>No Reinstall now button, or it fails as well?</strong> Stop there. The button is often missing on a PC that a work or school manages. Don&rsquo;t reach for &ldquo;Reset this PC&rdquo; instead: that one can remove your programs and, on the wrong setting, your files.</li>'
-                 '</ol>'
-                 '<p><strong>Rather not press it yourself?</strong> Reinstalling Windows is something we do every week. We make sure everything is backed up, do the repair remotely wherever you are in the UK, and check the updates go on afterwards, for a fixed &pound;60: <a href="/windows-reinstall/">Windows reinstall service</a>.</p>'
-                 '<p><strong>Seeing 0x800f081f at another time?</strong> The code means Windows can&rsquo;t find files it needs to finish an install. It has turned up with other updates over the years, and when adding .NET Framework 3.5. The DISM and SFC repair in the section above is the usual fix, with Reinstall now as the fallback.</p>'},
+                 '<p><strong>In short:</strong> restart and Check for updates again first, because Microsoft now repairs affected PCs automatically. If it still fails after a day, back up, then use <strong>Reinstall now</strong> as in the section above. Don&rsquo;t use &ldquo;Reset this PC&rdquo; instead: that one removes your programs. The full steps, what to expect and what not to press are on <a href="/windows-update-error-0x800f081f/">install error 0x800f081f</a>.</p>'
+                 '<p><strong>A different code?</strong> 0x80070643, 0x80070002, 0x800f0831, 0x80073712, 0x800f0922 and 0xC1900101 each mean something different: <a href="/windows-update-error-codes/">Windows update error codes, and the fix for each</a>.</p>'
+                 '<p><strong>Rather not press it yourself?</strong> Reinstalling Windows is something we do every week. We make sure everything is backed up, do the repair remotely wherever you are in the UK, and check the updates go on afterwards, for a fixed &pound;60: <a href="/windows-reinstall/">Windows reinstall service</a>.</p>'},
         {'eyebrow': '/05 &mdash; STUCK ON THE BLUE SCREEN', 'h2': 'Stuck on &ldquo;Working on updates&rdquo; for hours',
          'html': '<p>Only if nothing has changed for several hours: hold the power button for about 10 seconds until the PC switches off, wait a moment, then switch it on again. Windows usually carries on, or says it couldn&rsquo;t complete the updates and undoes them, which is safe.</p>'
                  '<p>If it then won&rsquo;t start properly, see <a href="/laptop-stuck-on-logo-wont-boot/">laptop stuck on the logo and won&rsquo;t boot</a>, or ring us before trying anything else.</p>'},
@@ -3242,6 +3237,228 @@ AUTHPHONE = {
     'crossLinksHtml': '<p>Related: <a href="/how-to-set-up-two-factor-authentication/">how to set up two-factor authentication</a>, <a href="/how-to-secure-your-microsoft-365-account/">secure your Microsoft 365 account</a>, <a href="/locked-out-microsoft-365-admin-account/">locked out of the Microsoft 365 admin account</a>, <a href="/how-to-use-a-password-manager/">how to use a password manager</a> and <a href="/microsoft-365-support/">Microsoft 365 support</a>.</p>',
 }
 
+# ============================================================ Windows update error pages (19 Dec 2026)
+# Why two pages and not one per code. Bing Webmaster, 19 Sep - 16 Dec 2026 (read 19 Dec): /windows-update-stuck/, /windows-reinstall/
+# and /windows-11-upgrade-service/ had NO impressions at all, while pages named after one exact error or symptom rank at 5-9
+# (the Outlook 0x800ccc.. pages, /printer-disappeared-after-windows-update/ 1,388 impressions, /windows-11-26h2-update/). So the
+# December error gets its own page, named the way Windows prints it ("Install error - 0x800f081f"), and the other codes share
+# ONE page with a real, different fix under each: never a template page per code (owner's rule: no thin pages).
+# Bing impressions, 3 months, world / UK: 0x800f081f 8.4K / 251; "install error - 0x800f081f" 2.7K / 378; kb5135566 UK 549
+# (new, no trend yet); 0x80070643 5K / 381; 0x80070002 6.2K / 227; 0x800f0831 3.6K / 164; 0xc1900101 3.8K / 137;
+# 0x80073712 4.5K / 136; 0x800f0922 2.8K / 127. Service phrases: reinstall windows 11 13.6K / 1.8K; how to reinstall windows 11
+# 4.7K / 547; reinstall windows 10 2.4K / 348; ...without losing data 700 / 131; upgrade to windows 11 115.4K / 6.3K;
+# install windows 11 on unsupported pc 726 / 161; "windows reinstall service" + "windows 7 to windows 11" = no data.
+# Sources for the fixes: Microsoft's release health page (0x800f081f entry, read 19 Dec 2026), "Troubleshoot problems updating
+# Windows" and "Fix Windows Update corruptions and installation failures" (learn.microsoft.com). Microsoft gives NO count of
+# affected PCs and NO edition split for the December fault: don't add one.
+ERR081F = {
+    'slug': 'windows-update-error-0x800f081f',
+    'title': 'Install Error 0x800f081f: Do You Have to Reinstall Windows?',
+    'metaDesc': 'Windows update failing with install error 0x800f081f (KB5135566)? What Microsoft says, the fix that keeps your files, or we do it remotely for £60.',
+    'ogTitle': 'Install error 0x800f081f: do you have to reinstall Windows?',
+    'crumbName': 'Install Error 0x800f081f',
+    'eyebrow': '// INSTALL ERROR - 0x800f081f',
+    'h1': 'Install error <em class="grad grad--cyan">0x800f081f</em>: do you have to reinstall Windows?',
+    'lede': 'The December 2026 Windows 11 update downloads, then fails with &ldquo;Install error - 0x800f081f&rdquo;, and the news says Microsoft recommends reinstalling Windows. It sounds drastic. It isn&rsquo;t a wipe: the reinstall Microsoft means keeps your files, programs and settings, and many PCs won&rsquo;t need it at all. Here is what to try, in order.',
+    'chips': ['Keeps your files', 'Microsoft&rsquo;s own fix', 'Or we do it, &pound;60'],
+    'primaryCta': ['Call 01202 775566', 'tel:+441202775566'], 'secondaryCta': ['The fix, in order', '#s3'],
+    'ctaHead': 'Rather have it done for you?',
+    'ctaSub': 'We make sure everything is backed up, reinstall Windows remotely wherever you are in the UK, and check the updates go on afterwards. A fixed &pound;60. Call 01202 775566 or text 07520 615332.',
+    'schemaKind': 'howto',
+    'atAGlance': [
+        ('What it is', 'The December 2026 security update (KB5135566) fails to install on some Windows 11 PCs.'),
+        ('Is it a wipe?', 'No. The reinstall Microsoft suggests keeps your files, programs and settings.'),
+        ('Try first', 'Restart, then Check for updates again: Microsoft now repairs many PCs automatically.'),
+        ('If it still fails', 'Settings, System, Recovery, Fix problems using Windows Update, Reinstall now.'),
+        ('Before you press it', 'Back up your important files, plug the PC in and stay online.'),
+        ('Don&rsquo;t use', 'Reset this PC, or any &ldquo;error fixer&rdquo; download.'),
+        ('Have us do it', 'Done remotely, UK-wide, for a fixed &pound;60, backup included.'),
+    ],
+    'sections': [
+        {'eyebrow': '/01 &mdash; WHAT YOU&rsquo;RE SEEING', 'h2': 'What the error looks like',
+         'html': '<p>In Settings, Windows Update, a line reads something like <strong>&ldquo;2026-12 Security Update (KB5135566)&rdquo;</strong> with <strong>&ldquo;Install error - 0x800f081f&rdquo;</strong> underneath and a Retry button. Pressing Retry downloads it again and fails again, sometimes after the progress reaches 99%. The PC itself carries on working normally.</p>'
+                 '<p>It affects Windows 11 versions <strong>24H2, 25H2 and 26H2</strong>. To see which you have, press the Windows key, type <strong>winver</strong> and press Enter. To see the failed update, open Settings, Windows Update, <strong>Update history</strong>.</p>'},
+        {'eyebrow': '/02 &mdash; WHAT MICROSOFT SAYS', 'h2': 'What Microsoft has actually said',
+         'html': '<ul>'
+                 '<li><strong>The fault is Microsoft&rsquo;s, not your PC&rsquo;s.</strong> It is listed as a known issue on Microsoft&rsquo;s Windows release health page, opened on 11 December 2026.</li>'
+                 '<li><strong>Which PCs:</strong> ones that had the October 2026 preview update (KB5127936) installed before the December update arrived. Microsoft describes that as what the affected PCs have in common.</li>'
+                 '<li><strong>The automatic repair:</strong> Microsoft says PCs that hit the error are now repaired through Windows Update, after which the update installs. It marked the issue &ldquo;mitigated&rdquo;, last updated 18 December 2026.</li>'
+                 '<li><strong>The reinstall:</strong> only if that doesn&rsquo;t happen. It is the <strong>Reinstall now</strong> button in Settings, which Microsoft says repairs Windows and keeps your apps, files and settings.</li>'
+                 '<li><strong>A permanent fix:</strong> promised in a future Windows update, with no date given.</li>'
+                 '</ul>'
+                 '<p>Microsoft hasn&rsquo;t said how many PCs are affected. Source: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2" rel="noopener" target="_blank">Microsoft&rsquo;s Windows 11 release health page</a>, read 19 December 2026.</p>'},
+        {'eyebrow': '/03 &mdash; THE FIX, IN ORDER', 'h2': 'How to fix install error 0x800f081f',
+         'html': '<ol>'
+                 '<li><strong>Restart the PC</strong> (Restart, not Shut down), then open Settings, Windows Update and press <strong>Check for updates</strong>. The automatic repair may already have reached you, and the update simply goes on.</li>'
+                 '<li><strong>Still failing? Give it a day</strong> and try once more. The repair is being sent out through Windows Update, so it can arrive after your first try.</li>'
+                 '<li><strong>Back up your important files</strong> to a USB drive or OneDrive. The next step keeps them, but a backup costs nothing and a failed repair can.</li>'
+                 '<li><strong>Plug the PC in and connect it to the internet</strong>, on your home broadband rather than a phone hotspot: the repair downloads several gigabytes.</li>'
+                 '<li><strong>Open Settings, System, Recovery.</strong> Under <strong>Fix problems using Windows Update</strong>, press <strong>Reinstall now</strong>, then OK.</li>'
+                 '<li><strong>Leave it to finish.</strong> Windows downloads a fresh copy of the version you already have and installs it over the top. You can keep working during the download. It then restarts more than once; allow an hour or two.</li>'
+                 '<li><strong>Check for updates again.</strong> The December update should now install.</li>'
+                 '</ol>'
+                 '<p><strong>No Reinstall now button?</strong> It is usually missing on a PC that a work or school manages, and on a PC that is behind on older updates. Microsoft&rsquo;s own page on it is <a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/fix-issues-by-reinstalling-the-current-version-of-windows" rel="noopener" target="_blank">Fix issues by reinstalling the current version of Windows</a>. On a work PC, ask whoever looks after it.</p>'},
+        {'eyebrow': '/04 &mdash; WHAT NOT TO DO', 'h2': 'What not to do',
+         'html': '<ul>'
+                 '<li><strong>Don&rsquo;t use Reset this PC.</strong> It sits on the same Recovery page and sounds similar, but it removes your programs, and on the &ldquo;Remove everything&rdquo; setting your files as well.</li>'
+                 '<li><strong>Don&rsquo;t download an &ldquo;error fixer&rdquo;.</strong> Sites that rank for error codes often push a paid repair tool. None of them can fix a fault in Microsoft&rsquo;s own update, and some are scams.</li>'
+                 '<li><strong>Don&rsquo;t fetch the update from anywhere but Microsoft.</strong> Windows Update, or Microsoft&rsquo;s own Update Catalog, only.</li>'
+                 '<li><strong>Don&rsquo;t switch off mid-reinstall,</strong> even if the percentage sits still for a long time.</li>'
+                 '<li><strong>Don&rsquo;t ignore it for months.</strong> While this update is stuck, the security updates after it are stuck behind it.</li>'
+                 '</ul>'},
+        {'eyebrow': '/05 &mdash; AT OTHER TIMES', 'h2': 'Seeing 0x800f081f at another time?',
+         'html': '<p>The code is older than this fault. It means Windows can&rsquo;t find files it needs to finish an install, and it turns up in two other places:</p>'
+                 '<ul>'
+                 '<li><strong>Another monthly update:</strong> Windows&rsquo; own files are damaged. Right-click Start, choose <strong>Terminal (Admin)</strong>, run <strong>DISM /Online /Cleanup-Image /RestoreHealth</strong>, then <strong>sfc /scannow</strong>, and try the update again. If that doesn&rsquo;t clear it, Reinstall now does. The steps are on <a href="/windows-update-stuck/">Windows Update stuck or failing</a>.</li>'
+                 '<li><strong>Adding .NET Framework 3.5,</strong> which some older programs ask for: the PC couldn&rsquo;t download the files. Check it is online and not on a metered connection, then try again from Control Panel, Programs, Turn Windows features on or off.</li>'
+                 '</ul>'
+                 '<p>A different code? See <a href="/windows-update-error-codes/">Windows update error codes: what each one means</a>.</p>'},
+        {'eyebrow': '/06 &mdash; HAVE US DO IT', 'h2': 'We can reinstall Windows for you: &pound;60, done remotely',
+         'html': '<p>Plenty of people would rather not press a button marked Reinstall on the computer that holds their photos. Reinstalling Windows is a job we do every week, and for this one you don&rsquo;t need to leave the house.</p>'
+                 '<ul>'
+                 '<li><strong>A fixed &pound;60,</strong> agreed before we start and paid once it&rsquo;s done. Same price whether it takes a couple of hours or most of a day.</li>'
+                 '<li><strong>Backup included:</strong> we make sure your files are safely copied before anything is touched.</li>'
+                 '<li><strong>Done remotely, anywhere in the UK:</strong> with your permission we connect to your PC, and you can watch or leave us to it.</li>'
+                 '<li><strong>Checked afterwards:</strong> we see the December update and any others go on, and that your programs, email and printer still work.</li>'
+                 '</ul>'
+                 '<p>More on the service: <a href="/windows-reinstall/">Windows reinstall, &pound;60</a>. Ring <strong>01202 775566</strong> or text 07520 615332, Monday to Friday, 9 to 5.</p>'},
+        {'eyebrow': '/07 &mdash; THE QUICK CHECK', 'h2': 'Let our free app read the update history', 'html': '__APP_BOX_UPDATES__'},
+    ],
+    'howToName': 'How to fix Windows install error 0x800f081f',
+    'howToSteps': [
+        {'name': 'Restart and check again', 'text': 'Restart the PC, then Settings, Windows Update, Check for updates. Microsoft now repairs many affected PCs automatically.'},
+        {'name': 'Wait a day and retry', 'text': 'The automatic repair arrives through Windows Update, so try once more the next day.'},
+        {'name': 'Back up', 'text': 'Copy your important files to a USB drive or OneDrive.'},
+        {'name': 'Plug in and go online', 'text': 'Use mains power and your home broadband: the repair is a download of several gigabytes.'},
+        {'name': 'Reinstall now', 'text': 'Settings, System, Recovery, Fix problems using Windows Update, Reinstall now. It keeps your files, programs and settings.'},
+        {'name': 'Check for updates', 'text': 'When it has finished and restarted, check for updates again: the December update should install.'},
+    ],
+    'faqs': [
+        {'q': 'Do I have to reinstall Windows to fix error 0x800f081f?', 'a': '<p>Often not. Microsoft now repairs affected PCs automatically through Windows Update, so restart and check for updates again first. If it still fails, Microsoft&rsquo;s fix is the Reinstall now button in Settings, System, Recovery, which reinstalls the Windows you already have.</p>'},
+        {'q': 'Will I lose my files or programs?', 'a': '<p>No. Reinstall now keeps your files, programs and settings: Microsoft says so on its own page. Back up first anyway. The button to avoid is Reset this PC, which removes programs and can remove files.</p>'},
+        {'q': 'What does install error 0x800f081f mean?', 'a': '<p>Windows can&rsquo;t find files it needs to finish installing an update or a feature. In December 2026 it stops the security update KB5135566 on some Windows 11 PCs. At other times it points to damaged Windows files, or to a failed download of .NET Framework 3.5.</p>'},
+        {'q': 'Which update is failing?', 'a': '<p>The December 2026 security update for Windows 11, KB5135566, on versions 24H2, 25H2 and 26H2. Microsoft links it to PCs that had the October 2026 preview update, KB5127936.</p>'},
+        {'q': 'Will SFC or DISM fix it?', 'a': '<p>For the December 2026 fault, Microsoft&rsquo;s page lists the automatic repair and Reinstall now, not SFC or DISM. For 0x800f081f at other times, DISM /Online /Cleanup-Image /RestoreHealth followed by sfc /scannow is the usual fix.</p>'},
+        {'q': 'Is it safe to leave the update uninstalled?', 'a': '<p>For a few days, yes. Not for months: it is a security update, and the ones that follow can&rsquo;t install until it does.</p>'},
+        {'q': 'How long does Reinstall now take?', 'a': '<p>Allow an hour or two. The download depends on your broadband; the install then restarts the PC more than once. Older PCs with a slow hard drive take longer.</p>'},
+        {'q': 'Can you do it for me, and what does it cost?', 'a': '<p>Yes. We make sure everything is backed up, reinstall Windows remotely wherever you are in the UK, and check the updates go on afterwards, for a fixed &pound;60. See our <a href="/windows-reinstall/">Windows reinstall service</a>.</p>'},
+    ],
+    'crossLinksHtml': '<p>Related: <a href="/windows-reinstall/">Windows reinstall service, &pound;60</a>, <a href="/windows-update-error-codes/">Windows update error codes</a>, <a href="/windows-update-stuck/">Windows Update stuck or failing</a>, <a href="/why-windows-updates-break-things/">why Windows updates break things</a>, <a href="/reliability-monitor/">Reliability Monitor</a> and <a href="/windows-11-upgrade-service/">Windows 11 upgrade service</a>.</p>',
+}
+
+ERRCODES = {
+    'slug': 'windows-update-error-codes',
+    'title': 'Windows Update Error Codes: What Each Means and the Fix',
+    'metaDesc': 'Windows update error 0x80070643, 0x80070002, 0x800f0831, 0x80073712, 0x800f0922 or 0xC1900101? What each means, the fix, and when it needs a reinstall.',
+    'ogTitle': 'Windows update error codes: what each one means, and the fix',
+    'crumbName': 'Windows Update Error Codes',
+    'eyebrow': '// WINDOWS UPDATE ERROR CODES',
+    'h1': 'Windows update <em class="grad grad--cyan">error codes</em>: what each means, and the fix',
+    'lede': 'Windows Update has failed and left you a code such as 0x80070643 or 0x80073712. The codes look alike, but they don&rsquo;t mean the same thing or need the same fix. Find yours below: what it means in plain words, what to try, and whether it is likely to end in reinstalling Windows.',
+    'chips': ['Seven common codes', 'The right fix for each', 'Keeps your files'],
+    'primaryCta': ['Call 01202 775566', 'tel:+441202775566'], 'secondaryCta': ['Find your code', '#s1'],
+    'ctaHead': 'Update still failing?',
+    'ctaSub': 'With your permission we connect to your Windows PC, find out why the update fails and get it through. If Windows needs reinstalling, that is a fixed &pound;60 with your files backed up first. Call 01202 775566 or text 07520 615332.',
+    'schemaKind': 'howto',
+    'atAGlance': [
+        ('0x800f081f', 'Files the update needs are missing. In December 2026, a known Microsoft fault.'),
+        ('0x80070643', 'A general &ldquo;install failed&rdquo;. Often clears on a restart and retry.'),
+        ('0x80070002', 'An update file is missing. Clear the update download folder.'),
+        ('0x800f0831', 'An earlier update is missing or damaged. Repair Windows&rsquo; files.'),
+        ('0x80073712', 'Windows&rsquo; own file store is damaged. Repair it, or reinstall keeping your files.'),
+        ('0x800f0922', 'Usually too little space on a hidden start-up partition.'),
+        ('0xC1900101', 'A driver blocked the big yearly update.'),
+    ],
+    'sections': [
+        {'eyebrow': '/01 &mdash; FIND YOUR CODE', 'h2': 'Where to find the error code',
+         'html': '<p>Open Settings, Windows Update, then <strong>Update history</strong>. Each failed update is listed with its name, the date, and a code beginning <strong>0x</strong>. Note the code and the update&rsquo;s KB number: the KB number tells you which update it is, the code tells you why it failed.</p>'
+                 '<p>Before anything else, do the three things that clear most failures whatever the code: <strong>restart</strong> (Restart, not Shut down), make sure there are <strong>several gigabytes free</strong> (Settings, System, Storage), and <strong>unplug extras</strong> such as USB drives and docks. Then press Check for updates again. The general steps are on <a href="/windows-update-stuck/">Windows Update stuck or failing</a>.</p>'},
+        {'eyebrow': '/02 &mdash; 0x800f081f', 'h2': '0x800f081f: files the update needs are missing',
+         'html': '<p><strong>What it means:</strong> Windows can&rsquo;t find files it needs to finish the install.</p>'
+                 '<p><strong>In December 2026</strong> this is a known Microsoft fault that stops the monthly security update (KB5135566) on some Windows 11 PCs. Microsoft now repairs many of them automatically; where it doesn&rsquo;t, its fix is <strong>Reinstall now</strong>, which keeps your files and programs. The full steps, and what not to press, are on <a href="/windows-update-error-0x800f081f/">install error 0x800f081f</a>.</p>'
+                 '<p><strong>Likely to need a reinstall?</strong> Sometimes, but the kind that keeps everything.</p>'},
+        {'eyebrow': '/03 &mdash; 0x80070643', 'h2': '0x80070643: a general &ldquo;install failed&rdquo;',
+         'html': '<p><strong>What it means:</strong> the installer for that update stopped with an error. It is the least specific code on this page.</p>'
+                 '<ol>'
+                 '<li><strong>Restart and retry.</strong> When it is a Microsoft Defender or .NET update, it very often goes on at the second try.</li>'
+                 '<li><strong>Run the troubleshooter:</strong> Settings, System, Troubleshoot, Other troubleshooters, Windows Update.</li>'
+                 '<li><strong>Check the update&rsquo;s name.</strong> If it mentions the <strong>Recovery Environment</strong> (WinRE), the hidden recovery partition is too small for it. That one needs the partition resizing, which is not a job to try from a web page: ring us.</li>'
+                 '</ol>'
+                 '<p><strong>Likely to need a reinstall?</strong> Rarely.</p>'},
+        {'eyebrow': '/04 &mdash; 0x80070002', 'h2': '0x80070002: an update file is missing',
+         'html': '<p><strong>What it means:</strong> &ldquo;The system cannot find the file specified&rdquo;. Part of the downloaded update is missing or damaged, so Windows keeps tripping over the same bad download.</p>'
+                 '<ol>'
+                 '<li><strong>Check the date and time</strong> are right (Settings, Time &amp; language). A wrong clock breaks update downloads.</li>'
+                 '<li><strong>Run the Windows Update troubleshooter</strong> (Settings, System, Troubleshoot, Other troubleshooters). It clears the download folder for you.</li>'
+                 '<li><strong>Or clear it by hand:</strong> right-click Start, choose <strong>Terminal (Admin)</strong>, and run these one at a time: <strong>net stop wuauserv</strong>, <strong>net stop bits</strong>, <strong>ren C:\\Windows\\SoftwareDistribution SoftwareDistribution.old</strong>, <strong>net start wuauserv</strong>, <strong>net start bits</strong>. Windows makes a fresh folder and downloads the update again. Your own files aren&rsquo;t touched.</li>'
+                 '</ol>'
+                 '<p><strong>Likely to need a reinstall?</strong> Rarely.</p>'},
+        {'eyebrow': '/05 &mdash; 0x800f0831', 'h2': '0x800f0831: an earlier update is missing or damaged',
+         'html': '<p><strong>What it means:</strong> the new update builds on an earlier one, and Windows&rsquo; record of that earlier one is missing or damaged.</p>'
+                 '<ol>'
+                 '<li><strong>Repair Windows&rsquo; files:</strong> in Terminal (Admin), run <strong>DISM /Online /Cleanup-Image /RestoreHealth</strong> with the PC online, then <strong>sfc /scannow</strong>. Each can take 10 to 30 minutes.</li>'
+                 '<li><strong>Restart and check for updates again.</strong></li>'
+                 '<li><strong>Still failing?</strong> Settings, System, Recovery, <strong>Fix problems using Windows Update</strong>, Reinstall now. It keeps your files, programs and settings.</li>'
+                 '</ol>'
+                 '<p><strong>Likely to need a reinstall?</strong> Fairly often, if DISM can&rsquo;t repair it.</p>'},
+        {'eyebrow': '/06 &mdash; 0x80073712', 'h2': '0x80073712: Windows&rsquo; own file store is damaged',
+         'html': '<p><strong>What it means:</strong> the store of Windows files that every update is built from is in an inconsistent state. Updates will keep failing until it is repaired.</p>'
+                 '<ol>'
+                 '<li><strong>Back up your important files</strong> first.</li>'
+                 '<li><strong>Run DISM, then SFC,</strong> as in the section above. DISM fetches good copies of the damaged files from Windows Update.</li>'
+                 '<li><strong>If DISM itself reports an error,</strong> go straight to <strong>Reinstall now</strong> (Settings, System, Recovery). This is the code where it is most often the real fix.</li>'
+                 '</ol>'
+                 '<p><strong>Likely to need a reinstall?</strong> Often. It is the repair kind, which keeps everything, and it is a job we do remotely for a fixed &pound;60: <a href="/windows-reinstall/">Windows reinstall service</a>.</p>'},
+        {'eyebrow': '/07 &mdash; 0x800f0922', 'h2': '0x800f0922: no room on the start-up partition',
+         'html': '<p><strong>What it means:</strong> the update got most of the way, couldn&rsquo;t finish, and undid itself. The usual cause is a small hidden partition the PC starts from being full, not your main drive.</p>'
+                 '<ol>'
+                 '<li><strong>Free space on the main drive</strong> anyway: Settings, System, Storage, Cleanup recommendations.</li>'
+                 '<li><strong>Disconnect a VPN</strong> if you use one, then retry: the update needs to reach Microsoft directly.</li>'
+                 '<li><strong>Check the hidden partition.</strong> If the PC says &ldquo;Undoing changes made to your computer&rdquo; each time, see <a href="/we-couldnt-update-the-system-reserved-partition/">we couldn&rsquo;t update the system reserved partition</a>, where we show how to check it and free the space safely.</li>'
+                 '</ol>'
+                 '<p><strong>Likely to need a reinstall?</strong> No. A reinstall hits the same full partition.</p>'},
+        {'eyebrow': '/08 &mdash; 0xC1900101', 'h2': '0xC1900101: a driver blocked the big update',
+         'html': '<p><strong>What it means:</strong> this one belongs to the big yearly version update, not the monthly ones. Windows started installing the new version, a driver or device stopped it, and it rolled back. It is followed by a second number, such as 0x20017 or 0x30018.</p>'
+                 '<ol>'
+                 '<li><strong>Unplug everything</strong> that isn&rsquo;t needed: USB drives, printers, docks, a second screen.</li>'
+                 '<li><strong>Update the drivers and the BIOS</strong> from the PC maker&rsquo;s own support page or app.</li>'
+                 '<li><strong>Uninstall third-party antivirus</strong> for the upgrade, and put it back afterwards.</li>'
+                 '<li><strong>Free up space,</strong> then try again from Windows Update.</li>'
+                 '</ol>'
+                 '<p>More on the yearly update and this code: <a href="/windows-11-26h2-update/">Windows 11 version 26H2: how to get it</a>. An older PC that Windows Update won&rsquo;t offer the new version to at all is a different problem: see our <a href="/windows-11-upgrade-service/">Windows 11 upgrade service</a>.</p>'
+                 '<p><strong>Likely to need a reinstall?</strong> No.</p>'},
+        {'eyebrow': '/09 &mdash; WHEN IT IS A REINSTALL', 'h2': 'When a reinstall really is the answer',
+         'html': '<p>Three signs that Windows itself is damaged, and that more retries won&rsquo;t help:</p>'
+                 '<ul>'
+                 '<li>The <strong>same update has failed for weeks</strong>, through restarts and the troubleshooter.</li>'
+                 '<li><strong>DISM or SFC report damage they can&rsquo;t repair.</strong></li>'
+                 '<li>The code is <strong>0x800f081f, 0x800f0831 or 0x80073712</strong>, the three that point at Windows&rsquo; own files.</li>'
+                 '</ul>'
+                 '<p>The fix is a <strong>repair reinstall</strong>: a fresh copy of the same Windows over the top, keeping your files, programs and settings. On Windows 11 that is the Reinstall now button. On Windows 10, or where the button is missing or fails, it is done from Microsoft&rsquo;s installer instead, which takes more care.</p>'
+                 '<p><strong>We do the whole thing for a fixed &pound;60,</strong> remotely, anywhere in the UK. We make sure everything is backed up first, do the reinstall, then check the updates go on and your programs, email and printer still work. It is the same price whether it takes a couple of hours or most of a day: <a href="/windows-reinstall/">Windows reinstall service</a>.</p>'},
+        {'eyebrow': '/10 &mdash; THE QUICK CHECK', 'h2': 'Let our free app read the update history', 'html': '__APP_BOX_UPDATES__'},
+    ],
+    'howToName': 'How to deal with a Windows update error code',
+    'howToSteps': [
+        {'name': 'Find the code', 'text': 'Settings, Windows Update, Update history. Note the code beginning 0x and the update KB number.'},
+        {'name': 'Restart, free space, unplug extras', 'text': 'Restart the PC, make sure several gigabytes are free, unplug USB drives and docks, then check for updates again.'},
+        {'name': 'Run the troubleshooter', 'text': 'Settings, System, Troubleshoot, Other troubleshooters, Windows Update.'},
+        {'name': 'Repair Windows files', 'text': 'In Terminal (Admin), run DISM /Online /Cleanup-Image /RestoreHealth, then sfc /scannow.'},
+        {'name': 'Reinstall keeping your files', 'text': 'Back up, then Settings, System, Recovery, Fix problems using Windows Update, Reinstall now.'},
+    ],
+    'faqs': [
+        {'q': 'What do Windows update error codes mean?', 'a': '<p>Each code names the reason an update failed. Roughly: 0x80070002 and 0x80070643 are problems with that one update&rsquo;s download or installer; 0x800f081f, 0x800f0831 and 0x80073712 mean Windows&rsquo; own files are missing or damaged; 0x800f0922 is usually a full start-up partition; 0xC1900101 is a driver blocking the big yearly update.</p>'},
+        {'q': 'Which Windows update errors need a reinstall?', 'a': '<p>The ones that point at Windows&rsquo; own files, when DISM and SFC can&rsquo;t repair them: 0x800f081f, 0x800f0831 and 0x80073712. It is a repair reinstall, which keeps your files, programs and settings.</p>'},
+        {'q': 'How do I fix error 0x80070643?', 'a': '<p>Restart and try the update again: it often goes on the second time. Then run the Windows Update troubleshooter. If the update&rsquo;s name mentions the Recovery Environment, the hidden recovery partition is too small and needs resizing.</p>'},
+        {'q': 'How do I fix error 0x80070002?', 'a': '<p>Check the date and time are right, then run the Windows Update troubleshooter, which clears the damaged download so Windows fetches the update again.</p>'},
+        {'q': 'How do I fix error 0x80073712?', 'a': '<p>Back up, then run DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow in Terminal (Admin). If the update still fails, use Reinstall now in Settings, System, Recovery, which keeps your files and programs.</p>'},
+        {'q': 'Will reinstalling Windows delete my files?', 'a': '<p>Not the repair kind. Reinstall now, under Fix problems using Windows Update, keeps your files, programs and settings. Reset this PC is different: it removes programs and can remove files. Back up before either.</p>'},
+        {'q': 'Are &ldquo;error fixer&rdquo; downloads safe?', 'a': '<p>Avoid them. Windows&rsquo; own tools (the troubleshooter, DISM, SFC and Reinstall now) do the real repairs, free. Paid &ldquo;fixers&rdquo; can&rsquo;t do more, and some are scams.</p>'},
+        {'q': 'Can you fix a Windows update error remotely?', 'a': '<p>Usually, yes. With your permission we connect to your Windows PC and get the update through while you watch. A remote fix is usually &pound;60, and a full Windows reinstall with your files backed up is a fixed &pound;60, anywhere in the UK.</p>'},
+    ],
+    'crossLinksHtml': '<p>Related: <a href="/windows-update-error-0x800f081f/">install error 0x800f081f</a>, <a href="/windows-update-stuck/">Windows Update stuck or failing</a>, <a href="/windows-reinstall/">Windows reinstall service, &pound;60</a>, <a href="/we-couldnt-update-the-system-reserved-partition/">the system reserved partition</a>, <a href="/windows-11-26h2-update/">Windows 11 version 26H2</a>, <a href="/reliability-monitor/">Reliability Monitor</a> and <a href="/why-windows-updates-break-things/">why Windows updates break things</a>.</p>',
+}
+
 
 def symptom_pages(setup_url):
     """The pages, with the 365 PC Manager boxes filled in (the same boxes and wording as the feature pages)."""
@@ -3316,7 +3533,7 @@ def symptom_pages(setup_url):
             '<strong>Nothing is deleted:</strong> &ldquo;Move the extra copies&rdquo; puts them in one folder for you to check, and <strong>Put them back</strong> undoes it. Photos only in OneDrive&rsquo;s cloud are skipped, and iTunes copies are only listed, to remove inside iTunes.</p>', setup_url),
     }
     out = []
-    for d in (PRINTER, TOUCHPAD, ROTATE, CHARGING, UPDATES, PASSWORD, RESERVED, WIFI, CLIPBOARD, SECBOOT, PHONELINK, NTLWORLD, SPOTLIGHT, W11LIKE10, RESTORE, BSOD, DEFENDER, SAC, WINBACKUP, CCLEANER, HPSA, VANTAGE, W11CHECK, NOSOUND, CAMMIC, MEMINT, UPDATEALL, USBNR, DUPES, FILEHIST, WIN7RESTORE, MACRIUM, WORDRECOVER, DELETEDMAIL, HOTMAIL, AUTHPHONE):
+    for d in (PRINTER, TOUCHPAD, ROTATE, CHARGING, UPDATES, PASSWORD, RESERVED, WIFI, CLIPBOARD, SECBOOT, PHONELINK, NTLWORLD, SPOTLIGHT, W11LIKE10, RESTORE, BSOD, DEFENDER, SAC, WINBACKUP, CCLEANER, HPSA, VANTAGE, W11CHECK, NOSOUND, CAMMIC, MEMINT, UPDATEALL, USBNR, DUPES, FILEHIST, WIN7RESTORE, MACRIUM, WORDRECOVER, DELETEDMAIL, HOTMAIL, AUTHPHONE, ERR081F, ERRCODES):
         d = dict(d, sections=[dict(x) for x in d['sections']])
         for x in d['sections']:
             for k, v in boxes.items():

@@ -1714,8 +1714,8 @@
  },
  "it-advice": {
   "first": "2026-07-28",
-  "h": "4f8bd7176355934b",
-  "last": "2026-11-19"
+  "h": "e040feb1fce7ad9d",
+  "last": "2026-12-19"
  },
  "it-health-check-tool": {
   "first": "2026-07-28",
@@ -4177,7 +4177,7 @@
  },
  "windows-11-upgrade-service": {
   "first": "2026-07-28",
-  "h": "c4b59e050b1dfcf0",
+  "h": "f6ab3e1c18617136",
   "last": "2026-12-19"
  },
  "windows-accessibility-features-guide": {
@@ -4192,12 +4192,21 @@
  },
  "windows-reinstall": {
   "first": "2026-07-28",
-  "h": "f5f6dc31c0db66d5",
+  "h": "390ce903234afb03",
+  "last": "2026-12-19"
+ },
+ "windows-update-error-0x800f081f": {
+  "first": "2026-12-19",
+  "h": "b9f7a0d91c12180e"
+ },
+ "windows-update-error-codes": {
+  "first": "2026-12-19",
+  "h": "6f6c32956d198cdd",
   "last": "2026-12-19"
  },
  "windows-update-stuck": {
   "first": "2026-10-12",
-  "h": "4a3c83712e358f00",
+  "h": "ea2fb443272e3fe6",
   "last": "2026-12-19"
  },
  "wipe-deceased-relatives-laptop-pass-on": {
