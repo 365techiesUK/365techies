@@ -345,7 +345,7 @@ POSTS = [
    lede="Updates are essential for security — but occasionally one causes trouble. Here is why it happens and how to stay safe without the headaches.",
    body="<p>Windows updates fix security holes and bugs, so skipping them is risky. Just occasionally, though, an update clashes with hardware or software.</p><h2>Why it happens</h2><p>With endless combinations of PCs, drivers and software, Microsoft cannot test every setup. Now and then an update conflicts with an old driver or app, causing glitches.</p><h2>How to stay safe</h2><p>Do not turn updates off — instead, keep backups, install updates promptly but not always on day one for critical machines, and get help quickly if one causes problems. Most issues are easily rolled back.</p>",
    points=["Updates are essential — do not disable them","Conflicts usually involve old drivers or apps","Keep backups so you can roll back","Problem updates can usually be reversed"],
-   related=[("Windows 11 Support","/windows-11-support/"),("Computer Repairs","/computer-repairs/"),("Home IT Support","/home-it-support-subscriptions/")]),
+   related=[("Windows update error codes","/windows-update-error-codes/"),("Windows 11 Support","/windows-11-support/"),("Computer Repairs","/computer-repairs/"),("Home IT Support","/home-it-support-subscriptions/")]),
  dict(slug="how-to-set-up-a-new-windows-computer", cat="Windows",
    title="How to Set Up a New Windows Computer Properly",
    lede="A new PC is a fresh start — if you set it up right. Here is how to get a new Windows computer ready the proper way.",

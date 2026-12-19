@@ -1955,7 +1955,7 @@ RM = {
         {'q': 'What does BCCode mean in Reliability Monitor?', 'a': '<p>It&rsquo;s the stop code of a blue (or black) screen, shown in the technical details. It points to the kind of fault, and searching for it with your PC&rsquo;s make often points to the driver involved.</p>'},
         {'q': 'Can you read it for me?', 'a': '<p>Yes. With your permission we connect to your Windows PC, go through the record with you and fix what&rsquo;s behind it: remote help, usually &pound;60, and no fix, no fee.</p>'},
     ],
-    'crossLinksHtml': '<p>Related help: <a href="/why-does-my-pc-keep-crashing/">why does my PC keep crashing?</a>, <a href="/windows-update-stuck/">Windows Update stuck or failing</a>, <a href="/laptop-overheating/">laptop overheating</a>, <a href="/how-to-check-ssd-health/">how to check SSD health</a>, <a href="/stop-programs-starting-with-windows/">stop programs starting with Windows</a> and our <a href="/free-pc-health-check/">free PC health check app</a>.</p>',
+    'crossLinksHtml': '<p>Related help: <a href="/why-does-my-pc-keep-crashing/">why does my PC keep crashing?</a>, <a href="/windows-update-stuck/">Windows Update stuck or failing</a>, <a href="/windows-update-error-codes/">what Windows update error codes mean</a>, <a href="/laptop-overheating/">laptop overheating</a>, <a href="/how-to-check-ssd-health/">how to check SSD health</a>, <a href="/stop-programs-starting-with-windows/">stop programs starting with Windows</a> and our <a href="/free-pc-health-check/">free PC health check app</a>.</p>',
 }
 
 LO = {

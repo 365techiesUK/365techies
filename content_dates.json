@@ -2959,8 +2959,8 @@
  },
  "outlook-wont-open-after-update": {
   "first": "2026-07-28",
-  "h": "979e99f363af1c16",
-  "last": "2026-11-12"
+  "h": "6581d5b326e82a42",
+  "last": "2026-12-19"
  },
  "outlook-wont-open-in-safe-mode": {
   "first": "2026-07-28",
@@ -3146,8 +3146,8 @@
  },
  "printer-disappeared-after-windows-update": {
   "first": "2026-07-28",
-  "h": "359c3b1ba144d5b7",
-  "last": "2026-11-13"
+  "h": "ec9be87514644f91",
+  "last": "2026-12-19"
  },
  "printer-offline": {
   "first": "2026-10-12",
@@ -3346,8 +3346,8 @@
  },
  "reliability-monitor": {
   "first": "2026-10-17",
-  "h": "71e13ba18010e571",
-  "last": "2026-11-13"
+  "h": "551938f13ae6abaa",
+  "last": "2026-12-19"
  },
  "remote-access": {
   "first": "2026-07-28",
@@ -4048,8 +4048,8 @@
  },
  "why-windows-updates-break-things": {
   "first": "2026-06-16",
-  "h": "dc6a87611747845a",
-  "last": "2026-09-05"
+  "h": "b6323eee7aed999f",
+  "last": "2026-12-19"
  },
  "wifi-analyzer-for-windows": {
   "first": "2026-10-18",
