@@ -375,6 +375,7 @@ def _vtr_left_card(h):
           <ul class="vtr__list vtr__list--left">
 {rows}
           </ul>
+          <p class="vtr__small"><a href="/virgin-media-email-moving-to-junara/#s7">Left Virgin, or about to? What happens to your email, and what to do in order</a>.</p>
           <p class="vtr__cta"><a class="button primary" href="sms:+447520615332">Text 07520 615332</a><a class="button secondary" href="tel:+441202775566">Call 01202 775566</a></p>
         </div>'''
 

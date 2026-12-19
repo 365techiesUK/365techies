@@ -6743,6 +6743,7 @@ NEW_PAGES.append({
 # email account) and Junara's /virginmedia/ page, all read 25-26 Sep 2026. No price is quoted for Junara:
 # neither Virgin nor Junara publishes one.
 from virgin_launch import MANX_COST_HTML, MANX_FAQ_TAIL, MANX_WHO_TAIL   # 29 Sep 2026: the one published Junara price, attributed
+from virgin_launch import MSE_SRC   # 19 Dec 2026: the same source link, for the cost table on the Gmail page
 from virgin_launch import MSE_COST_HTML, MSE_FAQ_TAIL   # 23 Nov 2026: what Virgin customers are being quoted (MSE, attributed)
 from virgin_launch import VM_EXTRA_FAQS   # 6 Dec 2026: left Virgin, Outlook set-up, old mail on the PC, who we are
 # ... on the Gmail how-to too (its page is one long line in the list above, so its questions are added here)
@@ -6762,7 +6763,8 @@ _vm_gmail[0]['faqs'] = _vm_gmail[0]['faqs'] + VM_EXTRA_FAQS
 _s = _vm_gmail[0]['sections']
 assert len(_s) == 9, 'the Virgin to Gmail page has gained or lost a section: check the #s10 and #s11 links below'
 _s[0]['html'] += ('<p><strong>Only want one part of this?</strong> Jump to <a href="#s10">downloading a copy of every email to '
-                  'your own computer</a>, or <a href="#s11">auto-forwarding Virgin email to Gmail</a>.</p>')
+                  'your own computer</a>, <a href="#s11">auto-forwarding Virgin email to Gmail</a>, or <a href="#s12">what a '
+                  'move costs, each way of doing it</a>.</p>')
 _s.append({'eyebrow': '/10 &mdash; A COPY ON YOUR OWN COMPUTER', 'h2': 'How to download all your emails from Virgin Media',
   'html': '<p>Virgin Media&rsquo;s webmail has no single &ldquo;download everything&rdquo; button. Virgin&rsquo;s own advice '
           'is to forward the emails you need, or save emails and attachments one at a time, which is fine for a handful '
@@ -6814,6 +6816,61 @@ _vm_gmail[0]['faqs'] = _vm_gmail[0]['faqs'] + [
 ]
 _vm_gmail[0]['crossLinksHtml'] = _vm_gmail[0]['crossLinksHtml'].replace(
   '</p>', ' &middot; <a href="/junara-email-login/">Junara email login</a></p>', 1)
+# 19 Dec 2026, later (owner: "do the whole lot"): what a move costs, every way of doing it, in one place. The page gave
+# our own price in three places and never set it beside the other ways, and "cost" is the biggest Virgin search theme
+# we have (Search Console, 28 days to 17 Dec: 12.5K impressions). No other firm is named. Where each figure comes from:
+#   do it yourself = free     Gmail, Thunderbird and our own app are free; Gmail takes about 500 MB a day (this page, s9)
+#   copying websites          GBP 9.99 to GBP 14.99 on the one such site read on 5 and 19 Dec 2026: "about GBP 10 to GBP 15"
+#   a local technician        the one published price found on 19 Dec 2026: GBP 90 for a move to Gmail or Outlook.com
+#   Junara                    virgin_launch's own sourced lines (Virgin Media O2; MoneySavingExpert, 5 Nov 2026)
+#   us                        GBP 60 per address, a second address the same (owner, 19 Dec 2026: "60 pounds for the
+#                             second email box"); what is in it = the cards above (owner, 6 Dec 2026)
+# Added at the END again, so #s8, #s10 and #s11 keep landing.
+_VMC_CSS = ('<style>.vmc .cmp-table td,.vmc .cmp-table th{text-align:left;vertical-align:top}'
+            '@media (max-width:640px){.vmc .cmp-table{min-width:0}.vmc .cmp-table thead{display:none}'
+            '.vmc .cmp-table tr{display:block;padding:.75rem 1rem;border-bottom:1px solid var(--line)}'
+            '.vmc .cmp-table tr:last-child{border-bottom:0}.vmc .cmp-table td{display:block;border:0;padding:.15rem 0}'
+            '.vmc .cmp-table td:first-child{font-weight:700}}.vmc{margin-bottom:1.1rem}</style>')
+assert len(_s) == 11, 'the Virgin to Gmail page has gained or lost a section: check the #s12 link above'
+_s.append({'eyebrow': '/12 &mdash; WHAT IT COSTS', 'h2': 'What does it cost to move Virgin Media email?',
+  'html': '<p><strong>The short answer:</strong> nothing if you do it yourself, and &pound;60 per address, once, if we '
+          'do it for you. Here is every way of doing it, side by side, with what you get for the money.</p>'
+          + _VMC_CSS +
+          '<div class="vmc cmp-wrap" tabindex="0" role="group" aria-label="Ways to move Virgin Media email and what each costs">'
+          '<table class="cmp-table"><thead><tr><th scope="col">How</th><th scope="col">What you pay</th>'
+          '<th scope="col">What you get</th></tr></thead><tbody>'
+          '<tr><td>Do it yourself</td><td><strong>Free</strong></td><td>Gmail is free, and so are Thunderbird and our own '
+          '<a href="/virgin-email-mover/">365 PC Manager app</a> for Windows. You do the copying and the checking. Allow an '
+          'evening for a small mailbox and several days for a big one, because Gmail takes in only about 500 MB a day.</td></tr>'
+          '<tr><td>A website that copies it for you</td><td><strong>About &pound;10 to &pound;15</strong> where we have seen '
+          'prices (December 2026)</td><td>You type a code for each mailbox into a web form and the site copies the email '
+          'across. That is all it does: nobody sets up your phone or Outlook, finds email kept only on your PC, or answers '
+          'a phone. <a href="#who-we-are">Check who runs it</a> before you hand over any code.</td></tr>'
+          '<tr><td>A local computer technician</td><td><strong>It varies.</strong> The one published price we found in '
+          'December 2026 was &pound;90 for a move to Gmail</td><td>Someone does it with you, at home or by remote '
+          'connection. Ask what is included, what a second address costs, and whether they want your password: a code '
+          'made for email programs is all a move needs.</td></tr>'
+          '<tr><td>We do it for you</td><td><strong>&pound;60 per address, once.</strong> You pay when it&rsquo;s '
+          'finished</td><td>Every folder moved into Gmail, whatever you read your email on: Windows PC, Mac, iPad or phone. '
+          'On a Windows PC the price also covers <a href="#outlook-too">Outlook set up with the new address, email that '
+          'was only ever on the PC, and a backup</a>, plus a full PC service with a written report.</td></tr>'
+          '<tr><td>Don&rsquo;t move: keep the address with Junara</td><td><strong>99p, then free for 12 months</strong> '
+          'if you still have Virgin services. After that a yearly or monthly bill for each mailbox</td><td>The address '
+          'stays the same and nothing is copied anywhere. Users have reported being shown &pound;59 to &pound;99 a year '
+          'per mailbox once the free period ends (' + MSE_SRC + '); neither company has confirmed a price. If you have '
+          'left Virgin there is no free period. <a href="/virgin-media-email-moving-to-junara/#s3">More on Junara&rsquo;s '
+          'cost</a>.</td></tr>'
+          '</tbody></table></div>'
+          '<p><strong>Two addresses in the house?</strong> It is &pound;60 for each, so &pound;120, paid once. Keeping '
+          'two mailboxes with Junara at the prices people have reported would be &pound;118 to &pound;198 a year, every '
+          'year, once any free period ends.</p>'
+          '<p><strong>What we don&rsquo;t charge for:</strong> a move that fails. No fix, no fee, and the price is '
+          'agreed before we start. Text '
+          '<a href="sms:+447520615332">07520 615332</a> or ring <a href="tel:+441202775566">01202 775566</a>.</p>'})
+_vm_gmail[0]['faqs'] = _vm_gmail[0]['faqs'] + [
+  {'q': 'How much does it cost to move Virgin Media email to Gmail?', 'a': 'Nothing if you do it yourself: Gmail is free, and so are Thunderbird and our 365 PC Manager app for Windows. If you would rather have it done, we move it for &pound;60 per email address, paid once when the move is finished, on any device. On a Windows PC that price also covers setting up Outlook, bringing across email kept only on the PC, a backup and a full PC service. <a href="#s12">Every way of doing it, with its cost</a>.'},
+  {'q': 'Is it &pound;60 for each Virgin Media email address?', 'a': 'Yes. Each address is its own mailbox and its own move, so two addresses are &pound;120 and three are &pound;180, each paid once. Extra addresses that only deliver into the same inbox (aliases) are not separate mailboxes, so there is nothing more to move for those. The price is agreed before we start and you pay when the move is finished.'},
+]
 NEW_PAGES.append({
  'slug': 'virgin-media-email-moving-to-junara',
  'title': 'Virgin Media Email Moving to Junara: Keep It or Move It?',
@@ -6973,3 +7030,71 @@ NEW_PAGES.append({
  ] + VM_EXTRA_FAQS,
  'crossLinksHtml': '<p><strong>Related guides:</strong> <a href="/virgin-email-mover/">Move Virgin email to Gmail free, with our app</a> &middot; <a href="/move-virgin-media-email-to-gmail/">Moving Virgin Media email to Gmail, step by step</a> &middot; <a href="/change-your-email-address-everywhere/">Change your email address everywhere</a> &middot; <a href="/virgin-media-email-wont-add-to-new-outlook/">Virgin Media email and the new Outlook</a> &middot; <a href="/move-plusnet-email-to-gmail/">Plusnet email is closing too</a> &middot; <a href="/email-support/">Email support</a> &middot; <a href="/email-migration/">Email migration</a></p>',
 })
+# 19 Dec 2026, later (owner: "do the whole lot"): people who have LEFT Virgin, or are about to, are the ones with a
+# bill from day one and so a reason to act now (the 25 Oct demand read: the free year takes the urgency away for
+# everyone else). They had a small box near the top and one question; this is their own section, added at the END so
+# #s1 to #s6 keep landing. Every line read on the pages themselves on 19 Dec 2026:
+#   former customers "will need to sign up to a standard plan with Junara"      Virgin Media O2, announcement of 9 Sep 2026
+#   45 days, suspended, 120 more days, deleted; forwarding carries on while suspended, ends at deletion;
+#   0345 454 1111                                                               virginmedia.com/help/email-1/email-service-change
+#   "usually closed within 90 days of your broadband being disconnected"; no agent help without an active TV, broadband
+#   or landline account                                                         virginmedia.com/help/broadband/email-account-closure
+#     (that page has no date and never mentions Junara, so the section says the two do not agree and to go by the
+#     date in Virgin's own email)
+#   NOT stated anywhere: what happens to the free period if you sign up and then leave. The section says to ask Junara.
+_jn_page = [p for p in NEW_PAGES if p['slug'] == 'virgin-media-email-moving-to-junara']
+assert len(_jn_page) == 1 and len(_jn_page[0]['sections']) == 6, 'the Junara page has gained or lost a section: check the #s7 links'
+_VM_CLOSURE_SRC = ('<a href="https://www.virginmedia.com/help/broadband/email-account-closure" rel="noopener" '
+                   'target="_blank">Virgin Media: email account closure</a>')
+_jn_page[0]['sections'].append({'eyebrow': '/07 &mdash; LEFT VIRGIN MEDIA', 'h2': 'Left Virgin Media, or about to? What happens to your email',
+  'html': '<p><strong>The short answer:</strong> the address can carry on, but not for free. If you no longer have Virgin '
+          'broadband, TV or a landline, there is no free year: Virgin Media O2 says former customers &ldquo;will need to '
+          'sign up to a standard plan with Junara&rdquo; to keep the address. That is a bill for each mailbox from the '
+          'start, so this is the group it is worth sorting now for, not next year.</p>'
+          '<p><strong>How long you have.</strong> Go by the date in the email Virgin sent you: at least 45 days from its '
+          'first email, then the mailbox is suspended, then 120 more days before it is deleted for good. One caution. An '
+          'older Virgin help page, which never mentions Junara, says email accounts are usually closed within 90 days of '
+          'your broadband being disconnected (' + _VM_CLOSURE_SRC + '). The two do not agree, and Virgin has not said '
+          'which applies to someone who has just left, so don&rsquo;t count on either window. Copy your email out while '
+          'you can still sign in.</p>'
+          '<p><strong>Don&rsquo;t expect Virgin to help.</strong> The same page says that without an active Virgin TV, '
+          'broadband or landline account, its agents won&rsquo;t be able to help you. So anything you need from the '
+          'mailbox has to be something you, or we, can reach.</p>'
+          '<p><strong>Your three choices, and what each costs:</strong></p>'
+          '<ul><li><strong>Pay Junara and keep the address.</strong> A monthly or yearly plan for each mailbox, with the '
+          'price shown in the sign-up. Users have reported &pound;59 to &pound;99 a year per mailbox; neither company '
+          'has confirmed it (<a href="#s3">what Junara costs</a>).</li>'
+          '<li><strong>Move to free Gmail yourself.</strong> Nothing to pay, this year or any other. '
+          '<a href="/move-virgin-media-email-to-gmail/">The step-by-step guide</a>, or '
+          '<a href="/virgin-email-mover/">our free app</a> on a Windows PC.</li>'
+          '<li><strong>Have us move it.</strong> &pound;60 per address, once, on any device, and you pay when it&rsquo;s '
+          'finished. <a href="/move-virgin-media-email-to-gmail/#s12">Every way of moving it, with its cost</a>.</li></ul>'
+          '<p><strong>About to leave Virgin? Do it in this order.</strong></p>'
+          '<ol><li><strong>Sort the email before you cancel.</strong> Either copy it into Gmail, or sign up with Junara '
+          'and wait for Junara&rsquo;s email saying the transfer is complete. Cancel first and you are working against '
+          'the clock with no one at Virgin to ring.</li>'
+          '<li><strong>Check your Virgin login.</strong> If you sign in to My Virgin Media with the Virgin email address '
+          'itself, change that login to another address first (<a href="#s2">the trap in section 2</a>).</li>'
+          '<li><strong>Switch on forwarding</strong> to the new address in Virgin&rsquo;s webmail. Virgin says it '
+          'carries on while a mailbox is suspended and stops when the mailbox is deleted '
+          '(<a href="/move-virgin-media-email-to-gmail/#s11">how to set it up</a>).</li>'
+          '<li><strong>Tell the people and companies that matter</strong>: bank, pension, GP, HMRC, family. '
+          '<a href="/change-your-email-address-everywhere/">A checklist for changing your address everywhere</a>.</li></ol>'
+          '<p><strong>Signed up with Junara for the free year, and now leaving?</strong> Neither Virgin nor Junara says '
+          'what happens to the free period if you stop being a Virgin customer part-way through. Ask Junara before you '
+          'cancel, and keep the answer.</p>'
+          '<p><strong>Already left, and can&rsquo;t get into the My Virgin Media app?</strong> That is where the code for '
+          'email programs is made, so being locked out of it stops most ways of copying a mailbox. It doesn&rsquo;t stop '
+          'ours: if you can still read your email at mail.virginmedia.com on a Windows PC, we can still move it. Text '
+          '<a href="sms:+447520615332">07520 615332</a> before you try anything else.</p>'
+          '<p style="font-size:.85rem;color:var(--muted)">Sources: Virgin Media O2, <a href="https://news.virginmediao2.co.uk/'
+          'helping-customers-understand-upcoming-changes-to-their-virgin-media-email-services/" rel="noopener" '
+          'target="_blank">announcement of 9 September 2026</a>; Virgin Media, <a href="https://www.virginmedia.com/help/'
+          'email-1/email-service-change" rel="noopener" target="_blank">email service change</a> and '
+          '<a href="https://www.virginmedia.com/help/broadband/email-account-closure" rel="noopener" target="_blank">email '
+          'account closure</a>. Read 19 December 2026.</p>'})
+_jn_page[0]['faqs'] = _jn_page[0]['faqs'] + [
+  {'q': 'What happens to my Virgin Media email address when I leave Virgin Media?', 'a': 'It can carry on, but not for free. Virgin Media O2 says former customers need to sign up to a standard, paid plan with Junara to keep the address; the free 12 months is only for people who still have Virgin broadband, TV or a landline. If you do nothing, the mailbox is suspended after the date in Virgin&rsquo;s email and deleted 120 days later. Or move it to free Gmail: yourself, or we do it for &pound;60 per address. <a href="#s7">What to do, in order</a>.'},
+  {'q': 'How long do I have to move my email after leaving Virgin Media?', 'a': 'Go by the date in the email Virgin sent you. Virgin says you get at least 45 days from its first email, then the mailbox is suspended, then 120 more days before it is deleted. An older Virgin help page, which does not mention Junara, says accounts are usually closed within 90 days of your broadband being disconnected. The two do not agree, so don&rsquo;t rely on either: copy your email out while you can still sign in.'},
+  {'q': 'Will Virgin Media help me with my email after I have left?', 'a': 'Don&rsquo;t count on it. Virgin&rsquo;s email account closure page says that without an active Virgin TV, broadband or landline account, its agents won&rsquo;t be able to help. That is a good reason to move your email, or sign up with Junara, before you cancel. If you have already left and are stuck, text us on 07520 615332: if you can still read your email at mail.virginmedia.com on a Windows PC, we can still move it.'},
+]
