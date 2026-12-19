@@ -791,11 +791,12 @@ SNIPPETS = {
         "desc": "Help with Windows 11 upgrades, compatibility checks, updates, slow performance and new PC setup, for homes and businesses across Bournemouth and Poole.",
     },
     "windows-11-upgrade-service": {
-        "desc": "Fixed-price Windows 11 upgrade and installation in Poole, Bournemouth and Dorset. Free TPM 2.0 compatibility check, full backup, then the upgrade itself.",
+        "title": "Windows 11 Upgrade Service, &pound;60: Done Remotely, UK-Wide",
+        "desc": "Windows 11 upgrade for a fixed £60, done remotely across the UK. From Windows 10, 8.1, 8 or 7, even on older PCs. Files backed up first, no fix, no fee.",
     },
     "windows-reinstall": {
-        "title": "Windows Reinstall &amp; Refresh in Bournemouth &amp; Dorset",
-        "desc": "Clean Windows reinstall and refresh in Bournemouth, Poole and Dorset. We back up your files, wipe and rebuild Windows, then reinstall your apps.",
+        "title": "Windows Reinstall Service, &pound;60: Done Remotely, UK-Wide",
+        "desc": "Windows reinstalled for a fixed £60, remotely, anywhere in the UK. Your files are backed up first, then your programs and email are put back.",
     },
     "your-first-6-weekly-service": {
         "desc": "A step-by-step walkthrough of what your first 6-weekly computer service actually feels like, from the friendly call beforehand to the report afterwards.",

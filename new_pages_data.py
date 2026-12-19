@@ -2,35 +2,36 @@
 # Easy-keyword + Outlook + B2B/emergency + retiree-audience pages, rendered by build_extra.build_new_page().
 
 NEW_PAGES = [{'slug': 'windows-11-upgrade-service',
-  'title': 'Windows 11 Upgrade Service Poole & Bournemouth | 365 Techies',
-  'metaDesc': 'Fixed-price Windows 11 upgrade and installation service in Poole, Bournemouth & Dorset. Free compatibility check (TPM 2.0), full backup, in-place upgrade or clean install, and honest '
-              "options if your PC can't run 11. No data loss, no-fix-no-fee.",
-  'ogTitle': 'Windows 11 Upgrade Service — Poole & Bournemouth | 365 Techies',
+  'title': 'Windows 11 Upgrade Service, £60: Done Remotely, UK-Wide | 365 Techies',
+  'metaDesc': 'Windows 11 upgrade for a fixed £60, done remotely anywhere in the UK. From Windows 10, 8.1, 8 or 7, even on older PCs. Your files backed up first, and no fix, no fee.',
+  'ogTitle': 'Windows 11 upgrade service: £60, done remotely across the UK | 365 Techies',
   'crumbName': 'Windows 11 Upgrade Service',
   'eyebrow': '// WINDOWS 11 UPGRADE & INSTALLATION',
-  'h1': 'Windows 11 <em class="grad grad--cyan">upgrade service</em> in Poole & Bournemouth',
-  'lede': 'We upgrade your PC to Windows 11 properly — a free compatibility check (TPM 2.0 and all), a full backup first, then a clean Windows 10 to 11 upgrade with your files, apps and settings '
-          'intact. If your PC can’t run 11, we’ll tell you honestly and show you the sensible options. Local, family-run since 1995, rated 4.9 on Google.',
-  'chips': ['Free compatibility check', 'Backed up first, no data loss', 'No-fix-no-fee'],
+  'h1': 'Windows 11 <em class="grad grad--cyan">upgrade service</em>: £60, done remotely',
+  'lede': 'We put Windows 11 on your PC for a fixed £60, remotely, wherever you are in the UK. We make sure everything is backed up first, do the whole upgrade from Windows 10, 8.1, 8 or 7, and '
+          'check it all works afterwards. Older PC that Microsoft says can’t run it? Most still can, and we’ll tell you honestly if yours is past it. Family-run in Bournemouth since 1995, rated 4.9 on Google.',
+  'chips': ['£60 fixed, however long it takes', 'Done remotely, UK-wide', 'Backed up first'],
   'primaryCta': ['Book a Free Compatibility Check', '/book-service/'],
   'secondaryCta': ['Call 01202 775566', 'tel:+441202775566'],
   'ctaHead': 'Ready to move to Windows 11 the safe way?',
-  'ctaSub': 'Book a free compatibility check and we’ll tell you exactly where your PC stands — then handle the whole upgrade for you, with nothing lost. Homes and businesses across Poole, '
-            'Bournemouth and Dorset.',
+  'ctaSub': 'Book a free compatibility check and we’ll tell you exactly where your PC stands, then do the whole upgrade for you remotely for £60, with nothing lost. Homes and businesses '
+            'anywhere in the UK.',
   'serviceName': 'Windows 11 Upgrade and Installation Service',
   'schemaKind': 'service',
   'sections': [{'eyebrow': "/01 — WHAT'S INCLUDED",
                 'h2': 'A proper Windows 11 upgrade, start to finish',
-                'html': '<p>Windows 10 reached the end of free support on <strong>14 October 2025</strong>, so most people in Poole and Bournemouth are now weighing up a move to Windows 11. We take '
+                'html': '<p>Windows 10 reached the end of free support on <strong>14 October 2025</strong>, and a lot of people are still weighing up the move to Windows 11. We take '
                         'the whole job off your hands and do it the right way — no rushing, no lost files, no nasty surprises.</p><p>Every Windows 11 upgrade we do includes:</p><ul><li><strong>A '
                         'free compatibility check</strong> — we run Microsoft’s PC Health Check and confirm the things that trip most PCs up: <strong>TPM 2.0</strong>, <strong>UEFI Secure '
                         'Boot</strong>, a supported 64-bit processor, and enough RAM and storage (Windows 11 needs at least 4\xa0GB of RAM and 64\xa0GB of storage). Often TPM and Secure Boot are '
                         'simply switched off in the BIOS/UEFI and we can turn them on for you.</li><li><strong>A full backup before we touch anything</strong> — your documents, photos and email are '
                         'safely copied first, so nothing is ever at risk.</li><li><strong>The upgrade itself</strong> — either an in-place upgrade (keeping your apps, files and settings) or, where a '
                         'machine will benefit from a fresh start, a clean install with everything moved across afterwards.</li><li><strong>A tidy finish</strong> — drivers updated, security settings '
-                        'sorted, updates installed and a quick check that your printer, email and everyday programs all work before we hand it back.</li></ul><p>We quote clearly before any work '
-                        'begins, and it’s <strong>no-fix-no-fee</strong> — if we can’t get you sorted, you don’t pay. Most upgrades are handled remotely so you never have to unplug a thing; for a '
-                        'clean install or a hardware fault we offer free local collection with no call-out fee.</p>'},
+                        'sorted, updates installed and a quick check that your printer, email and everyday programs all work before we hand it back.</li></ul><p><strong>The price is £60.</strong> That covers the check, making sure '
+                        'everything is backed up, the upgrade itself and the tidy-up, whether the job takes a couple of hours or most of a day. It’s agreed before we start, paid once it’s done, and '
+                        '<strong>no fix, no fee</strong>: if we can’t get you sorted, you don’t pay. We’re not VAT registered, so there’s nothing to add.</p><p><strong>It’s done remotely, anywhere in '
+                        'the UK.</strong> You never unplug a thing. The PC needs to be switched on and connected to the internet, with someone nearby for the restarts. If a PC turns out to have a '
+                        'hardware fault that needs hands on it, we tell you before going further, and around Bournemouth, Christchurch and Poole we can collect it.</p>'},
                {'eyebrow': '/02 — IN-PLACE UPGRADE OR CLEAN INSTALL',
                 'h2': 'Which upgrade is right for your PC?',
                 'html': '<p>There are two honest ways to get to Windows 11, and we’ll recommend the one that suits your machine — not the one that’s quickest for us.</p><p><strong>In-place '
@@ -43,13 +44,35 @@ NEW_PAGES = [{'slug': 'windows-11-upgrade-service',
                {'eyebrow': "/03 — IF YOUR PC CAN'T RUN WINDOWS 11",
                 'h2': "Can't upgrade? You still have good options",
                 'html': '<p>Some perfectly usable PCs simply don’t meet Microsoft’s Windows 11 requirements — usually an older processor that isn’t on the supported list, or missing TPM 2.0 that can’t be enabled. If that’s your machine, don’t panic and please don’t rush out and buy the first laptop you see. You have three sensible routes, and we’ll help you pick.</p><ul><li><strong>Have us put the latest Windows 11 on it anyway, for £60.</strong> When the only problem is an older processor, most PCs can still run Windows 11. We upgrade it, usually remotely, keeping your files and programs; £60 agreed before we start and paid once it’s done. Microsoft doesn’t officially support this, so we’ll explain what that means first: monthly security updates still arrive today, but each yearly new version goes on by hand. If your PC is genuinely past it, with a very old processor and little memory, we’ll tell you honestly instead.</li><li><strong>Stay on Windows 10 a little longer with ESU.</strong> Microsoft’s consumer Extended Security Updates programme keeps security patches coming until <strong>12 October 2027</strong>, and you can enrol <strong>free</strong> by syncing your PC settings to a Microsoft account, or redeem 1,000 Microsoft Rewards points, or pay a one-off fee of $30 or the local-currency equivalent, plus tax. It buys breathing room to plan a replacement properly. We can set this up for you — see our <a href="/windows-10-esu-free-enrolment-help/">Windows 10 ESU enrolment help</a> if the ‘Enrol now’ button won’t appear.</li><li><strong>Move to a refurbished business-grade Dell from £510.</strong> We supply properly refurbished Dell Latitude laptops and OptiPlex desktops — solid, business-class machines that run Windows 11 comfortably — set up, your files moved across, and your old PC securely wiped and recycled. It’s often far better value than a cheap new laptop.</li></ul><p>Whatever you choose, we’ll give you the honest picture first. Read more on <a href="/windows-10-end-of-life/">what Windows 10 end of life means</a> before you decide.</p>'},
-               {'eyebrow': '/04 — LOCAL, HOME & BUSINESS',
+               {'eyebrow': '/04 — FROM WINDOWS 10, 8.1, 8 OR 7',
+                'h2': 'Upgrading from Windows 10, 8.1, 8 or 7',
+                'html': '<p>Whichever Windows you’re on now, the aim is the same: the latest Windows 11, still getting security updates, with your files where you left them. The route depends on where you start.</p>'
+                        '<ul><li><strong>From Windows 10:</strong> Windows 11 goes on over the top. Your files, programs and settings stay as they were. This is the quickest route, often a couple of hours.</li>'
+                        '<li><strong>From an older Windows 11</strong> that has stopped getting updates: we bring it up to the current version, again keeping everything.</li>'
+                        '<li><strong>From Windows 8.1, 8 or 7:</strong> Microsoft gives no one-step route from these to Windows 11. We either step the PC up through Windows 10, or install Windows 11 fresh and '
+                        'then put your files back and reinstall your programs. It takes longer, and it’s still £60. Windows 7 stopped getting security updates on 14 January 2020 and Windows 8.1 on 10 January 2023, '
+                        'so these PCs have been unprotected for years.</li></ul>'
+                        '<p><strong>How long does it take?</strong> Anything from a couple of hours to most of a day. It depends on how fast the PC and its internet connection are, and how much there is to back up. '
+                        'The price doesn’t change.</p>'
+                        '<p><strong>Two things we check first, before you pay anything.</strong> A PC from the Windows 7 or 8 years with a very old processor and little memory may be past running Windows 11 properly; '
+                        'if so we say so, and a <a href="/dell-hardware/">refurbished Dell</a> is usually the better buy. And a PC that has only ever run Windows 7 or 8 may need a Windows licence, which is extra, '
+                        'because Microsoft ended its free upgrade offer for those in 2023. We check both during the free compatibility check.</p>'
+                        '<p>Is it Windows itself that’s broken, rather than out of date? See our <a href="/windows-reinstall/">Windows reinstall service</a>, also £60 and done remotely.</p>'},
+               {'eyebrow': '/05 — LOCAL, HOME & BUSINESS',
                 'h2': 'Windows 11 upgrades for Poole, Bournemouth & Dorset',
                 'html': '<p>We’re a family-run IT firm based in Bournemouth and serving Christchurch, Poole and the wider Dorset area since 1995. Whether it’s a single home laptop or a whole office of PCs, we handle Windows 11 upgrades the same careful way.</p><p><strong>For home users</strong> we keep it simple and jargon-free: one call, a free check, and we do the rest — ideal if you’d rather not fiddle with BIOS settings and backups yourself. We’re especially patient with <a href="/it-support-for-retired-users/">retired and less confident users</a>.</p><p><strong>For businesses</strong> we plan a fleet-wide rollout with no downtime — compatibility checked across every machine, data protected, security and policies configured, and every user supported. Ask about our <a href="/monthly-it-support/">monthly IT support</a> plans (business cover from £24.38/month per computer) so upgrades, updates and everyday fixes are simply handled.</p><p>Local IT support in <a href="/it-support-poole/">Poole</a>, <a href="/it-support-bournemouth/">Bournemouth</a> and across <a href="/it-support-dorset/">Dorset</a> — same-day response, and often fixed remotely. We phone first, you watch the whole session, and it ends when the job’s done.</p>'}],
   'faqs': [{'q': 'Who can upgrade my PC to Windows 11 for me?',
             'a': 'We can — 365 Techies is a family-run, Microsoft Partner IT firm in Bournemouth serving Poole and Dorset. We run the free compatibility check, back up your files, do the Windows 10 '
-                 'to 11 upgrade (or a clean install), and make sure everything works before handing it back. Most upgrades are done remotely so you don’t have to unplug anything; for a clean install '
-                 'we offer free local collection. It’s no-fix-no-fee.'},
+                 'to 11 upgrade (or a clean install), and make sure everything works before handing it back. It’s done remotely, anywhere in the UK, so you don’t have to unplug anything. '
+                 'It’s £60, and no fix, no fee.'},
+           {'q': 'Can you upgrade Windows 7, 8 or 8.1 to Windows 11?',
+            'a': 'Yes, on most PCs. Microsoft gives no one-step route from those versions, so we either step the PC up through Windows 10 or install Windows 11 fresh, then put your files back and '
+                 'reinstall your programs. It takes longer than a Windows 10 upgrade and is still £60. We check first that the PC is up to it, and whether it needs a Windows licence, and tell you before you pay anything.'},
+           {'q': 'How long does a Windows 11 upgrade take?',
+            'a': 'Anything from a couple of hours to most of a day, depending on how fast the PC and its internet connection are and how much there is to back up. The price stays at £60 however long it takes. '
+                 'You can leave us to it; we just need the PC on, online, and someone nearby for the restarts.'},
+           {'q': 'Do you upgrade PCs outside Dorset?',
+            'a': 'Yes. The whole job is done remotely, so it doesn’t matter where in the UK you are. With your permission we connect to your Windows PC, you can watch everything we do, and the session ends when the job’s done.'},
            {'q': 'Is it safe to stay on Windows 10?',
             'a': 'Windows 10 still switches on and works, but Microsoft stopped issuing free security updates on 14 October 2025, so it gets steadily riskier the longer it goes unpatched. The safest '
                  'move is to upgrade to Windows 11 if your PC is eligible. If it isn’t, you can stay on Windows 10 more safely for a while by enrolling in consumer ESU (Extended Security Updates), '
@@ -58,7 +81,7 @@ NEW_PAGES = [{'slug': 'windows-11-upgrade-service',
             'a': 'No. We always take a full backup before we start, and an in-place upgrade keeps your files, apps and settings exactly where they are. Even with a clean install we move everything '
                  'across afterwards. Your data is never put at risk — that’s the whole point of doing it properly rather than clicking ‘upgrade’ and hoping.'},
            {'q': 'How much does a Windows 11 upgrade cost?',
-            'a': 'The compatibility check is free. The upgrade itself is a clear fixed price we quote before any work begins, depending on whether you need a straightforward in-place upgrade or a clean install with file transfer. It’s no-fix-no-fee, so if we can’t upgrade your machine you don’t pay. (The Windows 11 upgrade itself is a free Microsoft download for eligible Windows 10 PCs — you’re paying us to do it safely, not for the licence.)'},
+            'a': 'The compatibility check is free, and the upgrade is a fixed £60. That includes making sure everything is backed up, the whole upgrade and the checks afterwards, and it’s the same price whether it takes a couple of hours or most of a day. It’s agreed before we start, paid once it’s done, and no fix, no fee: if we can’t upgrade your machine you don’t pay. (The Windows 11 upgrade itself is a free Microsoft download for eligible Windows 10 PCs — you’re paying us to do it safely, not for the licence.)'},
            {'q': "My PC says it isn't compatible with Windows 11 — is that final?",
             'a': 'Not always. The most common blockers — TPM 2.0 and Secure Boot — are often just switched off in the BIOS/UEFI, and we can enable them for you, which makes an ‘incompatible’ PC '
                  'eligible. If it’s only the processor that isn’t on Microsoft’s supported list, we can usually still put the latest Windows 11 on it for £60 (Microsoft doesn’t officially support '
@@ -72,7 +95,7 @@ NEW_PAGES = [{'slug': 'windows-11-upgrade-service',
   'crossLinksHtml': '<p>Related help: our <a href="/windows-11-support/">Windows 11 support</a> page, <a href="/windows-10-end-of-life/">what Windows 10 end of life means</a>, and <a '
                     'href="/windows-10-esu-free-enrolment-help/">Windows 10 ESU free enrolment help</a> if you’re staying put a while. Not sure whether to upgrade or replace? Use the <a '
                     'href="/repair-or-replace-advisor/">repair or replace advisor</a> or browse <a href="/dell-hardware/">refurbished Dell laptops and desktops</a> from £510. See our local <a '
-                    'href="/it-support-poole/">Poole IT support</a> and <a href="/it-support-bournemouth/">Bournemouth IT support</a>, or just <a href="/contact/">get in touch</a>. Worried about your data? Read <a href="/will-i-lose-files-upgrading-to-windows-11/">will I lose my files upgrading to Windows 11?</a></p>'},
+                    'href="/it-support-poole/">Poole IT support</a> and <a href="/it-support-bournemouth/">Bournemouth IT support</a>, or just <a href="/contact/">get in touch</a>. Worried about your data? Read <a href="/will-i-lose-files-upgrading-to-windows-11/">will I lose my files upgrading to Windows 11?</a> Windows itself broken? See our <a href="/windows-reinstall/">Windows reinstall service</a>, or <a href="/windows-update-stuck/">Windows Update stuck or failing</a>.</p>'},
  {'slug': 'windows-10-esu-free-enrolment-help',
   'title': 'Windows 10 ESU Free Enrolment Help UK | 365 Techies',
   'metaDesc': 'Windows 10 ESU free enrolment help. What consumer Extended Security Updates are, the 3 ways to enrol (free via Microsoft account or Rewards, or a one-off ~£23/$30 paid), and how to '

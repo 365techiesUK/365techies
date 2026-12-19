@@ -438,6 +438,7 @@ NAV_MENUS = [
             ("Backup Support", "/backup-support/"),
             ("Printer Support", "/printer-support/"),
             ("Windows 11 Upgrade", "/windows-11-upgrade-service/"),
+            ("Windows Reinstall", "/windows-reinstall/"),
         ])],
         [("Email &amp; Microsoft 365", [
             ("Email Support", "/email-support/"),
@@ -1482,9 +1483,16 @@ SERVICE_OFFERS = {
     "monthly-it-support":               lambda u: _from("18.25", "per person per computer per month", u),
     "small-business-it-support":        lambda u: _from("24.38", "per person per computer per month", u),
     "remote-it-support":                lambda u: _offer("60", "per remote fix", u),
+    "windows-reinstall":                lambda u: _offer("60", "per computer", u),   # owner, 19 Dec 2026: fixed, remote, UK-wide, however long it takes
+    "windows-11-upgrade-service":       lambda u: _offer("60", "per computer", u),
     # "microsoft-365-support": no Offer - 4.85 is home Microsoft 365 only and that page serves businesses too; business plans are priced per plan (owner, 3 Oct 2026)
 }
+# Fixed-price jobs done remotely for anyone in the UK (owner, 19 Dec 2026): their Service node says so,
+# instead of the "Dorset, UK" default, so search and AI answers don't read them as local-only.
+UK_REMOTE_SLUGS = {"windows-reinstall", "windows-11-upgrade-service"}
 def service(slug, name, desc, stype=None, area=None):
+    if area is None and slug in UK_REMOTE_SLUGS:
+        area = {"@type": "Country", "name": "United Kingdom"}
     n = {"@type": "Service", "@id": f"{SITE}/{slug}/#service", "name": name, "description": desc,
          "serviceType": stype or name,
          "areaServed": area or {"@type": "AdministrativeArea", "name": "Dorset, UK"},
@@ -6179,7 +6187,7 @@ add(
      ("Is remote support safe?", "Yes. Sessions run over Splashtop SOS — an encrypted, industry-standard remote support tool. You watch everything on screen and access ends the moment the session is over."),
      ("What can be fixed remotely?", "Most things: email problems, software issues, Microsoft 365, slow computers, printer setup and Windows updates. Even a scare like <a href=\"/onedrive-files-disappeared/\">OneDrive files that have vanished</a>, and general troubleshooting for home and business users."),
      ("How fast is remote support?", "Most remote sessions start within minutes during opening hours (Mon–Fri, 9am–5pm), and subscribers always jump the queue."),
-     ("How much does a remote fix cost?", "Remote fix jobs are priced on difficulty and the time they take, usually £60 — and the price is agreed with you before any chargeable work. Every pay-as-you-go job also includes 30 days of follow-up remote support plus a health check at 30 days. As an example, a full Windows clean install with all your data backed up and restored takes about 4 hours and is £149. On a monthly plan your computer is kept maintained and running, with priority support included and any fault work discounted (our customer loyalty promise); on a business plan, remote fixes are included."),
+     ("How much does a remote fix cost?", "Remote fix jobs are priced on difficulty and the time they take, usually £60 — and the price is agreed with you before any chargeable work. Every pay-as-you-go job also includes 30 days of follow-up remote support plus a health check at 30 days. A full Windows reinstall, or an upgrade to Windows 11, with all your data backed up is a fixed £60 however long it takes. On a monthly plan your computer is kept maintained and running, with priority support included and any fault work discounted (our customer loyalty promise); on a business plan, remote fixes are included."),
      ("Will you connect to my computer without warning?", "No. We always phone you first to say we're ready and to check you're ready before we connect. We never connect out of the blue, and a remote session can only start when you open our support tool and read us its one-time code, which begins an encrypted Splashtop SOS session."),
    ]),
  ]),
@@ -6220,7 +6228,7 @@ add(
      ("Is remote support safe?", "Yes. Sessions run over Splashtop SOS — an encrypted, industry-standard remote support tool. You watch everything on screen and access ends the moment the session is over."),
      ("What can be fixed remotely?", "Most things: email problems, software issues, Microsoft 365, slow computers, printer setup and Windows updates. Even a scare like <a href=\"/onedrive-files-disappeared/\">OneDrive files that have vanished</a>, and general troubleshooting for home and business users."),
      ("How fast is it?", "Most remote sessions start within minutes during opening hours (Mon&ndash;Fri, 9am&ndash;5pm). Subscribers always jump the queue."),
-     ("How much does a remote fix cost?", "Remote fix jobs are priced on difficulty and the time they take, <strong>usually &pound;60</strong>. A senior techie connects first to confirm what&rsquo;s needed and agrees the price with you before any chargeable work. Every pay-as-you-go job also includes <strong>30 days&rsquo; follow-up remote support</strong> and a <strong>health check at 30 days</strong>. As an example, a full Windows clean install with all your data backed up and restored (about 4 hours) is <strong>&pound;149</strong>. On a <a href=\"/monthly-it-support/\">monthly plan</a> your computer is kept maintained and running, with priority support included and any fault work <strong>discounted</strong> &mdash; our customer loyalty promise. On a business plan, remote fixes are included."),
+     ("How much does a remote fix cost?", "Remote fix jobs are priced on difficulty and the time they take, <strong>usually &pound;60</strong>. A senior techie connects first to confirm what&rsquo;s needed and agrees the price with you before any chargeable work. Every pay-as-you-go job also includes <strong>30 days&rsquo; follow-up remote support</strong> and a <strong>health check at 30 days</strong>. A full <a href=\"/windows-reinstall/\">Windows reinstall</a>, or an upgrade to Windows 11, with all your data backed up is a fixed <strong>&pound;60</strong> however long it takes. On a <a href=\"/monthly-it-support/\">monthly plan</a> your computer is kept maintained and running, with priority support included and any fault work <strong>discounted</strong> &mdash; our customer loyalty promise. On a business plan, remote fixes are included."),
      ("Will you connect to my computer without warning?", "No &mdash; we always phone you first to say we&rsquo;re ready and to check you&rsquo;re ready before we connect. We never connect out of the blue, and a session can only start when you open our support tool and read us its code."),
      ("Should I let someone remote into my computer?", "Only when you trust them and <em>you</em> started it. A genuine session (like ours over Splashtop SOS) only begins when you click a link you asked for, and we always phone first to check you&rsquo;re ready. If someone rings out of the blue claiming to be Microsoft, BT or your bank and asks for remote access, hang up &mdash; that&rsquo;s a scam. See our <a href=\"/spot-the-scam/\">Spot the Scam</a> guide."),
      ("What if it can&rsquo;t be fixed remotely?", "Some jobs need hands-on work &mdash; a failing drive, a cracked screen or a machine that won&rsquo;t power on. If so, we&rsquo;ll either <a href=\"/book-a-collection/\">collect your computer or laptop</a> or come to you on-site, and <strong>either way you&rsquo;re quoted for the work before we start</strong>. For an on-site call-out we arrange the day and time with you first and phone ahead with an ETA &mdash; we never just turn up. We cover Bournemouth, Christchurch, Poole and across Dorset."),

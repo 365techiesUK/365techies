@@ -349,7 +349,7 @@ CHARGING = {
 UPDATES = {
     'slug': 'windows-update-stuck',
     'title': 'Windows Update Stuck? How to Get It Going Again',
-    'metaDesc': 'Windows Update stuck downloading, at a percentage, or on Working on updates? How long to wait, the safe fixes in order, and Windows 11\'s built-in repair.',
+    'metaDesc': 'Windows Update stuck, or failing with error 0x800f081f? How long to wait, the safe fixes in order, and the Windows 11 reinstall that keeps your files.',
     'ogTitle': 'Windows Update stuck? How to get it going again',
     'crumbName': 'Windows Update Stuck',
     'eyebrow': '// WINDOWS UPDATE STUCK?',
@@ -366,6 +366,7 @@ UPDATES = {
         ('Fails again and again', 'Note the error code in Update history, then try Fix problems using Windows Update.'),
         ('Repair Windows&rsquo; own files', 'In Terminal (Admin): DISM /Online /Cleanup-Image /RestoreHealth, then sfc /scannow.'),
         ('Fix problems using Windows Update', 'Settings, System, Recovery: reinstalls Windows 11 and keeps your files, apps and settings.'),
+        ('Error 0x800f081f (December 2026)', 'Restart and check for updates again first. If it still fails, Reinstall now keeps your files, apps and settings.'),
         ('Back up first', 'Before any repair, copy your important files somewhere safe.'),
         ('Don&rsquo;t force it', 'Switching off mid-update is the last resort, not the first.'),
     ],
@@ -395,11 +396,28 @@ UPDATES = {
                  '<p><strong>The big yearly update keeps undoing itself?</strong> If it restarts, says &ldquo;Undoing changes made to your computer&rdquo; and goes back to the desktop, or Microsoft&rsquo;s installer says &ldquo;We couldn&rsquo;t update the system reserved partition&rdquo;, the usual cause is a full start-up partition, not a broken PC. We fixed exactly that on a customer&rsquo;s Dell in October 2026 (5 KB free, 15 MB needed): <a href="/we-couldnt-update-the-system-reserved-partition/">how to check it and free the space safely</a>.</p>'
                  '<p>365 PC Manager&rsquo;s full service runs the system file check itself: SFC first, DISM when SFC finds damage it can&rsquo;t fix, then SFC again, and it says in plain words when Windows needs the repair above (<a href="/free-pc-health-check/">the app</a>). Windows&rsquo; own record of every failed update, day by day, is in <a href="/reliability-monitor/">Reliability Monitor</a>.</p>'
                  '<p>Why updates sometimes cause trouble in the first place: <a href="/why-windows-updates-break-things/">why Windows updates break things</a>.</p>'},
-        {'eyebrow': '/04 &mdash; STUCK ON THE BLUE SCREEN', 'h2': 'Stuck on &ldquo;Working on updates&rdquo; for hours',
+        # 19 Dec 2026. Source: Microsoft's Windows 11 release health page (status-windows-11-25h2, entry "December 2026 security
+        # update might fail with error 0x800f081f", opened 11 Dec, "Mitigated", last updated 18 Dec 2026): KB5135566 downloads then
+        # fails, sometimes at 99%; 24H2/25H2/26H2; devices that had the October preview KB5127936; now repaired automatically through
+        # Windows Update; if not, Settings > System > Recovery > Fix problems using Windows Update > Reinstall now (keeps apps, files,
+        # settings); permanent fix "in a future Windows update", no date. Microsoft gives NO count and NO edition split: don't add one.
+        # Re-read that page before changing this section; drop "December 2026" from the H2 only once the code stops being news.
+        {'eyebrow': '/04 &mdash; DECEMBER 2026: ERROR 0x800f081f', 'h2': 'Error 0x800f081f: do you really have to reinstall Windows?',
+         'html': '<p>In December 2026 the news reported that Microsoft recommends reinstalling Windows 11 to fix update error <strong>0x800f081f</strong>. It sounds drastic. It isn&rsquo;t a wipe: the reinstall Microsoft means keeps your files, programs and settings, and many PCs won&rsquo;t need it at all.</p>'
+                 '<p><strong>What&rsquo;s going on:</strong> on some Windows 11 PCs (versions 24H2, 25H2 and 26H2) the December 2026 security update, <strong>KB5135566</strong>, downloads and then fails with 0x800f081f, sometimes after reaching 99%. Microsoft says it happens on PCs that had the October 2026 preview update (KB5127936) installed, and that it will fix the cause in a future update, with no date given yet (<a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2" rel="noopener" target="_blank">Microsoft, read 19 December 2026</a>).</p>'
+                 '<ol>'
+                 '<li><strong>Restart, then Check for updates again.</strong> Microsoft now repairs affected PCs automatically through Windows Update, so the update may simply go on at the next try. Give it a day and try once more before doing anything bigger.</li>'
+                 '<li><strong>Back up your important files</strong> to a USB drive or OneDrive.</li>'
+                 '<li><strong>If it still fails,</strong> use Microsoft&rsquo;s repair: Settings, System, Recovery, <strong>Fix problems using Windows Update</strong>, then <strong>Reinstall now</strong>. Windows downloads a fresh copy of the version you already have and installs it over the top. Your files, programs and settings stay. Keep the PC plugged in and online; it restarts more than once and can take an hour or two.</li>'
+                 '<li><strong>No Reinstall now button, or it fails as well?</strong> Stop there. The button is often missing on a PC that a work or school manages. Don&rsquo;t reach for &ldquo;Reset this PC&rdquo; instead: that one can remove your programs and, on the wrong setting, your files.</li>'
+                 '</ol>'
+                 '<p><strong>Rather not press it yourself?</strong> Reinstalling Windows is something we do every week. We make sure everything is backed up, do the repair remotely wherever you are in the UK, and check the updates go on afterwards, for a fixed &pound;60: <a href="/windows-reinstall/">Windows reinstall service</a>.</p>'
+                 '<p><strong>Seeing 0x800f081f at another time?</strong> The code means Windows can&rsquo;t find files it needs to finish an install. It has turned up with other updates over the years, and when adding .NET Framework 3.5. The DISM and SFC repair in the section above is the usual fix, with Reinstall now as the fallback.</p>'},
+        {'eyebrow': '/05 &mdash; STUCK ON THE BLUE SCREEN', 'h2': 'Stuck on &ldquo;Working on updates&rdquo; for hours',
          'html': '<p>Only if nothing has changed for several hours: hold the power button for about 10 seconds until the PC switches off, wait a moment, then switch it on again. Windows usually carries on, or says it couldn&rsquo;t complete the updates and undoes them, which is safe.</p>'
                  '<p>If it then won&rsquo;t start properly, see <a href="/laptop-stuck-on-logo-wont-boot/">laptop stuck on the logo and won&rsquo;t boot</a>, or ring us before trying anything else.</p>'},
-        {'eyebrow': '/05 &mdash; THE QUICK WAY', 'h2': 'Let our free app check the updates', 'html': '__APP_BOX_UPDATES__'},
-        {'eyebrow': '/06 &mdash; WHEN TO CALL US', 'h2': 'When to call us', 'html': _CALL.format(extra='')},
+        {'eyebrow': '/06 &mdash; THE QUICK WAY', 'h2': 'Let our free app check the updates', 'html': '__APP_BOX_UPDATES__'},
+        {'eyebrow': '/07 &mdash; WHEN TO CALL US', 'h2': 'When to call us', 'html': _CALL.format(extra='')},
     ],
     'howToName': 'How to fix Windows Update when it is stuck',
     'howToSteps': [
@@ -415,6 +433,9 @@ UPDATES = {
         {'q': 'Is it safe to switch off during an update?', 'a': '<p>Avoid it. On the &ldquo;Working on updates&rdquo; screen, wait at least an hour or two. Only if nothing changes for several hours, hold the power button to switch off; Windows usually carries on or undoes the update.</p>'},
         {'q': 'Why does Windows Update keep failing?', 'a': '<p>Common causes are too little free space, a damaged update download or Windows file, or a device or driver the update doesn&rsquo;t like. Update history shows the error code. If it&rsquo;s the big yearly update that keeps undoing itself, check the hidden start-up partition: <a href="/we-couldnt-update-the-system-reserved-partition/">we couldn&rsquo;t update the system reserved partition</a>.</p>'},
         {'q': 'What does Fix problems using Windows Update do?', 'a': '<p>It reinstalls the version of Windows 11 you already have, repairing Windows&rsquo; own files, and keeps your files, apps and settings. Back up first anyway.</p>'},
+        {'q': 'Do I have to reinstall Windows to fix error 0x800f081f?', 'a': '<p>Often not. For the December 2026 update (KB5135566), Microsoft now repairs affected PCs automatically through Windows Update, so restart and check for updates again first. If it still fails, Microsoft&rsquo;s fix is Reinstall now, under Fix problems using Windows Update in Settings, System, Recovery. That reinstalls the Windows you already have and keeps your files, programs and settings. It is not a wipe.</p>'},
+        {'q': 'What does error 0x800f081f mean?', 'a': '<p>Windows can&rsquo;t find files it needs to finish installing an update or a feature. In December 2026 it stops the monthly security update on some Windows 11 PCs; at other times it points to damaged Windows files, which DISM and SFC usually repair.</p>'},
+        {'q': 'Can you reinstall Windows for me?', 'a': '<p>Yes. We make sure everything is backed up, reinstall Windows remotely wherever you are in the UK, and check the updates go on afterwards, for a fixed &pound;60. See our <a href="/windows-reinstall/">Windows reinstall service</a>.</p>'},
         {'q': 'What does sfc /scannow do?', 'a': '<p>System File Checker checks every Windows file against a good copy and puts back any that are damaged or missing. Run it in Terminal (Admin), after DISM /Online /Cleanup-Image /RestoreHealth. It doesn&rsquo;t touch your own files or programs.</p>'},
         {'q': 'SFC found corrupt files but was unable to fix some of them. What now?', 'a': '<p>Run <strong>DISM /Online /Cleanup-Image /RestoreHealth</strong> with the PC online, which fetches good copies from Windows Update, then <strong>sfc /scannow</strong> again. If it still can&rsquo;t fix them, Fix problems using Windows Update (Settings, System, Recovery) reinstalls Windows and keeps your files, apps and settings.</p>'},
         {'q': 'Will I lose my files?', 'a': '<p>Not from the steps on this page. Back up before any repair, just in case.</p>'},

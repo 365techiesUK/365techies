@@ -582,7 +582,7 @@ SERVICE_PAGES = [
    },
    {
     "q": "How much does a laptop repair cost?",
-    "a": "Diagnosis is free, and you get a clear price before any work starts. Remote fixes are usually &pound;60, a full Windows reinstall with your files backed up and put back is &pound;149, and screens, batteries and other parts are quoted for your exact model. Collection is free across Bournemouth, Poole and Dorset, and if we can&rsquo;t fix it you pay nothing. We&rsquo;re not VAT registered, so there&rsquo;s nothing to add."
+    "a": "Diagnosis is free, and you get a clear price before any work starts. Remote fixes are usually &pound;60, a full Windows reinstall with your files backed up and put back is a fixed &pound;60 done remotely, and screens, batteries and other parts are quoted for your exact model. Collection is free across Bournemouth, Poole and Dorset, and if we can&rsquo;t fix it you pay nothing. We&rsquo;re not VAT registered, so there&rsquo;s nothing to add."
    },
    {
     "q": "Is it worth repairing my laptop or should I replace it?",
@@ -1402,15 +1402,15 @@ SERVICE_PAGES = [
   "slug": "windows-reinstall",
   "crumbName": "Windows Reinstall &amp; Refresh",
   "eyebrow": "Windows Reinstall &amp; Refresh",
-  "h1": "Windows Reinstall &amp; <em class=\"grad grad--cyan\">Refresh</em>",
-  "lede": "If your PC has slowed to a crawl, fills the screen with pop-ups, or just feels tired and cluttered, a clean Windows reinstall wipes the slate and rebuilds it properly &mdash; with your photos, documents and email safely carried across. A careful, fully managed rebuild for homes and small businesses across Bournemouth, Christchurch, Poole and Dorset.",
-  "metaDesc": "Clean Windows reinstall &amp; refresh in Bournemouth, Christchurch, Poole &amp; Dorset. We back up your files, wipe and rebuild Windows, reinstall apps and hand it back fast.",
+  "h1": "Windows reinstall for <em class=\"grad grad--cyan\">&pound;60</em>, done remotely",
+  "lede": "Windows won&rsquo;t update, keeps crashing, or has slowed to a crawl? We reinstall it for a fixed &pound;60, remotely, wherever you are in the UK. We make sure your photos, documents and email are backed up first, do the whole reinstall, then put your programs back and check everything works. Told by an update error that you need to reinstall Windows? That&rsquo;s this job.",
+  "metaDesc": "Windows reinstalled for a fixed &pound;60, remotely, anywhere in the UK. We make sure your files are backed up, reinstall Windows, then put your programs and email back.",
   "chips": [
-   "Files backed up first",
-   "Apps &amp; email put back",
-   "Windows &amp; Android only"
+   "&pound;60 fixed, however long it takes",
+   "Done remotely, UK-wide",
+   "Files backed up first"
   ],
-  "intro": "<p>Over time, every Windows PC picks up clutter &mdash; half-removed programs, browser toolbars, leftover bits of old antivirus, and folders full of files nobody remembers saving. Updates pile on top of older updates, startup gets slower, and one day the machine that used to feel quick now takes five minutes just to settle down. A <strong>Windows reinstall and refresh</strong> is the clean-slate fix: we wipe Windows back to a fresh, factory-clean state and rebuild it the right way, so your computer behaves like new again.</p><p>The part people worry about most &mdash; losing photos, documents, saved passwords and email &mdash; is the part we take most seriously. Nothing gets wiped until your data is safely backed up and checked. We then reinstall Windows, put your important programs and files back, set up your email and printer, and hand the PC back ready to use. It's a careful, fully managed job, explained in plain English, with no jargon and no surprises.</p>",
+  "intro": "<p>Over time, every Windows PC picks up clutter &mdash; half-removed programs, browser toolbars, leftover bits of old antivirus, and folders full of files nobody remembers saving. Updates pile on top of older updates, startup gets slower, and one day the machine that used to feel quick now takes five minutes just to settle down. A <strong>Windows reinstall and refresh</strong> is the clean-slate fix: we wipe Windows back to a fresh, factory-clean state and rebuild it the right way, so your computer behaves like new again.</p><p>The part people worry about most &mdash; losing photos, documents, saved passwords and email &mdash; is the part we take most seriously. Nothing gets wiped until your data is safely backed up and checked. We then reinstall Windows, put your important programs and files back, set up your email and printer, and hand the PC back ready to use. It's a careful, fully managed job, explained in plain English, with no jargon and no surprises.</p><p><strong>The price is &pound;60.</strong> That covers making sure everything is backed up, the reinstall itself, and putting your programs, email and printer back. Depending on the machine it can take anything from a couple of hours to most of a day, and it&rsquo;s still &pound;60: agreed before we start, paid once it&rsquo;s done. We do it remotely, so it doesn&rsquo;t matter where in the UK you are. The PC needs to start Windows and get online; if it won&rsquo;t start at all, ring us and we&rsquo;ll talk through the options.</p><p><strong>There are two kinds of reinstall, and we pick the gentler one that will do the job.</strong> A <em>repair reinstall</em> puts a fresh copy of Windows over the top and keeps your files, programs and settings; it&rsquo;s the fix for updates that won&rsquo;t install and damaged Windows files. A <em>fresh install</em> wipes Windows and starts clean, then we put your files and programs back; it&rsquo;s the fix for a PC clogged with years of clutter, or one that&rsquo;s had a virus.</p><p><strong>Has an update error told you to reinstall Windows?</strong> In December 2026 Microsoft said Windows 11 PCs that can&rsquo;t install the December security update, error 0x800f081f, may need Windows reinstalling. That&rsquo;s the repair kind, which keeps everything. Our guide to <a href=\"/windows-update-stuck/\">Windows Update stuck or failing</a> shows the steps, or we&rsquo;ll do it for you. On an old version of Windows? See our <a href=\"/windows-11-upgrade-service/\">Windows 11 upgrade service</a>, also &pound;60, from Windows 10, 8.1, 8 or 7.</p>",
   "features": [
    {
     "icon": "shield",
@@ -1439,8 +1439,8 @@ SERVICE_PAGES = [
    },
    {
     "icon": "home",
-    "title": "Remote or on-site, your choice",
-    "body": "Many refreshes are done remotely via Splashtop, or we collect and return locally across Bournemouth, Christchurch, Poole and Dorset. We talk you through it and keep you posted at every step."
+    "title": "Done remotely, anywhere in the UK",
+    "body": "With your permission we connect to your PC and do the whole job while it sits on your desk. You can watch, or leave us to it. Around Bournemouth, Christchurch and Poole we can also collect a PC that won&rsquo;t start."
    }
   ],
   "howItWorks": [
@@ -1476,7 +1476,19 @@ SERVICE_PAGES = [
    },
    {
     "q": "How long does a Windows reinstall take and will I be without my PC?",
-    "a": "Most refreshes are done within a day or two once we have the machine, depending on how much data needs backing up and restoring. Many jobs can be handled remotely via Splashtop with no need to drop anything off, and across Bournemouth, Christchurch, Poole and Dorset we can collect and return locally. We'll give you a realistic timescale before we start."
+    "a": "Anything from a couple of hours to most of a day, depending on how fast the PC and its internet connection are and how much there is to back up and put back. It&rsquo;s done remotely, so the PC stays with you, and the price is &pound;60 however long it takes. We'll give you a realistic timescale before we start."
+   },
+   {
+    "q": "How much does a Windows reinstall cost?",
+    "a": "&pound;60, fixed. That includes making sure everything is backed up, the reinstall, and putting your programs, email and printer back. It&rsquo;s agreed before we start and paid once it&rsquo;s done. We&rsquo;re not VAT registered, so there&rsquo;s nothing to add."
+   },
+   {
+    "q": "Can you reinstall Windows remotely?",
+    "a": "Yes, anywhere in the UK, as long as the PC still starts Windows and can get online. With your permission we connect to it, you can watch everything we do, and the session ends when the job&rsquo;s done. Someone needs to be nearby for the restarts."
+   },
+   {
+    "q": "Microsoft says I need to reinstall Windows to fix error 0x800f081f. Can you do that?",
+    "a": "Yes. That error stops the December 2026 security update installing on some Windows 11 PCs. Microsoft&rsquo;s fix is a repair reinstall, which puts a fresh copy of Windows over the top and keeps your files, programs and settings. Restart and check for updates first, as Microsoft now repairs many PCs automatically. If it still fails, we do the reinstall remotely for &pound;60 and make sure everything is backed up beforehand."
    },
    {
     "q": "Should I reinstall Windows or just buy a new computer?",
