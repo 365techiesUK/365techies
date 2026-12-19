@@ -281,6 +281,14 @@ VIDEOS = {
         cap='1 min 1 s &middot; a spoken guide with captions &middot; filmed on a clean copy of Windows 11',
         says='Want two windows side by side? Here&rsquo;s how to split your screen in Windows 11, three easy ways. Drag a window by its top bar, right to the edge of the screen, and let go. It fills that half. Windows shows your other windows. Click one, and it fills the other half. Or press the Windows key and the left or right arrow. For more layouts, point at the maximise button, the square at the top right. Pick a layout, and a spot for the window. To go back, press the Windows key and the opposite arrow. So: drag a window to the edge, or press Windows and an arrow key. Need a hand with your PC? We&rsquo;ll sort it remotely. More free guides at 365techies.co.uk.',
         tools=[]),
+    # 19 Dec 2026 (owner: "add it to the page"): the 34-second "we do it for you" Short, a tall film in the wide box
+    'virgin-dfy': dict(
+        id='Nm3XC0hz6hA', secs=34, uploaded='2026-12-19', poster='/images/howto-virgin-dfy-poster-v1.jpg',
+        name='Virgin Media Email Moving to Junara? We Move It to Gmail for You',
+        desc='A 34-second summary from 365 Techies: you make two codes on your phone and text them to us, never your password, and we copy every folder of your Virgin Media email into Gmail for £60 per address, paid when the move is finished.',
+        cap='34 s &middot; a spoken summary with captions &middot; the mailbox shown is made up',
+        says='Virgin Media email moving to Junara? We&rsquo;ll move it to Gmail for you. No computer needed. On your phone, you make two codes and text them to us. Never your password. Just the two codes, and you cancel them when we&rsquo;re done. We copy every folder into Gmail, with the dates kept. Nothing on Virgin is deleted. &pound;60 per address, and you pay when it&rsquo;s finished. Text 365 Techies. The steps are on our website.',
+        tools=[]),
 }
 
 # page -> (film, where it goes, heading or None, intro). "after:<marker>" = straight after the section containing the
@@ -346,6 +354,9 @@ PLACES = {
     'ost-to-pst-converter': ('ost-to-pst', 'after:id="s2"', 'Watch: OST to PST, start to finish',
         'Every step in under 90 seconds on the real program with a made-up .ost: bring it in, save it as a .pst, and open it '
         'in Outlook.'),
+    # 19 Dec 2026: the "we do it for you" Short, straight after "How it works" on the page it sells
+    'move-my-virgin-email': ('virgin-dfy', 'after:id="how"', 'Watch: the whole thing in 34 seconds',
+        'What you do, what we do, and what it costs, before you read the steps.'),
 }
 
 STYLE = """    <style>
@@ -400,6 +411,8 @@ def _is_live(v):
 
 
 def _mins(secs):
+    if secs < 60:   # a Short (every film before 19 Dec 2026 was a minute or more, so their pages don't change)
+        return "%d seconds" % secs
     return "%d min %d s" % (secs // 60, secs % 60) if secs % 60 else "%d min" % (secs // 60)
 
 
