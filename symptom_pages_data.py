@@ -979,6 +979,7 @@ PHONELINK = {
                  '<li><strong>Permissions.</strong> No photos or texts showing? Check Link to Windows is allowed to see them, in the phone&rsquo;s Settings under Apps.</li>'
                  '<li><strong>Updates.</strong> Update Link to Windows in Google Play and Phone Link in the Microsoft Store, then restart both.</li>'
                  '<li><strong>Calls won&rsquo;t work</strong> but the rest does? Calls go over Bluetooth: the PC needs Bluetooth switched on.</li>'
+                 '<li><strong>Calls stopped in December 2026,</strong> with &ldquo;We couldn&rsquo;t connect to your mobile device&rdquo;? That was a fault in Windows 11&rsquo;s December security update (KB5135566), which broke hands-free calling over Bluetooth on some PCs. Microsoft fixed it on 11 December 2026 in update <strong>KB5143899</strong>. Open Settings, Windows Update, press <strong>Check for updates</strong>, install what it offers and restart. If the update itself fails with a code, see <a href="/windows-update-error-codes/">Windows update error codes</a>.</li>'
                  '<li><strong>A work PC</strong> may have Phone Link switched off by the IT department.</li>'
                  '</ul>'},
         {'eyebrow': '/05 &mdash; PRIVACY', 'h2': 'Is it safe, and how do I stop it?',
@@ -1003,6 +1004,7 @@ PHONELINK = {
         {'q': 'Why can&rsquo;t I see all my photos in Phone Link?', 'a': '<p>It shows the 2,000 newest photos and screenshots from the phone&rsquo;s camera and Screenshots folders. For older photos, other folders or videos, plug the phone in with a USB cable and use Import in the Photos app.</p>'},
         {'q': 'Can I move videos with Phone Link?', 'a': '<p>No, Phone Link doesn&rsquo;t bring videos across. Plug the phone in with a USB cable, choose File transfer on the phone, and import them with the Photos app.</p>'},
         {'q': 'Does the phone need to be on the same Wi-Fi?', 'a': '<p>Yes, Microsoft asks for the phone and the PC to be on the same Wi-Fi network. Most connection problems are a phone that has slipped onto mobile data or a different network.</p>'},
+        {'q': 'Why does Phone Link say &ldquo;We couldn&rsquo;t connect to your mobile device&rdquo; when I make a call?', 'a': '<p>If it started in December 2026, it is a known fault in Windows 11&rsquo;s December security update (KB5135566) that broke hands-free calling over Bluetooth. Microsoft fixed it in update KB5143899 on 11 December 2026: open Settings, Windows Update, check for updates, install and restart. Otherwise, check Bluetooth is switched on at both ends and that the phone is paired with the PC.</p>'},
         {'q': 'Does Phone Link work with an iPhone?', 'a': '<p>Microsoft makes an iPhone version with fewer features, but this guide covers Android phones, and our help is for Windows PCs, not iPhones or Macs.</p>'},
         {'q': 'Can you set it up for me remotely?', 'a': '<p>Yes. With your permission we connect to your Windows PC and do that side, and talk you through the phone: you scan the code and allow the permissions. Remote help, usually &pound;60, no fix, no fee.</p>'},
     ],
