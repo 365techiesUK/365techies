@@ -23,6 +23,7 @@ from build_pages import (add, graph, crumb, webpage, service, faqpage,
 from build_local import make_customer
 from new_pages_data import NEW_PAGES
 import greenby_page_data   # /greenby-email-login/ (13 Oct 2026): appends to NEW_PAGES
+import junara_login_page_data   # /junara-email-login/ (19 Dec 2026): appends to NEW_PAGES
 import ghost_backup_page_data   # /open-gho-file/ (3 Nov 2026): appends to NEW_PAGES
 import ost_to_pst_page_data   # /ost-to-pst-converter/ (10 Nov 2026): appends to NEW_PAGES
 import passkey_26h2_pages_data   # /what-is-a-passkey/ + /windows-11-26h2-update/ (16 Nov 2026): appends to NEW_PAGES
@@ -192,6 +193,7 @@ SPECIALIST = [
      ("/virgin-media-email-wont-add-to-new-outlook/", "Virgin Media email won&rsquo;t add to the new Outlook"),
      ("/move-virgin-media-email-to-gmail/", "Moving your Virgin Media email to Gmail"),
      ("/virgin-media-email-moving-to-junara/", "Virgin Media email is moving to Junara: keep it or move it?"),
+     ("/junara-email-login/", "Junara email login: signing in after Virgin Media email has moved"),   # 19 Dec 2026
      ("/ntlworld-blueyonder-email-not-working/", "ntlworld or Blueyonder email not working: logging in and the app password"),
      ("/virgin-email-mover/", "Move Virgin Media email to Gmail free, with our app"),
      ("/how-to-make-a-google-app-password/", "Making a Google app password"),

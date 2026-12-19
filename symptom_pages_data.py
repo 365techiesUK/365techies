@@ -1044,7 +1044,7 @@ NTLWORLD = {
                  '<li>Sign in with the <strong>whole email address</strong> (name@ntlworld.com, say, not just the name) and that mailbox&rsquo;s password.</li>'
                  '<li>Forgotten the password? Use the forgotten-password link on the sign-in page and follow Virgin&rsquo;s steps.</li>'
                  '</ol>'
-                 '<p><strong>If it opens and your emails are there,</strong> the mailbox is fine and the problem is in Outlook or the phone: go to check two. <strong>If it says the account is suspended or moved,</strong> go to check three. <strong>If you&rsquo;ve already signed up with Junara,</strong> your mail now lives there: sign in at <strong>junara.com</strong> instead.</p>'},
+                 '<p><strong>If it opens and your emails are there,</strong> the mailbox is fine and the problem is in Outlook or the phone: go to check two. <strong>If it says the account is suspended or moved,</strong> go to check three. <strong>If you&rsquo;ve already signed up with Junara</strong> and your mailbox has moved, your mail now lives there: sign in at <strong>webmail.junara.com</strong> instead. Our <a href="/junara-email-login/">Junara email login guide</a> covers that sign-in.</p>'},
         {'eyebrow': '/03 &mdash; CHECK TWO', 'h2': 'Works on the web, but not in Outlook or on the phone?',
          'html': '<p>Outlook, phones and tablets don&rsquo;t use your normal Virgin Media Mail password. They need a <strong>Virgin Media Mail app password</strong>, made in your Virgin Media account:</p>'
                  '<ol>'

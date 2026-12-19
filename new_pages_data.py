@@ -6915,6 +6915,71 @@ from virgin_launch import VM_EXTRA_FAQS   # 6 Dec 2026: left Virgin, Outlook set
 _vm_gmail = [p for p in NEW_PAGES if p['slug'] == 'move-virgin-media-email-to-gmail']
 assert len(_vm_gmail) == 1, 'the Virgin to Gmail page has moved'
 _vm_gmail[0]['faqs'] = _vm_gmail[0]['faqs'] + VM_EXTRA_FAQS
+# 19 Dec 2026 (owner: "do all of these"): two searches this page already sat at positions 5 to 7 for with no section
+# of its own (Search Console, 28 days to 17 Dec: "how to download all emails from virgin media" 101 impressions at
+# 7.5, "how to export emails from virgin media" 70 at 7.4, "how to auto forward emails in virgin media" 127 at 4.7,
+# "forward virgin media email to gmail" 75 at 6.3). Added at the END so the #s8 links from other pages still land.
+# Facts: forwarding = Virgin's help (Settings cog > Email > Auto Forward > on, address, Keep a copy, Apply changes;
+# it carries on while a mailbox is suspended: virginmedia.com/help/email-1/email-service-change, and MoneySavingExpert
+# 5 Nov 2026 quoting Virgin); it never forwards what is already in the mailbox or what lands in Spam (Virgin Community).
+# Download = Thunderbird's Local Folders and classic Outlook's Import/Export wizard (Microsoft: "Export or back up
+# email, contacts and calendar to an Outlook .pst file"). Virgin's own closure page only says to forward emails or
+# "save the emails and attachments to your desktop or a hard drive" (read 19 Dec 2026).
+_s = _vm_gmail[0]['sections']
+assert len(_s) == 9, 'the Virgin to Gmail page has gained or lost a section: check the #s10 and #s11 links below'
+_s[0]['html'] += ('<p><strong>Only want one part of this?</strong> Jump to <a href="#s10">downloading a copy of every email to '
+                  'your own computer</a>, or <a href="#s11">auto-forwarding Virgin email to Gmail</a>.</p>')
+_s.append({'eyebrow': '/10 &mdash; A COPY ON YOUR OWN COMPUTER', 'h2': 'How to download all your emails from Virgin Media',
+  'html': '<p>Virgin Media&rsquo;s webmail has no single &ldquo;download everything&rdquo; button. Virgin&rsquo;s own advice '
+          'is to forward the emails you need, or save emails and attachments one at a time, which is fine for a handful '
+          'and hopeless for twenty years of post. To download the whole mailbox, folders and all, use an email program on '
+          'a computer:</p>'
+          '<p><strong>With Thunderbird (free):</strong></p>'
+          '<ol><li>Add your Virgin address to Thunderbird by IMAP, with a Virgin Media app password: the steps are in '
+          '<a href="#s4">copying your email across with Thunderbird</a>.</li>'
+          '<li>In the folder list on the left, find <strong>Local Folders</strong>. Anything in there is stored on this '
+          'computer, not at Virgin.</li>'
+          '<li>Drag each Virgin folder (Inbox, Sent, and every folder of your own) onto <strong>Local Folders</strong>. '
+          'Thunderbird copies it; the original stays where it is.</li>'
+          '<li>Wait for each copy to finish before starting the next: a folder with thousands of emails takes a while. '
+          'Then open the copy and check the oldest and newest emails are there.</li></ol>'
+          '<p><strong>With classic Outlook:</strong> first let Outlook download everything (in Account Settings, if you '
+          'see <em>Mail to keep offline</em>, set it to <strong>All</strong> and leave it to finish). Then choose '
+          '<strong>File</strong>, <strong>Open &amp; Export</strong>, <strong>Import/Export</strong>, <strong>Export to a '
+          'file</strong>, <strong>Outlook Data File (.pst)</strong>, pick the Virgin mailbox, tick <strong>Include '
+          'subfolders</strong> and choose where to save it. That one .pst file holds the lot.</p>'
+          '<p><strong>Then make a second copy.</strong> A download that lives on one computer is one hard drive failure '
+          'from gone, so copy it to a USB drive or an external drive as well. Do all of this while the mailbox is fully '
+          'open: once your Junara date has passed and the mailbox is suspended, email programs stop being able to read it.</p>'
+          '<p>A download is a safe copy, but you can&rsquo;t reply from it or read it on your phone. Most people want '
+          'both: the emails moved into a working Gmail address, and a copy kept at home. Our &pound;60 move includes a '
+          'backup copy as well as the move, agreed before we start.</p>'})
+_s.append({'eyebrow': '/11 &mdash; FORWARDING', 'h2': 'How to auto-forward Virgin Media email to Gmail',
+  'html': '<p>Auto-forwarding sends a copy of every <strong>new</strong> email that arrives at your Virgin address on to '
+          'another address, without you doing anything. You switch it on once, in Virgin&rsquo;s webmail:</p>'
+          '<ol><li>Type <strong>mail.virginmedia.com</strong> into your browser and sign in with the Virgin address.</li>'
+          '<li>Choose the <strong>Settings</strong> cog, then <strong>Email</strong>, then <strong>Auto Forward</strong>.</li>'
+          '<li>Switch it <strong>on</strong> and type your Gmail address. Check it letter by letter: a typing mistake '
+          'here sends your post to a stranger.</li>'
+          '<li>Tick <strong>Keep a copy</strong>, so each email also stays in the Virgin mailbox, then choose '
+          '<strong>Apply changes</strong>.</li>'
+          '<li>Send a test email to the Virgin address from another account and check it turns up in Gmail.</li></ol>'
+          '<p>Menu names can differ slightly from one version of the webmail to the next.</p>'
+          '<p><strong>What forwarding does not do:</strong></p>'
+          '<ul><li>It does <strong>not</strong> move the emails already in the mailbox. Years of old email stay where '
+          'they are until you copy them across, which is what the rest of this page is for.</li>'
+          '<li>Emails that Virgin puts straight into its Spam folder are not forwarded, so look in there now and then.</li>'
+          '<li>It lasts only as long as the mailbox does. Virgin says forwarding carries on while a mailbox is suspended '
+          'after a missed Junara date, but once the mailbox is deleted, forwarding ends with it.</li></ul>'
+          '<p>So treat forwarding as a safety net while you <a href="/change-your-email-address-everywhere/">give everyone '
+          'your new address</a>, not as the move itself. Each forwarded email shows you one more sender who still has the '
+          'old address.</p>'})
+_vm_gmail[0]['faqs'] = _vm_gmail[0]['faqs'] + [
+  {'q': 'How do I download all my emails from Virgin Media?', 'a': 'Virgin&rsquo;s webmail has no download-everything button, so use an email program on a computer. In Thunderbird, add the Virgin address by IMAP and drag each folder onto Local Folders. In classic Outlook, use File, Open &amp; Export, Import/Export, Export to a file, Outlook Data File (.pst). Then keep a second copy on a USB or external drive. <a href="#s10">The steps in full</a>.'},
+  {'q': 'How do I auto-forward Virgin Media email to Gmail?', 'a': 'Sign in at mail.virginmedia.com, choose the Settings cog, Email, Auto Forward, switch it on, type your Gmail address, tick Keep a copy and apply the changes. It forwards new emails only, not the ones already in the mailbox, and it stops when the mailbox is deleted. <a href="#s11">More about forwarding</a>.'},
+]
+_vm_gmail[0]['crossLinksHtml'] = _vm_gmail[0]['crossLinksHtml'].replace(
+  '</p>', ' &middot; <a href="/junara-email-login/">Junara email login</a></p>', 1)
 NEW_PAGES.append({
  'slug': 'virgin-media-email-moving-to-junara',
  'title': 'Virgin Media Email Moving to Junara: Keep It or Move It?',
@@ -7055,8 +7120,17 @@ NEW_PAGES.append({
   {'q': 'How much does Junara email cost?', 'a': 'Virgin says current Virgin broadband, TV or landline customers get the first 12 months free plus a 99p transfer fee, and customers who have told Virgin they need extra support get 18 months free. Former customers go straight onto a paid plan. The ongoing price is shown once you start the sign-up at junara.com; neither company publishes it. Each separate mailbox is its own sign-up.' + MSE_FAQ_TAIL + MANX_FAQ_TAIL + ' Or move to Gmail, which is free: <a href="/virgin-email-mover/">our free app moves it for you</a>.'},
   {'q': 'Who are Junara?', 'a': 'Junara is an email company that is part of the Atmail group, which says it has run email services for nearly 30 years. It is the provider Virgin Media chose to take over its email service.' + MANX_WHO_TAIL},
   {'q': 'Is Junara legit? Are there Junara reviews?', 'a': 'Junara is the real provider Virgin Media chose: Virgin&rsquo;s own <a href="https://www.virginmedia.com/help/email-1/email-service-change" rel="noopener" target="_blank">email service change</a> page sends you to it. It is a new name to most people, so the useful checks are about the emails, not the company: type junara.com into your browser yourself, pay only inside your Junara account, and never pay by phone or through a link in an email.'},
-  {'q': 'How do I log in to Junara? Is there a Junara app?', 'a': 'After your mailbox has moved, Junara says you can use webmail through the Sign in button at junara.com or at webmail.junara.com, and manage your account at account.junara.com. Virgin says Outlook, Apple Mail and phone mail apps carry on with the same settings, so you may never need the webmail. Junara&rsquo;s Virgin Media page doesn&rsquo;t mention an app of its own. Type these addresses in yourself rather than following a link in an email.'},
-  {'q': 'What is Junara&rsquo;s contact number?', 'a': 'Junara&rsquo;s own Virgin Media page, junara.com/virginmedia, gives +44 20 3977 0077, and a help centre at support.junara.com. Check the number on junara.com yourself, and never ring a number given in an email or text message about your email closing: that is a favourite trick of scammers.'},
+  {'q': 'How do I log in to Junara? Is there a Junara app?', 'a': 'After your mailbox has moved, Junara says you can use webmail through the Sign in button at junara.com or at webmail.junara.com, and manage your account at account.junara.com. Virgin says Outlook, Apple Mail and phone mail apps carry on with the same settings, so you may never need the webmail. Junara&rsquo;s Virgin Media page doesn&rsquo;t mention an app of its own. Type these addresses in yourself rather than following a link in an email. Sign-in not working, or forgotten the password? See our <a href="/junara-email-login/">Junara email login guide</a>.'},
+  {'q': 'What is Junara&rsquo;s contact number?', 'a': 'Junara&rsquo;s own Virgin Media page, junara.com/virginmedia, gives +44 20 3977 0077, and a help centre at support.junara.com. Check the number on junara.com yourself, and never ring a number given in an email or text message about your email closing: that is a favourite trick of scammers. Junara&rsquo;s opening hours, chat and email address are in our <a href="/junara-email-login/#s6">Junara login guide</a>.'},
+  # 19 Dec 2026 (owner: "do all of these"): two questions the pages now ranking above ours answer and ours did not.
+  # Ofcom, "Contracts" (read 19 Dec 2026): "Phone and broadband providers can change the terms of a contract but they
+  # must give you at least one month's notice and a right to exit the contract without penalty if the change does not
+  # benefit you." Nobody (Virgin, Ofcom, an ombudsman) has said the email change counts, so this says so and promises
+  # nothing. Junara FAQ for Virgin customers (14 Oct 2026): "Junara only provides email services"; former customers
+  # need a standard plan (Virgin's announcement, 9 Sep 2026). A "closed 90 days after you leave" line was NOT found on
+  # Virgin's own pages on 19 Dec, so it is not stated.
+  {'q': 'Can I leave Virgin Media without a penalty because of the email change?', 'a': 'Nobody has settled that yet. Ofcom says phone and broadband providers can change the terms of a contract, but must give you at least one month&rsquo;s notice and a right to leave without penalty if the change does not benefit you (<a href="https://www.ofcom.org.uk/make-a-complaint/complain-about-mobile-phone-or-internet-services/contracts" rel="noopener" target="_blank">Ofcom: contracts</a>). Virgin has not said the email change counts, and we have found no ruling from Ofcom or an ombudsman either way. So don&rsquo;t cancel on the strength of it: ask Virgin in writing whether it treats this as a contract change that lets you leave free of charge, keep the reply, and if you disagree with it, make a formal complaint. We are an IT support company, not lawyers.'},
+  {'q': 'Can I keep my Virgin Media email address if I switch broadband provider?', 'a': 'Yes, through Junara. Once your mailbox has been transferred it is a separate service: Junara says it only provides email, so the address no longer depends on who supplies your broadband. Two cautions. Sign up and wait for Junara&rsquo;s email saying the transfer is complete <strong>before</strong> you cancel Virgin, so the address is safely across first. And the free 12 months is for people who still have Virgin broadband, TV or a landline, with former customers on a paid plan, so ask Junara what happens to your free period before you leave. Or move the address to free Gmail, which never depends on a broadband company.'},
   {'q': 'Is the Junara email I got genuine?', 'a': 'Be careful. Virgin says its emails about the change have no clickable sign-up link and never ask for personal or payment details, and Junara says never to pay by phone or through an unexpected email link. If you want to sign up, type junara.com into your browser yourself. If a message rushes you or asks for card details or a password, it is not genuine; ring us before you click.'},
   {'q': 'Will Outlook keep working if I move to Junara?', 'a': 'Virgin and Junara both say email programs such as Outlook, Apple Mail and phone mail apps should keep working with the same settings after the transfer. If Outlook is already refusing your Virgin address, the usual cause is the Virgin app password, and our guide to Virgin email in the new Outlook covers it.'},
   {'q': 'What happens if I do nothing?', 'a': 'When your date passes, the mailbox is suspended: you can still see old mail, but sending and receiving stop. You then have 120 more days to sign up with Junara and reactivate it. After that it is deleted, and Virgin says a deleted mailbox cannot be recovered.'},

@@ -514,6 +514,7 @@ NAV_MENUS = [
         ])],
         [("Email changes", [
             ("Virgin Media Email Changes", "/virgin-media-email-moving-to-junara/"),
+            ("Junara Email Login", "/junara-email-login/"),   # 19 Dec 2026: the biggest Junara search we had no page for
             ("Move Virgin Email to Gmail", "/move-virgin-media-email-to-gmail/"),
             ("We Move Your Virgin Email &mdash; any device", "/move-my-virgin-email/"),   # 6 Dec 2026: Google had never found the page (3 links in)
             ("Free Virgin Email Mover", "/virgin-email-mover/"),
