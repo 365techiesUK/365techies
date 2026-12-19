@@ -1487,9 +1487,28 @@ body.menu-open { overflow: hidden; }
    raises this demand and this number must be re-measured. Check
    .header-bar.scrollWidth <= .header-bar.clientWidth at 1460 and at each
    html.a11y-text-N step before lowering it. */
-@media (max-width: 1559px) {
+/* 19 Dec 2026 (owner: "show the menu bar on smaller laptops too"): the cut-off was 1559px, which gave
+   the three-line button to 1366, 1440 and 1536 wide laptops (1536 = a 1920 screen at Windows' usual 125%).
+   The slimmed seven-item menu needs the same 748px as the old nine (longer words), so the room comes from
+   the buttons on the right: 1340-1559 hides the words "Sign in" (icon stays, aria-label names it) and
+   tightens the gaps; 1340-1439 also folds the phone number to its icon (the number is in the strip above
+   and in the page). Measured with tools/playwright-check/nav-fit-1219.js: last item inside the nav at every
+   20px from 1340 up. Below 1340 (1280 = 1920 at 150%) it is still the three-line button. Only at normal
+   text size: the A+ steps below keep their own, wider cut-offs. */
+@media (max-width: 1339px) {
   .desktop-nav { display: none; }
   .mobile-menu-button { display: flex; }
+}
+@media (min-width: 1340px) and (max-width: 1559px) {
+  html:not([class*="a11y-text-"]) .nav-signin__t { display: none; }
+  html:not([class*="a11y-text-"]) .nav-signin { padding: 0.55rem 0.75rem; }
+  html:not([class*="a11y-text-"]) .header-actions { gap: 0.5rem; }
+  html:not([class*="a11y-text-"]) .header-bar { padding: 0 1.4rem; }
+  html:not([class*="a11y-text-"]) .desktop-nav > a, html:not([class*="a11y-text-"]) .nav-item > a { padding-left: 0.36rem; padding-right: 0.36rem; }
+}
+@media (min-width: 1340px) and (max-width: 1439px) {
+  html:not([class*="a11y-text-"]) .nav-phone__num { display: none; }
+  html:not([class*="a11y-text-"]) .nav-phone { padding: 0.55rem 0.75rem; }
 }
 /* The A- / A+ widget (html.a11y-text-1/2/3 = 19/21/23px root) grows this row without
    moving the viewport, so the px breakpoints above never see it and the safety net on
