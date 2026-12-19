@@ -1788,6 +1788,7 @@ def wifi_optimizer():
         <div class="section-head">
           <p class="eyebrow eyebrow--center mono" data-reveal>// YOUR CONNECTION</p>
           <h2 class="section-title section-title--center" data-title>What we can genuinely see<span class="title-underline title-underline--center"></span></h2>
+          <p class="lede lede--center" data-reveal>This is a free WiFi signal strength test for every room. A web page cannot read the signal bars themselves, so it measures what your WiFi signal actually delivers: real speed, where you are standing.</p>
         </div>
         <div class="wf">
           <div class="wf__conn" id="wf-conn">
@@ -17635,7 +17636,7 @@ def pricing_page():
             <p class="prcard__for">A repair or a project, with no subscription</p>
             <p class="prcard__price prcard__price--word"><b>Quoted first</b></p>
             <p class="prcard__per">priced and agreed before any work starts</p>
-            <ul><li>No-fix-no-fee repairs</li><li>12-month repair warranty</li><li>Never a surprise bill</li></ul>
+            <ul><li>Remote fixes usually &pound;60, agreed first</li><li>No-fix-no-fee repairs</li><li>12-month repair warranty</li><li>Never a surprise bill</li></ul>
             <a class="button secondary" href="/contact/">Ask for a quote</a>
             <p class="prcard__alt"><a href="/book-service/">or book a repair online</a></p>
           </article>

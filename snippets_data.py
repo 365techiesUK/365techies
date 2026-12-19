@@ -964,8 +964,12 @@ SNIPPETS = {
         # the film; the title never said "how to". Keeps "PC spec checker", "my PC specs", "free" and "online"; "what are
         # my specs" (12 clicks) stays in the H1 and the description. Was: "PC Spec Checker: What Are My PC Specs? Check
         # Free Online". JUDGE ~7 Dec against 345 clicks a week; put the old title back if the page's total falls.
-        "title": "How to Check My PC Specs: Free PC Spec Checker Online",
-        "desc": "How to check your PC specs: this free checker shows what your specs are in seconds, with no download. Processor, graphics, memory, screen and battery.",
+        # 19 Dec 2026: OLD TITLE BACK. Google 28 days to 17 Dec against the 28 before: 182 clicks against 1,074, impressions
+        # 12.1K against 81.6K; "my pc specs" position 13.4 against 5.9, "pc specs checker" 17.9 against 6.6. The step down was
+        # 16 -> 17 Nov, the day after the "How to Check My PC Specs" title; no other tool page has that step. Bing CTR fell
+        # too (0.58% in 30 days against 0.98%). Do not lead this title with "how to" again.
+        "title": "PC Spec Checker: What Are My PC Specs? Check Free Online",
+        "desc": "See your PC specs in seconds, free with no download: operating system, graphics card, processor cores, memory, screen and battery, read live.",
     },
     "outlook-wont-open-in-safe-mode": {
         "desc": "If classic Outlook will not open even in safe mode, the fault is past add-ins. Run Office Quick then Online Repair, make a new profile, then scanpst.",
