@@ -35,7 +35,7 @@ OTHER_HERO_TILES = {
   ('hp-c-fix', 'book', 'Start the first lesson', 'Seven short lessons, no jargon, nothing to install', '100% FREE', '#oscourse'),
   ('hp-c-care', 'shield', 'Is AI safe to use?', 'What to keep out of chats, and other questions', 'GOOD QUESTIONS', '#faq'),
   ('hp-c-biz', 'alert', 'Could I spot a scam?', 'Try our Spot the Scam quiz and see how you do', 'TEST YOURSELF', '/spot-the-scam/'),
-  ('hp-c-buy', 'user', 'Learn with a real person', 'Relaxed lessons at Kinson Community Centre', 'IN-PERSON LESSONS', '/contact/?topic=computer-lessons'),
+  ('hp-c-buy', 'monitor', 'Stuck on your own computer?', 'We connect remotely and sort it out with you', 'REMOTE HELP', '/remote-support/'),
  ],
  'ai/agents': [
   ('hp-c-fix', 'briefcase', 'What can an agent do?', 'Reads an enquiry, works it out, acts on it', 'WITHIN YOUR LIMITS', '#faq'),
@@ -83,7 +83,7 @@ OTHER_HERO_TILES = {
   ('hp-c-fix', 'book', 'Start the free course', 'Seven short lessons, entirely at your own pace', '100% FREE', '#oscourse'),
   ('hp-c-care', 'shield', 'Stop scam calls and texts', 'Block nuisance numbers; forward scam texts to 7726', 'STAY SAFE', '/how-to-block-nuisance-calls-and-texts/'),
   ('hp-c-biz', 'phone', 'Learn WhatsApp next', 'Messages, photos and video calls, step by step', 'FREE COURSE', '/whatsapp-course-for-beginners/'),
-  ('hp-c-buy', 'user', 'Rather learn with a person?', 'Lessons at Kinson Community Centre, by appointment', 'IN-PERSON LESSONS', '/contact/?topic=computer-lessons'),
+  ('hp-c-buy', 'monitor', 'Stuck on your own computer?', 'We connect remotely and sort it out with you', 'REMOTE HELP', '/remote-support/'),
  ],
  'are-refurbished-laptops-any-good': [
   ('hp-c-fix', 'star', 'What do grades A, B, C mean?', 'Cosmetic condition only; every grade is tested', 'GOOD QUESTIONS', '#faq'),
@@ -191,12 +191,12 @@ OTHER_HERO_TILES = {
   ('hp-c-fix', 'book', 'Start the first lesson', 'Nine gentle lessons, plain English throughout', '100% FREE', '#oscourse'),
   ('hp-c-care', 'monitor', 'Will this work on my PC?', 'Written for Windows; your questions answered', 'GOOD QUESTIONS', '#faq'),
   ('hp-c-biz', 'laptop', 'Windows 11 moved things?', 'The next free course, in seven short lessons', 'NEXT FREE COURSE', '/windows-11-course-for-beginners/'),
-  ('hp-c-buy', 'user', 'Learn with a real person', 'Relaxed lessons at Kinson Community Centre', 'IN-PERSON LESSONS', '/contact/?topic=computer-lessons'),
+  ('hp-c-buy', 'monitor', 'Stuck on your own computer?', 'We connect remotely and sort it out with you', 'REMOTE HELP', '/remote-support/'),
  ],
  'computer-help-for-seniors': [
   ('hp-c-fix', 'book', 'Learn at my own pace', 'Computer basics, email, WhatsApp and more', 'FREE, NO SIGN-UP', '/free-courses/'),
   ('hp-c-care', 'shield', 'Is this caller genuine?', 'How to tell a real helper from a scammer', 'WE ALWAYS CALL FIRST', '#faq'),
-  ('hp-c-biz', 'user', 'Classes with real people', 'Friendly group classes at Kinson Community Centre', 'KINSON, BOURNEMOUTH', '/computer-lessons-for-seniors-bournemouth/'),
+  ('hp-c-biz', 'monitor', 'Stuck on something now?', 'We connect remotely and sort it out with you', 'REMOTE HELP', '/remote-support/'),
   ('hp-c-buy', 'home', 'Help whenever I need it', '&pound;18.25 a month per computer, cancel anytime', 'ROLLING MONTHLY', '/home-it-support-plans/'),
  ],
  'computer-tune-up': [
@@ -323,7 +323,7 @@ OTHER_HERO_TILES = {
   ('hp-c-fix', 'book', 'Which course should I start?', '13 short courses, each ending with a certificate', 'FREE, NO SIGN-UP', '#courses'),
   ('hp-c-care', 'shield', 'Learn to spot a scam', 'Scam emails, texts and calls, in six short lessons', 'FREE COURSE', '/online-safety-course/'),
   ('hp-c-biz', 'star', 'Are they really free?', 'No card details, nothing to install, no catch', 'GOOD QUESTIONS', '#faq'),
-  ('hp-c-buy', 'user', 'I&rsquo;d rather learn in person', 'Lessons at Kinson Community Centre, by appointment', 'ASK ABOUT LESSONS', '/contact/?topic=computer-lessons'),
+  ('hp-c-buy', 'monitor', 'Stuck on your own computer?', 'We connect remotely and sort it out with you', 'REMOTE HELP', '/remote-support/'),
  ],
  'free-it-health-check': [
   ('hp-c-fix', 'star', 'Is it really free?', 'No obligation; we quote before fixing anything', '100% FREE', '#faq'),
@@ -670,7 +670,7 @@ OTHER_HERO_TILES = {
   ('hp-c-fix', 'book', 'Start the NHS App course', '7 short lessons at your own pace, no sign-up', '100% FREE', '#oscourse'),
   ('hp-c-care', 'calendar', 'Can&rsquo;t book appointments?', 'Why your surgery&rsquo;s app may differ from a friend&rsquo;s', 'IT IS NOT YOU', '#faq'),
   ('hp-c-biz', 'shield', 'Is that NHS text a scam?', 'Practise spotting scam texts and emails', 'SPOT THE SCAM', '/spot-the-scam/'),
-  ('hp-c-buy', 'user', 'Learn with a real person', 'Patient lessons at Kinson Community Centre', 'IN-PERSON LESSONS', '/contact/?topic=computer-lessons'),
+  ('hp-c-buy', 'monitor', 'Stuck on your own computer?', 'We connect remotely and sort it out with you', 'REMOTE HELP', '/remote-support/'),
  ],
  'nintendo-switch-parental-controls': [
   ('hp-c-fix', 'clock', 'Set play time and bedtime', 'Daily limits and bedtime from the free phone app', 'NINTENDO&rsquo;S OWN STEPS', '#s1'),
@@ -694,7 +694,7 @@ OTHER_HERO_TILES = {
   ('hp-c-fix', 'book', 'Start the banking course', '7 short lessons at your own pace, no sign-up', '100% FREE', '#oscourse'),
   ('hp-c-care', 'shield', 'Is it safe at my age?', 'Honest answers on safety, apps and wrong buttons', 'HONEST ANSWERS', '#faq'),
   ('hp-c-biz', 'alert', 'Is that call really my bank?', 'Scam texts and calls, and how to spot them', 'HANG UP, DIAL 159', '/smishing-and-vishing/'),
-  ('hp-c-buy', 'user', 'Learn with a real person', 'Patient lessons at Kinson Community Centre', 'IN-PERSON LESSONS', '/contact/?topic=computer-lessons'),
+  ('hp-c-buy', 'monitor', 'Stuck on your own computer?', 'We connect remotely and sort it out with you', 'REMOTE HELP', '/remote-support/'),
  ],
  'online-safety-course': [
   ('hp-c-fix', 'shield', 'Start the first lesson', 'Six short lessons on scams, passwords and banking', '100% FREE', '#oscourse'),
@@ -964,7 +964,7 @@ OTHER_HERO_TILES = {
   ('hp-c-fix', 'phone', 'Start the first lesson', 'Seven gentle lessons, entirely at your own pace', '100% FREE', '#oscourse'),
   ('hp-c-care', 'book', 'Is WhatsApp really free?', 'Costs, setting up and silly mistakes, answered', 'GOOD QUESTIONS', '#faq'),
   ('hp-c-biz', 'monitor', 'See faces on a video call', 'Another free course, in six short lessons', 'NEXT FREE COURSE', '/video-calling-course-for-beginners/'),
-  ('hp-c-buy', 'user', 'Learn with a real person', 'Relaxed lessons at Kinson Community Centre', 'IN-PERSON LESSONS', '/contact/?topic=computer-lessons'),
+  ('hp-c-buy', 'monitor', 'Stuck on your own computer?', 'We connect remotely and sort it out with you', 'REMOTE HELP', '/remote-support/'),
  ],
  'why-choose-365-techies': [
   ('hp-c-fix', 'home', 'Do you cover my area?', 'On-site across Dorset, remote help UK-wide', '28+ DORSET AREAS', '/areas-covered/'),
@@ -1012,7 +1012,7 @@ OTHER_HERO_TILES = {
   ('hp-c-fix', 'book', 'Start the first lesson', 'Write, print and send a letter in seven lessons', '100% FREE', '#oscourse'),
   ('hp-c-care', 'laptop', 'I don&rsquo;t have Word', 'A simpler free version runs in your web browser', 'GOOD QUESTIONS', '#faq'),
   ('hp-c-biz', 'mail', 'Get comfortable with email', 'The next free course, in seven short lessons', 'NEXT FREE COURSE', '/email-basics-course/'),
-  ('hp-c-buy', 'user', 'Learn with a real person', 'Lessons at Kinson Community Centre, by appointment', 'IN-PERSON LESSONS', '/contact/?topic=computer-lessons'),
+  ('hp-c-buy', 'monitor', 'Stuck on your own computer?', 'We connect remotely and sort it out with you', 'REMOTE HELP', '/remote-support/'),
  ],
  'xbox-parental-controls-uk': [
   ('hp-c-fix', 'shield', 'Set limits on the Xbox', 'Family group, screen time, age and spending', 'STEP BY STEP', '#s2'),

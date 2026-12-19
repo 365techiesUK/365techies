@@ -20725,7 +20725,7 @@ def computer_help_for_seniors():
       ("Can my son or daughter arrange help on my behalf?","Yes &mdash; families can set up and pay for support for a parent, from anywhere in the country. Our <a href=\"/computer-help-for-elderly-parents/\">computer help for elderly parents</a> page is written just for them."),
       ("I've forgotten my email password &mdash; can you help?","Yes, we can help with that. We&rsquo;ll recover or reset your email safely, get it working on your devices again, and help you keep a sensible record so it&rsquo;s less stressful next time."),
       ("How do I know a computer helper isn't a scammer?","A fair and important question. We <strong>always phone you first</strong> &mdash; we never cold-call, never use pop-ups, you watch everything we do on screen, and our access ends when the session ends. If anyone else rings out of the blue about your computer, put the phone down and call us on 01202 775566."),
-      ("Do you run computer lessons for older people?","Yes &mdash; friendly group classes at the Kinson Community Centre in Bournemouth, plus patient one-to-one lessons online, and free courses you can do at your own pace. See our <a href=\"/computer-lessons-for-seniors-bournemouth/\">computer lessons for seniors</a> page, or call for the current timetable."),
+      ("Do you have courses I can follow at my own pace?","Yes &mdash; our <a href=\"/free-courses/\">free online courses</a> cover computer basics, Windows 11, email, WhatsApp, staying safe from scams and more. They are short, in plain English, and need no sign-up. If you get stuck on your own computer, ring us and we will help you with it remotely."),
       ("What does ongoing help cost?","Our home support plan is &pound;18.25 a month per computer &mdash; rolling monthly, cancel anytime. It covers help as often as you need it, with updates, security and backups quietly looked after for you."),
     ]
     guides=[
@@ -20737,8 +20737,7 @@ def computer_help_for_seniors():
       ("No jargon","Tech in plain English","The terms and services people ask about most, explained simply.","/plain-english/"),
       ("Big change","Landline switch-off help","Your phone is moving to digital by January 2027 &mdash; what to do, calmly.","/landline-switch-off-help/"),
       ("Learn","Free online courses","Computer basics, Windows 11, Microsoft Word, email, WhatsApp, scams and more &mdash; at your own pace, no sign-up.","/free-courses/"),
-      ("Learn","Computer lessons for seniors","Friendly group classes at the Kinson Community Centre, plus one-to-one online.","/computer-lessons-for-seniors-bournemouth/"),
-      ("Learn","Smartphone lessons","Get confident with your Android phone &mdash; calls, photos, WhatsApp and more.","/smartphone-lessons-for-seniors/"),
+      ("Learn","Free Android phone course","Get confident with your Android phone &mdash; calls, photos, WhatsApp and more.","/android-phone-course-for-beginners/"),
     ]
     support=[
       ("For you","Support for retired users","Patient, unhurried, jargon-free IT support &mdash; our specialism.","/it-support-for-retired-users/"),
@@ -22185,7 +22184,7 @@ _COURSE_RUNTIME = r'''
             '<div class="osc-body" style="text-align:center">'+CFG.doneBlurb+'<p>Pop your name in for a certificate to keep or print:</p></div>'+
             '<label for="osc-cn" class="sr-only">Your name, for the certificate</label><input class="osc-name" id="osc-cn" type="text" maxlength="40" placeholder="Your name" autocomplete="name">'+
             '<div class="osc-actions"><button class="osc-btn" id="osc-cert-btn">Get my certificate &#8594;</button><button class="osc-btn ghost" id="osc-again">Take it again</button></div><div class="osc-cert-out" id="osc-cert-out" aria-live="polite"></div>'+nx+
-            '<div class="osc-help"><p><strong>Would you like a friendly human to show you in person?</strong> We run patient, plain-English computer lessons at the Kinson Community Centre in Bournemouth &mdash; and we&rsquo;re on the phone Mon&ndash;Fri, 9&ndash;5.</p><a class="osc-btn" href="/contact/?topic=computer-lessons" style="display:inline-block;text-decoration:none">Ask about lessons</a></div></div>');
+            '<div class="osc-help"><p><strong>Stuck on something on your own computer?</strong> We can connect to it remotely and sort it out with you, in plain English. We&rsquo;re on the phone Mon&ndash;Fri, 9&ndash;5.</p><a class="osc-btn" href="/remote-support/" style="display:inline-block;text-decoration:none">Get remote help</a></div></div>');
           stage.querySelector('#osc-again').onclick=function(){ state.m=0; state.score=0; lesson(); };
           stage.querySelector('#osc-cert-btn').onclick=function(){ makeCert((stage.querySelector('#osc-cn').value||'').trim()); };
           stage.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -22427,15 +22426,15 @@ def course_page(c):
     content = "\n".join([
         hero(bp.bc_sub("Free Courses", "/free-courses/", c["crumbName"]), "// FREE COURSE &middot; NO SIGN-UP",
              c["h1"], c["heroLede"],
-             cta1=("Start the Course", "#oscourse"), cta2=("Ask About Lessons", "/contact/?topic=computer-lessons"),
+             cta1=("Start the Course", "#oscourse"), cta2=("All Free Courses", "/free-courses/"),
              chips=["100% free", str(len(c["modules"])) + " short lessons", "Certificate &amp; checklist"]),
         _course_widget(c),
         syllabus,
         _course_checklist(c),
         faq_html(faqs),
-        cta("Rather learn with a friendly human?",
-            "We run patient, plain-English computer lessons at the Kinson Community Centre &mdash; and we&rsquo;re on the phone Mon&ndash;Fri, 9&ndash;5. No silly questions, ever.",
-            primary=("Ask About Lessons", "/contact/?topic=computer-lessons"), secondary=("Call 01202 775566", "tel:+441202775566")),
+        cta("Stuck on your own computer?",
+            "We can connect to it remotely and sort the problem out with you, in plain English. We&rsquo;re on the phone Mon&ndash;Fri, 9&ndash;5. No silly questions, ever.",
+            primary=("Get Remote Help", "/remote-support/"), secondary=("Call 01202 775566", "tel:+441202775566")),
         more_section,
     ])
     _mins = _re.search(r'about (\d+) minutes', c["tagline"])
@@ -22467,13 +22466,13 @@ def free_courses_hub():
         ("Who are they for?", "Anyone, but they&rsquo;re written especially for beginners and older learners &mdash; plain English, short lessons, no time pressure, no pass marks, and nothing to be embarrassed about. Thousands of people locally are in exactly the same boat."),
         ("Do I get a certificate?", "Yes &mdash; every course ends with a &lsquo;365 Techies Certificate of Completion&rsquo; you can pop your name on and print or keep. It&rsquo;s our own friendly certificate rather than an accredited qualification &mdash; and each course also gives you a printable one-page checklist to keep by the computer."),
         ("Will you save my progress?", "Your progress is remembered by your own web browser on your own computer &mdash; nothing you do or type is stored by us or sent anywhere. Come back any time and pick up where you left off (on the same device)."),
-        ("Can I learn in person instead?", "Yes! We run patient, friendly computer lessons at the Kinson Community Centre in Bournemouth, and one-to-one help too. <a href=\"/contact/?topic=computer-lessons\">Ask about lessons</a> or call 01202 775566."),
+        ("What if I get stuck on my own computer?", "Ring us on 01202 775566. We can connect to your computer remotely and sort the problem out with you, in plain English. See <a href=\"/remote-support/\">remote support</a> for how it works."),
     ]
     content = "\n".join([
         hero(bc("Free Courses"), "// FREE COURSES &middot; NO SIGN-UP &middot; CERTIFICATES",
              'Learn something new, <em class="grad grad--green">free</em>',
              "Short, friendly online courses for beginners and anyone who&rsquo;d like a bit more confidence &mdash; computer basics, Windows 11, email, Microsoft Word, WhatsApp, AI, your Android phone, the NHS App, photos, and shopping and banking safely. Plain English, no time pressure, a certificate at the end, and never a sign-up form.",
-             cta1=("Pick a Course Below", "#courses"), cta2=("Ask About In-Person Lessons", "/contact/?topic=computer-lessons"),
+             cta1=("Pick a Course Below", "#courses"), cta2=("Get Help With Your Computer", "/remote-support/"),
              chips=["100% free, always", "Learn at your own pace", "Certificate for every course"]),
         ('    <section class="blog-section" id="courses" aria-label="All free courses">\n'
          '      <div class="wrap">\n'
@@ -22489,9 +22488,9 @@ def free_courses_hub():
          '      <script>' + _CRS_BADGE_JS + '</script>\n'
          '    </section>'),
         faq_html(faqs),
-        cta("Prefer a friendly human and a cup of tea?",
-            "Our in-person computer lessons at the Kinson Community Centre are patient, plain-English and genuinely fun. Or ring us &mdash; no silly questions, ever.",
-            primary=("Ask About Lessons", "/contact/?topic=computer-lessons"), secondary=("Call 01202 775566", "tel:+441202775566")),
+        cta("Stuck on your own computer?",
+            "We can connect to it remotely and sort the problem out with you, in plain English. Or ring us &mdash; no silly questions, ever.",
+            primary=("Get Remote Help", "/remote-support/"), secondary=("Call 01202 775566", "tel:+441202775566")),
     ])
     def schema(s, _desc=desc):
         return graph([crumb(s, "Free Courses"), webpage(s, "Free Online Courses for Beginners", _desc),
@@ -23082,7 +23081,7 @@ def dell_panel(slug):
 FIX_PANEL_ON = {'new-outlook-not-syncing'}
 # keep their own closing band: not a computer fix (websites, lessons) or an on-site job (surveys, installs,
 # a CCTV visit), where "fixes, usually £60, watch every step" would be wrong
-FIX_PANEL_OFF = {'slow-wordpress-site-fix-or-rebuild', 'website-hacked-what-to-do', 'smartphone-lessons-for-seniors',
+FIX_PANEL_OFF = {'slow-wordpress-site-fix-or-rebuild', 'website-hacked-what-to-do',
                  'wifi-for-a-shepherds-hut', 'mesh-wifi-setup-guide', 'office-wifi-keeps-dropping-out',
                  'cctv-not-working-after-changing-broadband'}
 # hardware faults: the fix side is the collection repair, never "remote help, usually £60"
@@ -23626,11 +23625,6 @@ FIX_FLOW_PAGES = {
         'h3f': 'Sorted{mins}. Nice work.', 'plan_lead': 'Rather have it done for you?',
         'sections': [(1, 'Apply the three rules that pick a OneDrive for each file'), (2, 'Get things into the right OneDrive without losing them'), (3, 'Make each OneDrive own what it should'), (4, 'Unlink a OneDrive without losing the files')]},
     # ---- phones (12 Sep 2026)
-    'smartphone-lessons-for-seniors': {'h2': 'Make the text bigger with me, one step at a time', 'ask': 'Done that step?', 'mode': 'seq', 'yes': 'Done, next step', 'no': 'I am stuck here',
-        'eyebrow': '// TRY IT WITH ME &middot; STEP BY STEP', 'lede': 'The five steps from this page, one at a time, exactly as we would do them in a lesson. Tick each one off and it shows the next.',
-        'tip': 'Open a text message: if it reads easily at arm&rsquo;s length, it is right. If not, go back and move the slider a little more.',
-        'h3s': 'Stuck on a step? That is exactly what a lesson is for.', 'stuck_what': 'Bring the phone to a lesson, or ring us, and we do it together at your pace.', 'stuck_tail': '', 'stuck_link': ('#s2', 'How the lessons work'), 'text_title': 'Make the text bigger on your phone - the steps', 'text_tail': '\nStuck? 365 Techies phone lessons: 01202 775566 - https://365techies.co.uk/smartphone-lessons-for-seniors/',
-        'h3f': 'Done{mins}. That is the whole trick.', 'plan_lead': None, 'areas': False},
     'printer-wont-scan-to-computer-windows-11': {'h2': 'Get scanning working on Windows 11, step by step', 'ask': 'Is it scanning now?', 'tip': 'Scan one page from the computer to be sure.', 'h3s': 'Still not scanning after every step? That is a remote job.',
         'sections': [(1, 'Swap the driver Windows fitted for the maker&rsquo;s full package'), (2, 'Start the scan at the computer, not the printer'), (3, 'Treat USB and network faults differently'), (4, 'Let scanning through the security suite and VPN')]},
 }

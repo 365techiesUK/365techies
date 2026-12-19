@@ -104,12 +104,6 @@ PAGE_HERO_TILES = {
   ('hp-c-biz', 'book', '1-to-1 lessons at home', 'Learn only what you want, at your own pace', 'LARGE-PRINT NOTES', '#s3'),
   ('hp-c-buy', 'user', 'Helping a parent?', 'We keep you in the loop from a distance', 'FOR FAMILIES', '#s4'),
  ],
- 'computer-lessons-for-seniors-bournemouth': [
-  ('hp-c-fix', 'calendar', 'Group classes in Kinson', 'Relaxed classes at the Kinson Community Centre', 'CALL FOR TIMETABLE', '#s1'),
-  ('hp-c-care', 'user', 'One-to-one lessons', 'At the centre, or online on your own screen', 'YOUR PACE', '#s2'),
-  ('hp-c-biz', 'book', 'What you&rsquo;ll learn', 'Email, photos, video calls and spotting scams', 'NO JARGON', '#s3'),
-  ('hp-c-buy', 'phone', 'How to get started', 'Four easy steps, starting with one phone call', 'START HERE', '#s4'),
- ],
  'computer-repair-kinson': [
   ('hp-c-fix', 'wrench', 'Book a collection', 'We collect from your door, diagnose, then quote', 'PRICE AGREED FIRST', '/book-a-collection/'),
   ('hp-c-care', 'monitor', 'Software trouble?', 'Slow PC, pop-ups, email: often fixed remotely', 'OFTEN SAME DAY', '/remote-support/'),
@@ -805,12 +799,6 @@ PAGE_HERO_TILES = {
   ('hp-c-care', 'star', 'Android TV or Fire TV?', 'Home ground for us, and honest about Apple', 'WHAT WE KNOW', '#s3'),
   ('hp-c-biz', 'user', 'Apps signed out again?', 'Someone patient to call, on our home plan', '&pound;18.25 A MONTH', '#s4'),
   ('hp-c-buy', 'phone', 'Get an honest quote', 'We&rsquo;ll say if it needs a visit or just a call', 'CALL OR TEXT', '/contact/'),
- ],
- 'smartphone-lessons-for-seniors': [
-  ('hp-c-fix', 'user', 'Group sessions or 1-to-1', 'In Kinson, or one-to-one over the phone', 'CALL FOR DATES', '#s2'),
-  ('hp-c-care', 'phone', 'What you&rsquo;ll learn', 'WhatsApp, photos, video calls and scam texts', 'ANDROID SPECIALISTS', '#s1'),
-  ('hp-c-biz', 'book', 'Free online courses', 'Short lessons and a certificate, no sign-up', 'FREE', '#s3'),
-  ('hp-c-buy', 'star', 'Make the text bigger now', 'A quick win you can try right now', 'TRY THIS TODAY', '#s4'),
  ],
  'static-site-vs-wordpress-small-business': [
   ('hp-c-fix', 'star', 'Which should you choose?', 'Our honest steer, by type of business', 'THE VERDICT', '#s7'),

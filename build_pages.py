@@ -1597,7 +1597,7 @@ COURSES_BAND = '''    <section class="section" aria-label="Free courses for begi
           <p id="crs-band-txt" class="callout__lede"><strong>''' + str(_CRS_COUNT) + ''' free, friendly online courses</strong> for beginners and older learners &mdash; computer basics, email, WhatsApp, staying safe online and more. Short plain-English lessons, a printable certificate at the end, and never a sign-up form.</p>
           <p class="callout__row">
             <a class="button primary" id="crs-band-go" href="/free-courses/">Browse the Free Courses</a>
-            <a class="button secondary" href="/contact/?topic=computer-lessons">Ask About In-Person Lessons</a>
+            <a class="button secondary" href="/remote-support/">Get Help With Your Computer</a>
           </p>
         </div>
       </div>
@@ -7007,7 +7007,6 @@ add(
                 <option>Buying a computer (refurbished Dell)</option>
                 <option>Wi-Fi, email or printer problems</option>
                 <option>Scam, virus or security worry</option>
-                <option>Computer lessons</option>
               </optgroup>
               <optgroup label="For your business">
                 <option>Business IT support</option>

@@ -294,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-11-18"
+      "dateModified": "2026-12-19"
     },
     {
       "@type": "Course",
@@ -909,7 +909,7 @@
         <h1 class="taskhead__h">AI, <em class="grad grad--green">without the mystery</em></h1>
         <p class="taskhead__lede">A free, friendly course from the family-run firm that has been untangling technology in Bournemouth since 1995. Seven short lessons explain what AI chatbots really are, what they do brilliantly and what to keep to yourself &mdash; all at your own pace, with a printable certificate at the end. No jargon, nothing to install, nothing to pay.</p>
         <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; Rated 4.9 on Google</a></span><span>100% free</span><span>7 short lessons</span><span>Certificate &amp; checklist</span></p>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 18 November 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 19 December 2026</p>
       </div></div>
       <style>
         .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
@@ -1055,7 +1055,7 @@
             '<div class="osc-body" style="text-align:center">'+CFG.doneBlurb+'<p>Pop your name in for a certificate to keep or print:</p></div>'+
             '<label for="osc-cn" class="sr-only">Your name, for the certificate</label><input class="osc-name" id="osc-cn" type="text" maxlength="40" placeholder="Your name" autocomplete="name">'+
             '<div class="osc-actions"><button class="osc-btn" id="osc-cert-btn">Get my certificate &#8594;</button><button class="osc-btn ghost" id="osc-again">Take it again</button></div><div class="osc-cert-out" id="osc-cert-out" aria-live="polite"></div>'+nx+
-            '<div class="osc-help"><p><strong>Would you like a friendly human to show you in person?</strong> We run patient, plain-English computer lessons at the Kinson Community Centre in Bournemouth &mdash; and we&rsquo;re on the phone Mon&ndash;Fri, 9&ndash;5.</p><a class="osc-btn" href="/contact/?topic=computer-lessons" style="display:inline-block;text-decoration:none">Ask about lessons</a></div></div>');
+            '<div class="osc-help"><p><strong>Stuck on something on your own computer?</strong> We can connect to it remotely and sort it out with you, in plain English. We&rsquo;re on the phone Mon&ndash;Fri, 9&ndash;5.</p><a class="osc-btn" href="/remote-support/" style="display:inline-block;text-decoration:none">Get remote help</a></div></div>');
           stage.querySelector('#osc-again').onclick=function(){ state.m=0; state.score=0; lesson(); };
           stage.querySelector('#osc-cert-btn').onclick=function(){ makeCert((stage.querySelector('#osc-cn').value||'').trim()); };
           stage.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -1130,9 +1130,10 @@
           <div class="hp-intents__grid toolnext__grid toolnext__grid--3">
             <a class="hp-intent hp-c-care" href="#faq"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="hp-intent__t">Is AI safe to use?</span><span class="hp-intent__d">What to keep out of chats, and other questions</span><span class="hp-intent__p">GOOD QUESTIONS</span></a>
             <a class="hp-intent hp-c-biz" href="/spot-the-scam/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.7 18l-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="hp-intent__t">Could I spot a scam?</span><span class="hp-intent__d">Try our Spot the Scam quiz and see how you do</span><span class="hp-intent__p">TEST YOURSELF</span></a>
-            <a class="hp-intent hp-c-buy" href="/contact/?topic=computer-lessons"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span class="hp-intent__t">Learn with a real person</span><span class="hp-intent__d">Relaxed lessons at Kinson Community Centre</span><span class="hp-intent__p">IN-PERSON LESSONS</span></a>
+            <a class="hp-intent hp-c-buy" href="/remote-support/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3.5" width="20" height="13.5" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></span><span class="hp-intent__t">Stuck on your own computer?</span><span class="hp-intent__d">We connect remotely and sort it out with you</span><span class="hp-intent__p">REMOTE HELP</span></a>
           </div>
         </nav>
+        <p class="toolnext__also">Also: <a href="/free-courses/">All Free Courses</a></p>
       </div>
       <style>
         .toolnext{padding-block:1.6rem 2.4rem}
@@ -1223,11 +1224,11 @@
     </section>
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
-        <h2 data-title>Rather learn with a friendly human?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>We run patient, plain-English computer lessons at the Kinson Community Centre &mdash; and we&rsquo;re on the phone Mon&ndash;Fri, 9&ndash;5. No silly questions, ever.</p>
+        <h2 data-title>Stuck on your own computer?<span class="title-underline title-underline--center"></span></h2>
+        <p class="lede lede--center" data-reveal>We can connect to it remotely and sort the problem out with you, in plain English. We&rsquo;re on the phone Mon&ndash;Fri, 9&ndash;5. No silly questions, ever.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
-          <a href="/contact/?topic=computer-lessons" class="button secondary button--lg">Ask About Lessons</a>
+          <a href="/remote-support/" class="button primary button--lg">Get Remote Help</a>
+          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
         </div>
         <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
       </div>

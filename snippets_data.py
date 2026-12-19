@@ -1203,11 +1203,6 @@ SNIPPETS = {
     "link-safety-checker": {
         "desc": "Paste a link or a website address to spot the warning signs of a scam before you click or buy. Free and instant, and it never opens the link.",
     },
-    # 12 Oct 2026: shown at positions 7-11 but hardly clicked; "private computer lessons for seniors near me" = 33 impressions at 8
-    "computer-lessons-for-seniors-bournemouth": {
-        "title": "Private Computer Lessons for Seniors in Bournemouth",
-        "desc": "One-to-one computer lessons for older people, online on your own screen or at our Kinson base, plus friendly group classes. Patient and plain English.",
-    },
     "laptop-set-up-for-elderly-parent": {
         "title": "Laptop Set Up for an Elderly Parent, Ready to Use",
         "desc": "Send us the laptop or choose a refurbished Dell from £510. We set up large text, email, video calls, the printer and security, with 30 days of help.",

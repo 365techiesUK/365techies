@@ -110,6 +110,10 @@ RewriteRule ^ai-voice-agents/?$ /ai/voice-agents/ [R=301,L]
 RewriteRule ^ai-training/?$ /ai/training/ [R=301,L]
 # 2026-09-07: the address we say on the phone to someone who has just been scammed.
 RewriteRule ^scammed/?$ /ive-been-scammed-what-to-do/ [R=301,L]
+# 2026-12-19: lessons and classes are no longer offered (owner's decision). The two pages are
+# removed; their addresses go to the free self-study courses.
+RewriteRule ^computer-lessons-for-seniors-bournemouth/?$ /free-courses/ [R=301,L]
+RewriteRule ^smartphone-lessons-for-seniors/?$ /android-phone-course-for-beginners/ [R=301,L]
 # 2026-09-13 (SEO audit): one URL per intent. The "IT services" town pages took 25 and 10 impressions
 # and no clicks in 1-12 Sep beside the "IT support" pages' 851 and 943; the generic accountants and
 # charities pages were thinner twins of their Dorset versions (812 vs 1,634 and 797 vs 1,723 words).
