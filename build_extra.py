@@ -17449,7 +17449,7 @@ _TEAM_POST = _bp.promise_strip(items=[_bp.PROMISE_CALL, _bp.PROMISE_ETA, _bp.PRO
         ("1995: a family business begins","Home and small-business computer support in Bournemouth, back when Windows 95 was new and email came down a phone line. Some of the customers from those years are still with us."),
         ("1998 to 2008: the training centre","We built and ran the Dorset Microsoft Education Resource Centre in Winton on a network we designed ourselves, and were the IT support partner for Mercedes-Benz Pentagon across the south coast. Supporting so many garages is why we started doing remote support in 2001, and why we still do it every day."),
         ("2008 to 2017: the Moordown shop","A busy computer sales, service and support centre in Moordown, Winton: a wall of refurbished Dell laptops, a bench of PCs, and the same phone number we answer today."),
-        ("2017 to today: Kinson Community Centre","Our base for classes, open days and meetings by appointment. Most support is now remote, we come to you for anything hands-on, and repairs are collected free locally."),
+        ("2017 to today: Kinson Community Centre","Our base for meetings by appointment. Most support is now remote, we come to you for anything hands-on, and repairs are collected free locally."),
       ]) + '''
         </ol>
         <div class="heritage-grid" data-stagger>
@@ -17484,7 +17484,7 @@ info_page(
           <p>Plain English, patience, and no such thing as a silly question. We explain what is wrong and what we are going to do about it before we do it. Before any remote session or a full service we ring you first, so you are never surprised by someone connecting to your computer; if we are coming out to you, we ring on the way with a time. If your backup is due, we can remind you by text to plug the drive in.</p>
           <p>Every monthly plan includes a full service every six weeks, done remotely, which is how we come to know each customer&rsquo;s setup so well: we see the same computers every six weeks, year after year, and we notice when something is not right before you do.</p>
           <h2>Where to find us</h2>
-          <p>We are based at the <a href="/about/">Kinson Community Centre</a> in Bournemouth, where we run our <a href="/free-courses/">classes</a> and occasional open days and meet customers by appointment. We are not a walk-in shop: most support is done remotely, we come to you for anything hands-on, repairs are collected free locally, and if you are choosing a <a href="/dell-hardware/">Dell</a> we bring it to your home or business so you can try it before you decide.</p>
+          <p>We are based at the <a href="/about/">Kinson Community Centre</a> in Bournemouth, where we meet customers by appointment. We are not a walk-in shop: most support is done remotely, we come to you for anything hands-on, repairs are collected free locally, and if you are choosing a <a href="/dell-hardware/">Dell</a> we bring it to your home or business so you can try it before you decide.</p>
           <p class="lede-note">Want to put faces to names? We&rsquo;re happy to introduce the team &mdash; just <a href="/contact/">get in touch</a>.</p>""",
   post=_TEAM_POST,
   faqs=[

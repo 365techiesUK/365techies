@@ -11,8 +11,8 @@
  },
  "about": {
   "first": "2026-07-28",
-  "h": "fefd1af63219577b",
-  "last": "2026-10-31"
+  "h": "914222d70fcb2b47",
+  "last": "2026-12-19"
  },
  "access-point-poe-af-at-upgrade-trap": {
   "first": "2026-07-28",
@@ -45,7 +45,7 @@
  },
  "ai-for-beginners-course": {
   "first": "2026-07-28",
-  "h": "b586cc120519f9ce",
+  "h": "ddab90e29333c48b",
   "last": "2026-12-19"
  },
  "ai-roi-calculator": {
@@ -123,7 +123,7 @@
  },
  "android-phone-course-for-beginners": {
   "first": "2026-07-28",
-  "h": "92e7de539a55fb0e",
+  "h": "db806e190aef3198",
   "last": "2026-12-19"
  },
  "antimalware-service-executable-high-cpu": {
@@ -492,7 +492,7 @@
  },
  "computer-basics-course": {
   "first": "2026-07-28",
-  "h": "7b73d1636b7f3f1b",
+  "h": "73401754b6a4c7c5",
   "last": "2026-12-19"
  },
  "computer-fault-checker": {
@@ -502,7 +502,7 @@
  },
  "computer-help-for-elderly-parents": {
   "first": "2026-07-28",
-  "h": "b00cc3d57e2a5a61",
+  "h": "b4b88cd1fb709d19",
   "last": "2026-12-19"
  },
  "computer-help-for-seniors": {
@@ -512,8 +512,8 @@
  },
  "computer-help-for-the-elderly-bournemouth": {
   "first": "2026-07-28",
-  "h": "2cd2f9ec228eb25d",
-  "last": "2026-09-26"
+  "h": "0ec41da07493082b",
+  "last": "2026-12-19"
  },
  "computer-repair-beaminster": {
   "first": "2026-07-28",
@@ -572,7 +572,7 @@
  },
  "computer-repair-kinson": {
   "first": "2026-07-28",
-  "h": "d8473d1a982ea6a4",
+  "h": "bfc601aadbc86b8d",
   "last": "2026-12-19"
  },
  "computer-repair-lyme-regis": {
@@ -677,7 +677,7 @@
  },
  "computer-support-gift-for-parents": {
   "first": "2026-07-28",
-  "h": "a428cfaf8dee48e1",
+  "h": "4de4439f45bb7b4e",
   "last": "2026-12-19"
  },
  "computer-tune-up": {
@@ -1077,7 +1077,7 @@
  },
  "digital-photos-course": {
   "first": "2026-07-28",
-  "h": "32ca8a9ac5fd2aab",
+  "h": "74f345b8478c9756",
   "last": "2026-12-19"
  },
  "disaster-recovery": {
@@ -1136,7 +1136,7 @@
  },
  "email-basics-course": {
   "first": "2026-07-28",
-  "h": "7d09a137e06461b7",
+  "h": "9a0015b37b1a96e1",
   "last": "2026-12-19"
  },
  "email-migration": {
@@ -2009,7 +2009,7 @@
  },
  "it-support-for-retired-users": {
   "first": "2026-07-28",
-  "h": "8ee6310b077e90b3",
+  "h": "dd0daf09d1a8d9ae",
   "last": "2026-12-19"
  },
  "it-support-for-salons-beauty": {
@@ -2363,8 +2363,8 @@
  },
  "meet-the-team": {
   "first": "2026-07-28",
-  "h": "56358b922a47d9f2",
-  "last": "2026-10-31"
+  "h": "3503e5f3a968a3b8",
+  "last": "2026-12-19"
  },
  "memory-integrity-is-off": {
   "first": "2026-10-30",
@@ -2538,7 +2538,7 @@
  },
  "nhs-app-course": {
   "first": "2026-07-28",
-  "h": "1c3390fe7feb723d",
+  "h": "6d8081af40e1a28b",
   "last": "2026-12-19"
  },
  "nintendo-switch-parental-controls": {
@@ -2653,7 +2653,7 @@
  },
  "online-banking-safely-course": {
   "first": "2026-07-28",
-  "h": "24b30e9be6f54ed0",
+  "h": "be1b385fb5ec9900",
   "last": "2026-12-19"
  },
  "online-safety": {
@@ -2673,7 +2673,7 @@
  },
  "online-shopping-safely-course": {
   "first": "2026-07-28",
-  "h": "4fc581e7b866c523",
+  "h": "08a57c916bce749c",
   "last": "2026-12-19"
  },
  "open-gho-file": {
@@ -3843,7 +3843,7 @@
  },
  "video-calling-course-for-beginners": {
   "first": "2026-07-28",
-  "h": "4ab213597d2086f1",
+  "h": "f02653582d2a78d0",
   "last": "2026-12-19"
  },
  "videos": {
@@ -3992,7 +3992,7 @@
  },
  "whatsapp-course-for-beginners": {
   "first": "2026-07-28",
-  "h": "a6f7f0ebee032bd5",
+  "h": "7f3666495141eb63",
   "last": "2026-12-19"
  },
  "which-microsoft-365-plan": {
@@ -4156,7 +4156,7 @@
  },
  "windows-11-course-for-beginners": {
   "first": "2026-09-05",
-  "h": "5fc784deab77d2b8",
+  "h": "40d107d0ba7dcd63",
   "last": "2026-12-19"
  },
  "windows-11-network-credentials-shared-folder": {
@@ -4210,7 +4210,7 @@
  },
  "word-basics-course": {
   "first": "2026-09-05",
-  "h": "c49ecfcbf4b00632",
+  "h": "e57f1aab4e043067",
   "last": "2026-12-19"
  },
  "working-from-a-campervan": {

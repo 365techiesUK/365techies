@@ -101,8 +101,8 @@ PAGE_HERO_TILES = {
  'computer-help-for-the-elderly-bournemouth': [
   ('hp-c-fix', 'home', 'Book a home visit', 'Patient help at home, priced before we come', 'SAME FACES EACH TIME', '/contact/'),
   ('hp-c-care', 'shield', 'Worried about scams?', 'Kind, plain-English protection and one golden rule', 'STAYING SAFE', '#s2'),
-  ('hp-c-biz', 'book', '1-to-1 lessons at home', 'Learn only what you want, at your own pace', 'LARGE-PRINT NOTES', '#s3'),
-  ('hp-c-buy', 'user', 'Helping a parent?', 'We keep you in the loop from a distance', 'FOR FAMILIES', '#s4'),
+  ('hp-c-biz', 'book', 'Free online courses', 'Learn at your own pace, with no sign-up', 'FREE', '/free-courses/'),
+  ('hp-c-buy', 'user', 'Helping a parent?', 'We keep you in the loop from a distance', 'FOR FAMILIES', '#s3'),
  ],
  'computer-repair-kinson': [
   ('hp-c-fix', 'wrench', 'Book a collection', 'We collect from your door, diagnose, then quote', 'PRICE AGREED FIRST', '/book-a-collection/'),
