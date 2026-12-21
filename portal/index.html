@@ -572,9 +572,9 @@
     saved.userChoice.then(function () { saved = null; var w = document.getElementById('p365inst'); if (w) w.hidden = true; });
   });
 })();
-</script><p style="text-align:center;font-size:.72rem;color:var(--kced74a,#9fb5d3);opacity:.85;margin:.5rem 0 0">portal build 21 Dec 2026 &middot; 8060553e51</p><script>
+</script><p style="text-align:center;font-size:.72rem;color:var(--kced74a,#9fb5d3);opacity:.85;margin:.5rem 0 0">portal build 21 Dec 2026 &middot; f342574801</p><script>
 (function () {
-  var P365BUILD = '8060553e51';
+  var P365BUILD = 'f342574801';
   // Tidy a self-reload's ?u= away IMMEDIATELY and synchronously: doing it later from
   // inside a check could clobber the app's overlay history state, and the lazy-loaded
   // gtag would record /portal/?u=... as a distinct page.
@@ -10467,6 +10467,16 @@
         + cell(dl.d7 || 0, 'download clicks this week', (dl.d30 || 0) + ' in 30 days', '', go));
     }
     h += app('PC Manager', 'downloaded from us' + (p && p.ok && p.plan ? ' \u00b7 plus ' + p.plan + ' on a plan we set up' : ''), p, 'inst');
+    // 21 Dec 2026 (owner: "add it to the top"): what free users did - full services and Virgin email moves (inst_activity,
+    // inst_stats mm). A figure opens the installs card, where the whole block and each PC's own line are
+    if (p && p.ok && p.act) {
+      var ga = p.act, gm = p.mm || {};
+      h += row('What free users did', 'full services \u00b7 Virgin email moves (counted from 21 Dec)',
+        cell(ga.svc7 || 0, 'ran a full service this week', (ga.svc30 || 0) + ' in 30 days', 'g', 'inst')
+        + cell(ga.svc_pcs || 0, 'PCs have ever run one', (ga.svc_runs || 0) + ' runs in all', '', 'inst')
+        + cell(gm.start7 || 0, 'email moves started this week', (gm.started || 0) + ' in all', '', 'inst')
+        + cell(gm.fin7 || 0, 'email moves finished this week', (gm.finished || 0) + ' in all', '', 'inst'));
+    }
     h += app('Techies One Mail', 'the email app', t, 't1');
     // 28 Oct 2026: our other Store programs. They don't report installs, so the site's download clicks (365 Games: visits
     // to /games/, where the Store app opens); a figure opens the program's Store page
