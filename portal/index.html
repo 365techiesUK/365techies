@@ -572,9 +572,9 @@
     saved.userChoice.then(function () { saved = null; var w = document.getElementById('p365inst'); if (w) w.hidden = true; });
   });
 })();
-</script><p style="text-align:center;font-size:.72rem;color:var(--kced74a,#9fb5d3);opacity:.85;margin:.5rem 0 0">portal build 21 Dec 2026 &middot; dd23229641</p><script>
+</script><p style="text-align:center;font-size:.72rem;color:var(--kced74a,#9fb5d3);opacity:.85;margin:.5rem 0 0">portal build 21 Dec 2026 &middot; a8649c4ad4</p><script>
 (function () {
-  var P365BUILD = 'dd23229641';
+  var P365BUILD = 'a8649c4ad4';
   // Tidy a self-reload's ?u= away IMMEDIATELY and synchronously: doing it later from
   // inside a check could clobber the app's overlay history state, and the lazy-loaded
   // gtag would record /portal/?u=... as a distinct page.
@@ -10327,7 +10327,7 @@
       + stat(a.had, 'had a free month') + stat(a.running, 'still in their month') + stat(paid, 'paid', 1)
       + stat(a.free, 'kept the free version') + stat(a.stopped, 'stopped using it') + '</div>';
     h += '<p class="quiet" style="margin:.55rem 0 0">' + (a.decided
-        ? 'Paid so far: <b>' + paid + ' of ' + a.decided + '</b> whose month is over or who paid early (' + n(a.rate) + '%) \u2014 ' + n(a.plan) + ' went on a plan or were linked to a customer, ' + n(a.bought) + ' bought Unlock everything.'
+        ? 'Paid so far: <b>' + paid + ' of ' + a.decided + '</b> whose month is over or who paid early (' + n(a.rate) + '%) \u2014 ' + n(a.plan) + ' became a customer after their month began, ' + n(a.bought) + ' bought Unlock everything.'
         : 'Nobody has decided yet' + (s.next_end ? ': the first month ends on <b>' + esc(day(s.next_end)) + '</b>' : '') + '.')
       + (s.ends7 ? ' \u00b7 ending in the next 7 days: <b>' + s.ends7 + '</b>' : '')
       + (s.not_reached ? ' \u00b7 given but never reached the PC: <b>' + s.not_reached + '</b> (ran once, or never updated)' : '') + '</p>';
@@ -10336,8 +10336,17 @@
       return '<tr><td>' + t + '</td><td class="num">' + n(r.had) + '</td><td class="num">' + n(r.running) + '</td><td class="num">' + n(r.plan) + '</td><td class="num">' + n(r.bought)
         + '</td><td class="num">' + n(r.free) + '</td><td class="num">' + n(r.stopped) + '</td><td class="num"><b>' + (r.rate === null || r.rate === undefined ? '\u2014' : r.rate + '%') + '</b></td></tr>';
     };
-    h += '<div class="tblwrap" style="margin-top:.5rem"><table><thead><tr><th></th><th>Had it</th><th>In their month</th><th>Plan / linked</th><th>Bought</th><th>Kept free</th><th>Stopped</th><th>Paid</th></tr></thead><tbody>'
+    h += '<div class="tblwrap" style="margin-top:.5rem"><table><thead><tr><th></th><th>Had it</th><th>In their month</th><th>Became a customer</th><th>Bought</th><th>Kept free</th><th>Stopped</th><th>Paid</th></tr></thead><tbody>'
       + row('UK', s.uk) + row('Abroad', s.abroad) + '</tbody></table></div>';
+    // 21 Dec 2026 (owner: "fix the portal figures"): a PC we set up for a customer takes its free month in its first
+    // minute and is signed in straight after - that is not a free month that won anybody, so it is counted apart
+    // (api/pcm-installs-lib.php inst_trial_summary 'own'); the ones that DO count are named, with the day they signed in
+    var won = s.won || [];
+    if (won.length) h += '<p class="quiet" style="margin:.5rem 0 0"><b>Became a customer after their month began</b>: '
+      + won.map(function (x) { return esc(x.n || 'no name on the record') + (x.d ? ' (day ' + x.d + ')' : ' (sign-in date not known)'); }).join(', ')
+      + '. Worth a look at each: did the free month bring them, or a job?</p>';
+    if (n(s.own)) h += '<p class="quiet" style="margin:.5rem 0 0"><b>Already ours</b>: <b>' + n(s.own) + '</b> more ' + (n(s.own) === 1 ? 'PC' : 'PCs')
+      + ' had a free month but belonged to a customer from the start (we signed them in while setting the app up). Not counted in anything above.</p>';
     // 29 Oct 2026 (owner: "the extra week test"): keen users about to end unpaid - half given 7 more days (pcm-plus-lib.php
     // plus_trial_extra_week), half not, so the two can be compared
     var t = s.test || {};
@@ -10355,7 +10364,7 @@
     var wn = 0; wl.forEach(function (x) { wn += n(w[x[0]]); });
     if (wn) h += '<p class="quiet" style="margin:.5rem 0 0">\ud83d\udcac <b>What stopped them</b> (' + wn + ' answered when their month ended): '
       + wl.filter(function (x) { return n(w[x[0]]); }).map(function (x) { return x[1] + ' <b>' + n(w[x[0]]) + '</b>'; }).join(' \u00b7 ') + '.</p>';
-    return h +'<details class="nx-how" style="margin-top:.4rem"><summary>How it\u2019s counted</summary><p class="quiet" style="font-size:.9rem;margin:.2rem 0 0">Only PCs that received their free month count. <b>Plan / linked</b> = the PC is now on a plan or linked to a customer (a free month only ever goes to a PC that was neither). <b>Bought</b> = an Unlock everything key that wasn\u2019t a free month is used on it; a refunded key doesn\u2019t count. Either can happen before the month is over. <b>Kept free</b> = seen after its month ended; <b>stopped</b> = not seen since. <b>Paid</b> = paid, out of those whose month is over or who paid early. UK = Great Britain, Northern Ireland, the Isle of Man and the Channel Islands. Abroad can only buy where Buy is on.</p></details></div>';
+    return h +'<details class="nx-how" style="margin-top:.4rem"><summary>How it\u2019s counted</summary><p class="quiet" style="font-size:.9rem;margin:.2rem 0 0">Only PCs that received their free month count. <b>Became a customer</b> = the PC was signed in as a customer three or more days into its free month, on a customer record made after the month began. A PC we set up for a customer (signed in straight away) is counted under <b>Already ours</b> and left out of the rest. <b>Bought</b> = an Unlock everything key that wasn\u2019t a free month is used on it; a refunded key doesn\u2019t count. Either can happen before the month is over. <b>Kept free</b> = seen after its month ended; <b>stopped</b> = not seen since. <b>Paid</b> = paid, out of those whose month is over or who paid early. UK = Great Britain, Northern Ireland, the Isle of Man and the Channel Islands. Abroad can only buy where Buy is on.</p></details></div>';
   }
   function instTrialHtml(d) {
     var rows = d.rows || [], days = d.trial_days || 30, minv = d.trial_min_ver || 37;

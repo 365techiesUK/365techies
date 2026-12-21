@@ -284,7 +284,42 @@ function inst_extra_people(array $d, $db, $now = null) {
    - of those whose month has ended without paying: still free = seen after its last day (kept the free version),
      stopped = not seen since;
    - decided = ended + paid early; rate = paid / decided. Split UK (GB, Isle of Man, Jersey, Guernsey) and abroad. */
-function inst_trial_summary(array $d, array $trials, array $bought = array(), $now = null) {
+// 21 Dec 2026 (owner: "fix the portal figures"): the free-month count called every PC that had a month and is now
+// signed in "went on a plan" - but all ten of them were PCs WE set up for a customer (the app takes its free month in
+// its first minute, before anyone signs it in). So the customer records now say WHEN each PC was signed in:
+// inst_link_times() gives install id => a (when this PC was first signed in), c (when its customer's record was
+// made), n (the customer's name, for staff). inst_when() reads the three ways those times are written.
+if (!defined('INST_OWN_DAYS')) define('INST_OWN_DAYS', 3);
+function inst_when($v) {
+    if (is_int($v) || (is_string($v) && $v !== '' && ctype_digit($v))) { $n = (int)$v; return $n > 1000000000 ? $n : 0; }
+    $s = is_string($v) ? trim($v) : '';
+    if ($s === '') return 0;
+    $t = strtotime($s . ' UTC');
+    return $t ? (int)$t : 0;
+}
+function inst_link_times($db) {
+    $out = array();
+    foreach ((is_array($db) && isset($db['customers']) && is_array($db['customers'])) ? $db['customers'] : array() as $c) {
+        if (!is_array($c)) continue;
+        $made = inst_when(isset($c['created']) ? $c['created'] : '');
+        $name = (string)(isset($c['name']) ? $c['name'] : '');
+        foreach ((isset($c['machines']) && is_array($c['machines'])) ? $c['machines'] : array() as $mid => $m) {
+            $id = substr(sha1('365inst|' . $mid), 0, 16);
+            $a = inst_when(is_array($m) && isset($m['activated']) ? $m['activated'] : '');
+            if (!isset($out[$id])) { $out[$id] = array('a' => $a, 'c' => $made, 'n' => $name); continue; }
+            // the same PC on two records (a merge, a second sign-in): the earliest of each is the truth
+            if ($a && (!$out[$id]['a'] || $a < $out[$id]['a'])) $out[$id]['a'] = $a;
+            if ($made && (!$out[$id]['c'] || $made < $out[$id]['c'])) { $out[$id]['c'] = $made; if ($name !== '') $out[$id]['n'] = $name; }
+        }
+    }
+    return $out;
+}
+// $links = inst_link_times() (null = not known, as before 21 Dec 2026). With it, a signed-in PC only counts as "plan"
+// when it became a customer's AFTER its free month had begun: its customer's record is newer than the month, and it was
+// signed in INST_OWN_DAYS or more days into it. Otherwise it is one of our own customers' PCs ('own'): counted apart
+// and left out of every other figure, the rate too. 'won' names the ones that do count (staff only), with the day of
+// their month they were signed in on (null = the record does not say).
+function inst_trial_summary(array $d, array $trials, array $bought = array(), $now = null, $links = null) {
     $now = $now === null ? time() : (int)$now;
     // 16 Dec 2026: ran = ran the full service at least once in its month; ended_ran = month over, unpaid, and it had run one
     $blank = array('had' => 0, 'running' => 0, 'ended' => 0, 'plan' => 0, 'bought' => 0, 'free' => 0, 'stopped' => 0, 'decided' => 0, 'ran' => 0, 'ended_ran' => 0);
@@ -295,7 +330,7 @@ function inst_trial_summary(array $d, array $trials, array $bought = array(), $n
         // 16 Dec 2026: the month-end question's answers (pcm-plus-lib.php plus_trial_why): answer => how many PCs
         'why' => array(),
         // 16 Dec 2026: PCs kept free where the key isn't sold (plus_trial_keep_free) - counted apart, never as "in their month"
-        'kept_free' => 0);
+        'kept_free' => 0, 'own' => 0, 'won' => array());
     foreach ($trials as $id => $t) {
         if (!is_array($t)) continue;
         $out['given']++;
@@ -306,6 +341,14 @@ function inst_trial_summary(array $d, array $trials, array $bought = array(), $n
         if (!empty($t['free']) && $until > $now && (!isset($t['state']) || $t['state'] !== 'off') && empty($e['p']) && empty($e['k'])) { $out['kept_free']++; continue; }
         $over = $until <= $now || (isset($t['state']) && $t['state'] === 'off');
         $paid = (!empty($e['p']) || !empty($e['k'])) ? 'plan' : (isset($bought[$id]) ? 'bought' : '');
+        if ($paid === 'plan' && is_array($links)) {
+            $sent = (int)(isset($t['sent']) ? $t['sent'] : 0); $got = (int)$t['got'];
+            $start = ($sent && $sent < $got) ? $sent : $got;
+            $lk = (isset($links[$id]) && is_array($links[$id])) ? $links[$id] : array();
+            $la = (int)(isset($lk['a']) ? $lk['a'] : 0); $lc = (int)(isset($lk['c']) ? $lk['c'] : 0);
+            if (($lc && $lc < $start) || ($la && $la < $start + INST_OWN_DAYS * 86400)) { $out['own']++; continue; }
+            if (count($out['won']) < 40) $out['won'][] = array('n' => (string)(isset($lk['n']) ? $lk['n'] : ''), 'd' => $la ? (int)floor(($la - $start) / 86400) + 1 : null);
+        }
         $c = strtoupper((string)(isset($e['c']) ? $e['c'] : ''));
         $reg = in_array($c, array('GB', 'IM', 'JE', 'GG'), true) ? 'uk' : 'abroad';
         foreach (array('ext', 'ctl') as $half)

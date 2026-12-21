@@ -220,6 +220,29 @@ check($TW['why'] === array('price' => 2, 'need' => 1) && $TS['why'] === array(),
 $TT3 = $TT; $TT3['aaaaaaaaaaaaaaa1']['free'] = $N - 86400; $TT3['aaaaaaaaaaaaaaa4']['free'] = $N - 86400;
 $TF = inst_trial_summary($TD, $TT3, array(), $N);
 check($TF['kept_free'] === 1 && $TF['all']['running'] === 0 && $TF['all']['plan'] === $TS['all']['plan'] && $TS['kept_free'] === 0, 'kept free: 1, no longer "in their month"; the linked one still counts as paid', json_encode($TF));
+// 21 Dec 2026: a PC we set up for a customer is not a free month that "went on a plan". Made-up records only.
+$G = $N - 9 * 86400;   // when $tr() says each month reached its PC
+$mk = function ($iid) { return 'mid-' . $iid; };
+$LDB = array('customers' => array(
+    'K1' => array('name' => 'Pat Example', 'created' => gmdate('Y-m-d H:i', $G + 6 * 86400), 'machines' => array('m4' => array('activated' => gmdate('Y-m-d H:i', $G + 6 * 86400)))),
+    'K2' => array('name' => 'Sam Sample', 'created' => gmdate('Y-m-d', $G - 300 * 86400), 'machines' => array('m8' => array('activated' => (string)($G + 20 * 86400)))),
+    'K3' => 'not a record'));
+$LT = inst_link_times($LDB);
+$i4 = substr(sha1('365inst|m4'), 0, 16); $i8 = substr(sha1('365inst|m8'), 0, 16);
+check(count($LT) === 2 && $LT[$i4]['a'] === strtotime(gmdate('Y-m-d H:i', $G + 6 * 86400) . ' UTC') && $LT[$i8]['a'] === $G + 20 * 86400 && $LT[$i8]['n'] === 'Sam Sample', 'sign-in times are read from the customer records (text or a number), keyed like an install', json_encode($LT));
+check(inst_when('2026-11-23') === gmmktime(0, 0, 0, 11, 23, 2026) && inst_when('') === 0 && inst_when(7) === 0 && inst_when(null) === 0, 'a date alone is its midnight; nothing or nonsense is "not known"');
+// install 4: a stranger first, signed in on day 7 of its month = won. install 8: its customer's record is older than the month = ours
+$LK = array('aaaaaaaaaaaaaaa4' => $LT[$i4], 'aaaaaaaaaaaaaaa8' => $LT[$i8]);
+$TO = inst_trial_summary($TD, $TT, array('aaaaaaaaaaaaaaa5' => array('provider' => 'paypal', 'at' => $N)), $N, $LK);
+check($TO['own'] === 1 && $TO['all']['plan'] === 1 && $TO['all']['had'] === 7 && $TO['uk']['had'] === 4 && $TS['own'] === 0, 'a customer\'s own PC is counted apart and left out of the rest; without the records nothing changes', json_encode($TO));
+check($TO['all']['decided'] === 6 && $TO['all']['rate'] === 33 && $TO['won'] === array(array('n' => 'Pat Example', 'd' => 7)), 'the rate is over the PCs that were strangers: 2 of 6; the one that counts is named with its day', json_encode($TO['all']) . json_encode($TO['won']));
+// signed in within the first days of the month = we were setting it up, even on a brand-new record
+$LK2 = $LK; $LK2['aaaaaaaaaaaaaaa4'] = array('a' => $G + 3600, 'c' => $G + 3600, 'n' => 'Pat Example');
+$TO2 = inst_trial_summary($TD, $TT, array(), $N, $LK2);
+check($TO2['own'] === 2 && $TO2['all']['plan'] === 0 && $TO2['won'] === array(), 'signed in an hour after the month began: ours, not a conversion', json_encode($TO2));
+// signed in, but no record says when: still counted, with no day
+$TO3 = inst_trial_summary($TD, $TT, array(), $N, array());
+check($TO3['own'] === 0 && $TO3['all']['plan'] === 2 && $TO3['won'][0]['d'] === null, 'no record of the sign-in: it still counts, the day is left blank', json_encode($TO3['won']));
 $T0 = inst_trial_summary($TD, array(), array(), $N);
 check($T0['given'] === 0 && $T0['all']['rate'] === null && $T0['next_end'] === 0, 'no free months at all: zeros, no rate');
 

@@ -71,6 +71,7 @@ $out['ours_info'] = inst_ours_info(is_array($d) ? $d : array(), $ip);
 // 29 Oct 2026: customers' PCs where someone else (another Windows login) runs PC Manager, not signed in - named from the
 // customer records, for staff only (each person is their own plan)
 $out['extra_people'] = inst_extra_people(is_array($d) ? $d : array(), $sdb);
+$links = inst_link_times($sdb);   // 21 Dec 2026: when each PC was signed in as a customer, for the free-month count
 unset($sdb);
 $out['note'] = $note;
 $out['given'] = $given;
@@ -80,7 +81,7 @@ $tstates = plus_trial_states();
 $out['rows'] = inst_rows(is_array($d) ? $d : array(), $who, $tstates);
 $out['act'] = inst_activity(is_array($d) ? $d : array(), $who, $tstates);   // 21 Dec 2026: what these PCs have done
 // 29 Oct 2026 (owner: "build the trial count on the installs card"): how many free months turned into a plan or a sale
-$out['trial_sum'] = inst_trial_summary(is_array($d) ? $d : array(), $tstates, plus_bought_installs());
+$out['trial_sum'] = inst_trial_summary(is_array($d) ? $d : array(), $tstates, plus_bought_installs(), null, $links);
 $out['trial_days'] = PLUS_TRIAL_DAYS;
 $out['trial_min_ver'] = PLUS_TRIAL_MIN_VER;
 // 13 Oct 2026: the newest build (the self-updater's version.json), so the list can say which PCs still in use haven't updated yet
