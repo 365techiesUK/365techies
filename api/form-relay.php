@@ -48,6 +48,17 @@ foreach ($_POST as $k => $v) {
 $page = isset($_SERVER['HTTP_REFERER']) ? $clean($_SERVER['HTTP_REFERER']) : '(unknown page)';
 $body = "Website enquiry (no-JS fallback)\n" . implode("\n", $lines) . "\nPage: " . $page . "\nTime: " . date('Y-m-d H:i');
 
+/* 21 Dec 2026: somebody selling to us (pitch-lib.php) goes into the staff inbox already done: no Slack post, no email
+   to help@, no automatic reply. They see the same thank-you page. If it cannot be stored it carries on as an enquiry. */
+try {
+    require_once __DIR__ . '/pitch-lib.php';
+    $pin = array();
+    foreach (array('name', 'email', 'phone', 'company', 'topic', 'message') as $pk) $pin[$pk] = isset($_POST[$pk]) ? $clean($_POST[$pk]) : '';
+    $pin['page'] = $page;
+    $ptRes = pitch_check(array('name' => $pin['name'], 'email' => $pin['email'], 'company' => $pin['company'], 'body' => $pin['message']));
+    if (!empty($ptRes['pitch']) && pitch_hold_web($pin, $ptRes)) { header('Location: /contact/#message-sent', true, 303); exit; }
+} catch (Throwable $e) { }
+
 /* Slack + email are the ONLY two paths an enquiry can take, and until now the
    result of both was thrown away: curl_exec()'s return was discarded and mail()
    was called with @, so a customer could be shown "message sent" while nothing

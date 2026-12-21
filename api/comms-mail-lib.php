@@ -18,6 +18,10 @@
  * Voipfone, Textmagic, SiteGround, ...). A sender we hold - a customer record or a job - is always let through the
  * no-reply and service rules (never the own-domain, spam, list or automatic ones).
  *
+ * SALES PITCHES (21 Dec 2026, pitch-lib.php). An email from somebody we do not hold that reads as selling to us - web
+ * design, SEO, apps, lead generation and the like - still comes in, but ALREADY DONE, marked 'sales pitch', and with no
+ * Slack line. It is counted with the left-out reasons ("sales pitches") so the portal can say how many. Undo reopens one.
+ *
  * DONE. A reply sent from Outlook or webmail sets the email's \Answered flag on the server; every sweep reads that flag
  * for the open ones and marks them done here (and ticks their Slack post). Done in the portal never touches the mailbox.
  *
@@ -31,6 +35,8 @@
  *
  * Library only - no top-level side effects. NO closing tag in this file.
  */
+
+require_once __DIR__ . '/pitch-lib.php';   // 21 Dec 2026: pitch_check()
 
 define('MAIL_LOOKBACK_DAYS', 4);   // searched every run; all a first run takes in (quietly)
 define('MAIL_MAX_EXAMINE', 40);    // messages read per mailbox per run
@@ -272,15 +278,25 @@ function comms_mail_poll_box($box, $io, $now = null, $announce = null, $known = 
         if ($why !== '') { $left[$why] = (isset($left[$why]) ? $left[$why] : 0) + 1; continue; }
         $x = comms_mail_extract($io, $msgno);
         $num = comms_mail_phone($x['text']);
+        // 21 Dec 2026: somebody selling to us (never a sender we hold) arrives done, with no Slack line
+        $pt = $k ? array('pitch' => false) : pitch_check(array('email' => $m['from'], 'subject' => $m['subject'], 'body' => $x['text'],
+            're_orphan' => preg_match('/^\s*re\s*:/i', (string)$m['subject']) && !isset($m['h']['in-reply-to']) && !isset($m['h']['references'])));
+        $isPitch = !empty($pt['pitch']);
         $item = array('type' => 'email', 'ext_id' => 'mail-' . $box['key'] . '-' . $validity . '-' . $uid, 'at' => gmdate('c', $m['at'] > 0 ? $m['at'] : $now),
             'number' => $num, 'body' => $x['text'], 'audio' => '', 'duration' => '',
             'match' => $k ? array('status' => $k['src'] === 'customer' ? 'MATCH' : 'NO_MATCH', 'name' => $k['name'], 'cid' => '', 'why' => '') : array('status' => 'NO_MATCH', 'name' => '', 'cid' => '', 'why' => 'not an address we hold'),
-            'handled' => false, 'handled_by' => '', 'handled_at' => '',
+            'handled' => $isPitch, 'handled_by' => $isPitch ? 'sales pitch' : '', 'handled_at' => $isPitch ? gmdate('c', $now) : '',
             'mail' => array('box' => $box['user'], 'from' => $m['from'], 'name' => $m['name'], 'reply_to' => $m['reply_to'],
                 'subject' => function_exists('mb_substr') ? mb_substr($m['subject'], 0, 200) : substr($m['subject'], 0, 200), 'attach' => $x['attach'],
                 'uid' => $uid, 'validity' => $validity, 'known' => $k));
         list($ok, $res) = comms_add_item($item);
         if (!$ok || !empty($res['duplicate'])) continue;
+        if ($isPitch) {
+            $left['sales pitches'] = (isset($left['sales pitches']) ? $left['sales pitches'] : 0) + 1;
+            $pid = $res['id']; $pinfo = array('score' => (int)$pt['score'], 'why' => array_slice((array)$pt['why'], 0, 8));
+            comms_locked(function ($d) use ($pid, $pinfo) { foreach ($d['items'] as $i => $x2) if ($x2['id'] === $pid) $d['items'][$i]['pitch'] = $pinfo; return array('__data' => $d, '__result' => true); });
+            continue;
+        }
         $new++;
         if (!$first && $posted < MAIL_MAX_POSTS && $announce !== null) {
             $ts = (string)call_user_func($announce, $item);

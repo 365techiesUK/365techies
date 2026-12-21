@@ -67,6 +67,9 @@
   }
   function attach(form) {
     try { form.setAttribute("novalidate", ""); } catch (nv) {}
+    /* 21 Dec 2026: how long from the form being ready to Send being pressed. A robot fills and sends in well under
+       a second; the relay holds anything under 2.5 seconds back from the team's channel (api/pitch-lib.php). */
+    var readyAt = Date.now();
     form.addEventListener("input", function (ev) { if (ev.target && ev.target.name) clearErr(ev.target); });
     form.addEventListener("change", function (ev) { if (ev.target && ev.target.name) clearErr(ev.target); });
     form.addEventListener("submit", function (e) {
@@ -145,6 +148,7 @@
          submission with 200 yet no contact appeared in the portal, so HubSpot is best-effort now.
          The ping fires once per enquiry: a retry after a failure does not re-ping (or burn the
          relay's rate limit) and remembers whether the first ping got through. */
+      var held = false;   /* the relay kept it back (a sales pitch or a robot): no HubSpot contact either */
       var slackP = Promise.resolve(form.dataset.slackOk === "1");
       if (!form.dataset.slackSent) try {
         form.dataset.slackSent = "1";
@@ -169,10 +173,11 @@
             company: val(form, "company"), topic: topic,
             message: ((fn && fn.internal ? "[INTERNAL TEST] " : "") + val(form, "message")
               + (extras.length ? "\n" + extras.join("\n") : "") + attribution).trim(),
-            page: location.href
+            page: location.href,
+            t: Date.now() - readyAt
           })
         }).then(function (r) { return r.json().catch(function () { return {}; }); })
-          .then(function (d) { var ok = !!(d && d.ok); if (ok) form.dataset.slackOk = "1"; return ok; })
+          .then(function (d) { var ok = !!(d && d.ok); if (ok) form.dataset.slackOk = "1"; held = !!(d && d.held); return ok; })
           .catch(function () { return false; });
       } catch (err) {}
 
@@ -180,11 +185,15 @@
       if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
       if (status) { status.style.color = "var(--muted)"; status.textContent = "// Sending…"; }
 
-      var hsP = fetch("https://" + HOST + "/submissions/v3/integration/submit/" + PORTAL + "/" + GUID, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body)
-      }).then(function (r) { return !!r.ok; }).catch(function () { return false; });
+      /* HubSpot goes second (it was in parallel until 21 Dec 2026) so that a held message makes no contact there */
+      var hsP = slackP.then(function () {
+        if (held) return false;
+        return fetch("https://" + HOST + "/submissions/v3/integration/submit/" + PORTAL + "/" + GUID, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        }).then(function (r) { return !!r.ok; }).catch(function () { return false; });
+      });
 
       /* success = the relay OR HubSpot took it; failure only when both did */
       Promise.all([slackP, hsP]).then(function (oks) {

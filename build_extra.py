@@ -34080,7 +34080,7 @@ def write_portal_page():
     if (w.company) meta.push(esc(w.company));
     if (w.page) meta.push('on ' + esc(w.page));
     return '<div class="cm-th cm-th--web' + (w.done ? ' cm-th--done' : ' cm-th--open') + '" data-wid="' + esc(w.id) + '"><div class="cm-hd">' + hd
-      + '<span class="cm-t">' + esc(cmWhen(w.at)) + (w.done ? ' \\u00b7 ' + (w.done_by === 'blocked' ? 'blocked' : 'done') : '') + '</span></div>'
+      + '<span class="cm-t">' + esc(cmWhen(w.at)) + (w.done ? ' \\u00b7 ' + (w.done_by === 'blocked' ? 'blocked' : w.done_by === 'sales pitch' ? 'sales pitch, held' : w.done_by === 'sent by a robot' ? 'robot, held' : 'done') : '') + '</span></div>'
       + cmBrief(w.brief)   // 29 Oct 2026: what they want, above their own words
       + '<div class="cm-it cm-it--web"><span class="cm-k">' + esc(w.topic || 'What they wrote') + (meta.length ? ' \\u00b7 ' + meta.join(' \\u00b7 ') : '') + '</span>'
       + (w.body ? '<p>' + esc(w.body) + '</p>' : '') + '</div>'
@@ -34264,7 +34264,7 @@ def write_portal_page():
     var body = String(m.body || ''), cut = body.length > 700;
     var subj = String(m.subject || ''), re = /^re:/i.test(subj) ? subj : 'Re: ' + subj;
     return '<div class="cm-th cm-th--mail' + (m.done ? ' cm-th--done' : ' cm-th--open') + '"><div class="cm-hd">' + hd
-      + '<span class="cm-t">' + esc(cmWhen(m.at)) + (m.done ? ' \\u00b7 ' + (m.done_by === 'replied from the mailbox' ? 'replied' : m.done_by === 'blocked' ? 'blocked' : 'done') : '') + '</span></div>'
+      + '<span class="cm-t">' + esc(cmWhen(m.at)) + (m.done ? ' \\u00b7 ' + (m.done_by === 'replied from the mailbox' ? 'replied' : m.done_by === 'blocked' ? 'blocked' : m.done_by === 'sales pitch' ? 'sales pitch, held' : 'done') : '') + '</span></div>'
       + '<div class="cm-it cm-it--mail"><span class="cm-k">' + meta.join(' \\u00b7 ') + '</span>'
       + (subj ? '<p class="cm-subj">' + esc(subj) + '</p>' : '')
       + (body ? '<p>' + esc(cut ? body.slice(0, 700) + '\\u2026' : body) + '</p>' : '<p class="quiet">No text \\u2014 open it in your mailbox.</p>')

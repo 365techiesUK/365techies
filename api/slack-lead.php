@@ -77,6 +77,24 @@ $page    = clean(isset($in['page']) ? $in['page'] : '', 300);
 
 if ($email === '' && $phone === '' && $msg === '') { echo json_encode(['ok' => false, 'error' => 'empty']); exit; }
 
+/* 21 Dec 2026: sales pitches and robots never reach the channel (pitch-lib.php). A form that was filled in and sent in
+   under 2.5 seconds of the page being ready ("t", from js/forms.js; absent from our own apps' posts, which is fine) or one that reads as
+   somebody selling to us goes into the staff inbox already done - no Slack post, no reminder, no automatic reply - and
+   the sender is told "ok" like anyone else. If it cannot be stored, it carries on as a normal enquiry: nothing is lost. */
+if ($page !== 'ServicePass') {
+    try {
+        require_once __DIR__ . '/pitch-lib.php';
+        $tms = isset($in['t']) && is_numeric($in['t']) ? (int)$in['t'] : -1;
+        $ptRes = pitch_check(['name' => $name, 'email' => $email, 'company' => $company, 'body' => $msg]);
+        $tooFast = ($tms >= 0 && $tms < 2500);
+        if ((!empty($ptRes['pitch']) || $tooFast)
+            && pitch_hold_web(['name' => $name, 'email' => $email, 'phone' => $phone, 'company' => $company, 'topic' => $topic, 'message' => $msg, 'page' => $page],
+                              $ptRes, !empty($ptRes['pitch']) ? 'sales pitch' : 'sent by a robot')) {
+            echo json_encode(['ok' => true, 'held' => true]); exit;
+        }
+    } catch (Throwable $e) { }
+}
+
 function esc($s) { return str_replace(['&', '<', '>'], ['&amp;', '&lt;', '&gt;'], $s); }
 
 $fields = [];
