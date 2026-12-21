@@ -4036,6 +4036,14 @@ if (!defined('RV_LIB')) {
                 rvq_close($lk);
             }
         }
+        // 21 Dec 2026: someone on the tips-and-offers list (pcm-mailmove-lib.php, the email move's second tick box) is
+        // deleted from it there and then - the privacy policy says so
+        if ($done) {
+            try {
+                @include_once __DIR__ . '/pcm-mailmove-lib.php';
+                if (function_exists('mm_news_purge')) mm_news_purge(mm_news_file(__DIR__), array($uh => 1));
+            } catch (Throwable $e) { }
+        }
         echo '<!doctype html><html lang="en"><head><meta charset="utf-8">'
            . '<meta name="viewport" content="width=device-width,initial-scale=1">'
            . '<meta name="robots" content="noindex,nofollow"><title>365 Techies</title>'

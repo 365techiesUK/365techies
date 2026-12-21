@@ -12,7 +12,8 @@
  * 9 Oct 2026 (owner: "people that have got the free version ... a 30-day trial ... fully featured"): the answer also carries
  * rows: each install in the chosen group (newest seen first, up to 400) - its anonymous id, country, version, Windows 10,
  * first / last seen, days used, how it's doing (using | once | stopped | soon) and its free month (pcm-plus-lib.php
- * plus_trial_states). do=trial {ids: [...]} gives each a free month: only installs never linked to us (a customer's PC is
+ * plus_trial_states). do=newslist (21 Dec 2026) adds news_rows: the tips-and-offers mailing list, for staff only.
+ * do=trial {ids: [...]} gives each a free month: only installs never linked to us (a customer's PC is
  * looked after through their record), not our own, and never twice.
  */
 error_reporting(0);
@@ -101,4 +102,20 @@ $out['ideas'] = ideas_recent(60);
 // 21 Dec 2026: how many "move finished" emails have gone to people who ticked the box asking for one (a count only)
 require_once __DIR__ . '/pcm-mailmove-lib.php';
 $out['mm_emails'] = mm_done_count(mm_done_file(__DIR__));
+// ...and the tips-and-offers mailing list: people who ticked the SECOND box. The card shows the count; do=newslist (the
+// card's Download button) sends the addresses to the signed-in staff member, each with its own unsubscribe link, after
+// dropping anyone who has said no thanks. Never anyone else's address: only those who ticked.
+$rvq = @json_decode((string)@file_get_contents(__DIR__ . '/pcm-reviewq.json'), true);
+$optout = (is_array($rvq) && isset($rvq['optout']) && is_array($rvq['optout'])) ? $rvq['optout'] : array();
+unset($rvq);
+if ($do === 'newslist') {
+    mm_news_purge(mm_news_file(__DIR__), $optout);
+    $rows = mm_news_list(mm_news_file(__DIR__), $optout);
+    if (!defined('RV_LIB')) define('RV_LIB', 1);
+    @include_once __DIR__ . '/pcm-review.php';   // rv_unsub_url; top-level scope on purpose
+    $salt = function_exists('rv_salt') ? (string)rv_salt() : '';
+    foreach ($rows as $i => $r) $rows[$i]['u'] = ($salt !== '' && function_exists('rv_unsub_url')) ? rv_unsub_url($r['e'], $salt) : '';
+    $out['news_rows'] = $rows;
+}
+$out['mm_news'] = count(mm_news_list(mm_news_file(__DIR__), $optout));
 echo json_encode($out);

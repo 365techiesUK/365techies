@@ -16993,7 +16993,8 @@ _PRIVACY_BODY = """          <p class="mono" style="color:var(--cyan)">%s</p>
             <li><strong>365 PC Manager</strong> then copies those emails from your PC into your Gmail account, signing in with the Gmail app password you give it. That password is stored encrypted on your PC and is never sent to us. While a move runs, the app tells us only how far it has got &mdash; numbers, never email addresses or the content of your emails &mdash; so we can help if it gets stuck. For a copy that is not linked to us, we keep only whether it has checked a mailbox, started a move or finished one, and the days it started and finished, against its anonymous install number.</li>
             <li><strong>The copy in your Downloads folder</strong> stays on your PC until you delete it.</li>
             <li>If you press <strong>&ldquo;Stuck? We&rsquo;ll do it for you&rdquo;</strong>, the details you enter (your name, phone number, email addresses and the size of your mailbox) come to us so we can ring you.</li>
-            <li>Only if you tick <strong>&ldquo;Email me when my move has finished, and ask me how it went&rdquo;</strong> (it is unticked unless you tick it): when your move finishes, the app sends us the Gmail address your email went into and three numbers &mdash; how many emails and folders arrived, and how many folders came up short. We use the address to send you one email saying it has finished and what to do next, with one line asking for a review. We do not keep the address: only a scrambled code of it, which cannot be turned back into the address, so you are never emailed twice. Leave the box unticked and your Gmail address is never sent to us.</li>
+            <li>Only if you tick <strong>&ldquo;Email me when my move has finished, and ask me how it went&rdquo;</strong> (it is unticked unless you tick it): when your move finishes, the app sends us the Gmail address your email went into and three numbers &mdash; how many emails and folders arrived, and how many folders came up short. We use the address to send you one email saying it has finished and what to do next, with one line asking for a review. We do not keep the address: only a scrambled code of it, which cannot be turned back into the address, so you are never emailed twice. Leave the box unticked and your Gmail address is never sent to us for this.</li>
+            <li>Only if you tick the second box, <strong>&ldquo;Also send me occasional PC tips and offers from 365 Techies&rdquo;</strong> (also unticked unless you tick it): when your move finishes, the app sends us that Gmail address and we add it to our mailing list, with the day you ticked the box and your country. We use it only to send you those emails, a few a year. Every one has a link that stops them at once, and we then delete your address from the list. We do not share or sell the list. With both boxes unticked, your Gmail address is never sent to us at all.</li>
           </ul>
 
           <h2>The 365 Get Help browser add-on</h2>
@@ -35036,6 +35037,11 @@ def write_portal_page():
         + '</b> \\u00b7 started a move <b>' + (mv.started || 0) + '</b> (' + (mv.start7 || 0) + ' this week) \\u00b7 finished <b>' + (mv.finished || 0)
         + '</b> (' + (mv.fin7 || 0) + ' this week) \\u00b7 still going <b>' + (mv.going || 0)
         + '</b> \\u00b7 \\u201cmove finished\\u201d emails sent to people who asked for one: <b>' + (d.mm_emails || 0) + '</b></p>';
+      // ...and the mailing list: ONLY people who ticked "Also send me occasional PC tips and offers" on that form. The
+      // button fetches the addresses (staff session) and saves them as a CSV, each with its own unsubscribe link
+      h += '<p class="quiet" style="margin:.35rem 0 0">\\ud83d\\udcec <b>Tips and offers mailing list</b> (people who ticked the box asking for it): <b>' + (d.mm_news || 0) + '</b>'
+        + ((d.mm_news || 0) ? ' <button type="button" class="sm ghost" data-inews="1" style="margin-left:.4rem">Download the list (CSV)</button>' : '') + '</p>'
+        + ((d.mm_news || 0) ? '<p class="quiet" style="font-size:.88rem;margin:.2rem 0 0">Every email to this list must carry that person\\u2019s unsubscribe link (the third column). Download a fresh copy before each send: anyone who has said no thanks is left out.</p>' : '');
       // 29 Oct 2026 (owner: "she's only paying for one ... her husband ... on his profile"): customers' PCs where someone
       // else - another Windows login - runs PC Manager, not signed in. The PC stays counted once, on its plan; each person
       // is their own plan, so this is who to ask
@@ -35087,6 +35093,23 @@ def write_portal_page():
     var clr = box.querySelector('[data-icclear]');
     if (clr) clr.onclick = function (e) { e.preventDefault(); INST.cc = null; renderInstalls(); };
     Array.prototype.forEach.call(box.querySelectorAll('[data-iours]'), function (b) { b.onclick = function () { b.disabled = true; loadInstalls(b.getAttribute('data-iours')); }; });
+    // 21 Dec 2026: the tips-and-offers mailing list as a CSV (email, the day they ticked, country, their unsubscribe link)
+    Array.prototype.forEach.call(box.querySelectorAll('[data-inews]'), function (b) {
+      b.onclick = function () {
+        b.disabled = true;
+        post('/api/pcm-installs.php', { stoken: S.stoken, machine: mid(), who: INST.who, do: 'newslist' }).then(function (d) {
+          var rows = (d && d.news_rows) || [];
+          var cell = function (v) { v = String(v == null ? '' : v); if (/^[=+@\\-]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+          var csv = 'email,ticked on,country,unsubscribe link\\r\\n' + rows.map(function (r) { return [cell(r.e), cell(r.d), cell(r.c), cell(r.u)].join(','); }).join('\\r\\n') + '\\r\\n';
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+          a.download = '365-tips-and-offers-list-' + new Date().toISOString().slice(0, 10) + '.csv';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+          b.disabled = false;
+        }).catch(function () { b.disabled = false; b.textContent = 'That didn\\u2019t load - press to try again'; });
+      };
+    });
     // 9 Oct 2026: a free month - one PC, or everyone still using it (asked first)
     Array.prototype.forEach.call(box.querySelectorAll('[data-itrial]'), function (b) {
       b.onclick = function () {

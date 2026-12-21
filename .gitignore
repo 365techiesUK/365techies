@@ -102,6 +102,8 @@ api/servicepass-payload.ps1
 api/mailmover-payload.ps1
 # the free Virgin email tools' daily rate counter = sha1("pcm-mailmove-rate").json (api/pcm-mailmove-lib.php)
 api/a73630561fad55b14e18294125fc3c07e891854d.json
+# the tips-and-offers mailing list from the same form = sha1("pcm-mailmove-news").json - ADDRESSES: never commit
+api/7ec698122f3d1204356e00a489fa6a64cd10ef4d.json
 # the "move finished" email's never-twice store = sha1("pcm-mailmove-done").json (api/pcm-mailmove-lib.php)
 api/cf34e158e82d25d9a3ff94ca556429f43b8b125a.json
 api/pass-used.json

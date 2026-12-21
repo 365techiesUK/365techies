@@ -7,10 +7,13 @@
  * the Gmail address the email went into, and three numbers. We send ONE email to that address (pcm-mailmove-lib.php
  * mm_done_text / mm_done_html): it has finished, what to do next, and one line asking for an honest Microsoft Store
  * review. No reward, no star count asked for.
+ * A SECOND box, also off unless ticked - "Also send me occasional PC tips and offers from 365 Techies" - arrives in
+ * the same post as "news":1 ("tell":0 when the first box was left alone). Only then is the address kept, on the
+ * mailing list (mm_news_add), with the day and the country; the finish email then says so.
  * Reply: {"ok":true} (sent, or that address has had it already) or {"ok":false,"error":"<code>"} - codes: method,
  * bad request, machine, email, rate, busy, unavailable, send. The app tries again later on rate, busy and send.
  *
- * KEEPS NO ADDRESS. The address is used to send the one email. What is written: the day's rate counter (3 per PC,
+ * KEEPS NO ADDRESS unless they ticked the second box. Otherwise the address is used to send the one email. What is written: the day's rate counter (3 per PC,
  * 8 per caller IP as a daily hash, 400 in all per UTC day) and a one-way scramble of the address so it is never
  * emailed twice (mm_done_claim). Only a copy of the app that has checked in before is answered, an address on our
  * "no thanks" list gets nothing, and the words are fixed: nothing the caller sends is printed in the email but the
@@ -44,6 +47,10 @@ if ($machine === '' || !inst_known($machine)) mmd_fail('machine');
 $to = strtolower(mm_clean(isset($in['gmail']) ? $in['gmail'] : ''));
 if (!mm_email_ok($to)) mmd_fail('email');
 $facts = mm_done_facts($in);
+$tell = !isset($in['tell']) || !empty($in['tell']);   // the first box: the one email
+$news = !empty($in['news']);                          // the second box: tips and offers, until they say stop
+if (!$tell && !$news) mmd_out(array('ok' => true));
+$facts['news'] = $news;
 
 // an address that has said "no thanks" to us (pcm-review.php's opt-out list, keyed by sha1 of the address): nothing goes
 $rq = @json_decode((string)@file_get_contents(__DIR__ . '/pcm-reviewq.json'), true);
@@ -61,6 +68,12 @@ if ($fake === '') {
 $rt = mm_rate_take(mm_rate_file(__DIR__), array(array('d:' . $machine, 3), array('di:' . mm_ip_key(), 8), array('dn', 400)));
 if ($rt === 'busy') mmd_fail('busy');
 if ($rt !== true) mmd_fail('rate');
+
+if ($news) {
+    $cc = function_exists('geo_cc') ? (string)geo_cc(isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : '') : '';
+    if (mm_news_add(mm_news_file(__DIR__), $to, $cc) === 'busy') mmd_fail('busy');   // the app tries again later
+}
+if (!$tell) mmd_out(array('ok' => true));
 
 $store = mm_done_file(__DIR__);
 $key = mm_done_key($to);

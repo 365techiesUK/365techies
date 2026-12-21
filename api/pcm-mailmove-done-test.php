@@ -71,6 +71,23 @@ file_put_contents($F, '{not json');
 ok(mm_done_claim($F, 'abc', $N) === 'busy' && (string)file_get_contents($F) === '{not json', 'an unreadable store is never started again from empty');
 @unlink($F);
 
+echo "B2 the tips-and-offers list (the second box)\n";
+$NF = mm_news_file($TMP);
+ok(preg_match('~[/\\\\][a-f0-9]{40}\.json$~', $NF) === 1 && basename($NF) !== basename($F) && basename($NF) !== basename(mm_rate_file($TMP)), 'sha1-named, a store of its own');
+ok(mm_news_add($NF, 'Jean.Example@Example.com', 'gb', $N) === true && mm_news_add($NF, 'jean.example@example.com', 'GB', $N + 5) === false, 'added once, whatever the capitals');
+ok(mm_news_add($NF, 'not an address', 'GB', $N) === false && mm_news_add($NF, 'older@example.com', 'US<', $N - 86400) === true && mm_news_add($NF, 'stop@example.com', '', $N) === true, 'junk refused; two more');
+$L = mm_news_list($NF);
+ok(count($L) === 3 && $L[0]['e'] === 'jean.example@example.com' && $L[0]['d'] === '2026-12-21' && $L[0]['c'] === 'GB' && $L[2]['e'] === 'older@example.com' && $L[2]['c'] === 'US', 'the list: newest first, the day and the country', json_encode($L));
+$OO = array(sha1('stop@example.com') => 1);
+ok(count(mm_news_list($NF, $OO)) === 2 && strpos(json_encode(mm_news_list($NF, $OO)), 'stop@') === false, 'someone who said no thanks is never listed');
+ok(mm_news_purge($NF, $OO) === 1 && strpos((string)file_get_contents($NF), 'stop@') === false && count(mm_news_list($NF)) === 2 && mm_news_purge($NF, $OO) === 0, '...and is dropped from the store itself');
+ok(mm_news_list($TMP . '/nothing.json') === array() && mm_news_purge($TMP . '/nothing.json', $OO) === 0 && !file_exists($TMP . '/nothing.json'), 'no store yet: an empty list, nothing made');
+@unlink($NF);
+
+$RVS = (string)file_get_contents(__DIR__ . '/pcm-review.php');
+$u1 = strpos($RVS, "\$q['optout'][\$uh] = time();"); $u2 = strpos($RVS, "mm_news_purge(mm_news_file(__DIR__), array(\$uh => 1))");
+ok($u1 !== false && $u2 !== false && $u2 > $u1 && $u2 - $u1 < 1200, 'the unsubscribe link deletes them from the list there and then (pcm-review.php)');
+
 echo "C  the words\n";
 $f = mm_done_facts(array('emails' => '12345', 'folders' => 14, 'bad' => 99, 'x' => 'y'));
 ok($f === array('emails' => 12345, 'folders' => 14, 'bad' => 14), 'numbers only, bounded', json_encode($f));
@@ -81,10 +98,12 @@ $flat = preg_replace('/\s+/', ' ', $t);
 ok(strpos($flat, '12,345 emails in 14 folders are now in your Gmail, under the label "Virgin Media"') !== false, 'says what arrived', substr($flat, 0, 160));
 ok(strpos($t, $R) !== false && strpos($flat, 'honest review on the Microsoft Store') !== false && strpos($flat, 'Good or bad') !== false, 'one review ask, with the link');
 ok(!preg_match('/five|5[- ]star|\bstars?\b|reward|voucher|discount|prize|free month|small/i', $flat), 'no star count asked for, no reward, never "small"');
-ok(strpos($flat, 'We are not connected with Virgin Media or Google') !== false && strpos($flat, 'We have not kept your address') !== false && strpos($flat, 'never email this address again') !== false, 'not connected, address not kept, a way to stop');
+ok(strpos($flat, 'We are not connected with Virgin Media or Google') !== false && strpos($flat, 'It is the only one, and we have not kept your address') !== false && strpos($flat, 'tips and offers') === false && strpos($flat, 'never email this address again') !== false, 'not connected, address not kept, a way to stop');
 ok(strpos($flat, 'never use a link in an email') !== false && strpos($flat, 'Nothing was deleted from Virgin') !== false, 'the next steps');
 ok(!preg_match('/[^\x00-\x7F]/', $t) && strpos($t, 'fewer emails') === false, 'plain ASCII; no "fewer" line when every folder arrived');
 foreach (explode("\r\n", $t) as $ln) if (strlen($ln) > 78 && strpos($ln, 'http') !== 0) { ok(false, 'lines stay short', $ln); break; }
+$tn = preg_replace('/\s+/', ' ', mm_done_text(array('emails' => 5, 'folders' => 2, 'bad' => 0, 'news' => true), $R, 'https://365techies.co.uk/api/pcm-review.php?u=x&t=y'));
+ok(strpos($tn, 'You also asked for occasional PC tips and offers from us') !== false && strpos($tn, 'we have kept this address for that, until you tell us to stop') !== false && strpos($tn, 'have not kept') === false, 'ticked the second box too: the email says the address IS kept, and never says it is not');
 $tb = preg_replace('/\s+/', ' ', mm_done_text(array('emails' => 1, 'folders' => 1, 'bad' => 1), $R));
 ok(strpos($tb, '1 email is now in your Gmail') !== false && strpos($tb, 'One folder has fewer emails') !== false, 'one email, one folder short');
 $t0 = preg_replace('/\s+/', ' ', mm_done_text(array('emails' => 0, 'folders' => 0, 'bad' => 0), $R));
@@ -94,17 +113,17 @@ if (!defined('RV_LIB')) define('RV_LIB', 1);
 ob_start(); include_once __DIR__ . '/pcm-review.php'; ob_end_clean();
 $h = mm_done_html(array('emails' => 12345, 'folders' => 14, 'bad' => 2), $R, 'https://365techies.co.uk/api/pcm-review.php?u=x&t=y');
 ok(strpos($h, '12,345 emails in 14 folders') !== false && substr_count($h, 'href="' . $R . '"') === 1 && strpos($h, '2 folders have fewer') !== false, 'HTML twin: the same words, one button', (string)strlen($h));
-ok(strpos($h, 'You are getting this one email because you ticked') !== false && strpos($h, 'it is about the service you pay for') === false && strpos($h, 'Never email this address again') !== false, 'HTML: its own legal line, not the customer one');
+ok(strpos($h, 'You are getting this email because you ticked') !== false && strpos($h, 'it is about the service you pay for') === false && strpos($h, 'Never email this address again') !== false, 'HTML: its own legal line, not the customer one');
 ok(strpos($h, '&quot;Virgin Media&quot;') !== false && strpos($h, '<script') === false, 'HTML: escaped');
 
 echo "D  .htaccess\n";
 $ht = (string)@file_get_contents(dirname(__DIR__) . '/.htaccess');
 preg_match_all('#<FilesMatch "([^"]+)">\s*Require all denied#', $ht, $fm);
 $denied = function ($name) use ($fm) { foreach ($fm[1] as $re) if (@preg_match('~' . $re . '~', $name)) return true; return false; };
-foreach (array(basename($F), 'pcm-mailmove-lib.php', 'pcm-mailmove-done-test.php', 'pcm-installs-lib.php') as $n) ok($denied($n), $n . ' is refused over HTTP');
+foreach (array(basename($F), basename($NF), 'pcm-mailmove-lib.php', 'pcm-mailmove-done-test.php', 'pcm-installs-lib.php') as $n) ok($denied($n), $n . ' is refused over HTTP');
 ok(!$denied('pcm-mailmove-done.php'), 'pcm-mailmove-done.php stays served');
 $gi = (string)@file_get_contents(dirname(__DIR__) . '/.gitignore');
-ok(strpos($gi, 'api/' . basename($F)) !== false, 'the store is gitignored');
+ok(strpos($gi, 'api/' . basename($F)) !== false && strpos($gi, 'api/' . basename($NF)) !== false, 'both stores are gitignored');
 
 echo "E  end to end (PHP's built-in server, a file for the mail server)\n";
 $API = $TMP . DIRECTORY_SEPARATOR . 'api'; @mkdir($API);
@@ -144,8 +163,21 @@ $r = req(array('gmail' => 'three@example.com') + $good);
 ok(($r['error'] ?? '') === 'rate' && count($mails()) === 2, 'three a day per PC, then "rate"', json_encode($r) . ' ' . count($mails()));
 $all = '';
 foreach (scandir($API) as $c) if (substr($c, -5) === '.json' && $c !== 'pcm-reviewq.json') $all .= (string)file_get_contents($API . '/' . $c);
-ok(strpos($all, '@') === false && stripos($all, 'jean') === false, 'no address is kept in any store');
-ok(mm_done_count(mm_done_file($API)) === 2, 'two emails counted for the portal');
+ok(strpos($all, '@') === false && stripos($all, 'jean') === false && !file_exists(mm_news_file($API)), 'nobody ticked the second box: no address is kept in any store, and there is no list');
+// the second box, from another PC (its own daily allowance)
+$g4 = array('machine' => $M4, 'ver' => 54, 'emails' => 10, 'folders' => 1, 'bad' => 0);
+$r = req(array('gmail' => 'quiet@example.com', 'tell' => 0, 'news' => 0) + $g4); ok(!empty($r['ok']) && count($mails()) === 2 && !file_exists(mm_news_file($API)), 'neither box: ok, nothing sent, nothing kept');
+$r = req(array('gmail' => 'Tips.Only@example.com', 'tell' => 0, 'news' => 1) + $g4);
+$nl = mm_news_list(mm_news_file($API));
+ok(!empty($r['ok']) && count($mails()) === 2 && count($nl) === 1 && $nl[0]['e'] === 'tips.only@example.com', 'the second box only: on the list, no finish email', json_encode($nl));
+$r = req(array('gmail' => 'both@example.com', 'tell' => 1, 'news' => 1) + $g4); $m = $mails();
+ok(!empty($r['ok']) && count($m) === 3 && count(mm_news_list(mm_news_file($API))) === 2 && strpos(preg_replace('/\s+/', ' ', (string)$m[2]['text']), 'we have kept this address for that') !== false, 'both boxes: the email goes, says the address is kept, and they are on the list');
+$r = req(array('gmail' => 'nothanks@example.com', 'tell' => 0, 'news' => 1) + array('machine' => $M3) + $g4);
+ok(!empty($r['ok']) && count(mm_news_list(mm_news_file($API))) === 2, 'someone on the no-thanks list is never added');
+$all2 = '';
+foreach (scandir($API) as $c) if (substr($c, -5) === '.json' && $c !== 'pcm-reviewq.json' && $c !== basename(mm_news_file($API))) $all2 .= (string)file_get_contents($API . '/' . $c);
+ok(strpos($all2, '@') === false, 'the addresses are in the list store and nowhere else');
+ok(mm_done_count(mm_done_file($API)) === 3, 'three emails counted for the portal');
 @proc_terminate($proc); @proc_close($proc);
 
 rrm($TMP);

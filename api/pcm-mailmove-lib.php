@@ -3,7 +3,8 @@
  * Shared by the free Virgin email tools in 365 PC Manager v30 (launch 2026):
  *   pcm-mailmover.php      the FREE route: {"free":1,"machine","ver"} gets the signed Mail Mover, no licence key
  *   pcm-mailmove-help.php  "Stuck? We'll do it for you": a call-back card to Slack #365-job-tracker
- *   pcm-mailmove-done.php  (build 54) the "move finished" email, for people who ticked the box asking for it
+ *   pcm-mailmove-done.php  (build 54) the "move finished" email, and the tips-and-offers list, each only for
+ *                          people who ticked its own box
  *
  * FUNCTIONS ONLY. Nothing here prints or runs on its own, so fetching it over HTTP returns an empty body (and
  * .htaccess denies it anyway). Include it at TOP-LEVEL scope. Tested by pcm-mailmove-test.php (CLI only).
@@ -208,6 +209,51 @@ function mm_done_facts($in) {
     return $f;
 }
 function mm_done_subject() { return 'Your Virgin email is all in Gmail'; }
+
+/* ---- 21 Dec 2026 (owner: "would we be able to produce a mailing list from it?"): the SECOND tick box on the same form,
+   also off unless ticked - "Also send me occasional PC tips and offers from 365 Techies". Only those addresses are
+   kept, in sha1('pcm-mailmove-news') + ".json" (refused over HTTP by the 40-hex rule) =
+   {"l":{"<address>":{"d":"<day they ticked>","c":"<country>","w":1}}}. w = which wording they agreed to (1 = the
+   words above). Nothing else about the person or the PC. An address on the no-thanks list (pcm-review.php's opt-out,
+   keyed by sha1 of the address - the unsubscribe link in every email writes there) is never added, never listed, and
+   is dropped from the store the next time the list is read for export. */
+function mm_news_file($dir) { return rtrim($dir, '/\\') . '/' . sha1('pcm-mailmove-news') . '.json'; }
+// true = added | false = already on it | 'busy' = the store could not be used
+function mm_news_add($file, $email, $cc = '', $now = null) {
+    $email = strtolower(trim((string)$email));
+    if (!mm_email_ok($email)) return false;
+    $day = gmdate('Y-m-d', $now === null ? time() : (int)$now);
+    $cc = substr(preg_replace('/[^A-Z]/', '', strtoupper((string)$cc)), 0, 2);
+    return mm_done_edit($file, function (&$st) use ($email, $day, $cc) {
+        if (!isset($st['l']) || !is_array($st['l'])) $st['l'] = array();
+        if (isset($st['l'][$email])) return false;
+        if (count($st['l']) >= 100000) return 'busy';
+        $st['l'][$email] = array('d' => $day, 'c' => $cc, 'w' => 1);
+        return true;
+    });
+}
+// the list, newest first, without anyone on the no-thanks list ($optout: sha1(address) => anything)
+function mm_news_list($file, $optout = array()) {
+    $st = @json_decode((string)@file_get_contents($file), true);
+    $out = array();
+    foreach ((is_array($st) && isset($st['l']) && is_array($st['l'])) ? $st['l'] : array() as $e => $r) {
+        $e = (string)$e;
+        if (!mm_email_ok($e) || isset($optout[sha1($e)])) continue;
+        $out[] = array('e' => $e, 'd' => (string)(is_array($r) && isset($r['d']) ? $r['d'] : ''), 'c' => (string)(is_array($r) && isset($r['c']) ? $r['c'] : ''));
+    }
+    usort($out, function ($a, $b) { $c = strcmp($b['d'], $a['d']); return $c !== 0 ? $c : strcmp($a['e'], $b['e']); });
+    return $out;
+}
+// drop everyone on the no-thanks list from the store itself; returns how many went
+function mm_news_purge($file, $optout) {
+    $gone = 0;
+    if (!is_array($optout) || !$optout || !is_file($file)) return 0;
+    mm_done_edit($file, function (&$st) use ($optout, &$gone) {
+        foreach ((isset($st['l']) && is_array($st['l'])) ? $st['l'] : array() as $e => $r) if (isset($optout[sha1((string)$e)])) { unset($st['l'][$e]); $gone++; }
+        return $gone > 0;
+    });
+    return $gone;
+}
 // the words, once, for the plain and the HTML email alike. No reward, no star count asked for: an honest review.
 function mm_done_parts($f) {
     $n = (int)$f['emails']; $fo = (int)$f['folders']; $bad = (int)$f['bad'];
@@ -226,7 +272,9 @@ function mm_done_parts($f) {
         ),
         'ask1' => 'You asked us to check how it went. Moving your email with 365 PC Manager is free, and an honest review on the Microsoft Store helps other Virgin customers find it. If you have a minute, open this on your Windows computer:',
         'ask2' => 'Good or bad, we would like to hear, and you can simply reply to this email.',
-        'why' => 'You are getting this one email because you ticked "Email me when my move has finished" in 365 PC Manager. We have not kept your address.',
+        'news' => !empty($f['news']) ? 'You also asked for occasional PC tips and offers from us. They will come to this address, and every one has a link to stop them.' : '',
+        'why' => 'You are getting this email because you ticked "Email me when my move has finished" in 365 PC Manager.'
+            . (!empty($f['news']) ? ' You also ticked to get occasional PC tips and offers from us, so we have kept this address for that, until you tell us to stop.' : ' It is the only one, and we have not kept your address.'),
         'not' => '365 Techies is an independent IT support company in Bournemouth. We are not connected with Virgin Media or Google.',
     );
 }
@@ -237,6 +285,7 @@ function mm_done_text($f, $rateUrl, $unsub = '') {
     $t .= $p['next'] . "\r\n";
     foreach ($p['steps'] as $i => $s) $t .= wordwrap(($i + 1) . '. ' . $s, 74, "\r\n   ") . "\r\n";
     $t .= "\r\n" . wordwrap($p['ask1'], 74, "\r\n") . "\r\n" . $rateUrl . "\r\n\r\n" . wordwrap($p['ask2'], 74, "\r\n") . "\r\n\r\n"
+        . ($p['news'] !== '' ? wordwrap($p['news'], 74, "\r\n") . "\r\n\r\n" : '')
         . "David & Steve\r\n365 Techies - family-run IT support in Bournemouth since 1995\r\n01202 775566 - https://365techies.co.uk\r\n\r\n"
         . '(' . wordwrap($p['why'] . ' ' . $p['not'], 74, "\r\n") . ($unsub !== '' ? "\r\nTo make sure we never email this address again:\r\n" . $unsub : '') . ")\r\n";
     return $t;
@@ -254,6 +303,7 @@ function mm_done_html($f, $rateUrl, $unsub = '') {
     $blocks[] = rv_h_cta('Write a review of 365 PC Manager', $rateUrl);
     $blocks[] = '<div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>';
     $blocks[] = rv_h_p(rv_h($p['ask2']));
+    if ($p['news'] !== '') $blocks[] = rv_h_p(rv_h($p['news']));
     return rv_html_shell(array(
         'title' => mm_done_subject(), 'eyebrow' => 'Your email move', 'heading' => mm_done_subject(),
         'preview' => $p['lead'],

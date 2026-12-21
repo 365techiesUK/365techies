@@ -572,9 +572,9 @@
     saved.userChoice.then(function () { saved = null; var w = document.getElementById('p365inst'); if (w) w.hidden = true; });
   });
 })();
-</script><p style="text-align:center;font-size:.72rem;color:var(--kced74a,#9fb5d3);opacity:.85;margin:.5rem 0 0">portal build 21 Dec 2026 &middot; 80444a85ae</p><script>
+</script><p style="text-align:center;font-size:.72rem;color:var(--kced74a,#9fb5d3);opacity:.85;margin:.5rem 0 0">portal build 21 Dec 2026 &middot; b81e0cc5a3</p><script>
 (function () {
-  var P365BUILD = '80444a85ae';
+  var P365BUILD = 'b81e0cc5a3';
   // Tidy a self-reload's ?u= away IMMEDIATELY and synchronously: doing it later from
   // inside a check could clobber the app's overlay history state, and the lazy-loaded
   // gtag would record /portal/?u=... as a distinct page.
@@ -10212,6 +10212,11 @@
         + '</b> \u00b7 started a move <b>' + (mv.started || 0) + '</b> (' + (mv.start7 || 0) + ' this week) \u00b7 finished <b>' + (mv.finished || 0)
         + '</b> (' + (mv.fin7 || 0) + ' this week) \u00b7 still going <b>' + (mv.going || 0)
         + '</b> \u00b7 \u201cmove finished\u201d emails sent to people who asked for one: <b>' + (d.mm_emails || 0) + '</b></p>';
+      // ...and the mailing list: ONLY people who ticked "Also send me occasional PC tips and offers" on that form. The
+      // button fetches the addresses (staff session) and saves them as a CSV, each with its own unsubscribe link
+      h += '<p class="quiet" style="margin:.35rem 0 0">\ud83d\udcec <b>Tips and offers mailing list</b> (people who ticked the box asking for it): <b>' + (d.mm_news || 0) + '</b>'
+        + ((d.mm_news || 0) ? ' <button type="button" class="sm ghost" data-inews="1" style="margin-left:.4rem">Download the list (CSV)</button>' : '') + '</p>'
+        + ((d.mm_news || 0) ? '<p class="quiet" style="font-size:.88rem;margin:.2rem 0 0">Every email to this list must carry that person\u2019s unsubscribe link (the third column). Download a fresh copy before each send: anyone who has said no thanks is left out.</p>' : '');
       // 29 Oct 2026 (owner: "she's only paying for one ... her husband ... on his profile"): customers' PCs where someone
       // else - another Windows login - runs PC Manager, not signed in. The PC stays counted once, on its plan; each person
       // is their own plan, so this is who to ask
@@ -10263,6 +10268,23 @@
     var clr = box.querySelector('[data-icclear]');
     if (clr) clr.onclick = function (e) { e.preventDefault(); INST.cc = null; renderInstalls(); };
     Array.prototype.forEach.call(box.querySelectorAll('[data-iours]'), function (b) { b.onclick = function () { b.disabled = true; loadInstalls(b.getAttribute('data-iours')); }; });
+    // 21 Dec 2026: the tips-and-offers mailing list as a CSV (email, the day they ticked, country, their unsubscribe link)
+    Array.prototype.forEach.call(box.querySelectorAll('[data-inews]'), function (b) {
+      b.onclick = function () {
+        b.disabled = true;
+        post('/api/pcm-installs.php', { stoken: S.stoken, machine: mid(), who: INST.who, do: 'newslist' }).then(function (d) {
+          var rows = (d && d.news_rows) || [];
+          var cell = function (v) { v = String(v == null ? '' : v); if (/^[=+@\-]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+          var csv = 'email,ticked on,country,unsubscribe link\r\n' + rows.map(function (r) { return [cell(r.e), cell(r.d), cell(r.c), cell(r.u)].join(','); }).join('\r\n') + '\r\n';
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+          a.download = '365-tips-and-offers-list-' + new Date().toISOString().slice(0, 10) + '.csv';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+          b.disabled = false;
+        }).catch(function () { b.disabled = false; b.textContent = 'That didn\u2019t load - press to try again'; });
+      };
+    });
     // 9 Oct 2026: a free month - one PC, or everyone still using it (asked first)
     Array.prototype.forEach.call(box.querySelectorAll('[data-itrial]'), function (b) {
       b.onclick = function () {
