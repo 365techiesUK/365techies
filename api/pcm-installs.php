@@ -98,4 +98,7 @@ $out['others'] = array('tpdf' => vis_dl_tally($vs, 'tpdf', 0), 'tmove' => vis_dl
 // 29 Oct 2026 (build 47): what people sent with Suggest an idea in the app (pcm-ideas-lib.php), newest first
 require_once __DIR__ . '/pcm-ideas-lib.php';
 $out['ideas'] = ideas_recent(60);
+// 21 Dec 2026: how many "move finished" emails have gone to people who ticked the box asking for one (a count only)
+require_once __DIR__ . '/pcm-mailmove-lib.php';
+$out['mm_emails'] = mm_done_count(mm_done_file(__DIR__));
 echo json_encode($out);

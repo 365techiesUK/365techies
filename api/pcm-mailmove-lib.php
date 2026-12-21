@@ -3,6 +3,7 @@
  * Shared by the free Virgin email tools in 365 PC Manager v30 (launch 2026):
  *   pcm-mailmover.php      the FREE route: {"free":1,"machine","ver"} gets the signed Mail Mover, no licence key
  *   pcm-mailmove-help.php  "Stuck? We'll do it for you": a call-back card to Slack #365-job-tracker
+ *   pcm-mailmove-done.php  (build 54) the "move finished" email, for people who ticked the box asking for it
  *
  * FUNCTIONS ONLY. Nothing here prints or runs on its own, so fetching it over HTTP returns an empty body (and
  * .htaccess denies it anyway). Include it at TOP-LEVEL scope. Tested by pcm-mailmove-test.php (CLI only).
@@ -145,6 +146,121 @@ function mm_help_card($f, $now = null) {
         array('type' => 'context', 'elements' => array(array('type' => 'mrkdwn', 'text' => 'via 365 PC Manager v' . pcm_vname((int)$f['ver']) . ' · PC ' . mm_esc($f['machine']) . ' · ' . $when))),
     );
     return array('text' => 'Virgin email move: please ring ' . mm_esc($f['name']) . ' on ' . mm_esc($f['phone']), 'blocks' => $blocks, 'unfurl_links' => false);
+}
+
+/* ---- 21 Dec 2026 (PC Manager build 54; owner: "when it completes ... they get an email ... asking for a review"):
+   the "move finished" email, sent ONLY to people who ticked "Email me when my move has finished, and ask me how it
+   went" in the app (pcm-mailmove-done.php). One email per address, ever.
+   THE STORE: sha1('pcm-mailmove-done') + ".json" (refused over HTTP by the same 40-hex rule as the rate counter) =
+   {"v":1,"n":<emails sent>,"s":{"<code>":"<day>"}}. <code> is a one-way scramble of the address, there only so the
+   same address is never emailed twice; it cannot be turned back into the address. The address itself is used to send
+   the one email and is not kept. Codes older than two years are dropped. */
+function mm_done_file($dir) { return rtrim($dir, '/\\') . '/' . sha1('pcm-mailmove-done') . '.json'; }
+function mm_done_key($email) { return substr(sha1('mmdone|' . strtolower(trim((string)$email))), 0, 24); }
+function mm_done_edit($file, $fn) {
+    $fp = @fopen($file, 'c+');
+    if (!$fp) return 'busy';
+    if (!@flock($fp, LOCK_EX)) { @fclose($fp); return 'busy'; }
+    $raw = (string)stream_get_contents($fp);
+    $st = json_decode($raw, true);
+    if (!is_array($st) && trim($raw) !== '') { @flock($fp, LOCK_UN); @fclose($fp); return 'busy'; }   // unreadable: never start again from empty
+    if (!is_array($st)) $st = array();
+    if (!isset($st['s']) || !is_array($st['s'])) $st['s'] = array();
+    $st['v'] = 1; $st['n'] = isset($st['n']) ? (int)$st['n'] : 0;
+    $res = $fn($st);
+    if ($res === true) {
+        @ftruncate($fp, 0); @rewind($fp);
+        @fwrite($fp, json_encode($st, JSON_UNESCAPED_SLASHES));
+        @fflush($fp);
+    }
+    @flock($fp, LOCK_UN); @fclose($fp);
+    return $res;
+}
+// true = this address has not had the email: it is marked now. false = it has had it. 'busy' = the store could not be used.
+function mm_done_claim($file, $key, $now = null) {
+    $now = $now === null ? time() : (int)$now;
+    return mm_done_edit($file, function (&$st) use ($key, $now) {
+        if (isset($st['s'][$key])) return false;
+        $cut = gmdate('Y-m-d', $now - 730 * 86400);
+        foreach ($st['s'] as $k => $d) if ((string)$d < $cut) unset($st['s'][$k]);
+        if (count($st['s']) >= 200000) return 'busy';
+        $st['s'][$key] = gmdate('Y-m-d', $now); $st['n']++;
+        return true;
+    });
+}
+// the send failed: unmark it, so the app's next try can go
+function mm_done_release($file, $key) {
+    return mm_done_edit($file, function (&$st) use ($key) {
+        if (!isset($st['s'][$key])) return false;
+        unset($st['s'][$key]); $st['n'] = max(0, $st['n'] - 1);
+        return true;
+    });
+}
+function mm_done_count($file) {
+    $st = @json_decode((string)@file_get_contents($file), true);
+    return (is_array($st) && isset($st['n'])) ? max(0, (int)$st['n']) : 0;
+}
+// what the app says about the move: numbers only - how many emails and folders, and how many folders came up short
+function mm_done_facts($in) {
+    $num = function ($k, $max) use ($in) { return (is_array($in) && isset($in[$k]) && is_numeric($in[$k])) ? max(0, min($max, (int)$in[$k])) : 0; };
+    $f = array('emails' => $num('emails', 10000000), 'folders' => $num('folders', 5000), 'bad' => $num('bad', 5000));
+    if ($f['bad'] > $f['folders']) $f['bad'] = $f['folders'];
+    return $f;
+}
+function mm_done_subject() { return 'Your Virgin email is all in Gmail'; }
+// the words, once, for the plain and the HTML email alike. No reward, no star count asked for: an honest review.
+function mm_done_parts($f) {
+    $n = (int)$f['emails']; $fo = (int)$f['folders']; $bad = (int)$f['bad'];
+    $got = $n > 0
+        ? number_format($n) . ($n === 1 ? ' email' : ' emails') . ($fo > 1 ? ' in ' . number_format($fo) . ' folders' : '') . ($n === 1 ? ' is' : ' are') . ' now in your Gmail'
+        : 'Your Virgin email is now in your Gmail';
+    return array(
+        'lead' => 'Good news: your move has finished. ' . $got . ', under the label "Virgin Media".',
+        'bad' => $bad > 0 ? ($bad === 1 ? 'One folder has' : $bad . ' folders have') . ' fewer emails in Gmail than in Virgin, and 365 PC Manager shows which. Gmail keeps only one copy of emails that are exactly the same, so a few fewer is normal.' : '',
+        'next' => 'What to do next',
+        'steps' => array(
+            'Open Gmail and look for Virgin Media on the left-hand side. Your folders are inside it.',
+            'Tell the companies that email you your new address. Step 3 in 365 PC Manager lists them, banks and bills first. Sign in to each one the normal way, and never use a link in an email to do it.',
+            'If you want new emails to follow you, set up forwarding to your Gmail address in Virgin\'s webmail.',
+            'Nothing was deleted from Virgin, so you still have both until you are happy it is all there.',
+        ),
+        'ask1' => 'You asked us to check how it went. Moving your email with 365 PC Manager is free, and an honest review on the Microsoft Store helps other Virgin customers find it. If you have a minute, open this on your Windows computer:',
+        'ask2' => 'Good or bad, we would like to hear, and you can simply reply to this email.',
+        'why' => 'You are getting this one email because you ticked "Email me when my move has finished" in 365 PC Manager. We have not kept your address.',
+        'not' => '365 Techies is an independent IT support company in Bournemouth. We are not connected with Virgin Media or Google.',
+    );
+}
+function mm_done_text($f, $rateUrl, $unsub = '') {
+    $p = mm_done_parts($f);
+    $t = "Hello,\r\n\r\n" . wordwrap($p['lead'], 74, "\r\n") . "\r\n\r\n";
+    if ($p['bad'] !== '') $t .= wordwrap($p['bad'], 74, "\r\n") . "\r\n\r\n";
+    $t .= $p['next'] . "\r\n";
+    foreach ($p['steps'] as $i => $s) $t .= wordwrap(($i + 1) . '. ' . $s, 74, "\r\n   ") . "\r\n";
+    $t .= "\r\n" . wordwrap($p['ask1'], 74, "\r\n") . "\r\n" . $rateUrl . "\r\n\r\n" . wordwrap($p['ask2'], 74, "\r\n") . "\r\n\r\n"
+        . "David & Steve\r\n365 Techies - family-run IT support in Bournemouth since 1995\r\n01202 775566 - https://365techies.co.uk\r\n\r\n"
+        . '(' . wordwrap($p['why'] . ' ' . $p['not'], 74, "\r\n") . ($unsub !== '' ? "\r\nTo make sure we never email this address again:\r\n" . $unsub : '') . ")\r\n";
+    return $t;
+}
+// the HTML twin, on the house shell (pcm-review.php, loaded by the caller); '' when that is not loaded
+function mm_done_html($f, $rateUrl, $unsub = '') {
+    if (!function_exists('rv_html_shell')) return '';
+    $p = mm_done_parts($f);
+    $blocks = array(rv_h_p('Hello,'), rv_h_p(rv_h($p['lead'])));
+    if ($p['bad'] !== '') $blocks[] = rv_h_note(rv_h($p['bad']));
+    $li = '';
+    foreach ($p['steps'] as $s) $li .= '<li style="margin:0 0 9px 0;">' . rv_h($s) . '</li>';
+    $blocks[] = rv_h_panel(rv_h($p['next']), '<ol style="margin:0;padding:0 0 0 22px;">' . $li . '</ol>');
+    $blocks[] = rv_h_p(rv_h($p['ask1']));
+    $blocks[] = rv_h_cta('Write a review of 365 PC Manager', $rateUrl);
+    $blocks[] = '<div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>';
+    $blocks[] = rv_h_p(rv_h($p['ask2']));
+    return rv_html_shell(array(
+        'title' => mm_done_subject(), 'eyebrow' => 'Your email move', 'heading' => mm_done_subject(),
+        'preview' => $p['lead'],
+        'blocks' => $blocks,
+        'legal' => $p['why'] . ' ' . $p['not'],
+        'footnote' => $unsub !== '' ? '<a href="' . rv_h($unsub) . '" style="color:#7c8aa5;">Never email this address again</a>' : '',
+    ));
 }
 
 }

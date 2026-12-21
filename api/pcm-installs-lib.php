@@ -123,10 +123,48 @@ function inst_unchanged($e, array $m, $day) {
     return true;
 }
 
+// 21 Dec 2026 (owner: "are they all using it for the Virgin Media email move?"): how far this PC's Virgin email move has
+// got, from the check-in's own "mmst" - numbers only, sent by the app since v29, so nothing new leaves the PC. Kept on
+// the install's row: mm = 'c' it checked a mailbox, 'm' it started a move, 'f' it finished one (it only ever goes
+// forwards: a later check does not undo a finished move); ms = the day a move was first seen, mf = the day it finished.
+// Never an address, a count of emails or a folder name.
+function inst_mm_code($phase) {
+    $phase = is_scalar($phase) ? (string)$phase : '';
+    if ($phase === 'finished') return 'f';
+    if ($phase === 'export' || $phase === 'upload') return 'm';
+    if ($phase === 'check' || $phase === 'checked') return 'c';
+    return '';   // "stopped" and anything else say nothing new
+}
+// the row's mm / ms / mf after a check-in saying $mm on $day ($ts = when the app wrote it, for the day a move finished)
+function inst_mm_apply($e, $mm, $day, $ts = 0, $now = null) {
+    $rank = array('' => 0, 'c' => 1, 'm' => 2, 'f' => 3);
+    $out = array();
+    foreach (array('mm', 'ms', 'mf') as $f) if (is_array($e) && isset($e[$f]) && $e[$f] !== '') $out[$f] = (string)$e[$f];
+    $cur = (isset($out['mm']) && isset($rank[$out['mm']])) ? $out['mm'] : '';
+    $mm = (string)$mm;
+    if (!isset($rank[$mm]) || $rank[$mm] <= $rank[$cur]) return $out;
+    $out['mm'] = $mm;
+    if ($mm === 'f') {
+        // a move that finished before we started counting still reports "finished" for 30 days: its own time, when sane
+        $now = $now === null ? time() : (int)$now; $ts = (int)$ts;
+        $out['mf'] = ($ts > $now - 40 * 86400 && $ts <= $now + 86400) ? min($day, gmdate('Y-m-d', $ts)) : $day;
+        if (!isset($out['ms'])) $out['ms'] = $out['mf'];
+    } elseif ($mm === 'm' && !isset($out['ms'])) $out['ms'] = $day;
+    return $out;
+}
+
+// true when this app id has checked in before (pcm-mailmove-done.php: only a real copy of the app is answered)
+function inst_known($machine) {
+    $machine = preg_replace('/[^a-f0-9]/', '', strtolower((string)$machine));
+    if (strlen($machine) < 8) return false;
+    $d = @json_decode((string)@file_get_contents(inst_file()), true);
+    return is_array($d) && isset($d['m'][substr(sha1('365inst|' . $machine), 0, 16)]);
+}
+
 // $machine: the app's id; $ver: its build number; $w10: true on Windows 10; $linked: the key is a customer record;
-// $plan: that record is on a plan ('pro'); $ip: the caller's address (for the country only). Returns 'new' | 'updated' |
-// 'same' | 'busy' | ''.
-function inst_note($machine, $ver, $w10, $linked, $plan, $ip, $now = null) {
+// $plan: that record is on a plan ('pro'); $ip: the caller's address (for the country only); $mm / $mmTs: where its
+// Virgin email move has got to (inst_mm_code) and when the app said so. Returns 'new' | 'updated' | 'same' | 'busy' | ''.
+function inst_note($machine, $ver, $w10, $linked, $plan, $ip, $now = null, $mm = '', $mmTs = 0) {
     $machine = preg_replace('/[^a-f0-9]/', '', strtolower((string)$machine));
     if (strlen($machine) < 8) return '';
     $now = $now === null ? time() : (int)$now;
@@ -139,7 +177,8 @@ function inst_note($machine, $ver, $w10, $linked, $plan, $ip, $now = null) {
     $cur = @json_decode((string)@file_get_contents($file), true);
     $row['o'] = (is_array($cur) && inst_is_ours($cur, $ip, $now)) ? 1 : 0;   // checking in over one of our own connections
     if (is_array($cur) && isset($cur['m'][$id]) && is_array($cur['m'][$id])
-        && inst_unchanged($cur['m'][$id], inst_merge($cur['m'][$id], $row, $day, $now), $day)) return 'same';
+        && inst_unchanged($cur['m'][$id], inst_merge($cur['m'][$id], $row, $day, $now), $day)
+        && inst_mm_apply($cur['m'][$id], $mm, $day, $mmTs, $now) === inst_mm_apply($cur['m'][$id], '', $day)) return 'same';
     $lk = @fopen($file . '.lock', 'c');
     if (!$lk) return '';
     if (!@flock($lk, LOCK_EX | LOCK_NB)) { fclose($lk); return 'busy'; }   // next check-in, an hour on, tries again
@@ -155,10 +194,10 @@ function inst_note($machine, $ver, $w10, $linked, $plan, $ip, $now = null) {
             // n = how many different days it has been used (8 Oct 2026); copies noted before then start from what first/last say
             $n = isset($e['n']) ? (int)$e['n'] : ((string)$e['l'] > (string)$e['f'] ? 2 : 1);
             if ((string)$e['l'] !== $day) $n++;
-            $d['m'][$id] = array_merge($e, inst_merge($e, $row, $day, $now), array('l' => $day, 'c' => $cc, 'n' => $n));
+            $d['m'][$id] = array_merge($e, inst_merge($e, $row, $day, $now), array('l' => $day, 'c' => $cc, 'n' => $n), inst_mm_apply($e, $mm, $day, $mmTs, $now));
             $what = 'updated';
         } else {
-            $d['m'][$id] = array_merge(inst_merge(null, $row, $day, $now), array('f' => $day, 'l' => $day, 'c' => geo_cc($ip), 'n' => 1));
+            $d['m'][$id] = array_merge(inst_merge(null, $row, $day, $now), array('f' => $day, 'l' => $day, 'c' => geo_cc($ip), 'n' => 1), inst_mm_apply(null, $mm, $day, $mmTs, $now));
             $what = 'new';
         }
         // an install not seen for a year is gone for good
@@ -305,6 +344,9 @@ function inst_stats(array $d, $who, $now = null) {
         'total' => 0, 'active7' => 0, 'active30' => 0, 'new7' => 0, 'new30' => 0, 'newToday' => 0,
         'kept' => 0, 'once' => 0, 'soon' => 0, 'ours' => 0, 'stopped' => 0, 'days3' => 0,
         'linked' => 0, 'plan' => 0, 'unlinked' => 0, 'w10' => 0, 'extra' => 0,
+        // 21 Dec 2026: Virgin email moves (inst_mm_apply) - checked = looked at a mailbox (or went further), started = began a
+        // move, finished = it all reached Gmail, going = started, not finished, PC seen this week; the 7 / 30 are days
+        'mm' => array('checked' => 0, 'started' => 0, 'finished' => 0, 'going' => 0, 'start7' => 0, 'start30' => 0, 'fin7' => 0, 'fin30' => 0),
         'countries' => array(), 'versions' => array(), 'daily' => array());
     $cc = array(); $vv = array(); $daily = array();
     for ($i = 29; $i >= 0; $i--) $daily[gmdate('Y-m-d', $now - $i * 86400)] = 0;
@@ -334,6 +376,22 @@ function inst_stats(array $d, $who, $now = null) {
         elseif ($multi) $out['stopped']++;
         elseif ($f <= $d2) $out['once']++; else $out['soon']++;
         if (!empty($e['w'])) $out['w10']++;
+        $mm = (string)(isset($e['mm']) ? $e['mm'] : '');
+        if ($mm !== '') {
+            $out['mm']['checked']++;
+            if ($mm === 'm' || $mm === 'f') {
+                $ms = (string)(isset($e['ms']) ? $e['ms'] : '');
+                $out['mm']['started']++;
+                if ($ms >= $d7) $out['mm']['start7']++;
+                if ($ms >= $d30) $out['mm']['start30']++;
+            }
+            if ($mm === 'f') {
+                $mf = (string)(isset($e['mf']) ? $e['mf'] : '');
+                $out['mm']['finished']++;
+                if ($mf >= $d7) $out['mm']['fin7']++;
+                if ($mf >= $d30) $out['mm']['fin30']++;
+            } elseif ($mm === 'm' && $l >= $d7) $out['mm']['going']++;
+        }
         if (isset($daily[$f])) $daily[$f]++;
         $c = (string)(isset($e['c']) ? $e['c'] : ''); $c = $c !== '' ? $c : '--';
         if (!isset($cc[$c])) $cc[$c] = array('n' => 0, 'a7' => 0, 'kept' => 0);

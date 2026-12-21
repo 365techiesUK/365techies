@@ -442,10 +442,11 @@ ErrorDocument 404 /404.html
 <FilesMatch "^(pcm-dbsafe-(lib|test)\.php|pcm-db-refused\.(log|ts))$">
   Require all denied
 </FilesMatch>
-# Free Virgin email tools (365 PC Manager v30): pcm-mailmover.php and pcm-mailmove-help.php stay served. Their
+# Free Virgin email tools (365 PC Manager v30): pcm-mailmover.php, pcm-mailmove-help.php and (build 54)
+# pcm-mailmove-done.php stay served; the last one's store is sha1-named too. Their
 # shared library and CLI test are never URLs. Their one store, the day's rate counter, is named sha1(...) + ".json",
 # so the ^[a-f0-9]{40}\.json$ rule further down already refuses it.
-<FilesMatch "^(pcm-mailmove-lib\.php|pcm-mailmove-test\.php)$">
+<FilesMatch "^(pcm-mailmove-lib\.php|pcm-mailmove-test\.php|pcm-mailmove-done-test\.php)$">
   Require all denied
 </FilesMatch>
 # The 365 Get Help browser add-on (2 Oct 2026): pcm-gethelp.php stays served (the add-on posts to it); its library

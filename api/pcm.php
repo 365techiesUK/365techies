@@ -249,8 +249,11 @@ if ($action === 'checkin') {
     // never in the way of the answer
     try {
         $instLinked = ($key !== '' && isset($db['customers'][$key]));
+        // 21 Dec 2026: where its Virgin email move has got to, from the "mmst" every copy since v29 sends (numbers only)
+        $instMm = (isset($in['mmst']) && is_array($in['mmst'])) ? $in['mmst'] : array();
         inst_note($machine, (int)($in['ver'] ?? 0), !empty($in['w10']), $instLinked,
-            $instLinked && (($db['customers'][$key]['tier'] ?? 'free') === 'pro'), (string)($_SERVER['REMOTE_ADDR'] ?? ''));
+            $instLinked && (($db['customers'][$key]['tier'] ?? 'free') === 'pro'), (string)($_SERVER['REMOTE_ADDR'] ?? ''), null,
+            inst_mm_code($instMm['phase'] ?? ''), (isset($instMm['ts']) && is_numeric($instMm['ts'])) ? (int)$instMm['ts'] : 0);
     } catch (Throwable $e) { }
     // 8 Oct 2026: an "Unlock everything" key - good for this PC: 'plus'; expired, refunded or never activated here: 'free'
     // with the reason, so the app can say so. Offered nothing.

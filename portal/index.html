@@ -271,7 +271,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-12-19"
+      "dateModified": "2026-12-21"
     }
   ]
 }
@@ -572,9 +572,9 @@
     saved.userChoice.then(function () { saved = null; var w = document.getElementById('p365inst'); if (w) w.hidden = true; });
   });
 })();
-</script><p style="text-align:center;font-size:.72rem;color:var(--kced74a,#9fb5d3);opacity:.85;margin:.5rem 0 0">portal build 19 Dec 2026 &middot; 906220dc3f</p><script>
+</script><p style="text-align:center;font-size:.72rem;color:var(--kced74a,#9fb5d3);opacity:.85;margin:.5rem 0 0">portal build 21 Dec 2026 &middot; 80444a85ae</p><script>
 (function () {
-  var P365BUILD = '906220dc3f';
+  var P365BUILD = '80444a85ae';
   // Tidy a self-reload's ?u= away IMMEDIATELY and synchronously: doing it later from
   // inside a check could clobber the app's overlay history state, and the lazy-loaded
   // gtag would record /portal/?u=... as a distinct page.
@@ -10205,6 +10205,13 @@
         + '</b> \u00b7 new today: <b>' + d.newToday + '</b> \u00b7 too soon to tell: <b>' + (d.soon || 0) + '</b> (first seen in the last two days)'
         // 14 Oct 2026: on a phone, tablet or Mac the download opens "Send it to your computer"
         + ' \u00b7 link sent to a computer from a phone, this week: <b>' + ((d.sends || {}).d7 || 0) + '</b></p>';
+      // 21 Dec 2026 (owner: "are they all using it for the Virgin Media email move?"): moves, from each PC's check-in -
+      // numbers only (api/pcm-installs-lib.php inst_mm_apply), counted from the day this went live
+      var mv = d.mm || {};
+      h += '<p class="quiet" style="margin:.45rem 0 0">\ud83d\udce7 <b>Virgin email moves</b> (counted since 21 Dec 2026): checked a mailbox <b>' + (mv.checked || 0)
+        + '</b> \u00b7 started a move <b>' + (mv.started || 0) + '</b> (' + (mv.start7 || 0) + ' this week) \u00b7 finished <b>' + (mv.finished || 0)
+        + '</b> (' + (mv.fin7 || 0) + ' this week) \u00b7 still going <b>' + (mv.going || 0)
+        + '</b> \u00b7 \u201cmove finished\u201d emails sent to people who asked for one: <b>' + (d.mm_emails || 0) + '</b></p>';
       // 29 Oct 2026 (owner: "she's only paying for one ... her husband ... on his profile"): customers' PCs where someone
       // else - another Windows login - runs PC Manager, not signed in. The PC stays counted once, on its plan; each person
       // is their own plan, so this is who to ask
