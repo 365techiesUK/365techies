@@ -234,6 +234,26 @@ $E = (string)file_get_contents(__DIR__ . '/pcm-installs.php');
 $pA = strpos($E, 'if (!vis_staff_ok($in, __DIR__))'); $pM = strpos($E, "inst_mark_ours(\$ip, \$by !== '' ? \$by : 'Staff', \$do === 'ours')");
 check($pA !== false && $pM !== false && $pA < $pM && strpos($E, "'ours_info'") !== false && strpos($E, '$_SERVER[\'REMOTE_ADDR\']') !== false, 'pcm-installs.php: marking needs a staff session; the card is told about this connection, never its address');
 
+echo "what the PCs have done (inst_activity)\n";
+$AN = 1766300000;
+$AD = array('m' => array(
+    'a1' => array('f' => '2026-12-01', 'l' => '2026-12-20', 'mm' => 'f', 'ms' => '2026-12-18', 'mf' => '2026-12-19'),   // free: 2 services + a finished move
+    'a2' => array('f' => '2026-12-01', 'l' => '2026-12-20'),                                                             // free: 1 service, 20 days ago
+    'a3' => array('f' => '2026-12-01', 'l' => '2026-12-20', 'mm' => 'm', 'ms' => '2026-12-20'),                          // free: a move, no service
+    'a4' => array('f' => '2026-12-01', 'l' => '2026-12-20', 'mm' => 'c'),                                                // free: only looked
+    'a5' => array('f' => '2026-12-01', 'l' => '2026-12-20', 'p' => 1, 'k' => 1),                                         // on a plan
+    'a6' => array('f' => '2026-12-01', 'l' => '2026-12-20', 'o' => 1)));                                                 // ours
+$AT = array('a1' => array('runs' => 2, 'last_run' => $AN - 86400), 'a2' => array('runs' => 1, 'last_run' => $AN - 20 * 86400),
+    'a5' => array('runs' => 4, 'last_run' => $AN - 3600), 'a6' => array('runs' => 9, 'last_run' => $AN - 3600));
+$A = inst_activity($AD, 'free', $AT, $AN);
+check($A === array('pcs' => 4, 'svc_pcs' => 2, 'svc_runs' => 3, 'svc7' => 1, 'svc30' => 2, 'both' => 1, 'either' => 3), 'free PCs: services, this week, both and either; plan and our own PCs left out', json_encode($A));
+$A = inst_activity($AD, 'plan', $AT, $AN);
+check($A['pcs'] === 1 && $A['svc_runs'] === 4 && $A['svc7'] === 1, 'the plan view counts only plan PCs', json_encode($A));
+check(inst_activity(array(), 'free') === array('pcs' => 0, 'svc_pcs' => 0, 'svc_runs' => 0, 'svc7' => 0, 'svc30' => 0, 'both' => 0, 'either' => 0), 'nothing yet: all noughts');
+$AR = inst_rows($AD, 'free', $AT, $AN);
+$a1 = null; foreach ($AR as $r) if ($r['id'] === 'a1') $a1 = $r;
+check($a1 && $a1['mm'] === 'f' && $a1['mf'] === '2026-12-19' && $a1['trial']['runs'] === 2 && $a1['trial']['last_run'] === $AN - 86400, 'each row carries its move and its services', json_encode($a1));
+
 @unlink($F); @unlink($F . '.lock');
 echo "\n" . ($fails ? "pcm-installs-test: $fails FAILED\n" : "pcm-installs-test: all passed\n");
 exit($fails ? 1 : 0);

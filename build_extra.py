@@ -35033,6 +35033,19 @@ def write_portal_page():
       // 21 Dec 2026 (owner: "are they all using it for the Virgin Media email move?"): moves, from each PC's check-in -
       // numbers only (api/pcm-installs-lib.php inst_mm_apply), counted from the day this went live
       var mv = d.mm || {};
+      // 21 Dec 2026 (owner: "see how many people have done a service on their PCs or done an email move"): what the PCs in
+      // this view have DONE (api/pcm-installs-lib.php inst_activity). Full services are counted from the free-month records
+      var ac = d.act || {}, acOf = ac.pcs ? ' of ' + ac.pcs : '';
+      h += '<div class="insttrial" style="margin-top:.7rem"><h3>\\ud83d\\udcca What ' + (INST.who === 'plan' ? 'these' : 'free') + ' users are doing</h3>'
+        + '<div class="stats">'
+        + '<div class="stat"><b>' + (ac.svc_pcs || 0) + '</b><span>PCs have run a full service</span></div>'
+        + '<div class="stat"><b>' + (ac.svc7 || 0) + '</b><span>ran one this week</span></div>'
+        + '<div class="stat"><b>' + (mv.started || 0) + '</b><span>started an email move</span></div>'
+        + '<div class="stat"><b>' + (mv.finished || 0) + '</b><span>finished an email move</span></div>'
+        + '</div>'
+        + '<p class="quiet" style="margin:.4rem 0 0">\\ud83d\\udee0 <b>Full services</b>: <b>' + (ac.svc_pcs || 0) + '</b>' + acOf + ' PCs have run one (<b>' + (ac.svc_runs || 0) + '</b> runs in all) \\u00b7 ran one in the last 7 days: <b>' + (ac.svc7 || 0)
+        + '</b> \\u00b7 in the last 30 days: <b>' + (ac.svc30 || 0) + '</b> \\u00b7 did a service <i>and</i> an email move: <b>' + (ac.both || 0) + '</b> \\u00b7 did at least one of the two: <b>' + (ac.either || 0) + '</b></p>'
+        + '<p class="quiet" style="font-size:.88rem;margin:.2rem 0 0">A full service can only be run during a free month (or with a key), so this counts PCs that have had one. The list below shows each PC\\u2019s own.</p></div>';
       h += '<p class="quiet" style="margin:.45rem 0 0">\\ud83d\\udce7 <b>Virgin email moves</b> (counted since 21 Dec 2026): checked a mailbox <b>' + (mv.checked || 0)
         + '</b> \\u00b7 started a move <b>' + (mv.started || 0) + '</b> (' + (mv.start7 || 0) + ' this week) \\u00b7 finished <b>' + (mv.finished || 0)
         + '</b> (' + (mv.fin7 || 0) + ' this week) \\u00b7 still going <b>' + (mv.going || 0)
@@ -35193,14 +35206,23 @@ def write_portal_page():
     var ver = function (r) { return 'v' + esc(r.vn || r.v) + (latest && r.v < latest && (r.how === 'using' || r.how === 'soon') ? ' <span class="quiet">\\u00b7 update waiting</span>' : ''); };
     var linked = function (r) { return r.p ? 'On a plan' : r.k ? 'Linked, free' : 'Never linked'; };
     var show = INST.all ? rows : rows.slice(0, 25);
-    h += '<div class="tblwrap"><table><thead><tr><th>Country</th><th>Version</th><th>Windows</th><th>Using it?</th><th>Linked?</th><th>First seen</th><th>Last seen</th>' + (free ? '<th>Free month</th>' : '') + '</tr></thead><tbody>'
+    h += '<div class="tblwrap"><table><thead><tr><th>Country</th><th>Version</th><th>Windows</th><th>Using it?</th><th>Linked?</th><th>First seen</th><th>Last seen</th><th>What it has done</th>' + (free ? '<th>Free month</th>' : '') + '</tr></thead><tbody>'
       + show.map(function (r) {
           return '<tr><td>' + esc(instCountry(r.c)) + '</td><td class="num">' + ver(r) + '</td><td>' + (r.w ? '10' : '11') + '</td><td>' + instHow(r) + '</td><td>' + linked(r) + '</td>'
-            + '<td class="num">' + instDay(r.f) + '</td><td class="num">' + instDay(r.l) + '</td>' + (free ? '<td>' + instTrialCell(r, d) + '</td>' : '') + '</tr>';
+            + '<td class="num">' + instDay(r.f) + '</td><td class="num">' + instDay(r.l) + '</td><td>' + instDone(r) + '</td>' + (free ? '<td>' + instTrialCell(r, d) + '</td>' : '') + '</tr>';
         }).join('') + '</tbody></table></div>';
     if (rows.length > show.length) h += '<button type="button" class="sm ghost" data-itmore style="margin-top:.5rem">Show all ' + rows.length + '</button>';
     if (latest) h += '<p class="quiet" style="font-size:.88rem;margin:.45rem 0 0"><b>Update waiting</b> = still in use but not yet on v' + esc(d.latest_vn || latest) + '. The app updates itself: at start-up, or when its window has been closed for two minutes \\u2014 never while someone is using it.</p>';
     return h + '</div>';
+  }
+  // 21 Dec 2026: what one PC has done - full services (from its free-month record) and its Virgin email move
+  function instDone(r) {
+    var out = [], t = r.trial || {}, n = t.runs || 0;
+    if (n > 0) out.push('\\ud83d\\udee0 Service \\u00d7' + n + (t.last_run ? ', last ' + instDay(t.last_run) : ''));
+    if (r.mm === 'f') out.push('\\ud83d\\udce7 Email move finished' + (r.mf ? ' ' + instDay(r.mf) : ''));
+    else if (r.mm === 'm') out.push('\\ud83d\\udce7 Email move started' + (r.ms ? ' ' + instDay(r.ms) : ''));
+    else if (r.mm === 'c') out.push('<span class="quiet">\\ud83d\\udce7 Checked a mailbox</span>');
+    return out.length ? out.join('<br>') : '<span class="quiet">\\u2014</span>';
   }
   function instTrialCell(r, d) {   // a PC's free month: given, has it, ended - or the button
     var days = d.trial_days || 30, minv = d.trial_min_ver || 37;

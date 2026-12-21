@@ -78,6 +78,7 @@ $out['given'] = $given;
 plus_trial_tidy();
 $tstates = plus_trial_states();
 $out['rows'] = inst_rows(is_array($d) ? $d : array(), $who, $tstates);
+$out['act'] = inst_activity(is_array($d) ? $d : array(), $who, $tstates);   // 21 Dec 2026: what these PCs have done
 // 29 Oct 2026 (owner: "build the trial count on the installs card"): how many free months turned into a plan or a sale
 $out['trial_sum'] = inst_trial_summary(is_array($d) ? $d : array(), $tstates, plus_bought_installs());
 $out['trial_days'] = PLUS_TRIAL_DAYS;

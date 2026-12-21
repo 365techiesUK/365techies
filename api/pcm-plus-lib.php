@@ -598,12 +598,12 @@ function plus_trial_states($now = null, $file = null) {
     $now = $now === null ? time() : (int)$now;
     $d = plus_load($file); $o = array();
     foreach (($d && isset($d['trials']) && is_array($d['trials'])) ? $d['trials'] : array() as $mh => $t) {
-        $off = false; $runs = 0;
-        foreach ($d['keys'] as $e) if (($e['id'] ?? '') === ($t['id'] ?? '-')) { $off = ($e['status'] ?? '') !== 'active'; $runs = (int)($e['runs'] ?? 0); }
+        $off = false; $runs = 0; $lastRun = 0;
+        foreach ($d['keys'] as $e) if (($e['id'] ?? '') === ($t['id'] ?? '-')) { $off = ($e['status'] ?? '') !== 'active'; $runs = (int)($e['runs'] ?? 0); $lastRun = (int)($e['last_run'] ?? 0); }
         $state = $off ? 'off' : ((int)$t['until'] <= $now ? 'ended' : ((int)$t['got'] ? 'has_it' : 'waiting'));
         $o[$mh] = array('state' => $state, 'until' => (int)$t['until'], 'at' => (int)$t['at'], 'by' => (string)$t['by'], 'sent' => (int)$t['sent'], 'got' => (int)$t['got'], 'id' => (string)$t['id'],
             'ext' => (int)($t['ext'] ?? 0), 'ctl' => (int)($t['ctl'] ?? 0),   // 29 Oct 2026: the extra-week test (below)
-            'runs' => $runs, 'why' => (string)($t['why'] ?? ''), 'free' => (int)($t['free'] ?? 0));   // free: kept free where the key isn't sold              // 16 Dec 2026: full services run; the month-end answer (below)
+            'runs' => $runs, 'last_run' => $lastRun, 'why' => (string)($t['why'] ?? ''), 'free' => (int)($t['free'] ?? 0));   // free: kept free where the key isn't sold              // 16 Dec 2026: full services run; the month-end answer (below)
     }
     return $o;
 }

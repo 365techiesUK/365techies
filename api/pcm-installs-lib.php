@@ -233,6 +233,8 @@ function inst_rows(array $d, $who, array $trials = array(), $now = null, $max = 
         $rows[] = array('id' => (string)$id, 'c' => (string)(isset($e['c']) ? $e['c'] : ''), 'v' => $v, 'vn' => function_exists('pcm_vname') ? pcm_vname($v) : (string)$v,
             'w' => !empty($e['w']), 'f' => $f, 'l' => $l, 'n' => $days, 'how' => $how, 'k' => $k, 'p' => $p,
             'x' => (string)(isset($e['x']) ? $e['x'] : ''),   // 29 Oct 2026: last day a second copy, not signed in, checked in
+            // 21 Dec 2026: its Virgin email move, for the list's "What it has done" column (c checked, m moving, f finished)
+            'mm' => (string)(isset($e['mm']) ? $e['mm'] : ''), 'ms' => (string)(isset($e['ms']) ? $e['ms'] : ''), 'mf' => (string)(isset($e['mf']) ? $e['mf'] : ''),
             'trial' => isset($trials[$id]) ? $trials[$id] : null);
     }
     usort($rows, function ($a, $b) { $c = strcmp($b['l'], $a['l']); return $c !== 0 ? $c : $b['n'] - $a['n']; });
@@ -331,6 +333,35 @@ function inst_trial_summary(array $d, array $trials, array $bought = array(), $n
     }
     foreach (array('all', 'uk', 'abroad') as $g)
         $out[$g]['rate'] = $out[$g]['decided'] ? (int)round(100 * ($out[$g]['plan'] + $out[$g]['bought']) / $out[$g]['decided']) : null;
+    return $out;
+}
+
+/* 21 Dec 2026 (owner: "see how many people have done a service on their PCs or done an email move ... the ones that are on
+   the free"): what the PCs in this view have DONE. Full services come from the free-month records ($trials =
+   plus_trial_states(): runs, last_run) - a PC with no free month has no full service to count. Our own PCs are left out,
+   as everywhere. svc_pcs = PCs that ran at least one, svc_runs = runs in all, svc7 / svc30 = PCs whose latest run was in
+   the last 7 / 30 days, both = ran a service AND started an email move, either = did at least one of the two. */
+function inst_activity(array $d, $who, array $trials = array(), $now = null) {
+    $now = $now === null ? time() : (int)$now;
+    $out = array('pcs' => 0, 'svc_pcs' => 0, 'svc_runs' => 0, 'svc7' => 0, 'svc30' => 0, 'both' => 0, 'either' => 0);
+    foreach ((isset($d['m']) && is_array($d['m'])) ? $d['m'] : array() as $id => $e) {
+        if (!is_array($e) || !empty($e['o'])) continue;
+        $p = !empty($e['p']); $k = !empty($e['k']);
+        if ($who === 'free' && $p) continue;
+        if ($who === 'unlinked' && ($k || $p)) continue;
+        if ($who === 'plan' && !$p) continue;
+        $out['pcs']++;
+        $t = (isset($trials[$id]) && is_array($trials[$id])) ? $trials[$id] : array();
+        $runs = (int)(isset($t['runs']) ? $t['runs'] : 0); $last = (int)(isset($t['last_run']) ? $t['last_run'] : 0);
+        $mm = (string)(isset($e['mm']) ? $e['mm'] : ''); $moved = $mm === 'm' || $mm === 'f';
+        if ($runs > 0) {
+            $out['svc_pcs']++; $out['svc_runs'] += $runs;
+            if ($last > $now - 7 * 86400) $out['svc7']++;
+            if ($last > $now - 30 * 86400) $out['svc30']++;
+        }
+        if ($runs > 0 && $moved) $out['both']++;
+        if ($runs > 0 || $moved) $out['either']++;
+    }
     return $out;
 }
 
