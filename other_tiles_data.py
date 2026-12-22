@@ -143,7 +143,7 @@ OTHER_HERO_TILES = {
  ],
  'case-study-colin-clark-builders': [
   ('hp-c-fix', 'gauge', 'What did the rebuild change?', 'Every number, measured before and after', 'MEASURED IN THE OPEN', '/website-rebuild-seo-case-study/'),
-  ('hp-c-care', 'cloud', 'Take over our website?', 'Hosting, email, updates and backups looked after', '365 WEB CARE', '/web-care/'),
+  ('hp-c-care', 'cloud', 'Revamp our website?', 'Rebuilt, then hosted and looked after every month', '365 WEB CARE', '/web-care/'),
   ('hp-c-biz', 'laptop', 'Laptops like theirs?', 'New and refurbished Dell Latitudes, set up for you', 'DELL RESELLER', '/dell-hardware/'),
   ('hp-c-buy', 'briefcase', 'Look after all our IT', 'Hardware, hosting, email and website, one team', 'NO OBLIGATION', '/contact/'),
  ],

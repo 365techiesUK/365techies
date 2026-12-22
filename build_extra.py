@@ -7198,9 +7198,9 @@ def ccb_case_study():
        "availability and next-business-day warranty options. For a firm working out of vans, sites and a home "
        "office, that durability matters more than shaving a few pounds off the purchase price."),
       ("Can you take over an existing website and email?",
-       "Yes &mdash; that is exactly what we did here in 2022, moving both onto hosting we manage. You keep your "
-       "domain and your addresses; we take on the updates, backups, security and the awkward jobs. That service is "
-       "now packaged as <a href=\"/web-care/\">365 Web Care</a>."),
+       "That is what we did here in 2022, moving both onto hosting we manage, and they kept their domain and their "
+       "addresses. We still take on email that way. With a website we now rebuild it first, so we know how every part "
+       "is put together, and then look after it every month: see our <a href=\"/web-care/\">website prices</a>."),
       ("Do you rebuild WordPress sites or replace them?",
        "It depends on what the site needs to do. Colin&rsquo;s stayed on WordPress for the 2025 redesign. For the "
        "2026 refresh we rebuilt it as a fast static site, because for a business site of this kind it is quicker, "
@@ -8957,7 +8957,7 @@ def web_care_page():
       ("What happens in a revamp?", "We build a new website of up to 10 pages to replace the old one. We keep the words and photos that still work, rewrite the rest with you, and forward the old page addresses to the new ones, so Google and anyone with a saved link still ends up in the right place. The old site stays up until you&rsquo;re happy with the new one. You&rsquo;ve booked once you&rsquo;ve paid the first half. There&rsquo;s more on <a href=\"/website-rebuild/\">how we move a site without losing its place on Google</a>."),
       ("Why is it less than a web agency usually charges?", "A typical agency-built site for a small business is &pound;2,500 to &pound;10,000, going by <a href=\"/web-design-hosting/\">published UK guides</a>. Modern tools, AI included, have taken a lot of the slow work out of building one, so we charge less. A person still plans it, checks every page and answers the phone. You&rsquo;ll find cheaper monthly deals about too, so compare what gets done each month as well as the price."),
       (f"Do I have to have the {_wp.P_MONTHLY} a month?", "It comes with every website we build, because it&rsquo;s what keeps the site online, backed up and worked on. It&rsquo;s 30-day rolling, so if you&rsquo;d rather host the site somewhere else later on, give us 30 days&rsquo; notice and we&rsquo;ll hand you the whole thing."),
-      ("I like the website I&rsquo;ve got. Can you just look after it?", f"Yes, for the same {_wp.P_MONTHLY} a month: the changes, the monthly improvement, the Google and Bing check and the report. Your hosting stays where it is. The one thing we don&rsquo;t take on is WordPress core, plugin and security updates. Doing that properly means someone on call the day a flaw is published, and we won&rsquo;t take money for a promise we can&rsquo;t keep. If that&rsquo;s what you need, you want a WordPress maintenance firm, or a revamp that does away with WordPress altogether."),
+      ("I like the website I&rsquo;ve got. Can you just look after it?", f"No, we only look after websites we&rsquo;ve built. We use AI tools to make changes quickly, and for that we need to have built the site ourselves. If yours needs work, a revamp is {_wp.REVAMP_LINE}, and it goes on the {_wp.P_MONTHLY} a month from there. If it&rsquo;s still doing its job, keep it: we&rsquo;ll tell you so, and the look is free. And if it&rsquo;s a WordPress site that only needs its updates doing, a WordPress maintenance firm is the better fit."),
       ("Can you guarantee I&rsquo;ll be number one on Google?", "No, and please be wary of anyone who does. Nobody controls Google. What we <em>do</em> guarantee is the work: the improvement, the changes and the report, every month, or you don&rsquo;t pay for that month."),
       ("What about AI &mdash; ChatGPT, Google&rsquo;s AI answers?", "We build your site so AI assistants can read it and cite it properly &mdash; clean structure, clear answers, proper markup. It&rsquo;s included, not an extra. But we won&rsquo;t sell you an &ldquo;AI traffic&rdquo; package: for a local business, AI referrals are still a very small share of visits, and anyone quoting you big numbers for it is guessing."),
       ("What if I want to leave?", f"You take everything and go, with our help. Your domain name and your Google accounts are in <strong>your</strong> name from day one. The hosting is ours and it&rsquo;s part of the {_wp.P_MONTHLY}, so when you leave we hand over an <strong>Exit Pack</strong>: every page as a file, ready for any ordinary web host, plus your content, your redirects, your Search Console access and a written summary of what we did. We&rsquo;ve <a href=\"/website-held-hostage/\">rescued enough people</a> from firms that work the other way."),
@@ -8966,7 +8966,7 @@ def web_care_page():
     ]
     content = "\n".join([
       hero(bc("Web Care"), "// WEBSITE PRICES",
-           'Websites at <em class="grad grad--cyan">fixed prices</em>: new, revamped or looked after',
+           'Websites at <em class="grad grad--cyan">fixed prices</em>: new or revamped, then looked after',
            f"A new website is <strong>{_wp.P_NEW}</strong>. If yours has got old, revamping it is <strong>{_wp.REVAMP_LINE}</strong>. Then it&rsquo;s <strong>{_wp.P_MONTHLY} a month</strong> for hosting, changes and Google work, with a real person in Bournemouth to ring.",
            cta1=("Call 01202 775566", "tel:+441202775566"), cta2=("Ask us to look at your website", "/contact/?topic=web-care"),
            trustbar=True),
@@ -8985,7 +8985,7 @@ def web_care_page():
           <p class="eyebrow mono">/02 &mdash; IS YOURS DUE ONE?</p>
           <h2 class="section-title" data-title>Most old websites were fine the day they launched<span class="title-underline"></span></h2>
           <p>Since then nobody&rsquo;s added a page, checked which searches it shows up for, or tried it on a new phone.</p>
-          <p>Sometimes the site itself is the problem: it&rsquo;s slow, it&rsquo;s a struggle on a phone, or the browser says <strong>Not secure</strong>. That&rsquo;s when a revamp makes sense. Sometimes the site&rsquo;s fine and it just needs somebody working on it every month.</p>
+          <p>Sometimes the site itself is the problem: it&rsquo;s slow, it&rsquo;s a struggle on a phone, or the browser says <strong>Not secure</strong>. That&rsquo;s when a revamp makes sense. Sometimes there&rsquo;s nothing much wrong with it, and then we&rsquo;ll say so.</p>
           <p>Send us the address and we&rsquo;ll look at it free and tell you which it is. If you&rsquo;d rather check it yourself first, our <a href="/website-checker/">website checker</a> takes about a minute.</p>
         </div>
         <div>
@@ -9039,7 +9039,7 @@ def web_care_page():
         svc["offers"] = _wp.offers("revamp", "new", "monthly")
         return graph([crumb(s, "Web Care"), webpage(s, "365 Web Care", _desc), svc, faqpage(s, _faqs)])
     add(slug=slug, title=f"Website Care &amp; SEO, {_wp.P_MONTHLY}/mo | 365 Web Care Dorset",
-        desc=desc, og_title="Websites at fixed prices: new, revamped or looked after | 365 Techies", schema=schema, content=content)
+        desc=desc, og_title="Websites at fixed prices: new or revamped, then looked after | 365 Techies", schema=schema, content=content)
 web_care_page()
 
 # ---- Website rebuild / redesign (SEO-safe migration) ----
@@ -9053,7 +9053,7 @@ def website_rebuild():
       ("How long until a rebuilt website gets traffic?", "Honestly: weeks for Google to re-index, months for growth — and we&rsquo;d rather tell you that up front. Google says expect temporary ranking fluctuation during a move, and independent research by Ahrefs found fewer than 2% of newly published pages reach Google&rsquo;s top 10 within a year (the average #1 page is around five years old). A rebuild doesn&rsquo;t buy instant traffic — it removes the handbrake, and the growth compounds from there. Anyone promising you page 1 in 30 days is pricing in your disappointment."),
       ("Can you rebuild my WordPress website?", "Yes — happily. Our own website was WordPress before we rebuilt it, so we&rsquo;ve done this exact migration ourselves: every old URL mapped and 301-forwarded to a new, faster, search-optimised page, with Google Search Console watched daily through the changeover."),
       ("Do I have to change my domain or hosting?", f"You keep your domain (changing it mid-rebuild adds months of settling time, so we&rsquo;d usually advise against it). The hosting moves to ours, because it&rsquo;s included in the {_wp.P_MONTHLY} a month, and we do the move for you. If you&rsquo;d rather keep your own hosting, tell us before we start."),
-      ("What does a website rebuild cost?", f"<strong>{_wp.REVAMP_LINE}</strong> for up to 10 pages, half to start and half when it goes live, then <strong>{_wp.P_MONTHLY} a month</strong> for hosting, changes and Google work. For comparison, independent UK guides put a typical agency-built small-business site at &pound;2,500&ndash;&pound;10,000 before hosting, with professional copywriting from about &pound;100 a page on top. A bigger or more unusual job we price in writing before you agree to anything. If your site&rsquo;s fine and only needs looking after, that&rsquo;s the same {_wp.P_MONTHLY} a month without the rebuild: see <a href=\"/web-care/\">365 Web Care</a>."),
+      ("What does a website rebuild cost?", f"<strong>{_wp.REVAMP_LINE}</strong> for up to 10 pages, half to start and half when it goes live, then <strong>{_wp.P_MONTHLY} a month</strong> for hosting, changes and Google work. For comparison, independent UK guides put a typical agency-built small-business site at &pound;2,500&ndash;&pound;10,000 before hosting, with professional copywriting from about &pound;100 a page on top. A bigger or more unusual job we price in writing before you agree to anything. What the monthly price covers is on our <a href=\"/web-care/\">website prices page</a>. And if your site&rsquo;s fine as it is, we&rsquo;ll tell you, and you can keep your money."),
       ("Can I see proof you can do this?", "Yes, live: run <strong>365techies.co.uk</strong> through the checker on this page — that&rsquo;s our own rebuild, measured by Google&rsquo;s Lighthouse engine while you watch. We also rebuilt and look after <a href=\"https://www.colinclarkbuilders.co.uk/\" target=\"_blank\" rel=\"noopener\">colinclarkbuilders.co.uk</a>. Two real, checkable examples — no mock-ups."),
     ]
     content = "\n".join([
@@ -9237,7 +9237,7 @@ def services_overview():
         ("Custom VRM Dashboards", "/custom-vrm-dashboards/", "Custom live dashboards for Victron VRM &mdash; any layout, several sites on one screen, hosted &amp; supported worldwide."),
         ("Website Design &amp; Hosting", "/web-design-hosting/", "Premium websites, fast managed hosting and business email."),
         ("Website Rebuild &amp; Redesign", "/website-rebuild/", "Rebuild a tired website without losing your Google rankings &mdash; SEO-safe migration, done like our own."),
-        ("365 Web Care", "/web-care/", "One simple monthly plan &mdash; we host, secure, back up and look after your website, so you never worry about it."),
+        ("365 Web Care", "/web-care/", "The monthly price that goes with every website we build: hosting, backups, changes and Google work."),
         ("Agentic AI Systems", "/ai/agents/", "Custom-built agentic AI operating systems that automate and streamline your business-specific processes."),
         ("365 AI OS", "/365-ai-os/", "A real browser desktop with a built-in AI assistant that takes action &mdash; a working demo of the custom systems we build."),
         ("AI Voice Agents", "/ai/voice-agents/", f"An AI receptionist that answers calls 24/7, captures enquiries and books callbacks &mdash; from &pound;{AI_VOICE_FROM}/month."),

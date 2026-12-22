@@ -12,9 +12,10 @@ The revamp offer ends twice over. The build drops it after the date, and a scrip
 number (data-rv) and hides the offer line (data-rv-only) for anyone looking at an older copy. Sentences use REVAMP_LINE,
 "GBP 395 if you book by 31 March 2027 (GBP 495 after that)", which is true on either side of the date.
 
-What goes with the prices: the work is guaranteed and rankings never are; nothing is "unlimited"; WordPress core, plugin
-and security updates are not included; the domain and the Google accounts are the customer's, the hosting is ours, and
-they get a full copy of the site if they leave.
+What goes with the prices: the monthly price is ONLY for websites we built or revamped (owner, 22 Dec 2026: "We're only
+doing it on websites that we build", because the changes are made with AI), so never offer to look after somebody else's
+site; the work is guaranteed and rankings never are; nothing is "unlimited"; the domain and the Google accounts are the
+customer's, the hosting is ours, and they get a full copy of the site if they leave.
 """
 import datetime as _dt
 
@@ -65,7 +66,7 @@ CARDS = {
         "button": ("Ask about a new website", "/contact/?topic=website-design")},
     "monthly": {
         "name": "365 Web Care",
-        "for": "Comes with every website we build, or we can look after the one you&rsquo;ve got",
+        "for": "Comes with every website we build or revamp",
         "price": gbp(MONTHLY), "per": "a month",
         "feats": ["Fast hosting, the padlock (SSL) and a backup every day",
                   "<strong>Up to an hour</strong> of changes a month: just ring or email",
@@ -138,8 +139,8 @@ def offers(*keys):
         "new": {"@type": "Offer", "name": "New website", "price": str(NEW), "priceCurrency": "GBP",
                 "description": "One-off price for a new website of up to 10 pages."},
         "monthly": {"@type": "Offer", "name": "365 Web Care", "price": str(MONTHLY), "priceCurrency": "GBP",
-                    "description": "Monthly hosting, daily backups, up to an hour of changes, one improvement and a "
-                                   "plain-English report. 30-day rolling.",
+                    "description": "For a website we built or revamped: monthly hosting, daily backups, up to an hour of "
+                                   "changes, one improvement and a plain-English report. 30-day rolling.",
                     "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(MONTHLY),
                                            "priceCurrency": "GBP", "unitCode": "MON", "billingIncrement": 1}},
     }
