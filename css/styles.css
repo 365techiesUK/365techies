@@ -348,7 +348,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
    huge vertical inset clips horizontally only and leaves the menus free. Measured:
    the SOS button stays on-screen at the A+++ text step either way - min-width:0 is
    what protects it, not the clip. */
-.desktop-nav { display: flex; align-items: center; gap: 0.15rem; min-width: 0; clip-path: inset(-100vh 0 -100vh 0); }
+.desktop-nav { display: flex; align-items: center; gap: 0.15rem; min-width: 0; clip-path: inset(-100vh 0 -100vh -40px); }
 .header-actions { flex-shrink: 0; }
 .desktop-nav > a, .nav-item > a {
   position: relative;
@@ -418,6 +418,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .has-dropdown.open .dropdown {
   opacity: 1; transform: translateY(0); pointer-events: auto;
 }
+/* Free Tools and About hung past the bar's right-hand clip edge and were sliced off (21 Dec 2026):
+   the last menus line up with the right side of their own label and open leftwards instead. */
+.desktop-nav > .nav-item:nth-last-child(-n+3):not(.nav-item--mega) .dropdown { left: auto; right: 0; }
 .dropdown a {
   display: block;
   padding: 0.65rem 0.9rem;
@@ -1598,7 +1601,7 @@ html[class*="a11y-text-"] .nav-sos__long, html[class*="a11y-text-"] .nav-search_
 .breadcrumb span { opacity: 0.5; }
 .breadcrumb [aria-current] { color: var(--cyan); opacity: 0.9; }   /* 14 Sep 2026: 0.5 measured 2.6:1 */
 
-.section { padding: clamp(3.5rem, 8vh, 6.5rem) var(--pad-x); }
+.section { padding: clamp(2.4rem, 5vh, 3.8rem) var(--pad-x); }   /* 21 Dec 2026: was clamp(3.5rem, 8vh, 6.5rem) - inner pages ran 12,000+ px */
 .section--alt {
   background: rgba(6, 14, 30, 0.5);
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -1606,7 +1609,7 @@ html[class*="a11y-text-"] .nav-sos__long, html[class*="a11y-text-"] .nav-search_
 }
 .wrap { max-width: 1180px; margin: 0 auto; }
 .wrap--narrow { max-width: 820px; margin: 0 auto; }
-.section-head { max-width: 700px; margin: 0 auto 3rem; text-align: center; }
+.section-head { max-width: 700px; margin: 0 auto 2rem; text-align: center; }
 .section-head .section-title { margin-left: auto; margin-right: auto; }
 
 
@@ -2906,6 +2909,31 @@ html { overflow-x: clip; }
   .site-footer__legal-links { margin-top: 1.6rem; }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) { .footer-fold > summary::after { transition: none; } }
+
+/* 21 Dec 2026: tablets and computers get folding link groups too. The open footer was up to 3,300 px tall. The badges sit
+   on the left, the five groups are rows on the right, and a group opens into columns. Every link stays in the HTML. */
+@media (min-width: 768px) {
+  .site-footer { padding-top: clamp(2.4rem, 4vw, 3.2rem); }
+  .site-footer .site-footer__grid { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); row-gap: 0; align-items: start; }
+  .site-footer .site-footer__brand { grid-column: 1; grid-row: 1 / span 6; }
+  .site-footer__grid > nav { grid-column: 2; }
+  .site-footer__brand .partner-badges { margin-top: 1.2rem; }
+  .site-footer__grid .footer-fold { border-bottom: 1px solid var(--line); }
+  .site-footer__grid > nav:first-of-type .footer-fold { border-top: 1px solid var(--line); }
+  .site-footer__grid .footer-fold > summary {
+    display: flex; align-items: center; justify-content: space-between; min-height: 56px; margin: 0; padding: 0.7rem 0.4rem;
+    cursor: pointer; font-size: 0.95rem; font-weight: 600; line-height: 1.4; color: var(--ink-2);
+  }
+  .site-footer__grid .footer-fold > summary:hover { color: var(--cyan); }
+  .site-footer__grid .footer-fold > summary::after {
+    content: ""; flex: none; width: 9px; height: 9px; margin: 0 0.35rem 4px 0;
+    border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg);
+  }
+  .site-footer__grid .footer-fold[open] > summary::after { transform: rotate(-135deg); margin-bottom: 0; margin-top: 4px; }
+  .site-footer__grid .footer-fold__body { columns: 3 190px; column-gap: 1.6rem; padding: 0.2rem 0.4rem 1.2rem; }
+  .site-footer__grid .footer-fold__body a { break-inside: avoid; }
+  .site-footer__grid .footer-fold__body .site-footer__subhead { break-after: avoid; }
+}
 
 /* code, commands and keys stay in the typewriter face wherever a page styles them (13 Nov 2026) */
 code, pre, kbd, samp, .kbt__code, .bk__code, #pg-value, .plus-key, .cw-keys { font-family: var(--font-code) !important; }

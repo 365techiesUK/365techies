@@ -174,84 +174,14 @@ function initCounters() {
 }
 
 function initUI() {
-  /* ---- page load: header + hero (DESKTOP ONLY) ----
-     On mobile the hero H1/sub is the LCP element; a .from() intro re-hides the
-     already-painted text and replays it once the GSAP CDN arrives, which gates
-     LCP on a third-party request + a ~1s tween (measured ~2s of render delay).
-     Mobile therefore keeps the first CSS paint and skips the intro entirely.
-     GSAP also arrives async now (motion gate) — if it lands late, skip the
-     intro rather than re-hide content the visitor is already reading. */
-  if (!isMobile() && performance.now() < 2500) {
-    const load = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-    load
-      .from(".site-header", { y: -110, opacity: 0, duration: 0.8 })
-      .from(".desktop-nav > a, .desktop-nav .nav-item", {
-        y: -18, opacity: 0, duration: 0.5, stagger: 0.07,
-      }, 0.3)
-      .from(".hero__eyebrow", { y: 24, opacity: 0, duration: 0.6 }, 0.45)
-      .from(".hero__title .line-inner", {
-        yPercent: 118, duration: 1.05, stagger: 0.13, ease: "power4.out",
-      }, 0.55)
-      .from(".hero__sub", { y: 36, opacity: 0, duration: 0.8 }, 1.05)
-      .from(".hero-buttons .button", {
-        y: 28, opacity: 0, scale: 0.92, duration: 0.65, stagger: 0.12, ease: "back.out(1.7)",
-      }, 1.25)
-      .from(".hp-intents", { x: 40, opacity: 0, duration: 0.9 }, 1.0)
-      .from(".hp-quickbar > *", { y: 14, opacity: 0, duration: 0.5, stagger: 0.06 }, 1.5);
-  }
+  /* 21 Dec 2026 (site refresh): the hero, headings, text and cards no longer fade or slide in, on load or on scroll.
+     Content was blank for about half a second as people scrolled. Everything is simply there. */
 
   /* ---- header darkens after scrolling past the hero top ---- */
   ScrollTrigger.create({
     start: 70,
     onEnter: () => header.classList.add("is-scrolled"),
     onLeaveBack: () => header.classList.remove("is-scrolled"),
-  });
-
-  /* ---- section titles: blur-to-sharp rise + glowing underline ---- */
-  gsap.utils.toArray("[data-title]").forEach((title) => {
-    const underline = title.querySelector(".title-underline");
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: title, start: "top 85%" },
-      defaults: { ease: "power3.out" },
-    });
-    tl.from(title, { y: 52, opacity: 0, filter: "blur(10px)", duration: 0.85 });
-    if (underline) tl.from(underline, { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, 0.35);
-  });
-
-  /* ---- generic fade-up reveals ---- */
-  gsap.utils.toArray("[data-reveal]").forEach((el) => {
-    gsap.from(el, {
-      scrollTrigger: { trigger: el, start: "top 88%" },
-      y: 34, opacity: 0, duration: 0.75, ease: "power3.out",
-    });
-  });
-
-  /* ---- staggered child reveals (chips, app tiles, security cards) ---- */
-  gsap.utils.toArray("[data-stagger]").forEach((wrap) => {
-    gsap.from(wrap.children, {
-      scrollTrigger: { trigger: wrap, start: "top 88%" },
-      y: 26, opacity: 0, duration: 0.55, stagger: 0.07, ease: "power3.out",
-    });
-  });
-
-  /* ---- plan cards: slide in from the sides, then reveal contents ---- */
-  const planCards = [
-    { el: document.querySelector(".plan-card--home"), fromX: -90 },
-    { el: document.querySelector(".plan-card--business"), fromX: 90 },
-  ];
-  planCards.forEach(({ el, fromX }) => {
-    if (!el) return;
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: el, start: "top 82%" },
-      defaults: { ease: "power3.out" },
-    });
-    tl.from(el, { x: fromX, opacity: 0, scale: 0.97, duration: 0.85 })
-      .from(el.querySelector(".plan-card__price"), { opacity: 0, y: 18, duration: 0.5 }, 0.45)
-      .from(el.querySelectorAll(".plan-card__features li"), {
-        opacity: 0, x: -16, duration: 0.4, stagger: 0.07,
-      }, 0.55)
-      .from(el.querySelector(".plan-card__cta"), { opacity: 0, y: 14, duration: 0.45 }, ">-0.15");
   });
 
   /* ---- button hover micro-interaction ---- */
@@ -317,6 +247,7 @@ async function initBackground() {
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x070d22, 0.035);
+  let LIGHT = false; // set by applyTheme(): soft colour washes on the light page, drifting dots on the dark one
 
   const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.z = 9;
@@ -420,108 +351,6 @@ async function initBackground() {
   const web = new THREE.LineSegments(webGeo, webMat);
   fieldGroup.add(web);
 
-  /* ---------------- constellation builder ---------------- */
-  function makeNetwork({ nodes, edges, nodeColor, lineColor, hub = 0 }) {
-    const group = new THREE.Group();
-    const mats = [];
-
-    const nodeGeo = new THREE.BufferGeometry();
-    nodeGeo.setAttribute("position", new THREE.Float32BufferAttribute(nodes.flat(), 3));
-    const nodeMat = new THREE.PointsMaterial({
-      size: 0.34, map: sprite, color: nodeColor,
-      transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending,
-    });
-    nodeMat.userData.base = 1;
-    mats.push(nodeMat);
-    group.add(new THREE.Points(nodeGeo, nodeMat));
-    group.userData.nodeMat = nodeMat;
-
-    const lineVerts = [];
-    edges.forEach(([a, b]) => {
-      lineVerts.push(...nodes[a], ...nodes[b]);
-    });
-    const lineGeo = new THREE.BufferGeometry();
-    lineGeo.setAttribute("position", new THREE.Float32BufferAttribute(lineVerts, 3));
-    const lineMat = new THREE.LineBasicMaterial({
-      color: lineColor, transparent: true, opacity: 0,
-      depthWrite: false, blending: THREE.AdditiveBlending,
-    });
-    lineMat.userData.base = 0.55;
-    mats.push(lineMat);
-    group.add(new THREE.LineSegments(lineGeo, lineMat));
-
-    // hub marker: small rotating wireframe octahedron
-    const hubMat = new THREE.MeshBasicMaterial({
-      color: nodeColor, wireframe: true, transparent: true, opacity: 0,
-      depthWrite: false, blending: THREE.AdditiveBlending,
-    });
-    hubMat.userData.base = 0.8;
-    mats.push(hubMat);
-    const hubMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.32), hubMat);
-    hubMesh.position.set(...nodes[hub]);
-    group.add(hubMesh);
-    group.userData.hubMesh = hubMesh;
-
-    group.userData.mats = mats;
-    group.visible = false;
-    scene.add(group);
-    return group;
-  }
-
-  /* HOME network — router hub with household devices */
-  const homeGroup = makeNetwork({
-    nodes: [
-      [0, 0, 0],          // router hub
-      [-1.8, 0.9, 0.2],   // laptop
-      [1.7, 1.1, -0.2],   // printer
-      [0.1, 2.1, 0.3],    // cloud / email
-      [-1.5, -1.2, -0.2], // phone
-      [1.6, -1.0, 0.3],   // tv
-      [0.0, -2.1, 0.0],   // games console
-    ],
-    edges: [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6]],
-    nodeColor: 0x1d97e3,
-    lineColor: 0x0b73b5,
-  });
-
-  /* Wi-Fi pulse rings around the home hub */
-  const homeRings = [];
-  for (let i = 0; i < 3; i++) {
-    const rm = new THREE.Mesh(
-      new THREE.RingGeometry(0.96, 1.0, 48),
-      new THREE.MeshBasicMaterial({
-        color: 0x00ce1b, transparent: true, opacity: 0, side: THREE.DoubleSide,
-        depthWrite: false, blending: THREE.AdditiveBlending,
-      }),
-    );
-    rm.userData.phase = i / 3;
-    homeGroup.add(rm);
-    homeRings.push(rm);
-  }
-
-  /* BUSINESS network — staff grid + cloud + shield nodes */
-  const bizNodes = [];
-  for (let r = 0; r < 3; r++) {
-    for (let c = 0; c < 3; c++) {
-      bizNodes.push([(c - 1) * 1.5, (r - 1) * 1.3, (Math.random() - 0.5) * 0.4]);
-    }
-  }
-  bizNodes.push([0, 2.7, -0.3]); // 9: Microsoft 365 cloud
-  bizNodes.push([0, -2.6, 0.2]); // 10: security shield
-  const bizEdges = [];
-  for (let r = 0; r < 3; r++) {
-    for (let c = 0; c < 3; c++) {
-      const i = r * 3 + c;
-      if (c < 2) bizEdges.push([i, i + 1]);
-      if (r < 2) bizEdges.push([i, i + 3]);
-    }
-  }
-  bizEdges.push([7, 9], [9, 4], [1, 10], [10, 4]);
-  const bizGroup = makeNetwork({
-    nodes: bizNodes, edges: bizEdges, hub: 4,
-    nodeColor: 0x00ce1b, lineColor: 0x00a82a,
-  });
-
   /* SAFE REMOTE SUPPORT (homepage v3, beside "Before you call"): your laptop on the left and our
      techie's screen on the right. The phone rings first, the padlock clicks shut, then the
      connection runs and your screen gets a tick. Loops every 7 seconds. (Replaced the abstract
@@ -541,7 +370,7 @@ async function initBackground() {
     const v = [];
     for (const [pts, closed] of paths) {
       const n = closed ? pts.length : pts.length - 1;
-      for (const d of [0, 0.012]) {
+      for (const d of [0, 0.009, 0.018]) {
         for (let i = 0; i < n; i++) {
           const a = pts[i], b = pts[(i + 1) % pts.length];
           v.push(a[0] + d, a[1] + d, 0, b[0] + d, b[1] + d, 0);
@@ -625,6 +454,72 @@ async function initBackground() {
   safeGroup.visible = false;
   scene.add(safeGroup);
 
+  /* The two drawings beside the headings (22 Dec 2026, owner: the green network shape said nothing).
+     Same line-art style as the remote-support drawing above. */
+  const drawing = () => {
+    const group = new THREE.Group(), mats = [];
+    group.userData.mats = mats;
+    group.visible = false;
+    scene.add(group);
+    const keep = (m, b) => { m.userData.base = b; mats.push(m); return m; };
+    return {
+      group,
+      line: (color, b, paths) => {
+        const m = keep(new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }), b);
+        safeLines(paths, m, group);
+        return m;
+      },
+      arc: (color, b, r0, r1, a0, len) => {
+        const m = keep(new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }), b);
+        group.add(new THREE.Mesh(new THREE.RingGeometry(r0, r1, 28, 1, a0, len), m));
+        return m;
+      },
+    };
+  };
+  const ease01 = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+
+  /* YOUR HOME, LOOKED AFTER (beside "Fix it, look after it, or replace it"): a house, a laptop, its Wi-Fi */
+  const homeArt = drawing(), homeGroup = homeArt.group;
+  homeArt.line(0x1d97e3, 0.95, [
+    [[[-1.6, 0.1], [0, 1.45], [1.6, 0.1]], false],
+    [[[-1.25, 0.39], [-1.25, -1.2], [1.25, -1.2], [1.25, 0.39]], false],
+  ]);
+  homeArt.line(0x1d97e3, 0.95, [
+    [rrect(-0.55, -0.72, 0.55, 0.02, 0.06), true],
+    [[[-0.68, -0.8], [0.68, -0.8], [0.78, -0.95], [-0.78, -0.95]], true],
+  ]);
+  const homeTick = homeArt.line(0x39d353, 1, [[[[-0.2, -0.36], [-0.05, -0.5], [0.24, -0.18]], false]]);
+  const homeWaves = [0.16, 0.34, 0.52].map((r) => homeArt.arc(0x00ce1b, 0.95, r - 0.035, r + 0.035, Math.PI * 0.27, Math.PI * 0.46));
+  homeGroup.children.slice(-3).forEach((m) => { m.position.y = 0.18; });
+  function updateHome(t, v) {
+    const p = (t % 5) / 5;
+    homeWaves.forEach((m, k) => { m.opacity = m.userData.base * v * (0.2 + 0.8 * Math.max(0, Math.sin(t * 2.6 - k * 0.9))); });
+    homeTick.opacity = v * ease01((p - 0.25) / 0.1) * (1 - ease01((p - 0.88) / 0.1));
+  }
+
+  /* THE PLAN (beside the prices): six weeks fill round the computer, then the full service ticks it off */
+  const planArt = drawing(), bizGroup = planArt.group;
+  planArt.line(0x1d97e3, 0.95, [
+    [rrect(-0.92, -0.38, 0.92, 0.78, 0.08), true],
+    [[[0, -0.38], [0, -0.66]], false],
+    [[[-0.42, -0.66], [0.42, -0.66]], false],
+  ]);
+  const planPulse = planArt.line(0x1d97e3, 0.8, [[[[-0.66, 0.2], [-0.3, 0.2], [-0.16, 0.48], [0.04, -0.08], [0.18, 0.2], [0.66, 0.2]], false]]);
+  const planTick = planArt.line(0x00ce1b, 1, [[[[-0.34, 0.2], [-0.1, -0.05], [0.38, 0.5]], false], [[[-0.34, 0.225], [-0.1, -0.025], [0.38, 0.525]], false]]);
+  const WEEK = Math.PI / 3, GAP = 0.13;
+  const planWeeks = [];
+  for (let k = 0; k < 6; k++) { // clockwise from the top
+    const a0 = Math.PI / 2 - (k + 1) * WEEK + GAP / 2;
+    planArt.arc(0x1d97e3, 0.2, 1.5, 1.64, a0, WEEK - GAP);
+    planWeeks.push(planArt.arc(0x00ce1b, 1, 1.5, 1.64, a0, WEEK - GAP));
+  }
+  function updatePlan(t, v) {
+    const s = t % 9, end = 1 - ease01((s - 8.2) / 0.7), done = ease01((s - 5) / 0.5) * end;
+    planWeeks.forEach((m, k) => { m.opacity = v * ease01((s - 0.2 - k * 0.8) / 0.5) * end; });
+    planTick.opacity = v * done;
+    planPulse.opacity = planPulse.userData.base * v * (1 - done) * (0.65 + 0.35 * Math.sin(t * 3));
+  }
+
   /* one 7-second story: ring (0-26%), lock (26-36%), connected (36-90%), reset */
   function updateSafe(t, v, fit) {
     const p = (t % 7) / 7;
@@ -697,7 +592,7 @@ async function initBackground() {
     return { l: c.left, r: c.right, t: c.bottom + 16, b: Math.max(L.bottom, c.bottom + 200) };
   }
   const ANCHOR = { home: () => headSpace("#help"), biz: () => headSpace("#plans"), safe: faqSpace };
-  const NATURAL = { home: [3.9, 4.2], biz: [3.9, 6.0], safe: [6.0, 2.4] }; // world size at scale 1
+  const NATURAL = { home: [3.5, 3.0], biz: [3.6, 3.5], safe: [6.0, 2.4] }; // world size at scale 1
   /* the fixed header covers the top of the window */
   let HEAD = 0;
   const measureHead = () => { const h = document.querySelector(".site-header"); HEAD = h ? h.getBoundingClientRect().bottom : 0; };
@@ -959,7 +854,7 @@ async function initBackground() {
       tileBox = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, h: r.height };
       if (r.bottom < 0) hoverKey = null; // scrolled away with the pointer still over it
     }
-    const doInt = iMax > 0.003 && tileBox;
+    const doInt = !LIGHT && iMax > 0.003 && tileBox; // on the light page the washes answer instead (updateWashes)
     const eBuy = smooth(intent.buy), eBiz = smooth(intent.biz);
 
     field.rotation.y += dt * (0.05 - 0.03 * calm);
@@ -1003,7 +898,10 @@ async function initBackground() {
     }
     const ie = INV.elements;
 
-    for (let i = 0; i < COUNT; i++) {
+    const dots = !LIGHT;
+    field.visible = dots;
+    if (LIGHT) updateWashes(t);
+    for (let i = 0; dots && i < COUNT; i++) {
       const i3 = i * 3;
       let x = base[i3];
       let y = base[i3 + 1];
@@ -1100,7 +998,7 @@ async function initBackground() {
        "Look after it" tile while it is pointed at) */
     sceneGroups.forEach(({ group, key }) => {
       let v = fx[key], s = 0;
-      if (key === "home" && intent.care > v && tileBox) {
+      if (key === "home" && doInt && intent.care > v) {
         v = intent.care * 0.9;
         screenToWorld(tileBox.cx, tileBox.cy, Z_SCENE, group.position);
         s = Math.min(1, (tileBox.h * 2.2 * unitsPerPx(Z_SCENE)) / NATURAL.home[1]);
@@ -1113,27 +1011,17 @@ async function initBackground() {
       if (!group.visible) return;
       group.userData.fit = s;
       group.userData.mats.forEach((m) => { m.opacity = m.userData.base * v; });
-      if (group.userData.nodeMat) group.userData.nodeMat.size = 0.34 * Math.max(0.5, Math.min(1, s * 1.2));
       group.scale.setScalar(s * (0.82 + 0.18 * v));
-      if (group.userData.hubMesh) {
-        group.userData.hubMesh.rotation.y += dt * 0.8;
-        group.userData.hubMesh.rotation.x += dt * 0.35;
-      }
-      group.rotation.y = group === safeGroup ? 0 : Math.sin(t * 0.18) * 0.12; // the flat drawing stays square-on
     });
 
-    /* wifi rings ripple outward from the home hub */
-    homeRings.forEach((ring) => {
-      const p = (t * 0.4 + ring.userData.phase) % 1;
-      ring.scale.setScalar(0.25 + p * 2.1);
-      ring.material.opacity = (1 - p) * 0.42 * (homeGroup.userData.v || 0);
-    });
+    if (homeGroup.visible) updateHome(t, homeGroup.userData.v);
+    if (bizGroup.visible) updatePlan(t, bizGroup.userData.v);
 
     /* safe remote support: ring, lock, connect */
     if (safeGroup.visible) updateSafe(t, safeGroup.userData.v, safeGroup.userData.fit || 1);
 
     /* tile morph extras: scan line, Wi-Fi ripples, office links and data packets */
-    band.visible = intent.fix > 0.003 && !!tileBox;
+    band.visible = !!doInt && intent.fix > 0.003;
     if (band.visible) {
       const u = unitsPerPx(Z_INT);
       screenToWorld(VW / 2, bandPx, Z_INT, band.position);
@@ -1141,13 +1029,13 @@ async function initBackground() {
       band.material.opacity = 0.72 * intent.fix;
     }
     careRings.forEach((m, q) => {
-      m.visible = intent.care > 0.003 && !!tileBox;
+      m.visible = !!doInt && intent.care > 0.003;
       if (!m.visible) return;
       screenToWorld(tileBox.cx, tileBox.cy, Z_INT, m.position);
       m.scale.setScalar(Math.max(0.01, ringP[q] * ringMaxPx * unitsPerPx(Z_INT)));
       m.material.opacity = Math.pow(1 - ringP[q], 1.5) * 0.5 * intent.care;
     });
-    bizLines.visible = packets.visible = eBiz > 0.003 && !!tileBox;
+    bizLines.visible = packets.visible = !!doInt && eBiz > 0.003;
     if (bizLines.visible) {
       const lp = bizLineGeo.attributes.position.array;
       BIZ_EDGES.forEach(([a, b], q) => {
@@ -1208,6 +1096,70 @@ async function initBackground() {
 
     renderer.render(scene, camera);
   }
+  /* The scenes were drawn as glowing light for the dark page: added light cannot show on a white one.
+     On the light theme every material becomes normal "ink" in a darker shade of its own colour, and
+     only the drifting dots stay faint. Follows the theme switch without a reload. */
+  const inkMats = new Set();
+  scene.traverse((o) => { if (o.material) inkMats.add(o.material); });
+  inkMats.forEach((m) => { m.userData.glow = { color: m.color.clone(), blending: m.blending }; });
+  /* 22 Dec 2026: on the light page the specks and grey lines looked like dust, so the background is now
+     four slow washes of brand colour (as phones already had). Nothing moves faster until a "What do you
+     need?" tile is pointed at: then the washes take on that tile's colour. */
+  const washTex = (() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d"), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    for (let k = 0; k <= 10; k++) gr.addColorStop(k / 10, "rgba(255,255,255," + (Math.pow(Math.cos((k / 10) * Math.PI / 2), 2)).toFixed(3) + ")");
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(c);
+  })();
+  const Z_WASH = -5;
+  const washes = [
+    { c: 0x5db8f2, a: 0.32, r: 0.95, x: 0.06, y: 0.12, p: 0 },
+    { c: 0x6fdc86, a: 0.22, r: 0.75, x: 0.97, y: 0.42, p: 2.1 },
+    { c: 0x9aa4ff, a: 0.26, r: 0.9, x: 0.3, y: 1.02, p: 4.2 },
+    { c: 0x63d3e6, a: 0.2, r: 0.7, x: 0.78, y: 0.98, p: 5.5 },
+  ].map((w) => {
+    w.s = new THREE.Sprite(new THREE.SpriteMaterial({ map: washTex, color: w.c, transparent: true, opacity: w.a, depthWrite: false, depthTest: false, fog: false }));
+    w.s.renderOrder = -1;
+    scene.add(w.s);
+    return w;
+  });
+  const WASH_TINT = { fix: new THREE.Color(0x4fb4f4), care: new THREE.Color(0x5fd97a), buy: new THREE.Color(0xf6c65a), biz: new THREE.Color(0x8f9bff) };
+  washes.forEach((w) => { w.col = new THREE.Color(w.c); });
+  function updateWashes(t) {
+    const u = unitsPerPx(Z_WASH), far = window.scrollY / Math.max(VH, 1);
+    washes.forEach((w) => {
+      const x = w.x + Math.sin(t * 0.13 + w.p) * 0.09 + Math.sin(far * 0.55 + w.p) * 0.1;
+      const y = w.y + Math.cos(t * 0.1 + w.p) * 0.08 + Math.cos(far * 0.45 + w.p) * 0.08;
+      screenToWorld(x * VW, y * VH, Z_WASH, w.s.position);
+      w.s.scale.setScalar(w.r * Math.max(VW, VH) * u);
+      w.s.material.color.copy(w.col);
+      for (const k in intent) if (intent[k] > 0.003) w.s.material.color.lerp(WASH_TINT[k], intent[k] * 0.85);
+    });
+  }
+  const _hsl = { h: 0, s: 0, l: 0 };
+  function applyTheme() {
+    const light = document.documentElement.getAttribute("data-theme") === "light";
+    LIGHT = light;
+    web.visible = !light;
+    washes.forEach((w) => { w.s.visible = light; });
+    inkMats.forEach((m) => {
+      const g = m.userData.glow;
+      m.color.copy(g.color);
+      m.blending = light ? THREE.NormalBlending : g.blending;
+      if (light) {
+        if (m.vertexColors) m.color.multiplyScalar(0.55);
+        else { m.color.getHSL(_hsl); m.color.setHSL(_hsl.h, Math.max(_hsl.s, 0.75), Math.min(_hsl.l, 0.2)); }
+      }
+      m.needsUpdate = true;
+    });
+    scene.fog.color.set(light ? 0xf7f9fc : 0x070d22);
+  }
+  applyTheme();
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
   render();
 
   /* pause when the tab is hidden */

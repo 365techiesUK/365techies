@@ -128,54 +128,12 @@ function initCounters() {
 
 /* ---------------- UI animations ---------------- */
 function initUI() {
-  /* Intro timelines only make sense right after first paint. GSAP now arrives
-     async (motion gate) — if it lands late, re-hiding content the visitor is
-     already reading would be jarring, so skip the intros and keep only the
-     scroll-driven reveals. */
-  const FRESH_PAINT = performance.now() < 2500;
-  if (FRESH_PAINT) {
-  const load = gsap.timeline({ defaults: { ease: "power3.out" } });
-  load
-    .from(".site-header", { y: -110, opacity: 0, duration: 0.8 })
-    .from(".desktop-nav > a, .desktop-nav .nav-item", { y: -18, opacity: 0, duration: 0.5, stagger: 0.06 }, 0.3);
-  }
-
-  const hero = FRESH_PAINT ? document.querySelector(".page-hero") : null;
-  if (hero) {
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.35 });
-    const bc = hero.querySelector(".breadcrumb");
-    const eb = hero.querySelector(".eyebrow");
-    const h1 = hero.querySelector("h1");
-    const lede = hero.querySelector(".lede");
-    const cta = hero.querySelectorAll(".page-hero__cta > *");
-    const chips = hero.querySelectorAll(".page-hero__chips li");
-    if (bc) tl.from(bc, { y: 16, opacity: 0, duration: 0.5 }, 0);
-    if (eb) tl.from(eb, { y: 18, opacity: 0, duration: 0.5 }, 0.05);
-    if (h1) tl.from(h1, { y: 40, opacity: 0, filter: "blur(8px)", duration: 0.9 }, 0.12);
-    if (lede) tl.from(lede, { y: 28, opacity: 0, duration: 0.7 }, 0.3);
-    if (cta.length) tl.from(cta, { y: 24, opacity: 0, scale: 0.94, duration: 0.6, stagger: 0.1, ease: "back.out(1.6)" }, 0.45);
-    if (chips.length) tl.from(chips, { y: 14, opacity: 0, duration: 0.45, stagger: 0.07 }, 0.6);
-  }
-
+  /* 21 Dec 2026 (site refresh): headings, text and cards no longer fade or slide in, on load or on scroll. Content was
+     blank for about half a second as people scrolled, which reads as a broken page. Everything is simply there. */
   ScrollTrigger.create({
     start: 70,
     onEnter: () => header && header.classList.add("is-scrolled"),
     onLeaveBack: () => header && header.classList.remove("is-scrolled"),
-  });
-
-  gsap.utils.toArray("[data-title]").forEach((title) => {
-    const underline = title.querySelector(".title-underline");
-    const tl = gsap.timeline({ scrollTrigger: { trigger: title, start: "top 85%" }, defaults: { ease: "power3.out" } });
-    tl.from(title, { y: 50, opacity: 0, filter: "blur(10px)", duration: 0.85 });
-    if (underline) tl.from(underline, { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, 0.35);
-  });
-
-  gsap.utils.toArray("[data-reveal]").forEach((el) => {
-    gsap.from(el, { scrollTrigger: { trigger: el, start: "top 88%" }, y: 34, opacity: 0, duration: 0.75, ease: "power3.out" });
-  });
-
-  gsap.utils.toArray("[data-stagger]").forEach((wrap) => {
-    gsap.from(wrap.children, { scrollTrigger: { trigger: wrap, start: "top 88%" }, y: 26, opacity: 0, duration: 0.55, stagger: 0.07, ease: "power3.out" });
   });
 
   if (window.matchMedia("(hover: hover)").matches) {

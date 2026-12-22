@@ -20,3 +20,17 @@ html[data-theme="light"] body .gpb-score small{color:#fff}
 html[data-theme="light"] body .ff-fuels button{color:#34466b}
 html[data-theme="light"] body .ff-fuels button[aria-pressed="true"],html[data-theme="light"] body .ff-fuels button.is-on{color:#fff}
 html[data-theme="light"] .nav-sos,html[data-theme="light"] .nav-sos *,html[data-theme="light"] a.button.sos,html[data-theme="light"] .mobile-cta-bar a.sos{color:#fff}
+/* 21 Dec 2026, site refresh: white cards with a soft blue edge, pale blue for the panels that should stand out */
+:root[data-theme="light"]{--bg:#f7f9fc;--line:rgba(20,60,115,.14)}
+html[data-theme="light"] .dropdown{background:#fff;border-color:#cbd8e8;box-shadow:0 22px 48px -18px rgba(20,45,95,.38),0 2px 8px rgba(20,45,95,.08)}
+html[data-theme="light"] .hp-intents,html[data-theme="light"] .hp-way,html[data-theme="light"] .hp-tool,html[data-theme="light"] .hp-plan{border-color:#dbe4f0;box-shadow:0 18px 44px -32px rgba(20,45,95,.4)}
+html[data-theme="light"] .hp-way__art{background-color:#eaf3fc}
+html[data-theme="light"] .hp-map{background:#eaf3fc;border-color:#cfdff0}
+html[data-theme="light"] .hp-map .land{fill:#fff;stroke:#8fb4d6}
+html[data-theme="light"] .hp-final{background:#e3f0fb;border-color:#c4dcf1}
+html[data-theme="light"] .tshare-btn,html[data-theme="light"] .tshare__opt{background:#fff;border-color:#c3d3e6;color:#152242}
+html[data-theme="light"] .tshare-btn:hover,html[data-theme="light"] .tshare-btn:focus-visible,html[data-theme="light"] .tshare__opt:hover,html[data-theme="light"] .tshare__opt:focus-visible{background:#eaf3fc;border-color:#0b73b5;color:#152242}
+html[data-theme="light"] .tshare-box__in{background:#fff;border-color:#dbe4f0}
+html[data-theme="light"] main div[style*="background:rgba(10,20,40,.5)"]{background:#fff !important;border-color:#dbe4f0 !important}
+html[data-theme="light"] .callout .eyebrow,html[data-theme="light"] .t1m .eyebrow,html[data-theme="light"] .t1m__note{color:var(--cyan-soft)}
+html[data-theme="light"] .reviews__badge,html[data-theme="light"] .reviews__badge span,html[data-theme="light"] .review__stars{color:#805600}
