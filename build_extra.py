@@ -47,6 +47,7 @@ from office_data import OFFICE_PAGES
 from office_cluster import _office_cluster_section
 from webdesign_data import WEBDESIGN_PAGES
 from web_cluster import _web_cluster_section
+import web_prices as _wp   # website prices and the cards that show them: change them there, nowhere else (22 Dec 2026)
 from wifi_data import WIFI_PAGES
 from emergency_internet_data import EMERGENCY_PAGES
 from seo_wave_data import SEO_WAVE_PAGES
@@ -8779,18 +8780,27 @@ def web_design():
       ("Do you do SEO as well as design?", "Findability is the whole point — there&rsquo;s no point having a beautiful website if nobody can find it. Every site we build is technically SEO-sound from day one (that&rsquo;s the SEO 100 on our own Lighthouse report — test it on this page), with clean structure, proper metadata and genuinely fast pages."),
       ("Can I see proof your sites are fast?", "Yes — right on this page. Run our own website through the free checker above and the scores are measured live by Google&rsquo;s Lighthouse engine while you watch. We&rsquo;d rather show you than make claims."),
       ("How fast will my site be?", "We build to the same standard as our own site — but we won&rsquo;t promise you a number, because honest people can&rsquo;t: scores vary between runs and depend on your content. What we can say: Google confirms page experience signals like Core Web Vitals are used by its ranking systems, and relevance always comes first — so we build for both."),
-      ("How much does a website cost?", "Ours is <strong>&pound;2,450 fixed</strong> for a hand-built site of up to 25 pages, half up front and half when it goes live. For calibration: independent UK guides put a typical agency-built small-business site at roughly &pound;2,500&ndash;&pound;10,000 before hosting. Bigger or more complicated jobs we quote properly rather than pretend &mdash; but most small businesses need the fixed-price one. See <a href=\"/web-care/\">our prices</a>."),
+      ("How much does a website cost?", f"A new website is <strong>{_wp.P_NEW}</strong> for up to 10 pages, half to start and half when it goes live, then <strong>{_wp.P_MONTHLY} a month</strong> for hosting, changes and Google work. Already got one that&rsquo;s past its best? Revamping it is {_wp.REVAMP_LINE}. For comparison, independent UK guides put a typical agency-built small-business site at roughly &pound;2,500&ndash;&pound;10,000 before hosting. Bigger sites, shops and booking systems we price in writing before you agree to anything. See <a href=\"/web-care/\">everything that&rsquo;s included</a>."),
       ("Why do some websites cost &pound;50,000 or even more?", "Because past a certain size a website is really software plus a publishing operation. At published UK rates, professionally written pages start around &pound;100 each, custom checkers and calculators are &pound;30,000+ software projects, and maintenance adds 15&ndash;25% a year on top. Our own 475-page site with its 20+ free tools is exactly that scope &mdash; built in-house, which is why we can build yours to the same measurable standard for a sensible fixed price."),
       ("Where are the websites hosted?", "On premium infrastructure powered by SiteGround — ultrafast cloud hosting with free SSL, daily backups, a global CDN and a UK data centre, all managed by us."),
       ("Can you set up professional business email?", "Yes — we set up email on your own domain (you@yourbusiness.co.uk) or Microsoft 365, with spam protection and configuration on all your devices."),
-      ("Do you look after the website after launch?", "Absolutely — our premium plan includes managed hosting, updates, security, backups and support, so your site stays fast, safe and online."),
+      ("Do you look after the website after launch?", f"Yes. Every website we build comes with <a href=\"/web-care/\">365 Web Care</a> at {_wp.P_MONTHLY} a month: hosting with the padlock (SSL) and a backup every day, up to an hour of changes, one improvement, a check on your Google and Bing searches, and a report in plain English. It&rsquo;s 30-day rolling."),
     ]
     content = "\n".join([
       hero(bc("Web Design & Hosting"), "// PROOF, NOT PROMISES",
            'Web design &amp; hosting in <em class="grad grad--cyan">Bournemouth</em> &mdash; proven fast, built to be found',
-           "Most web designers make claims. We&rsquo;d rather show you: our own website scores 96&ndash;100 on Google&rsquo;s Lighthouse tests, and you can re-test it live on this page &mdash; then compare any website to ours with the same tool. Design, hosting and business email for Bournemouth, Poole and the rest of Dorset, all looked after by your local IT team.",
-           cta1=("See prices &mdash; from &pound;125/mo", "/web-care/"), cta2=("Test our site live", "#wctool"),
+           f"Most web designers make claims. We&rsquo;d rather show you: our own website scores 96&ndash;100 on Google&rsquo;s Lighthouse tests, and you can re-test it live on this page &mdash; then compare any website to ours with the same tool. A new website is <strong>{_wp.P_NEW}</strong>, then {_wp.P_MONTHLY} a month for website hosting, changes and Google work, all looked after by your local IT team.",
+           cta1=(f"New websites, {_wp.P_NEW}", "#prices"), cta2=("Test our site live", "#wctool"),
            chips=["Lighthouse-proven &mdash; test us live","We lead by example","Bournemouth, Poole &amp; Dorset"]),
+      f'''    <section class="section section--alt" aria-label="Website prices" id="prices">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--center mono" data-reveal>// THE PRICES</p>
+          <h2 class="section-title section-title--center" data-title>What a new website costs<span class="title-underline title-underline--center"></span></h2>
+          <p class="lede lede--center" data-reveal>One price to build it, then one price a month to host it and look after it, with no VAT to add. Already got a website that&rsquo;s past its best? <a href="/website-rebuild/" style="text-decoration:underline">Revamping it</a> is {_wp.REVAMP_LINE}.</p>
+        </div>
+{_wp.cards("new", "monthly")}      </div>
+    </section>''',
       f'''    <section class="section" aria-label="Our proof">
       <div class="wrap split-2">
         <div class="prose" data-reveal>
@@ -8839,7 +8849,7 @@ def web_design():
         </ul>
         <div class="prose" data-reveal style="max-width:74ch;margin:2.2rem auto 0;text-align:center">
           <p>Paying agency prices isn&rsquo;t wrong &mdash; paying them <em>without proof</em> is. Plenty of expensive websites score poorly on the very tests Google publishes; you can check any of them &mdash; and the designer&rsquo;s own website &mdash; on this page in thirty seconds.</p>
-          <p><strong>Our promise is simpler:</strong> a fixed written quote up front, a site built to the same measurable standard as our own, hosting and email under the same roof &mdash; and a local team you can phone or text. <a href="/contact/">Tell us what you need</a> and we&rsquo;ll give you a straight price.</p>
+          <p><strong>Ours is simpler:</strong> {_wp.P_NEW} for up to 10 pages, built to the same measurable standard as our own site, then {_wp.P_MONTHLY} a month for the hosting and the upkeep &mdash; and a local team you can phone or text. <a href="/contact/?topic=website-design">Tell us what you need</a>, or ring and talk it through.</p>
           <p>Already have a website that isn&rsquo;t pulling its weight? See our <a href="/website-rebuild/">website rebuild &amp; redesign service</a> &mdash; including the SEO-safe migration that keeps your Google rankings through the changeover.</p>
         </div>
       </div>
@@ -8850,7 +8860,7 @@ def web_design():
           <p class="eyebrow mono">/04 &mdash; DONE FOR YOU</p>
           <h2 class="section-title" data-title>Your website, handled end to end<span class="title-underline"></span></h2>
           <p>A great website should win you work, not become another thing to manage. We design and build yours, then host it, secure it and keep it updated — all under one friendly, local roof in Bournemouth, serving Poole and the whole of Dorset.</p>
-          <p><strong>It&rsquo;s a premium, fully-managed service.</strong> You get the website, the hosting, the email and the ongoing care, with the same people who look after your IT &mdash; ideal for small business website design across Dorset.</p>
+          <p><strong>There&rsquo;s nothing for you to manage.</strong> You get the website, the hosting, the email and the ongoing care, with the same people who look after your IT &mdash; ideal for small business website design across Dorset.</p>
         </div>
         <ul class="checklist" data-stagger>
 {checklist(["Bespoke website design","Mobile-friendly &amp; fast","Managed web hosting","Free SSL certificate","Daily backups","Business email accounts","Domain names &amp; DNS","Ongoing updates &amp; care"])}
@@ -8915,12 +8925,13 @@ def web_design():
       faq_html(faqs),
       tools_strip(["ssl", "domainexp", "dns"], title="Free website &amp; domain tools", lede_text="Check the plumbing behind your website and email &mdash; free, in seconds.", alt=False),
       cta("Ready for a website that works as hard as you do?",
-          "Get a friendly, no-obligation quote for website design, hosting and business email — all looked after by your local IT team.",
-          primary=("See prices &mdash; from &pound;125/mo", "/web-care/"), secondary=("Call 01202 775566", "tel:+441202775566")),
+          f"{_wp.P_NEW} for up to 10 pages, then {_wp.P_MONTHLY} a month for hosting, changes and Google work. Ring us and talk it through, or tell us what you have in mind.",
+          primary=("Ask about a new website", "/contact/?topic=website-design"), secondary=("Call 01202 775566", "tel:+441202775566")),
       _web_cluster_section(exclude=("web-design-hosting",)),
     ])
     def schema(s, _desc=desc, _faqs=faqs):
         svc = service(s, "Web Design & Hosting Bournemouth", "Web design, managed hosting (powered by SiteGround) and professional business email for small businesses in Bournemouth, Poole and across Dorset — built to measurable Lighthouse standards.", "Web design and hosting")
+        svc["offers"] = _wp.offers("new", "monthly")
         svc["areaServed"] = [{"@type": "City", "name": "Bournemouth"}, {"@type": "City", "name": "Poole"}, {"@type": "AdministrativeArea", "name": "Dorset"}]
         return graph([crumb(s, "Web Design & Hosting"), webpage(s, "Web Design & Hosting Bournemouth", _desc),
                       svc,
@@ -8929,167 +8940,106 @@ def web_design():
         desc=desc, og_title="Web Design & Hosting Bournemouth | 365 Techies", schema=schema, content=content)
 web_design()
 
-# ---- 365 Web Care: productised recurring managed-hosting + care plan ----
-# Monetises the GoGeek plan (hosts unlimited sites). PRICES ARE OWNER-SET: leave "price"
-# blank and the tile shows a "simple monthly price / get your price" quote CTA (no fabricated
-# numbers, per pricing-truth). Fill the three prices once the owner decides them.
-WEBCARE = {
-    # Owner-approved 2026-07-24. Care-plan-led: the £125 plan sells on ANY existing site
-    # (WordPress patching deliberately out of scope), the rebuild is an upsell to clients
-    # who already pay, and £250 is the post-rebuild plan. Deliverables carry numbers and
-    # are guaranteed; rankings and traffic are never guaranteed anywhere on this page.
-    "care": {"price": "&pound;125", "per": "a month", "name": "Care &amp; Search", "popular": True,
-             "tag": "START HERE",
-             "for": "Your website as it is today &mdash; whatever it&rsquo;s built on",
-             "feats": ["Google Search Console set up properly &amp; watched",
-                       "A plain-English report every month &mdash; what moved, what we did",
-                       "<strong>One new page</strong> written &amp; published each month",
-                       "<strong>One technical improvement</strong> each month",
-                       "<strong>One hour</strong> of changes whenever you need them",
-                       "A real local person who answers the phone",
-                       "30-day rolling &mdash; stop any time"]},
-    "rebuild": {"price": "&pound;2,450", "per": "one-off", "name": "The Rebuild",
-                "tag": "WHEN YOU&rsquo;RE READY",
-                "for": "A fast, modern site built the way we build our own",
-                "feats": ["<strong>Up to 25 pages</strong>, hand-built &mdash; no page-builder bloat",
-                          "Every old web address redirected properly",
-                          "Structured data most local sites simply don&rsquo;t have",
-                          "Built to load fast on a phone on 4G",
-                          "Your content written with you, not scraped",
-                          "50% to start, 50% when it goes live",
-                          "Fixed price &mdash; agreed before we start"]},
-    "managed": {"price": "&pound;250", "per": "a month", "name": "Managed",
-                "tag": "AFTER THE REBUILD",
-                "for": "The finished site, hosted and grown by us",
-                "feats": ["<strong>Everything in Care &amp; Search</strong>, plus:",
-                          "Fast managed hosting &amp; SSL included",
-                          "<strong>Two new pages</strong> a month, not one",
-                          "<strong>Two hours</strong> of changes a month",
-                          "Daily backups &amp; uptime monitoring",
-                          "Priority response",
-                          "30-day rolling &mdash; stop any time"]},
-}
+# ---- 365 Web Care: the website prices page. The prices and their cards live in web_prices.py ----
+# 22 Dec 2026: a one-off price for a new site, one for a revamp, and ONE monthly price (it was two plans).
+# Deliverables carry numbers and are guaranteed; rankings and traffic are never guaranteed anywhere on
+# this page. The hosting is ours, so never say it's in the customer's name: their domain and Google
+# accounts are, and they get a full copy of the site when they leave.
 def web_care_page():
     slug = "web-care"
-    desc = ("365 Web Care: a monthly plan that gets your business website found and keeps it that way &mdash; Google "
-            "Search Console set up and watched, a new page every month, a plain-English report, and a real local person "
-            "to call. From &pound;125/month across Bournemouth, Poole and Dorset. Rebuilds from &pound;2,450.")
-    def tier_card(k):
-        t = WEBCARE[k]
-        pop = ' style="border-color:rgba(0,206,27,.45)"' if t.get("popular") else ''
-        badge = (f'<p style="margin:0 0 .5rem"><span style="background:var(--green);color:var(--ink-inverse);'
-                 f'font-size:.62rem;font-weight:800;letter-spacing:.09em;padding:3px 10px;border-radius:999px">'
-                 f'{t["tag"]}</span></p>') if t.get("tag") else ''
-        feats = "\n".join('              <li>' + f + '</li>' for f in t["feats"])
-        return (f'''          <div class="tile"{pop} data-reveal>
-            {badge}<h3 style="margin:.1rem 0 .2rem">{t["name"]}</h3>
-            <p style="color:var(--muted);margin:0 0 .6rem;font-size:.9rem">{t["for"]}</p>
-            <p style="margin:.2rem 0 .7rem"><span style="font-size:1.75rem;font-weight:800">{t["price"]}</span>
-              <span style="color:var(--muted);font-size:.85rem">&nbsp;{t["per"]}</span></p>
-            <ul class="checklist" style="margin:0">
-{feats}
-            </ul>
-          </div>''')
-    tiers = "\n".join(tier_card(k) for k in ("care", "rebuild", "managed"))
+    desc = (f"A new website is {_wp.P_NEW}, and revamping an old one is {_wp.REVAMP_LINE}. Then it&rsquo;s "
+            f"{_wp.P_MONTHLY} a month for hosting, changes and Google work, with a real local person to call. "
+            "Bournemouth, Christchurch, Poole and Dorset.")
     faqs = [
-      ("How much does it cost?", "<strong>&pound;125 a month</strong> for Care &amp; Search on your existing website, whatever it&rsquo;s built on. A rebuild is a <strong>fixed &pound;2,450</strong> for up to 25 pages. After a rebuild, the Managed plan is <strong>&pound;250 a month</strong> including hosting. Every plan is 30-day rolling &mdash; no long tie-in. We&rsquo;re not VAT registered, so the price you see is the price you pay."),
-      ("Do I have to have a new website to start?", "No &mdash; and we&rsquo;d rather you didn&rsquo;t. Start with Care &amp; Search on the site you already have. You get a new page, a technical improvement, an hour of changes and a proper report every month. If after a few months your site is genuinely holding you back, we&rsquo;ll talk about rebuilding it. Plenty of businesses never need to."),
-      ("My site is WordPress &mdash; can you look after it?", "We&rsquo;ll happily do the Care &amp; Search work on a WordPress site: Search Console, content, reports and changes. What we <em>don&rsquo;t</em> do is take responsibility for WordPress core, plugin and security patching. Doing that properly means someone on call the day a plugin flaw is published, and we won&rsquo;t take money for a promise we can&rsquo;t keep to that standard. If patching is what you need, you want a dedicated WordPress maintenance firm &mdash; we&rsquo;ll say so honestly."),
-      ("Can you guarantee I&rsquo;ll rank number one?", "No, and please be wary of anyone who does. Nobody controls Google. What we <em>do</em> guarantee is the work: the page, the improvement, the hour of changes and the report, every month, or you don&rsquo;t pay for that month. Rankings are the aim &mdash; the work is the promise."),
+      ("How much does a website cost?", f"A new website is <strong>{_wp.P_NEW}</strong>. Revamping an old one is <strong>{_wp.REVAMP_LINE}</strong>. Both cover up to 10 pages, and you pay half to start and half when it goes live. After that it&rsquo;s <strong>{_wp.P_MONTHLY} a month</strong> for hosting, changes and Google work. We&rsquo;re not VAT registered, so there&rsquo;s no VAT to add."),
+      (f"What do I get for the {_wp.P_MONTHLY} a month?", "Hosting with the padlock (SSL) and a backup every day, up to an hour of changes, one improvement to the site (a new page, a better page or a technical fix), a check on which searches you show up for on Google and Bing, and a report in plain English. If we don&rsquo;t do the work, you don&rsquo;t pay for that month."),
+      ("Is there anything else to pay?", "Your domain name, which is registered to you and usually costs &pound;10 to &pound;25 a year, and business email if you&rsquo;d like us to set that up too. More than 10 pages, an online shop or a booking system is a bigger job, so we give you a fixed price in writing before you agree to anything."),
+      ("What happens in a revamp?", "We build a new website of up to 10 pages to replace the old one. We keep the words and photos that still work, rewrite the rest with you, and forward the old page addresses to the new ones, so Google and anyone with a saved link still ends up in the right place. The old site stays up until you&rsquo;re happy with the new one. You&rsquo;ve booked once you&rsquo;ve paid the first half. There&rsquo;s more on <a href=\"/website-rebuild/\">how we move a site without losing its place on Google</a>."),
+      ("Why is it less than a web agency usually charges?", "A typical agency-built site for a small business is &pound;2,500 to &pound;10,000, going by <a href=\"/web-design-hosting/\">published UK guides</a>. Modern tools, AI included, have taken a lot of the slow work out of building one, so we charge less. A person still plans it, checks every page and answers the phone. You&rsquo;ll find cheaper monthly deals about too, so compare what gets done each month as well as the price."),
+      (f"Do I have to have the {_wp.P_MONTHLY} a month?", "It comes with every website we build, because it&rsquo;s what keeps the site online, backed up and worked on. It&rsquo;s 30-day rolling, so if you&rsquo;d rather host the site somewhere else later on, give us 30 days&rsquo; notice and we&rsquo;ll hand you the whole thing."),
+      ("I like the website I&rsquo;ve got. Can you just look after it?", f"Yes, for the same {_wp.P_MONTHLY} a month: the changes, the monthly improvement, the Google and Bing check and the report. Your hosting stays where it is. The one thing we don&rsquo;t take on is WordPress core, plugin and security updates. Doing that properly means someone on call the day a flaw is published, and we won&rsquo;t take money for a promise we can&rsquo;t keep. If that&rsquo;s what you need, you want a WordPress maintenance firm, or a revamp that does away with WordPress altogether."),
+      ("Can you guarantee I&rsquo;ll be number one on Google?", "No, and please be wary of anyone who does. Nobody controls Google. What we <em>do</em> guarantee is the work: the improvement, the changes and the report, every month, or you don&rsquo;t pay for that month."),
       ("What about AI &mdash; ChatGPT, Google&rsquo;s AI answers?", "We build your site so AI assistants can read it and cite it properly &mdash; clean structure, clear answers, proper markup. It&rsquo;s included, not an extra. But we won&rsquo;t sell you an &ldquo;AI traffic&rdquo; package: for a local business, AI referrals are still a very small share of visits, and anyone quoting you big numbers for it is guessing."),
-      ("What if I want to leave?", "You take everything and go, with our help. Your domain, hosting and Google accounts are in <strong>your</strong> name from day one &mdash; we never hold them. On request we hand over an <strong>Exit Pack</strong>: every page as a file, your content, your redirects and your Search Console access, plus a written summary of what we did. We&rsquo;ve <a href=\"/website-held-hostage/\">rescued enough people</a> from firms that work the other way."),
-      ("How long does a rebuild take, and will my Google traffic dip?", "Usually three to five weeks. And yes &mdash; be ready for a dip: when addresses change, Google takes time to recrawl, and a <strong>temporary dip lasting a few weeks is normal</strong>, even done perfectly. We put that in writing before you agree, map every old address to a new one, and leave the old site up while it settles. Anyone who tells you there&rsquo;s no dip has either not done it or isn&rsquo;t telling you."),
-      ("Why would my IT company do my website?", "Because we&rsquo;re already the people you ring when something doesn&rsquo;t work &mdash; we know your business, and you already know we pick up. There&rsquo;s no handover between &ldquo;the IT lot&rdquo; and &ldquo;the website lot&rdquo;, and no finger-pointing. It&rsquo;s the same family firm that&rsquo;s been here since 1995."),
+      ("What if I want to leave?", f"You take everything and go, with our help. Your domain name and your Google accounts are in <strong>your</strong> name from day one. The hosting is ours and it&rsquo;s part of the {_wp.P_MONTHLY}, so when you leave we hand over an <strong>Exit Pack</strong>: every page as a file, ready for any ordinary web host, plus your content, your redirects, your Search Console access and a written summary of what we did. We&rsquo;ve <a href=\"/website-held-hostage/\">rescued enough people</a> from firms that work the other way."),
+      ("How long does it take, and will I lose visitors from Google?", "Usually three to five weeks. If it&rsquo;s replacing an old site, be ready for a dip: when addresses change, Google takes time to recrawl, and a <strong>temporary dip lasting a few weeks is normal</strong>, even done perfectly. We put that in writing before you agree, forward every old address to a new one, and watch it while it settles. Anyone who tells you there&rsquo;s no dip has either not done it or isn&rsquo;t telling you."),
+      ("Why would an IT company do my website?", "Because then there&rsquo;s one number for the website, the email and the computers, and nobody passing the blame between &ldquo;the IT lot&rdquo; and &ldquo;the website lot&rdquo;. It&rsquo;s the same family firm that&rsquo;s been here since 1995."),
     ]
     content = "\n".join([
-      hero(bc("Web Care"), "// GET FOUND, STAY FOUND",
-           'A website nobody finds is just an <em class="grad grad--cyan">expensive business card</em>',
-           "Plenty of small-business websites sit there doing nothing &mdash; no one checks whether Google can find them, nothing new is ever added, and no one reports back. 365 Web Care fixes that for &pound;125 a month: Search Console set up and watched, a new page every month, and a plain-English report showing exactly what moved. On the site you already have.",
-           cta1=("Start from &pound;125/month", "/contact/?topic=web-care"), cta2=("See what you get", "#plans"),
+      hero(bc("Web Care"), "// WEBSITE PRICES",
+           'Websites at <em class="grad grad--cyan">fixed prices</em>: new, revamped or looked after',
+           f"A new website is <strong>{_wp.P_NEW}</strong>. If yours has got old, revamping it is <strong>{_wp.REVAMP_LINE}</strong>. Then it&rsquo;s <strong>{_wp.P_MONTHLY} a month</strong> for hosting, changes and Google work, with a real person in Bournemouth to ring.",
+           cta1=("Call 01202 775566", "tel:+441202775566"), cta2=("Ask us to look at your website", "/contact/?topic=web-care"),
            trustbar=True),
-      f'''    <section class="section" aria-label="The real problem">
-      <div class="wrap split-2">
-        <div class="prose" data-reveal>
-          <p class="eyebrow mono">/01 &mdash; THE REAL PROBLEM</p>
-          <h2 class="section-title" data-title>Your website probably isn&rsquo;t broken. It&rsquo;s invisible<span class="title-underline"></span></h2>
-          <p>Most business websites we look at are working perfectly well. They load, the phone number&rsquo;s right, the photos are fine. They just don&rsquo;t <em>bring anyone in</em> &mdash; because nobody ever set up Search Console, nobody watches what people actually search for, and nothing has been added since the day it launched.</p>
-          <p>That&rsquo;s not a design problem, and a new website on its own won&rsquo;t fix it. It&rsquo;s a <strong>nobody-is-looking-after-it</strong> problem &mdash; and that&rsquo;s a monthly job, not a one-off.</p>
-          <p>So we start there. Not with a rebuild you may not need.</p>
-        </div>
-        <ul class="checklist" data-stagger>
-{checklist(["Search Console set up &mdash; many sites have never had it","We see the searches you already show up for","A new page every month, on purpose","Real numbers, in plain English","No jargon, no dashboard you&rsquo;ll never log into","A local person who answers the phone"])}
-        </ul>
-      </div>
-    </section>''',
-      f'''    <section class="section section--alt" aria-label="Plans and prices" id="plans">
+      f'''    <section class="section section--alt" aria-label="Website prices" id="plans">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>/02 &mdash; THREE PRICES, THAT&rsquo;S ALL</p>
-          <h2 class="section-title section-title--center" data-title>Start small. Rebuild only if you need to<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Start with Care &amp; Search; plenty of sites never need more. The rebuild is there when your site is genuinely the thing holding you back &mdash; not before.</p>
+          <p class="eyebrow eyebrow--center mono" data-reveal>/01 &mdash; THE PRICES</p>
+          <h2 class="section-title section-title--center" data-title>Three fixed prices<span class="title-underline title-underline--center"></span></h2>
+          <p class="lede lede--center" data-reveal>One price to build it, then one price a month to host it and look after it, with no VAT to add. More than 10 pages, a shop or a booking system? We price it in writing before you agree to anything.</p>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem;align-items:start">
-{tiers}
+{_wp.cards("revamp", "new", "monthly")}      </div>
+    </section>''',
+      f'''    <section class="section" aria-label="Does your website need a revamp?">
+      <div class="wrap split-2">
+        <div class="prose" data-reveal>
+          <p class="eyebrow mono">/02 &mdash; IS YOURS DUE ONE?</p>
+          <h2 class="section-title" data-title>Most old websites were fine the day they launched<span class="title-underline"></span></h2>
+          <p>Since then nobody&rsquo;s added a page, checked which searches it shows up for, or tried it on a new phone.</p>
+          <p>Sometimes the site itself is the problem: it&rsquo;s slow, it&rsquo;s a struggle on a phone, or the browser says <strong>Not secure</strong>. That&rsquo;s when a revamp makes sense. Sometimes the site&rsquo;s fine and it just needs somebody working on it every month.</p>
+          <p>Send us the address and we&rsquo;ll look at it free and tell you which it is. If you&rsquo;d rather check it yourself first, our <a href="/website-checker/">website checker</a> takes about a minute.</p>
         </div>
-        <p class="next-strip mono" data-reveal>THE LAST REBUILD, MEASURED &middot; SERVER RESPONSE 1,320MS &#8594; 97MS &middot; 111 REQUESTS &#8594; 15 &middot; <a href="/website-rebuild-seo-case-study/" style="color:var(--cyan)">READ THE CASE STUDY</a></p>
-        <p class="next-strip mono" data-reveal>30-DAY ROLLING &middot; NO VAT TO ADD &middot; NO TIE-IN &middot; CANCEL ANY TIME</p>
+        <div>
+          <h3 style="margin:0 0 1.1rem" data-reveal>It&rsquo;s probably due a revamp if:</h3>
+          <ul class="checklist" data-stagger>
+{checklist(["It&rsquo;s slow to open","You have to pinch and zoom on a phone","The browser says &lsquo;Not secure&rsquo;","Whoever built it has gone quiet","Nothing&rsquo;s been added for a year or more","It never brings you an enquiry"])}
+          </ul>
+        </div>
       </div>
     </section>''',
-      f'''    <section class="section" aria-label="What we promise">
+      f'''    <section class="section section--alt" aria-label="What we promise">
       <div class="wrap split-2">
         <div class="prose" data-reveal>
           <p class="eyebrow mono">/03 &mdash; WHAT WE PROMISE (AND WHAT WE DON&rsquo;T)</p>
           <h2 class="section-title" data-title>We guarantee the work, never the rankings<span class="title-underline"></span></h2>
-          <p>Nobody controls Google. Any firm promising you the top spot is either guessing or misleading you &mdash; and in our experience the ones who promise loudest report back the least.</p>
-          <p>So here&rsquo;s our deal instead. <strong>Every month you get a page, a technical improvement, an hour of changes and a report that tells you the truth</strong> &mdash; including the months when the news isn&rsquo;t great. If we don&rsquo;t deliver it, you don&rsquo;t pay for that month.</p>
+          <p>Nobody controls Google. Any firm promising you the top spot is either guessing or misleading you.</p>
+          <p>So here&rsquo;s our deal instead. <strong>Every month you get an improvement to the site, up to an hour of changes and a report that tells you the truth</strong>, including the months when the news isn&rsquo;t great. If we don&rsquo;t deliver it, you don&rsquo;t pay for that month.</p>
           <p>Getting found is the aim. Doing the work is the promise. Those are different things, and we&rsquo;d rather say so up front.</p>
         </div>
         <ul class="checklist" data-stagger>
-{checklist(["Guaranteed: the work, with numbers on it","Never guaranteed: rankings or traffic","No &lsquo;unlimited&rsquo; anything &mdash; we tell you the amount","You own your domain, hosting &amp; Google accounts","An Exit Pack any time you ask for it","30-day rolling &mdash; we earn it monthly"])}
+{checklist(["Guaranteed: the work, with numbers on it","Never guaranteed: rankings or traffic","No &lsquo;unlimited&rsquo; anything: we tell you the amount","Your domain and Google accounts are yours","A full copy of your site any time you ask","30-day rolling, so we earn it monthly"])}
         </ul>
       </div>
     </section>''',
-      f'''    <section class="section section--alt" aria-label="Why your IT firm">
+      f'''    <section class="section" aria-label="Why us">
       <div class="wrap split-2">
         <div class="prose" data-reveal>
           <p class="eyebrow mono">/04 &mdash; WHY US</p>
           <h2 class="section-title" data-title>We do to your website what we did to ours<span class="title-underline"></span></h2>
-          <p>This site you&rsquo;re reading is our own work &mdash; hand-built, several hundred pages, and it loads faster than almost every site in our trade. We didn&rsquo;t buy that; we built it, and we watch its Search Console every week.</p>
-          <p>We&rsquo;re also already your IT firm. We know your business, your staff and your email, and you already know we pick up the phone. No handover between &ldquo;the IT lot&rdquo; and &ldquo;the website lot&rdquo;, and nobody to blame each other.</p>
-          <p><a class="button primary" href="/contact/?topic=web-care">Start from &pound;125/month &#8594;</a></p>
+          <p>The site you&rsquo;re reading is our own work, and you can <a href="/web-design-hosting/#wctool">test it live</a> against any other. We&rsquo;ve since rebuilt the websites of <a href="/website-rebuild-seo-case-study/">Colin Clark Builders</a> and <a href="/website-rebuild-case-study-beckox/">Beckox of Poole</a>, and published the before and after figures for both.</p>
+          <p>If we look after your computers too, there&rsquo;s one number for the lot, and nobody passing the blame between &ldquo;the IT lot&rdquo; and &ldquo;the website lot&rdquo;.</p>
+          <p><a class="button primary" style="text-decoration:none" href="/contact/?topic=web-care">Ask us to look at your website &#8594;</a></p>
         </div>
         <ul class="checklist" data-stagger>
-{checklist(["Family-run in Dorset since 1995","Our own site is the proof &mdash; you&rsquo;re on it","Already your IT firm &mdash; no handover","One number for computers <em>and</em> website","We rescue held-hostage sites &mdash; we&rsquo;re the opposite","Honest reports, including the bad months"])}
+{checklist(["Family-run in Dorset since 1995","Our own site is the proof: you&rsquo;re on it","Two rebuilds published, figures and all","One number for computers <em>and</em> website","We rescue hostage websites, so we&rsquo;d never hold yours","Honest reports, including the bad months"])}
         </ul>
       </div>
     </section>''',
       faq_html(faqs),
       cta("Let&rsquo;s see what your website is actually doing",
-          "Tell us your web address and we&rsquo;ll take a proper look &mdash; free, no obligation. If it&rsquo;s doing fine, we&rsquo;ll tell you that too.",
-          primary=("Start from &pound;125/month", "/contact/?topic=web-care"), secondary=("Call 01202 775566", "tel:+441202775566"),
+          "Tell us your web address and we&rsquo;ll take a proper look, free and with no obligation. If it&rsquo;s doing fine, we&rsquo;ll tell you that too.",
+          primary=("Ask us to look at it", "/contact/?topic=web-care"), secondary=("Call 01202 775566", "tel:+441202775566"),
           whats_next=True),
       _web_cluster_section(exclude=("web-care",)),
     ])
     def schema(s, _desc=desc, _faqs=faqs):
-        svc = service(s, "365 Web Care &mdash; Website Care &amp; Search Management",
-                      "A monthly plan that gets a small-business website found and keeps it there: Google Search Console set up and monitored, one new page a month, one technical improvement, an hour of changes and a plain-English monthly report. From \u00a3125/month. Website rebuilds from \u00a32,450 fixed.",
-                      "Website care and search management")
+        svc = service(s, "365 Web Care &mdash; Websites, Hosting &amp; Website Care",
+                      "New websites and website revamps of up to 10 pages at a fixed price, then one monthly price for hosting, daily backups, up to an hour of changes, one improvement, a check on Google and Bing searches and a plain-English report.",
+                      "Website design, hosting and care")
         svc["areaServed"] = [{"@type": "City", "name": "Bournemouth"}, {"@type": "City", "name": "Poole"}, {"@type": "AdministrativeArea", "name": "Dorset"}]
-        svc["offers"] = [
-            {"@type": "Offer", "name": "Care & Search", "price": "125", "priceCurrency": "GBP",
-             "description": "Monthly website care and search management on an existing website.",
-             "priceSpecification": {"@type": "UnitPriceSpecification", "price": "125", "priceCurrency": "GBP",
-                                    "unitCode": "MON", "billingIncrement": 1}},
-            {"@type": "Offer", "name": "Website rebuild", "price": "2450", "priceCurrency": "GBP",
-             "description": "Fixed-price hand-built static website rebuild, up to 25 pages, including redirects from the old site."},
-            {"@type": "Offer", "name": "Managed", "price": "250", "priceCurrency": "GBP",
-             "description": "Monthly hosting, care and search management after a rebuild.",
-             "priceSpecification": {"@type": "UnitPriceSpecification", "price": "250", "priceCurrency": "GBP",
-                                    "unitCode": "MON", "billingIncrement": 1}},
-        ]
+        svc["offers"] = _wp.offers("revamp", "new", "monthly")
         return graph([crumb(s, "Web Care"), webpage(s, "365 Web Care", _desc), svc, faqpage(s, _faqs)])
-    add(slug=slug, title="Website Care &amp; SEO from &pound;125/mo | 365 Web Care Dorset",
-        desc=desc, og_title="365 Web Care | Get Found, Stay Found &mdash; from &pound;125/mo", schema=schema, content=content)
+    add(slug=slug, title=f"Website Care &amp; SEO, {_wp.P_MONTHLY}/mo | 365 Web Care Dorset",
+        desc=desc, og_title="Websites at fixed prices: new, revamped or looked after | 365 Techies", schema=schema, content=content)
 web_care_page()
 
 # ---- Website rebuild / redesign (SEO-safe migration) ----
@@ -9102,16 +9052,25 @@ def website_rebuild():
       ("Will I lose my Google rankings if I rebuild my website?", "Done properly, no — and this is the part that needs the most care. Google&rsquo;s own documentation says to map <em>every</em> old URL to its new equivalent with a permanent (301) redirect and keep those redirects live for at least a year; Google treats the redirect as a signal that the new page should take the old one&rsquo;s place in its index. Expect some temporary fluctuation while Google recrawls — its guidance says a medium-sized site takes a few weeks for most pages to move. We plan the redirect map before a single page is built, because that&rsquo;s exactly how we migrated our own site."),
       ("How long until a rebuilt website gets traffic?", "Honestly: weeks for Google to re-index, months for growth — and we&rsquo;d rather tell you that up front. Google says expect temporary ranking fluctuation during a move, and independent research by Ahrefs found fewer than 2% of newly published pages reach Google&rsquo;s top 10 within a year (the average #1 page is around five years old). A rebuild doesn&rsquo;t buy instant traffic — it removes the handbrake, and the growth compounds from there. Anyone promising you page 1 in 30 days is pricing in your disappointment."),
       ("Can you rebuild my WordPress website?", "Yes — happily. Our own website was WordPress before we rebuilt it, so we&rsquo;ve done this exact migration ourselves: every old URL mapped and 301-forwarded to a new, faster, search-optimised page, with Google Search Console watched daily through the changeover."),
-      ("Do I have to change my domain or hosting?", "No — you keep your domain (changing it mid-rebuild adds months of settling time, so we&rsquo;d usually advise against it). Hosting-wise, we offer fast managed hosting as part of the service, but the migration method is the same either way."),
-      ("What does a website rebuild cost?", "<strong>&pound;2,450 fixed</strong> for up to 25 pages, agreed before we start &mdash; half up front, half when it goes live. For calibration: independent UK guides put a typical agency-built small-business site at &pound;2,500&ndash;&pound;10,000 before hosting, with professional copywriting from about &pound;100 a page on top. A much bigger or more unusual job we&rsquo;ll quote properly instead of guessing. And you don&rsquo;t have to rebuild at all to start &mdash; most people begin on <a href=\"/web-care/\">Care &amp; Search at &pound;125 a month</a> on the site they already have."),
+      ("Do I have to change my domain or hosting?", f"You keep your domain (changing it mid-rebuild adds months of settling time, so we&rsquo;d usually advise against it). The hosting moves to ours, because it&rsquo;s included in the {_wp.P_MONTHLY} a month, and we do the move for you. If you&rsquo;d rather keep your own hosting, tell us before we start."),
+      ("What does a website rebuild cost?", f"<strong>{_wp.REVAMP_LINE}</strong> for up to 10 pages, half to start and half when it goes live, then <strong>{_wp.P_MONTHLY} a month</strong> for hosting, changes and Google work. For comparison, independent UK guides put a typical agency-built small-business site at &pound;2,500&ndash;&pound;10,000 before hosting, with professional copywriting from about &pound;100 a page on top. A bigger or more unusual job we price in writing before you agree to anything. If your site&rsquo;s fine and only needs looking after, that&rsquo;s the same {_wp.P_MONTHLY} a month without the rebuild: see <a href=\"/web-care/\">365 Web Care</a>."),
       ("Can I see proof you can do this?", "Yes, live: run <strong>365techies.co.uk</strong> through the checker on this page — that&rsquo;s our own rebuild, measured by Google&rsquo;s Lighthouse engine while you watch. We also rebuilt and look after <a href=\"https://www.colinclarkbuilders.co.uk/\" target=\"_blank\" rel=\"noopener\">colinclarkbuilders.co.uk</a>. Two real, checkable examples — no mock-ups."),
     ]
     content = "\n".join([
       hero(bc("Website Rebuild"), "// NOT GETTING CALLS?",
            'Time for a <em class="grad grad--cyan">website rebuild</em> &mdash; without losing your Google rankings',
-           "If the phone isn&rsquo;t ringing, your website may well be the reason — too slow, awkward on phones, invisible on Google, or all three. We rebuild websites for Bournemouth, Poole and Dorset businesses the way we rebuilt our own: diagnosed with real data, rebuilt to measurable standards, and migrated safely so every old link forwards to a new, optimised page.",
-           cta1=("Rebuild &mdash; &pound;2,450 fixed", "/web-care/"), cta2=("Diagnose your site free", "#wctool"),
+           f"If the phone isn&rsquo;t ringing, your website may well be the reason: too slow, awkward on phones, invisible on Google, or all three. We revamp websites for Bournemouth, Poole and Dorset businesses the way we rebuilt our own, and every old link forwards to a new page. It&rsquo;s <strong>{_wp.REVAMP_LINE}</strong> for up to 10 pages.",
+           cta1=(f"<span>Revamp mine for {_wp.REVAMP_NOW}</span>", "#prices"), cta2=("Check your site free", "#wctool"),
            chips=["Free live diagnosis below","SEO-safe migration &mdash; 301s done right","We rebuilt our own site this way"]),
+      f'''    <section class="section section--alt" aria-label="Website revamp price" id="prices">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--center mono" data-reveal>// THE PRICE</p>
+          <h2 class="section-title section-title--center" data-title>What a revamp costs<span class="title-underline title-underline--center"></span></h2>
+          <p class="lede lede--center" data-reveal>One price to rebuild it, then one price a month to host it and look after it, with no VAT to add. More than 10 pages, or a shop? We price it in writing before you agree to anything.</p>
+        </div>
+{_wp.cards("revamp", "monthly")}      </div>
+    </section>''',
       f'''    <section class="section" aria-label="Diagnose it first">
       <div class="wrap split-2">
         <div class="prose" data-reveal>
@@ -9204,12 +9163,13 @@ def website_rebuild():
       faq_html(faqs),
       tools_strip(["website", "ssl", "domainexp"], title="Free tools for your current site", lede_text="Check the site you have today &mdash; free, in seconds.", alt=False),
       cta("Ready to find out what a rebuild would do?",
-          "Free diagnosis, honest verdict, fixed written quote — and a migration done the way Google's own guidance describes. Bournemouth, Poole & Dorset.",
-          primary=("Rebuild &mdash; &pound;2,450 fixed", "/web-care/"), secondary=("Call 01202 775566", "tel:+441202775566")),
+          f"Send us the address and we&rsquo;ll check it free and tell you honestly whether it needs one. If it does, it&rsquo;s {_wp.REVAMP_LINE} for up to 10 pages, moved over the way Google&rsquo;s own guidance describes.",
+          primary=("Ask us to look at your website", "/contact/?topic=website-rebuild"), secondary=("Call 01202 775566", "tel:+441202775566")),
       _web_cluster_section(exclude=("website-rebuild",)),
     ])
     def schema(s, _desc=desc, _faqs=faqs):
         svc = service(s, "Website Rebuild & Redesign", "Website rebuild and redesign with SEO-safe migration — keyword research, competitor comparison, 301 redirect mapping and Google Search Console monitoring, for businesses in Bournemouth, Poole and Dorset.", "Website rebuild and redesign")
+        svc["offers"] = _wp.offers("revamp", "monthly")
         svc["areaServed"] = [{"@type": "City", "name": "Bournemouth"}, {"@type": "City", "name": "Poole"}, {"@type": "AdministrativeArea", "name": "Dorset"}, {"@type": "Country", "name": "United Kingdom"}]
         return graph([crumb(s, "Website Rebuild"), webpage(s, "Website Rebuild & Redesign", _desc),
                       svc, faqpage(s, _faqs)])
@@ -17648,7 +17608,7 @@ def pricing_page():
 """ + _PRICING_CSS + """
     </section>"""
     more = """    <p class="prmore">More: <a href="/why-choose-365-techies/">why choose us</a> &middot; <a href="/switching-it-provider/">switching is easy</a> &middot; <a href="/service-level-agreement/">our Service Level Agreement</a></p>"""
-    content = "\n".join([head, cards, '    <section class="section" aria-label="Compare plans">\n      <div class="wrap">\n        <p class="eyebrow eyebrow--center mono" data-reveal>// COMPARE PLANS</p>\n        <h2 class="section-title section-title--center" data-title>What&rsquo;s included, at a glance<span class="title-underline title-underline--center"></span></h2>\n        <div class="cmp-wrap" tabindex="0" role="group" aria-label="Comparison table (scrolls sideways on a small screen)" data-reveal>\n          <table class="cmp-table">\n            <thead><tr><th>Feature</th><th>Home Support</th><th>Home + Microsoft 365</th><th>Business</th></tr></thead>\n            <tbody>\n              <tr><th>Friendly remote support</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Full service every 6 weeks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td>Ongoing</td></tr>\n              <tr><th>Security &amp; backup checks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Wi-Fi, printer &amp; email help</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Microsoft 365 (Outlook &amp; Office apps)</th><td class="no">&ndash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Priced per computer</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Cybersecurity &amp; backups managed</th><td>Advice</td><td>Advice</td><td class="yes">&#10003;</td></tr>\n              <tr><th>On-site help (Dorset)</th><td>On request</td><td>On request</td><td class="yes">&#10003;</td></tr>\n              <tr class="cmp-price"><th>From</th><td>&pound;18.25<span>/mo per computer</span></td><td>&pound;23.10<span>/mo per computer</span></td><td>from &pound;24.38<span>/mo per computer</span></td></tr>\n              <tr class="cmp-cta"><td></td><td><a href="/home-it-support-plans/">Home plans</a></td><td><a href="/home-it-support-plans/">Home plans</a></td><td><a href="/business-it-support-plans/">Business plans</a></td></tr>\n            </tbody>\n          </table>\n        </div>\n        <p class="cmp-foot mono" data-reveal>Full response targets are set out in our <a href="/service-level-agreement/">Service Level Agreement</a>. Not sure which fits? Try the <a href="/plan-finder/">Plan Finder</a>.</p>\n      </div>\n    </section>\n', '    <section class="section section--alt" aria-label="What is included">\n      <div class="wrap">\n        <p class="eyebrow eyebrow--center mono" data-reveal>// NO SURPRISES</p>\n        <h2 class="section-title section-title--center" data-title>What&rsquo;s included vs charged separately<span class="title-underline title-underline--center"></span></h2>\n        <div class="incl-grid" data-stagger>\n          <div class="incl incl--yes">\n            <h3>Included in your plan</h3>\n            <ul>\n              <li>Friendly remote support</li>\n              <li>Regular maintenance &amp; health checks</li>\n              <li>Security &amp; backup setup and monitoring</li>\n              <li>Microsoft 365 support (on relevant plans)</li>\n              <li>Honest, jargon-free advice whenever you need it</li>\n              <li>No call-out fee for remote help</li>\n              <li>Your own 365 dashboard: backups, health and your next visit on one screen (<a href="/join/">try it free</a>; demos for <a href="/next-gen-home-dashboards/">homes</a> and <a href="/custom-wifi-dashboards/">businesses</a>)</li>\n            </ul>\n          </div>\n          <div class="incl incl--sep">\n            <h3>Quoted separately (so there are no surprises)</h3>\n            <ul>\n              <li>New hardware &amp; software licences</li>\n              <li>Large one-off projects &amp; migrations</li>\n              <li>On-site visits outside your plan</li>\n              <li>Third-party or specialist supplier costs</li>\n            </ul>\n          </div>\n        </div>\n        <p class="cmp-foot mono" data-reveal>We always agree any extra cost with you up front &mdash; never a surprise bill.</p>\n        <p class="lede lede--center" data-reveal style="margin-top:1.2rem">Looking after a <strong>website</strong> too? Those prices are published as well &mdash; <a href="/web-care/">website care from &pound;125/month, rebuilds &pound;2,450 fixed</a>.</p>\n      </div>\n    </section>\n', more])
+    content = "\n".join([head, cards, '    <section class="section" aria-label="Compare plans">\n      <div class="wrap">\n        <p class="eyebrow eyebrow--center mono" data-reveal>// COMPARE PLANS</p>\n        <h2 class="section-title section-title--center" data-title>What&rsquo;s included, at a glance<span class="title-underline title-underline--center"></span></h2>\n        <div class="cmp-wrap" tabindex="0" role="group" aria-label="Comparison table (scrolls sideways on a small screen)" data-reveal>\n          <table class="cmp-table">\n            <thead><tr><th>Feature</th><th>Home Support</th><th>Home + Microsoft 365</th><th>Business</th></tr></thead>\n            <tbody>\n              <tr><th>Friendly remote support</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Full service every 6 weeks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td>Ongoing</td></tr>\n              <tr><th>Security &amp; backup checks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Wi-Fi, printer &amp; email help</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Microsoft 365 (Outlook &amp; Office apps)</th><td class="no">&ndash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Priced per computer</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Cybersecurity &amp; backups managed</th><td>Advice</td><td>Advice</td><td class="yes">&#10003;</td></tr>\n              <tr><th>On-site help (Dorset)</th><td>On request</td><td>On request</td><td class="yes">&#10003;</td></tr>\n              <tr class="cmp-price"><th>From</th><td>&pound;18.25<span>/mo per computer</span></td><td>&pound;23.10<span>/mo per computer</span></td><td>from &pound;24.38<span>/mo per computer</span></td></tr>\n              <tr class="cmp-cta"><td></td><td><a href="/home-it-support-plans/">Home plans</a></td><td><a href="/home-it-support-plans/">Home plans</a></td><td><a href="/business-it-support-plans/">Business plans</a></td></tr>\n            </tbody>\n          </table>\n        </div>\n        <p class="cmp-foot mono" data-reveal>Full response targets are set out in our <a href="/service-level-agreement/">Service Level Agreement</a>. Not sure which fits? Try the <a href="/plan-finder/">Plan Finder</a>.</p>\n      </div>\n    </section>\n', '    <section class="section section--alt" aria-label="What is included">\n      <div class="wrap">\n        <p class="eyebrow eyebrow--center mono" data-reveal>// NO SURPRISES</p>\n        <h2 class="section-title section-title--center" data-title>What&rsquo;s included vs charged separately<span class="title-underline title-underline--center"></span></h2>\n        <div class="incl-grid" data-stagger>\n          <div class="incl incl--yes">\n            <h3>Included in your plan</h3>\n            <ul>\n              <li>Friendly remote support</li>\n              <li>Regular maintenance &amp; health checks</li>\n              <li>Security &amp; backup setup and monitoring</li>\n              <li>Microsoft 365 support (on relevant plans)</li>\n              <li>Honest, jargon-free advice whenever you need it</li>\n              <li>No call-out fee for remote help</li>\n              <li>Your own 365 dashboard: backups, health and your next visit on one screen (<a href="/join/">try it free</a>; demos for <a href="/next-gen-home-dashboards/">homes</a> and <a href="/custom-wifi-dashboards/">businesses</a>)</li>\n            </ul>\n          </div>\n          <div class="incl incl--sep">\n            <h3>Quoted separately (so there are no surprises)</h3>\n            <ul>\n              <li>New hardware &amp; software licences</li>\n              <li>Large one-off projects &amp; migrations</li>\n              <li>On-site visits outside your plan</li>\n              <li>Third-party or specialist supplier costs</li>\n            </ul>\n          </div>\n        </div>\n        <p class="cmp-foot mono" data-reveal>We always agree any extra cost with you up front &mdash; never a surprise bill.</p>\n        <p class="lede lede--center" data-reveal style="margin-top:1.2rem">Need a <strong>website</strong> too? A new one is ' + _wp.P_NEW + ', revamping an old one is ' + _wp.REVAMP_LINE + ', and hosting, changes and Google work are ' + _wp.P_MONTHLY + ' a month. <a href="/web-care/" style="text-decoration:underline">See the website prices</a>.</p>\n      </div>\n    </section>\n', more])
     def schema(s, _d=desc):
         return graph([crumb(s, "Pricing"), webpage(s, "Pricing", _d)])
     add(slug=slug, title="Pricing | 365 Techies", desc=desc, og_title="Pricing | 365 Techies", schema=schema, content=content)

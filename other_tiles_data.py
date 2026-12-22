@@ -1,5 +1,7 @@
 # Choice tiles for the remaining guides, service and AI pages' first screen (26 Sep 2026 review):
 # (colour, icon, title, line, tag, href). Hooked in build_pages.add() next to TOOL_HERO_TILES.
+import web_prices as _wp
+
 OTHER_HERO_TILES = {
  '365-ai-os': [
   ('hp-c-fix', 'monitor', 'Watch the assistant work', 'A short scripted demo of it acting on the desktop', 'PRESS PLAY', '#aiosdemo'),
@@ -919,7 +921,7 @@ OTHER_HERO_TILES = {
   ('hp-c-buy', 'wrench', 'Clean my computer for me', 'Remote clean-up, priced before any chargeable work', 'OFTEN SAME DAY', '/remote-support/'),
  ],
  'web-care': [
-  ('hp-c-fix', 'gauge', 'What do I get each month?', 'Search Console, a new page and a plain report', 'FROM &pound;125 A MONTH', '#plans'),
+  ('hp-c-fix', 'wrench', 'My website looks out of date', 'We rebuild it and forward the old addresses', 'FIXED PRICE', '/website-rebuild/'),
   ('hp-c-care', 'monitor', 'Is my website any good?', 'Speed, SSL and health in about a minute', 'FREE CHECKER', '/website-checker/'),
   ('hp-c-biz', 'alert', 'My web designer vanished', 'Rescue for missing designers, hostage domains, hacks', 'WEBSITE RESCUE', '#wc-website-rescue'),
   ('hp-c-buy', 'phone', 'Look at my website', 'Tell us the address; we&rsquo;ll take a proper look', 'FREE, NO OBLIGATION', '/contact/?topic=web-care'),
@@ -928,13 +930,13 @@ OTHER_HERO_TILES = {
   ('hp-c-fix', 'gauge', 'Is my website fast enough?', 'Test any site with Google&rsquo;s Lighthouse, then ours', 'FREE, NO SIGN-UP', '#wctool'),
   ('hp-c-care', 'book', 'What should a website cost?', 'Published UK rates, so you can judge any quote', 'HONEST VALUE', '#faq'),
   ('hp-c-biz', 'alert', 'My web designer vanished', 'Missing designer, hostage domain or a hacked site', 'WEBSITE RESCUE', '#wc-website-rescue'),
-  ('hp-c-buy', 'briefcase', 'Get a site built and hosted', 'Design, hosting and email from your local IT team', 'FIXED WRITTEN QUOTE', '/web-care/'),
+  ('hp-c-buy', 'briefcase', 'Get a site built and hosted', 'Up to 10 pages from your local IT team', 'NEW SITES ' + _wp.P_NEW, '/web-care/'),
  ],
  'website-rebuild': [
   ('hp-c-fix', 'gauge', 'Why isn&rsquo;t my phone ringing?', 'Run Google&rsquo;s Lighthouse tests on your site', 'FREE, NO SIGN-UP', '#wctool'),
   ('hp-c-care', 'shield', 'Will I lose my Google rank?', 'Old addresses mapped and 301-forwarded properly', 'SEO-SAFE MIGRATION', '#faq'),
   ('hp-c-biz', 'star', 'Show me a rebuild, measured', 'A Poole manufacturer: Lighthouse 37 to 88', 'CASE STUDY', '/website-rebuild-case-study-beckox/'),
-  ('hp-c-buy', 'briefcase', 'Rebuild my website', 'A fixed written price, agreed before we start', 'FIXED PRICE', '/contact/?topic=website-rebuild'),
+  ('hp-c-buy', 'briefcase', 'Revamp my website', 'Up to 10 pages, and you approve it first', 'FIXED PRICE', '/contact/?topic=website-rebuild'),
  ],
  'website-rebuild-case-study-beckox': [
   ('hp-c-fix', 'gauge', 'How much faster is it now?', 'Google&rsquo;s own speed test, before and after', 'LIGHTHOUSE 37 &rarr; 88', '#lighthouse'),

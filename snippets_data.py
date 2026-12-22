@@ -38,6 +38,8 @@ Verify with:  py -X utf8 tools_check_snippets.py
 
 from html import unescape as _unescape
 
+import web_prices as _wp
+
 # slug -> {"title": ..., "desc": ...}  (either key optional)
 SNIPPETS = {
     "cyber-essentials": {
@@ -1229,7 +1231,7 @@ SNIPPETS = {
         "desc": "IT support for property managers, managing agents and lettings teams in Dorset: software, tenant data, email and security looked after on a monthly plan.",
     },
     "web-design-hosting": {
-        "desc": "Web design and hosting in Bournemouth with proof, not promises: our own site scores 96-100 on Google Lighthouse. Test it live here, then compare any site.",
+        "desc": f"Web design and hosting in Bournemouth: a new website is £{_wp.NEW} for up to 10 pages, then £{_wp.MONTHLY} a month. Test our own site live, then compare any other.",
     },
     "it-advice": {
         "desc": "Free, plain-English IT guides from 365 Techies: every step-by-step fix by topic, for Windows, Microsoft 365, email, printers, Wi-Fi, security and more.",
@@ -1347,8 +1349,8 @@ SNIPPETS_2026_11_16 = {
     "teams-keeps-opening-wrong-account": {"desc": "Teams keeps signing in to the wrong Microsoft account? One email address can hold two identities. Plain-English fixes, and the permanent cure."},
     "usb-device-not-recognised": {"desc": "USB device not recognised, code 43, or a USB drive that won't show up? Try another port and cable, then Device Manager and power settings."},
     "van-signal-map/data": {"title": "Measured 4G/5G Data, Bournemouth: for Researchers"},
-    "web-care": {"desc": "365 Web Care: a monthly plan that gets your business website found and keeps it that way, with Search Console watched and new pages added."},
-    "website-rebuild": {"desc": "Website not getting calls? Rebuild it without losing your Google rankings: a free live diagnosis on this page, then keyword and competitor research."},
+    "web-care": {"desc": f"New websites at £{_wp.NEW}, old ones revamped, then £{_wp.MONTHLY} a month for hosting, changes and Google work. Fixed prices from an IT company in Bournemouth."},
+    "website-rebuild": {"desc": "Website not getting calls? We rebuild it at a fixed price without losing your Google rankings. Free live check of your site on this page."},
     "websites-for-builders-tradesmen": {"desc": "Honest, fast websites for builders and trades across Bournemouth, Poole and Dorset, built to load fast and bring in enquiries."},
     "what-would-you-lose": {"desc": "What would you lose if your computer or phone died today? A friendly check of how safe your photos, documents and records really are."},
     "why-choose-365-techies": {"desc": "Why choose 365 Techies for IT support: monthly support options, friendly help, remote support, local Bournemouth knowledge and Microsoft 365 experience."},
