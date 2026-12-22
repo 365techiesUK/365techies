@@ -67,6 +67,7 @@ if ($do === 'trial') {
 }
 $d = @json_decode((string)@file_get_contents(inst_file()), true);
 $out = inst_stats(is_array($d) ? $d : array(), $who);
+$out['mm_by'] = inst_moves_by(is_array($d) ? $d : array());   // 22 Dec 2026: email moves, free and plan, for the top row
 $out['ours_info'] = inst_ours_info(is_array($d) ? $d : array(), $ip);
 // 29 Oct 2026: customers' PCs where someone else (another Windows login) runs PC Manager, not signed in - named from the
 // customer records, for staff only (each person is their own plan)

@@ -273,6 +273,18 @@ check($A === array('pcs' => 4, 'svc_pcs' => 2, 'svc_runs' => 3, 'svc7' => 1, 'sv
 $A = inst_activity($AD, 'plan', $AT, $AN);
 check($A['pcs'] === 1 && $A['svc_runs'] === 4 && $A['svc7'] === 1, 'the plan view counts only plan PCs', json_encode($A));
 check(inst_activity(array(), 'free') === array('pcs' => 0, 'svc_pcs' => 0, 'svc_runs' => 0, 'svc7' => 0, 'svc30' => 0, 'both' => 0, 'either' => 0), 'nothing yet: all noughts');
+// 22 Dec 2026: email moves for everyone, free and plan side by side
+$MN = strtotime('2026-12-20 12:00:00 UTC');
+$MD = $AD;
+$MD['m']['b1'] = array('f' => '2026-12-01', 'l' => '2026-12-20', 'p' => 1, 'k' => 1, 'mm' => 'f', 'ms' => '2026-12-01', 'mf' => '2026-12-02');   // plan: finished, not this week
+$MD['m']['b2'] = array('f' => '2026-12-01', 'l' => '2026-12-20', 'p' => 1, 'k' => 1, 'mm' => 'm', 'ms' => '2026-12-19');                         // plan: going
+$MD['m']['b3'] = array('f' => '2026-12-01', 'l' => '2026-12-20', 'k' => 1, 'mm' => 'm', 'ms' => '2026-12-19');                                  // linked, no plan = free
+$MD['m']['b4'] = array('f' => '2026-12-01', 'l' => '2026-12-20', 'o' => 1, 'mm' => 'f', 'ms' => '2026-12-19', 'mf' => '2026-12-20');            // ours
+$B = inst_moves_by($MD, $MN); $all = inst_stats($MD, 'all', $MN)['mm'];
+check($B['free']['started'] === 3 && $B['free']['finished'] === 1 && $B['free']['going'] === 2 && $B['free']['start7'] === 3, 'moves: free users, linked ones included', json_encode($B));
+check($B['plan']['started'] === 2 && $B['plan']['finished'] === 1 && $B['plan']['going'] === 1 && $B['plan']['start7'] === 1 && $B['plan']['fin7'] === 0, 'moves: plan customers', json_encode($B));
+$same = true; foreach ($all as $k => $v) if ($B['free'][$k] + $B['plan'][$k] !== $v) $same = false;
+check($same && inst_moves_by(array())['plan']['started'] === 0, 'free and plan add up to everyone, our own PCs left out; an empty store answers noughts');
 $AR = inst_rows($AD, 'free', $AT, $AN);
 $a1 = null; foreach ($AR as $r) if ($r['id'] === 'a1') $a1 = $r;
 check($a1 && $a1['mm'] === 'f' && $a1['mf'] === '2026-12-19' && $a1['trial']['runs'] === 2 && $a1['trial']['last_run'] === $AN - 86400, 'each row carries its move and its services', json_encode($a1));

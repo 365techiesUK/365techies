@@ -35044,7 +35044,7 @@ def write_portal_page():
       // 21 Dec 2026 (owner: "see how many people have done a service on their PCs or done an email move"): what the PCs in
       // this view have DONE (api/pcm-installs-lib.php inst_activity). Full services are counted from the free-month records
       var ac = d.act || {}, acOf = ac.pcs ? ' of ' + ac.pcs : '';
-      h += '<div class="insttrial" style="margin-top:.7rem"><h3>\\ud83d\\udcca What ' + (INST.who === 'plan' ? 'these' : 'free') + ' users are doing</h3>'
+      h += '<div class="insttrial" style="margin-top:.7rem"><h3>\\ud83d\\udcca What ' + (INST.who === 'plan' ? 'plan' : INST.who === 'all' ? 'all' : 'free') + ' users are doing</h3>'
         + '<div class="stats">'
         + '<div class="stat"><b>' + (ac.svc_pcs || 0) + '</b><span>PCs have run a full service</span></div>'
         + '<div class="stat"><b>' + (ac.svc7 || 0) + '</b><span>ran one this week</span></div>'
@@ -35309,15 +35309,25 @@ def write_portal_page():
         + cell(dl.d7 || 0, 'download clicks this week', (dl.d30 || 0) + ' in 30 days', '', go));
     }
     h += app('PC Manager', 'downloaded from us' + (p && p.ok && p.plan ? ' \\u00b7 plus ' + p.plan + ' on a plan we set up' : ''), p, 'inst');
-    // 21 Dec 2026 (owner: "add it to the top"): what free users did - full services and Virgin email moves (inst_activity,
-    // inst_stats mm). A figure opens the installs card, where the whole block and each PC's own line are
+    // 21 Dec 2026 (owner: "add it to the top"): what free users did - full services (inst_activity). A figure opens the
+    // installs card, where the whole block and each PC's own line are
     if (p && p.ok && p.act) {
-      var ga = p.act, gm = p.mm || {};
-      h += row('What free users did', 'full services \\u00b7 Virgin email moves (counted from 21 Dec)',
+      var ga = p.act;
+      h += row('What free users did', 'full services',
         cell(ga.svc7 || 0, 'ran a full service this week', (ga.svc30 || 0) + ' in 30 days', 'g', 'inst')
-        + cell(ga.svc_pcs || 0, 'PCs have ever run one', (ga.svc_runs || 0) + ' runs in all', '', 'inst')
-        + cell(gm.start7 || 0, 'email moves started this week', (gm.started || 0) + ' in all', '', 'inst')
-        + cell(gm.fin7 || 0, 'email moves finished this week', (gm.finished || 0) + ' in all', '', 'inst'));
+        + cell(ga.svc_pcs || 0, 'PCs have ever run one', (ga.svc_runs || 0) + ' runs in all', '', 'inst'));
+    }
+    // 22 Dec 2026 (owner: "count everyone"): Virgin email moves on every PC, free and on a plan together, with the split
+    // under each figure (pcm-installs.php mm_by = inst_moves_by). A figure opens the installs card on its All tab
+    if (p && p.ok && p.mm_by) {
+      var mf = p.mm_by.free || {}, mp = p.mm_by.plan || {};
+      var mc = function (k, label, cls) {
+        var a = mf[k] || 0, b = mp[k] || 0;
+        return cell(a + b, label, a + ' free \\u00b7 ' + b + ' on a plan', cls, 'moves');
+      };
+      h += row('Virgin email moves', 'everyone, by PC \\u00b7 counted from 21 Dec',
+        mc('start7', 'started this week', '') + mc('going', 'still going', '') + mc('fin7', 'finished this week', 'g')
+        + mc('started', 'started in all', '') + mc('finished', 'finished in all', ''));
     }
     h += app('Techies One Mail', 'the email app', t, 't1');
     // 28 Oct 2026: our other Store programs. They don't report installs, so the site's download clicks (365 Games: visits
@@ -35350,9 +35360,10 @@ def write_portal_page():
       var b = e.target.closest ? e.target.closest('[data-cg]') : null; if (!b) return;
       var go = b.getAttribute('data-cg');
       if (go.indexOf('store:') === 0) { window.open('https://apps.microsoft.com/detail/' + go.slice(6), '_blank', 'noopener'); return; }
-      var id = { on: 'ffleet', fleet: 'ffleet', call: 'worthcall', inst: 'instbox', t1: 't1ibox', ideas: 'ideabox' }[go];
+      var id = { on: 'ffleet', fleet: 'ffleet', call: 'worthcall', inst: 'instbox', moves: 'instbox', t1: 't1ibox', ideas: 'ideabox' }[go];
       if (go === 'on' && ftab !== 'on' && FLEET) { ftab = 'on'; renderFtabs(FLEET.filter(function (m) { return m.on; }).length); renderFleet(); }
-      if (go === 'inst' && INST.who !== 'free') { INST.who = 'free'; INST.cc = null; INST.all = false; loadInstalls(); }
+      var iw = go === 'inst' ? 'free' : go === 'moves' ? 'all' : '';   // the row's own figures: free users, or everyone
+      if (iw && INST.who !== iw) { INST.who = iw; INST.cc = null; INST.all = false; loadInstalls(); }
       var n = document.getElementById(id), c = n ? (n.closest('.card') || n) : null;
       if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };

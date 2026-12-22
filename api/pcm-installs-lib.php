@@ -408,6 +408,13 @@ function inst_activity(array $d, $who, array $trials = array(), $now = null) {
     return $out;
 }
 
+/* 22 Dec 2026 (owner: "count everyone"): Virgin email moves for the top of Computers - free users and plan customers side
+   by side, whichever view the card is on. Every PC is in exactly one of the two, so the two added up are everyone. */
+function inst_moves_by(array $d, $now = null) {
+    $f = inst_stats($d, 'free', $now); $p = inst_stats($d, 'plan', $now);
+    return array('free' => $f['mm'], 'plan' => $p['mm']);
+}
+
 /* What the staff portal shows. $who: 'free' (not on a plan - linked or not; the default, as the owner asked),
    'unlinked' (never linked to us), 'plan' (on a plan) or 'all'. Active = seen in the last 7 / 30 days. */
 function inst_stats(array $d, $who, $now = null) {
