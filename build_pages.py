@@ -5949,6 +5949,10 @@ def _business_plans_v2():
       </div>
     </section>'''
     return hero_html, proof_html, steps_html, reviews_html
+# 22 Dec 2026 (owner: add the Cyber Essentials offer): the First Step Fund, 75% off IASME's fee. Facts and end date: _ce_fund()
+# in build_local.py. This link leaves the page by itself on the first build after 31 March 2027.
+_CE_FUND_TILE = (' <a href="/cyber-essentials/#first-step-fund">75% off the Cyber Essentials fee until 31 March 2027 &#8594;</a>'
+                 if __import__("datetime").date.today() <= __import__("datetime").date(2027, 3, 31) else "")
 _BPL_HERO, _BPL_PROOF, _BPL_STEPS, _BPL_REVIEWS = _business_plans_v2()
 
 add(
@@ -5983,7 +5987,7 @@ add(
           <h2 class="section-title section-title--center" data-title>Add extra protection any time<span class="title-underline title-underline--center"></span></h2>
         </div>
         <div class="tile-grid" data-stagger>
-{tiles([("cloud","Microsoft 365","Email, Office apps &amp; OneDrive on the right business plan &mdash; <a href=\"/which-microsoft-365-plan/\">priced per plan</a>, set up &amp; supported. <a href=\"/microsoft-365-support/\">See Microsoft 365 &#8594;</a>"),("shield","Managed cybersecurity","Layered, monitored protection &mdash; MFA, patching &amp; verified backups. <a href=\"/cybersecurity-support/\">See cybersecurity &#8594;</a>"),("globe","Malwarebytes Premium &amp; VPN","Endpoint protection with a VPN for staff on the move. <a href=\"/malwarebytes-premium/\">See Malwarebytes &amp; VPN &#8594;</a>")])}
+{tiles([("cloud","Microsoft 365","Email, Office apps &amp; OneDrive on the right business plan &mdash; <a href=\"/which-microsoft-365-plan/\">priced per plan</a>, set up &amp; supported. <a href=\"/microsoft-365-support/\">See Microsoft 365 &#8594;</a>"),("shield","Managed cybersecurity","Layered, monitored protection &mdash; MFA, patching &amp; verified backups. <a href=\"/cybersecurity-support/\">See cybersecurity &#8594;</a>" + _CE_FUND_TILE),("globe","Malwarebytes Premium &amp; VPN","Endpoint protection with a VPN for staff on the move. <a href=\"/malwarebytes-premium/\">See Malwarebytes &amp; VPN &#8594;</a>")])}
         </div>
       </div>
     </section>''',

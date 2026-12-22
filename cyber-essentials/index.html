@@ -288,7 +288,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-11-16"
+      "dateModified": "2026-12-22"
     },
     {
       "@type": "Service",
@@ -338,7 +338,15 @@
           "name": "How much does Cyber Essentials cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "IASME&rsquo;s assessment fee is &pound;320 plus VAT for 0 to 9 staff, &pound;440 for 10 to 49, &pound;500 for 50 to 249 and &pound;600 for 250 or more (October 2026). Getting ready is quoted before we start; on our business plans, keeping you ready all year is included."
+            "text": "IASME&rsquo;s assessment fee is &pound;320 plus VAT for 0 to 9 staff, &pound;440 for 10 to 49, &pound;500 for 50 to 249 and &pound;600 for 250 or more (October 2026). Until 31 March 2027 the government&rsquo;s First Step Fund brings that down to &pound;80, &pound;110 or &pound;125 plus VAT for UK businesses with fewer than 250 staff that haven&rsquo;t held the certificate in the last four years, while the money lasts. Getting ready is quoted before we start; on our business plans, keeping you ready all year is included."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Cyber Essentials First Step Fund?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A government scheme, run by IASME, that pays 75% of the Cyber Essentials assessment fee for UK businesses with fewer than 250 staff. You have to register and buy by 31 March 2027, or before the money runs out, and you then have six months to finish. The business applies in its own name and can add its IT company as a helper."
           }
         },
         {
@@ -670,16 +678,16 @@
       <div class="dh-hero__grid">
         <div>
           <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Cyber Essentials</span></nav>
-          <p class="eyebrow mono">CYBER ESSENTIALS &middot; APRIL 2026 RULES</p>
+          <p class="eyebrow mono">CYBER ESSENTIALS &middot; 75% OFF THE FEE UNTIL 31 MARCH 2027</p>
           <h1>Cyber Essentials, <em class="grad grad--green">ready all year</em></h1>
           <p class="lede">What the UK's Cyber Essentials certificate asks for under the April 2026 rules, in plain English: a free check for any Windows PC in our app, and Cyber Essentials Ready included in our business plans to keep every computer ready all year, not just on assessment day.</p>
           <div class="page-hero__cta">
-            <a href="/free-pc-health-check/#download" class="button primary button--lg">Check a PC free</a>
+            <a href="#first-step-fund" class="button primary button--lg">See the 75% off offer</a>
             <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
           </div>
           <p class="dh-small" style="margin:.9rem 0 0">Prefer to write? <a class="dh-link" href="/contact/">Message us</a></p>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>April 2026 rules &middot; Free PC check</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 16 November 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 22 December 2026</p>
         </div>
         <div class="hp-intents" role="group" aria-label="How we help">
           <p class="hp-intents__q">How we help</p>
@@ -703,6 +711,56 @@
       </div>
     </section>
     <style>
+      .cef__box{border:1px solid rgba(0,206,27,.5);border-radius:18px;padding:clamp(1.2rem,3vw,2.2rem);background:linear-gradient(135deg,rgba(0,206,27,.12),rgba(29,151,227,.1))}/*LT*/:where(html[data-theme="light"]) .cef__box{border:1px solid rgba(0,148,19,.5);background:linear-gradient(135deg,rgba(0,148,19,.12),rgba(23,124,187,.1))}/*TL*/
+      .cef__box .section-title{margin-top:.2rem}
+      .cef__fees{list-style:none;margin:1.4rem 0 1.8rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem}
+      .cef__fee{display:flex;flex-direction:column;gap:.15rem;padding:1rem 1.15rem;border-radius:14px;background:var(--card,#111b3b);border:1px solid var(--line,#2a3b63)}/*LT*/:where(html[data-theme="light"]) .cef__fee{background:var(--card,#eff4fa);border:1px solid var(--line,#a4b4d8)}/*TL*/
+      .cef__who{font-weight:600}
+      .cef__now{font-size:2rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+      .cef__now small{font-size:.95rem;font-weight:500}
+      .cef__was{color:var(--muted)}
+      .cef__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.4rem 2.4rem}
+      .cef__cols h3{margin:0 0 .6rem;font-size:1.12rem}
+      .cef__cols ul,.cef__cols ol{margin:0;padding-left:1.25rem;display:grid;gap:.5rem;line-height:1.55}
+      .cef__cta{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.7rem 0 1rem}
+      .cef__src{margin:0;color:var(--muted);font-size:.95rem;line-height:1.6}
+    </style>
+    <section class="section cef" id="first-step-fund" aria-label="75% off the Cyber Essentials fee" data-ce-fund>
+      <div class="wrap">
+        <div class="cef__box">
+          <p class="eyebrow mono">GOVERNMENT MONEY OFF &middot; ENDS 31 MARCH 2027</p>
+          <h2 class="section-title" data-title>75% off the Cyber Essentials fee<span class="title-underline"></span></h2>
+          <p class="lede">The government&rsquo;s <strong>First Step Fund</strong> is paying three quarters of the assessment fee, so a business with up to 9 staff pays <strong>&pound;80 plus VAT</strong> instead of &pound;320. You need to buy by <strong>31 March 2027</strong>, and it can end sooner: there&rsquo;s &pound;2.4 million in the pot, for about 6,000 businesses.</p>
+          <ul class="cef__fees">
+          <li class="cef__fee"><span class="cef__who">Up to 9 staff</span><span class="cef__now">&pound;80<small> plus VAT</small></span><span class="cef__was">instead of &pound;320</span></li>
+          <li class="cef__fee"><span class="cef__who">10 to 49 staff</span><span class="cef__now">&pound;110<small> plus VAT</small></span><span class="cef__was">instead of &pound;440</span></li>
+          <li class="cef__fee"><span class="cef__who">50 to 249 staff</span><span class="cef__now">&pound;125<small> plus VAT</small></span><span class="cef__was">instead of &pound;500</span></li>
+          </ul>
+          <div class="cef__cols">
+            <div>
+              <h3>Who can have it</h3>
+              <ul>
+                <li>Businesses registered in the UK with fewer than 250 staff</li>
+                <li>You&rsquo;ve never held Cyber Essentials, or not in the last four years</li>
+                <li>You&rsquo;re within the government&rsquo;s &pound;315,000 limit for this kind of support</li>
+              </ul>
+            </div>
+            <div>
+              <h3>How it works with us</h3>
+              <ol>
+                <li>Ring us. We go through the rules with you and look at where your computers, router and accounts stand.</li>
+                <li>You buy the assessment in your own name at the funded price, and add us as your helper.</li>
+                <li>We put the gaps right and go through the questions with you, at a fixed price agreed before we start.</li>
+                <li>An independent assessor marks it. You have six months from buying to finish.</li>
+              </ol>
+            </div>
+          </div>
+          <p class="cef__cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a> <a class="button secondary" href="/contact/?topic=business-it-support">Ask us about it</a></p>
+          <p class="cef__src">The fund pays towards the assessment, not our help, and you apply for it yourself. Check the rules on <a href="https://www.gov.uk/government/publications/cyber-essentials-funding-package/cyber-essentials-funding-package" target="_blank" rel="noopener">GOV.UK</a> or sign up with <a href="https://firststep.iasme.co.uk/" target="_blank" rel="noopener">IASME</a>, who run it. Prices checked 22 December 2026.</p>
+        </div>
+      </div>
+    </section>
+    <style>
       .ce5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.4rem}
       .ce5__card{background:var(--card,#111b3b);border:1px solid var(--line,#2a3b63);border-radius:14px;padding:1.1rem 1.2rem}/*LT*/:where(html[data-theme="light"]) .ce5__card{background:var(--card,#eff4fa);border:1px solid var(--line,#a4b4d8)}/*TL*/
       .ce5__card--key{border-color:rgba(224,179,65,.7);box-shadow:0 0 0 1px rgba(224,179,65,.25) inset}/*LT*/:where(html[data-theme="light"]) .ce5__card--key{border-color:rgba(158,120,26,.7);box-shadow:0 0 0 1px rgba(158,120,26,.25) inset}/*TL*/
@@ -719,8 +777,9 @@
       .split-2--media{align-items:center}
       .ce-fees{width:100%;max-width:640px;border-collapse:collapse;margin:1rem auto}
       .ce-fees th,.ce-fees td{padding:.7rem .9rem;border-bottom:1px solid var(--line,#2a3b63);text-align:left}/*LT*/:where(html[data-theme="light"]) .ce-fees th,:where(html[data-theme="light"]) .ce-fees td{border-bottom:1px solid var(--line,#a4b4d8)}/*TL*/
-      .ce-fees td:last-child,.ce-fees th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+      .ce-fees td+td,.ce-fees th+th{text-align:right;font-variant-numeric:tabular-nums}
       .table-wrap{overflow-x:auto}
+      @media (max-width:520px){.ce-fees th,.ce-fees td{padding:.6rem .4rem;font-size:.92rem}}
     </style>
     <section class="section" aria-label="Cyber Essentials explained" id="requirements">
       <div class="wrap">
@@ -790,18 +849,19 @@
         </div>
         <div class="table-wrap" data-reveal>
           <table class="ce-fees">
-            <thead><tr><th scope="col">Your organisation</th><th scope="col">Assessment fee (ex VAT)</th></tr></thead>
+            <thead><tr><th scope="col">Your organisation</th><th scope="col">Assessment fee (ex VAT)</th><th scope="col" data-ce-fund>With the <a href="#first-step-fund">First Step Fund</a>, until 31 March 2027</th></tr></thead>
             <tbody>
-              <tr><td>Micro &mdash; 0 to 9 staff</td><td>&pound;320</td></tr>
-              <tr><td>Small &mdash; 10 to 49 staff</td><td>&pound;440</td></tr>
-              <tr><td>Medium &mdash; 50 to 249 staff</td><td>&pound;500</td></tr>
-              <tr><td>Large &mdash; 250 staff or more</td><td>&pound;600</td></tr>
+              <tr><td>Micro &mdash; 0 to 9 staff</td><td>&pound;320</td><td data-ce-fund>&pound;80</td></tr>
+              <tr><td>Small &mdash; 10 to 49 staff</td><td>&pound;440</td><td data-ce-fund>&pound;110</td></tr>
+              <tr><td>Medium &mdash; 50 to 249 staff</td><td>&pound;500</td><td data-ce-fund>&pound;125</td></tr>
+              <tr><td>Large &mdash; 250 staff or more</td><td>&pound;600</td><td data-ce-fund>Not included</td></tr>
             </tbody>
           </table>
         </div>
         <p class="ce-note" data-reveal>Fees as published by IASME in October 2026. The certificate lasts 12 months. Cyber Essentials Plus adds a hands-on technical check by the assessor and costs more. Getting your computers and accounts ready is quoted before we start, like all our work &mdash; and for business plan customers the year-round part is already included.</p>
       </div>
     </section>
+    <script>(function(){if(Date.now()<Date.UTC(2027,2,31,23))return;document.querySelectorAll('[data-ce-fund],a[href="#first-step-fund"]').forEach(function(e){e.style.display='none'})})();</script>
 
     <section class="section" aria-label="Overview">
       <div class="wrap split-2">
@@ -987,7 +1047,11 @@
         </details>
         <details class="faq" data-reveal>
           <summary>How much does Cyber Essentials cost?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>IASME&rsquo;s assessment fee is &pound;320 plus VAT for 0 to 9 staff, &pound;440 for 10 to 49, &pound;500 for 50 to 249 and &pound;600 for 250 or more (October 2026). Getting ready is quoted before we start; on our business plans, keeping you ready all year is included.</p></div>
+          <div class="faq__ans"><p>IASME&rsquo;s assessment fee is &pound;320 plus VAT for 0 to 9 staff, &pound;440 for 10 to 49, &pound;500 for 50 to 249 and &pound;600 for 250 or more (October 2026). Until 31 March 2027 the government&rsquo;s First Step Fund brings that down to &pound;80, &pound;110 or &pound;125 plus VAT for UK businesses with fewer than 250 staff that haven&rsquo;t held the certificate in the last four years, while the money lasts. Getting ready is quoted before we start; on our business plans, keeping you ready all year is included.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>What is the Cyber Essentials First Step Fund?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>A government scheme, run by IASME, that pays 75% of the Cyber Essentials assessment fee for UK businesses with fewer than 250 staff. You have to register and buy by 31 March 2027, or before the money runs out, and you then have six months to finish. The business applies in its own name and can add its IT company as a helper.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>How long does the certificate last?<span class="faq__icon" aria-hidden="true"></span></summary>

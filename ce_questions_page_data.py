@@ -42,7 +42,12 @@ _CALL = ('<p>We prepare small businesses for Cyber Essentials: we check every PC
          'independence is the point of the certificate.</p>'
          '<p>Ring <strong>01202 775566</strong> or text 07520 615332, Monday to Friday, 9 to 5. Most of the work is done '
          'remotely, so we can help anywhere in the UK. We tell you the price before we start. See <a href="/cyber-essentials/">'
-         'Cyber Essentials, ready all year</a> for the fees and what our business plans include.</p>')
+         'Cyber Essentials, ready all year</a> for the fees and what our business plans include.</p>'
+         # 22 Dec 2026: the First Step Fund (facts and end date: _ce_fund() in build_local.py); left out by itself after the date
+         + ('<p><strong>75% off the fee until 31 March 2027.</strong> The government is paying three quarters of the '
+            'assessment fee for UK businesses with fewer than 250 staff that haven&rsquo;t held the certificate in the last '
+            'four years, while the money lasts. <a href="/cyber-essentials/#first-step-fund">See if you qualify</a>.</p>'
+            if __import__('datetime').date.today() <= __import__('datetime').date(2027, 3, 31) else ''))
 
 NEW_PAGES.append({
     'slug': 'cyber-essentials-questions',
