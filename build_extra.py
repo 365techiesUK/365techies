@@ -31321,8 +31321,8 @@ def write_portal_page():
     nxlDefs();
     var map = L.map(box, { zoomControl: !mini, attributionControl: true, dragging: !mini, scrollWheelZoom: false, doubleClickZoom: !mini, touchZoom: !mini, boxZoom: false, keyboard: !mini, zoomSnap: 0.25, minZoom: 0, maxZoom: 18 });   // explicit: the world layer's maxZoom 5 would otherwise cap the whole map at 5
     map.attributionControl.setPrefix(false);
-    // our own self-hosted map (the signal checker's), dark style; the small map drops the town names
-    var probe = protomapsL.leafletLayer({ url: '/vendor/protomaps/uk.pmtiles', flavor: 'dark' });
+    // our own self-hosted map (the signal checker's), light or dark with the page; the small map drops the town names
+    var probe = protomapsL.leafletLayer({ url: '/vendor/protomaps/uk.pmtiles', flavor: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark' });
     var base = { paintRules: probe.paintRules, labelRules: mini ? [] : probe.labelRules, backgroundColor: probe.backgroundColor };
     // the whole world, zoomed out (z0-5, 15 MB); the UK layer takes over from z5, or it would paint its dark background over
     // every country it holds no data for

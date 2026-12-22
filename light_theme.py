@@ -410,6 +410,61 @@ _JS_HEX = re.compile(r"""['"](#[0-9a-fA-F]{6})['"]""")
 PORTAL_TOKENS = '--pgood:#0a7a22;--pwarn:#855f00;--pbad:#b3261e;'
 
 
+# 22 Dec 2026 (owner: the portal and staff area need the refresh too). Written with @ for the light portal root;
+# _portal_css() repeats each rule for the pop-up layer (.p365ov). % = light, page-wide; ! = both themes.
+PORTAL_REFRESH = """
+@{--pcyan:#0b6ba8;--ppanel:#fff;--pink:#fff;--pline:#c3d0e4;--psoft:#0a4f82;--pmut:#47607f}
+@ .card,@ .nx-pc,@ .cg,@ button.nx-kpi,@ .nx-lvk > div{background:#fff;border:1px solid #dbe4f0;border-radius:16px;box-shadow:0 1px 2px rgba(20,45,85,.05),0 6px 18px rgba(20,45,85,.06)}
+@ .card:hover{border-color:#c3d0e4;box-shadow:0 2px 4px rgba(20,45,85,.06),0 10px 26px rgba(20,45,85,.09);transform:none}
+@ .card .card{box-shadow:none}
+@ input,@ select,@ textarea{background:#fff;border-color:#94a6c6}
+@ button.ghost,@ a.btn.ghost{background:#fff;border-color:#b4c4dc;color:#0a4f82}
+@ button.ghost:hover,@ a.btn.ghost:hover{background:#eef5fc;border-color:#0b6ba8;filter:none}
+@ .pin-card{border:1px solid #ecdcae;border-left:5px solid #d9a514;background:#fff}
+@ .pin-brief{background:#fdf9ec;border-color:#ecdcae}
+@ .pin-urg{background:#b3261e;color:#fff;padding:.1rem .6rem}
+@ .pin-offer{color:#0a6b1f}
+@ .njbar{background:#eaf4fc;border-color:#a9cfea}
+@ .njbtn,@ .nx-stab[aria-pressed="true"]{border-color:#0b6ba8}@ .njbtn{background:#0b6ba8}
+@ .nx-ring circle:first-child{stroke:#dfe7f2}
+@ .nx-chip{color:#0a5f1c}@ .jrn__pt,@ .jrn__lv{color:#0a5f96}@ .jrn__row.done .jrn__pt,@ .unl__t.have .unl__st{color:#0a5f1c}@ .unl__t.add .unl__st{color:#084f7e}
+@ .ttime{color:#0a5f96}@ .bkchip.done{color:#0a5688}@ .bkchip.conf{color:#075c1b}
+@ button.nx-lvchip[aria-pressed="true"] span{background:#fff;color:#0a4f82}@ .cm-filter button.on{background:#0b6ba8;border-color:#0b6ba8;color:#fff}@ .cm-filter button.on .cm-fn{background:#fff;color:#0a4f82}
+@ button.nx-lvchip{background:#fff;border-color:#b4c4dc;color:#0a4f82}@ button.nx-lvchip[aria-pressed="true"]{background:#0b6ba8;border-color:#0b6ba8;color:#fff}
+@ .nx-lvtag--warm{color:#6b4a00}@ .nx-mk--warm{background:#ffc23d;border-color:#fff;color:#2a1c00}
+@ .nx-lvmap .leaflet-tile-pane,@ .nx-lsmap .leaflet-tile-pane{filter:saturate(.42) brightness(1.05)}
+@ .nx-lvmap,@ .nx-lsmap{border-radius:12px;overflow:hidden;border:1px solid #dbe4f0}
+@ .nx-sbar{border:0;gap:.7rem;margin-top:.7rem}
+@ #msgText{background:#fff !important}
+@ button.nx-tile{background:linear-gradient(160deg,var(--nxt,#e2f0fb),#fff 85%);border-color:var(--nxb,#b9d6ec);box-shadow:0 1px 2px rgba(20,45,85,.05),0 6px 18px rgba(20,45,85,.06)}
+@ button.nx-tile:hover{filter:none;border-color:var(--nxi,#0b6ba8)}
+@ .nx-tile--help{--nxt:#fde6ea;--nxb:#efc3cc}@ .nx-tile--msg{--nxt:#e2f5e6;--nxb:#bfe2c7}
+% .nx-live{background:#e7f6ea;border-color:#9bd0a7}
+@ .nx-stabs{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:.3rem;box-shadow:0 1px 2px rgba(20,45,85,.05),0 6px 18px rgba(20,45,85,.06);width:100%}
+@ button.nx-stab{border-radius:10px;border-bottom:0;padding:.6rem 1.05rem;color:#355074;transform:none}
+@ button.nx-stab:hover{background:#eef5fc;filter:none}
+@ button.nx-stab[aria-pressed="true"]{background:#0b6ba8;color:#fff}
+@ button.nx-stab[aria-pressed="true"] .nx-lcount{background:#fff;color:#0a4f82}
+@ .nx-cons > a,@ .nx-cons > button{font-size:.92rem;line-height:1.3;min-height:42px;padding:.5rem .95rem;display:inline-flex;align-items:center}
+% .nx-live__w{color:#6b4a00}
+! .ptop h1{min-width:0;overflow-wrap:anywhere}! .ptop .sm{flex:none;white-space:nowrap}
+"""
+
+
+def _portal_css():
+    out = []
+    for line in PORTAL_REFRESH.strip().split('\n'):
+        for sel, body in re.findall(r'([^{}]+)\{([^{}]*)\}', line):
+            parts = []
+            for s in sel.split(','):
+                s = s.strip()
+                if s.startswith('%'): parts.append(SCOPE + s[1:])
+                elif s.startswith('!'): parts += ['#p365app' + s[1:], '.p365ov' + s[1:]]
+                else: parts += [SCOPE + ' #p365app' + s[1:], SCOPE + ' .p365ov' + s[1:]]
+            out.append(','.join(parts) + '{' + body + '}')
+    return ''.join(out)
+
+
 def _portal_extra(html):
     out = [SCOPE + '{' + PORTAL_TOKENS + '}',
            # the portal declares its tokens on its own root, so the light values go there too
@@ -425,7 +480,7 @@ def _portal_extra(html):
         new = _cap_text('#%02x%02x%02x' % _conv(r, g, b))
         if _lum(*[int(new[i:i + 2], 16) for i in (1, 3, 5)]) > .40: new = '#%02x%02x%02x' % INK
         out.append('%s [style*="color:%s"]:not([style*="background:%s"]),%s [style*="color: %s"]{color:%s !important}' % (SCOPE, c, c, SCOPE, c, new))
-    return ''.join(out)
+    return ''.join(out) + _portal_css()
 
 
 def theme_portal(html):

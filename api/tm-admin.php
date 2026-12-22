@@ -23,6 +23,7 @@ if (empty($_SESSION['pcm_ok'])) {
 }
 
 require_once __DIR__ . '/tm-lib.php';
+require_once __DIR__ . '/staff-ui.php';   // the consoles' shared look
 
 $msg = ''; $err = '';
 $DOWS = array(1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday',
@@ -107,28 +108,28 @@ usort($rows, function ($a, $b) { return (int)($a['next'] ?? 0) <=> (int)($b['nex
 $h = function ($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); };
 ?><!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>365 PC Manager — text messages</title><style>
-:root{color-scheme:dark}body{font-family:system-ui,Segoe UI,sans-serif;background:#0b1226;color:#eef2f8;margin:0;padding:1.5rem}
-a{color:#86b6e8}h1{font-size:1.3rem;margin:0}.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
-.kpis{display:flex;gap:1rem;flex-wrap:wrap;margin:.5rem 0 1.4rem}.kpi{background:#0d1530;border:1px solid #2a3b63;border-radius:12px;padding:.8rem 1.2rem;min-width:110px}
-.kpi b{font-size:1.5rem;display:block}.kpi span{color:#9fb5d3;font-size:.8rem}
-.msg{background:#0e2a17;border:1px solid #1e7a3a;color:#c6f6d5;padding:.7rem 1rem;border-radius:10px;margin-bottom:1rem;font-size:.9rem}
-.err{background:#2a0e0e;border:1px solid #7a2b2b;color:#f6c6c6;padding:.7rem 1rem;border-radius:10px;margin-bottom:1rem;font-size:.9rem}
-input,select,button,textarea{font:inherit}input,select,textarea{background:#0b1226;color:#fff;border:1px solid #2a3b63;border-radius:8px;padding:.5rem;width:100%;box-sizing:border-box}
+<title>365 PC Manager — text messages</title><?=staff_ui_css()?><style>
+.top{justify-content:space-between}
+html{font-size:17px}.kpis{display:flex;gap:1rem;flex-wrap:wrap;margin:.5rem 0 1.4rem}.kpi{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:.8rem 1.2rem;min-width:110px}
+.kpi b{font-size:1.5rem;display:block}.kpi span{color:var(--mut);font-size:.8rem}
+.msg{background:var(--goodbg);border:1px solid var(--goodln);color:var(--good);padding:.7rem 1rem;border-radius:10px;margin-bottom:1rem;font-size:.9rem}
+.err{background:var(--badbg);border:1px solid var(--badln);color:var(--bad);padding:.7rem 1rem;border-radius:10px;margin-bottom:1rem;font-size:.9rem}
+input,select,button,textarea{font:inherit}input,select,textarea{background:var(--field);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:.5rem;width:100%;box-sizing:border-box}
 textarea{min-height:5.2rem;resize:vertical}
-button{background:#1d97e3;color:#fff;border:0;border-radius:8px;padding:.55rem .9rem;cursor:pointer;width:auto}
-button.ghost{background:#22304f}button.warn{background:#7a2b2b}
-.card{background:#0d1530;border:1px solid #2a3b63;border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.4rem}
-.card h2{margin:0 0 .8rem;font-size:1rem;color:#86b6e8}
+button{background:var(--btn);color:#fff;border:0;border-radius:8px;padding:.55rem .9rem;cursor:pointer;width:auto}
+button.ghost{background:var(--btn2);color:var(--ink)}button.warn{background:var(--badbtn)}
+.card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.4rem}
+.card h2{margin:0 0 .8rem;font-size:1rem;color:var(--link)}
 .grid{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}
-label{display:block;font-size:.75rem;color:#9fb5d3;margin-bottom:.2rem}
-table{width:100%;border-collapse:collapse;margin-top:.4rem}th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid #1c2748;font-size:.88rem;vertical-align:top}
-th{color:#9fb5d3;font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
-.pill{padding:.15rem .5rem;border-radius:99px;font-size:.72rem}.on{background:rgba(0,206,27,.16);color:#39d353}.off{background:#22304f;color:#9fb5d3}
-.note{color:#9fb5d3;font-size:.8rem;line-height:1.55;margin:.5rem 0 0}
+label{display:block;font-size:.75rem;color:var(--mut);margin-bottom:.2rem}
+table{width:100%;border-collapse:collapse;margin-top:.4rem}th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--line);font-size:.88rem;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+.pill{padding:.15rem .5rem;border-radius:99px;font-size:.72rem}.on{background:var(--goodbg);color:var(--good)}.off{background:var(--btn2);color:var(--ink);color:var(--mut)}
+.note{color:var(--mut);font-size:.8rem;line-height:1.55;margin:.5rem 0 0}
 .mono{font-family:ui-monospace,monospace;font-size:.8rem}
 form.inline{display:inline}
 </style></head><body>
+<?=staff_ui_bar('text', 'Text messages')?><main class=wrap>
 <div class=top><h1>Text messages</h1><a href="pcm-admin.php">&larr; Back to customers</a></div>
 
 <?php if ($msg): ?><div class=msg><?=$h($msg)?></div><?php endif; ?>
@@ -198,7 +199,7 @@ if ($beatAge === null): ?>
         </select></div>
     </div>
     <div style="margin-top:.7rem"><label>Message</label><textarea name=text maxlength=500 required placeholder="Time to plug your backup drive in — leave it connected for an hour or so. 365 Techies"></textarea></div>
-    <div style="margin-top:.6rem"><label style="display:flex;gap:.5rem;align-items:center;font-size:.85rem;color:#eef2f8">
+    <div style="margin-top:.6rem"><label style="display:flex;gap:.5rem;align-items:center;font-size:.85rem;color:var(--ink)">
       <input type=checkbox name=optout value=1 checked style="width:auto"> Add &ldquo;to stop these reminders just let us know&rdquo; to the end
     </label></div>
     <div style="margin-top:.8rem"><button type=submit>Save reminder</button></div>
@@ -218,11 +219,11 @@ if ($beatAge === null): ?>
         ? ('Day ' . (int)$s['dom'] . ' monthly, ' . sprintf('%02d:00', (int)$s['hour']))
         : ($DOWS[(int)$s['dow']] . 's, ' . sprintf('%02d:00', (int)$s['hour'])); ?>
     <tr>
-      <td><?=$h($s['label'])?><div class="mono" style="color:#9fb5d3"><?=$h($s['to'])?></div></td>
+      <td><?=$h($s['label'])?><div class="mono" style="color:var(--mut)"><?=$h($s['to'])?></div></td>
       <td><?=$h($when)?></td>
       <td><?= !empty($s['active']) && !empty($s['next']) ? $h(date('D j M, g:ia', $s['next'])) : '<span class="pill off">paused</span>' ?></td>
       <td><?=(int)($s['count'] ?? 0)?></td>
-      <td style="max-width:22rem;color:#9fb5d3"><?=$h(mb_strimwidth((string)$s['text'], 0, 90, '…'))?></td>
+      <td style="max-width:22rem;color:var(--mut)"><?=$h(mb_strimwidth((string)$s['text'], 0, 90, '…'))?></td>
       <td style="white-space:nowrap">
         <form class=inline method=post onsubmit="return confirm('Send this text now as a test?')">
           <input type=hidden name=do value=test><input type=hidden name=id value="<?=$h($s['id'])?>">

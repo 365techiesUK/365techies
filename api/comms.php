@@ -26,6 +26,7 @@ $PCMDATA = __DIR__ . '/pcm-data.json';
 if (!file_exists($SECRET)) { http_response_code(503); exit('Not configured: create api/pcm-admin-secret.php'); }
 require $SECRET; // $PCM_ADMIN_PASS
 require __DIR__ . '/comms-lib.php';
+require_once __DIR__ . '/staff-ui.php';   // the consoles' shared look
 require_once __DIR__ . '/visitors-tally-lib.php';   // vis_staff_rec_ok() - the staff token rule
 
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES); }
@@ -60,17 +61,17 @@ if (empty($_SESSION['pcm_ok'])) {
         if (isset($_GET['n'])) { $nb = (string)$_GET['n']; if ($nb !== '' && $nb[0] === ' ') $nb = '+' . ltrim($nb); $_SESSION['comms_n'] = substr(preg_replace('/[^0-9+]/', '', $nb), 0, 20); }
         header('Location: /portal/?console=comms'); exit;
     }
-    echo '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>365 comms inbox</title>';
-    echo '<body style="font-family:system-ui;background:#0b1226;color:#eef;display:grid;place-items:center;height:100vh;margin:0">';
-    echo '<form method=post style="background:#0d1530;padding:2rem;border-radius:14px;border:1px solid #2a3b63;min-width:300px;max-width:360px">';
+    echo '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>365 comms inbox</title>' . staff_ui_css();
+    echo '<body style="font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;place-items:center;height:100vh;margin:0">';
+    echo '<form method=post style="background:var(--panel);padding:2rem;border-radius:14px;border:1px solid var(--line2);min-width:300px;max-width:360px">';
     echo '<h2 style="margin:0 0 1rem">365 comms inbox</h2>';
     if (isset($_GET['sso'])) {
-        echo '<p style="margin:0 0 1rem;padding:.6rem .8rem;border:1px solid #e3b71d;border-radius:8px;color:#ffe9a8;font-size:.88rem">'
+        echo '<p style="margin:0 0 1rem;padding:.6rem .8rem;border:1px solid var(--warnln);border-radius:8px;color:var(--warn);font-size:.88rem">'
            . 'Your portal staff session has expired (they last 12 hours). '
-           . '<a href="/portal/?staffexpired=1&amp;console=comms" style="color:#6fc7ff">Sign in at the portal again</a> and you&rsquo;ll land straight back here &mdash; or use the passphrase below.</p>';
+           . '<a href="/portal/?staffexpired=1&amp;console=comms" style="color:var(--link)">Sign in at the portal again</a> and you&rsquo;ll land straight back here &mdash; or use the passphrase below.</p>';
     }
-    echo '<input type=password name=pass placeholder=Passphrase autofocus style="width:100%;padding:.7rem;border-radius:8px;border:1px solid #2a3b63;background:#0b1226;color:#fff;box-sizing:border-box">';
-    echo '<button style="margin-top:1rem;width:100%;padding:.7rem;border:0;border-radius:8px;background:#1d97e3;color:#fff;font-size:1rem;cursor:pointer">Sign in</button></form>';
+    echo '<input type=password name=pass placeholder=Passphrase autofocus style="width:100%;padding:.7rem;border-radius:8px;border:1px solid var(--line2);background:var(--field);color:var(--ink);box-sizing:border-box">';
+    echo '<button style="margin-top:1rem;width:100%;padding:.7rem;border:0;border-radius:8px;background:var(--btn);color:#fff;font-size:1rem;cursor:pointer">Sign in</button></form>';
     exit;
 }
 
@@ -151,20 +152,19 @@ $rawN = isset($_GET['n']) ? (string)$_GET['n'] : '';
 if ($rawN !== '' && $rawN[0] === ' ') $rawN = '+' . ltrim($rawN);
 $sel = preg_replace('/[^0-9+a-z]/i', '', $rawN);
 
+// the stored clock time in words ("Thu 29 Oct, 12:11"); the time itself is not converted
+function comms_when($at) {
+    $t = strtotime(substr((string)$at, 0, 16) . ' UTC');
+    return $t ? h(gmdate(gmdate('Y', $t) === gmdate('Y') ? 'D j M, H:i' : 'D j M Y, H:i', $t)) : h(substr((string)$at, 0, 16));
+}
 echo '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>365 comms inbox</title>';
-echo '<body style="font-family:system-ui;background:#0b1226;color:#eef;margin:0;padding:1.2rem 1.5rem">';
-echo '<style>a{color:#6fc7ff}.card{background:#0d1530;border:1px solid #2a3b63;border-radius:12px;padding:1rem 1.2rem;margin:0 0 1rem}
-.tag{display:inline-block;padding:.1rem .5rem;border-radius:999px;border:1px solid #2a3b63;font-size:.78rem;color:#bcd}
-.tag--new{border-color:#e3b71d;color:#ffe9a8}.tag--match{border-color:#2a8f5b;color:#9fe7bf}
-input,textarea{background:#0b1226;color:#fff;border:1px solid #2a3b63;border-radius:8px;padding:.5rem;font:inherit;box-sizing:border-box;width:100%}
-button{padding:.5rem .9rem;border:0;border-radius:8px;background:#1d97e3;color:#fff;font-size:.9rem;cursor:pointer}
-.ok{color:#7de3a0}.bad{color:#ffb3b3}.mono{font-family:ui-monospace,monospace}
-.bub{border:1px solid #223258;border-radius:10px;padding:.6rem .8rem;margin:.45rem 0;max-width:640px}
-.bub--out{border-color:#1d97e3;margin-left:2.5rem}.bub--vm{border-color:#8a5de3}
-.meta{font-size:.76rem;color:#9fb3dd;margin-bottom:.25rem}</style>';
-echo '<h1 style="margin:.2rem 0 1rem;font-size:1.3rem">365 comms inbox <span class=tag>' . count($threads) . ' threads</span>'
-   . '<form method=post style="display:inline;margin-left:.7rem"><input type=hidden name=do value=sweep><input type=hidden name=csrf value="' . $CSRF . '"><button style="background:#223258">Check now</button></form>'
-   . ' <a style="float:right;font-size:.85rem" href="?logout=1">sign out</a></h1>';
+echo staff_ui_css() . '<style>input,textarea{width:100%}table td{border-top:1px solid var(--line)}tr:hover td{background:var(--bg)}
+@media(max-width:640px){.list,.list tbody,.list tr,.list td{display:block}.list th{display:none}.list tr{border-top:1px solid var(--line);padding:.5rem 0}.list tr:first-child{display:none}.list tr:nth-child(2){border-top:0}.list td{border:0;padding:.15rem 0 !important}}
+.bub{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin:.55rem 0;max-width:640px;background:var(--bg)}
+.bub--out{border-color:var(--link);margin-left:2.5rem}.bub--vm{border-left:4px solid var(--link)}
+.meta{font-size:.88rem;color:var(--mut);margin-bottom:.25rem}</style><body>' . staff_ui_bar('comms', 'Calls &amp; texts') . '<main class=wrap>';
+echo '<div class=top><h1>Comms inbox</h1><span class=tag>' . count($threads) . (count($threads) === 1 ? ' conversation' : ' conversations') . '</span>'
+   . '<form method=post><input type=hidden name=do value=sweep><input type=hidden name=csrf value="' . $CSRF . '"><button style="background:var(--btn2);color:var(--ink)">Check now</button></form></div>';
 if ($msg) echo '<p class=ok>' . $msg . '</p>';
 if ($err) echo '<p class=bad>' . $err . '</p>';
 
@@ -177,12 +177,12 @@ if ($sel !== '' && isset($threads[$sel])) {
     foreach ($th as $it0) if (empty($it0['handled']) && $it0['type'] !== 'sms_out') $openN++;
     echo '<p style="margin:.2rem 0 .8rem"><a href="tel:' . h($sel) . '"><button>&#128222; Call back</button></a>'
        . ($openN > 1 ? ' <form method=post style="display:inline"><input type=hidden name=do value=handledall><input type=hidden name=csrf value="' . $CSRF . '">'
-          . '<input type=hidden name=n value="' . h($sel) . '"><button style="background:#223258">Mark all ' . $openN . ' handled</button></form>' : '')
+          . '<input type=hidden name=n value="' . h($sel) . '"><button style="background:var(--btn2);color:var(--ink)">Mark all ' . $openN . ' handled</button></form>' : '')
        . ($match['status'] === 'MATCH' ? ' <span class="tag tag--match">customer: ' . h($match['name']) . '</span>' : '')
        . ($match['status'] === 'MULTIPLE' ? ' <span class=tag>multiple possible matches &mdash; verify before assuming</span>' : '') . '</p>';
     foreach ($th as $it) {
         $cls = $it['type'] === 'sms_out' ? 'bub bub--out' : ($it['type'] === 'voicemail' ? 'bub bub--vm' : 'bub');
-        echo '<div class="' . $cls . '"><div class=meta>' . h(substr($it['at'], 0, 16)) . ' &middot; ' . h($it['type'])
+        echo '<div class="' . $cls . '"><div class=meta>' . comms_when($it['at']) . ' &middot; ' . h($it['type'])
            . ($it['duration'] !== '' ? ' &middot; ' . h($it['duration']) : '')
            . (!empty($it['handled']) ? ' &middot; handled' : '') . '</div>';
         echo nl2br(h($it['body']));
@@ -193,13 +193,13 @@ if ($sel !== '' && isset($threads[$sel])) {
             echo '<div style="margin-top:.45rem"><audio controls preload=metadata style="width:100%;max-width:420px" src="comms.php?audio=' . h($it['audio']) . '"></audio>'
                . '<div class=meta style="margin-top:.2rem"><a href="comms.php?audio=' . h($it['audio']) . '&amp;dl=1">Download the recording</a>'
                . ' &middot; <form method=post style="display:inline"><input type=hidden name=do value=vmslack><input type=hidden name=csrf value="' . $CSRF . '">'
-               . '<input type=hidden name=id value="' . h($it['id']) . '"><button style="background:none;border:0;padding:0;color:#6fc7ff;font-size:inherit;cursor:pointer;text-decoration:underline">Post the recording to Slack</button></form>'
+               . '<input type=hidden name=id value="' . h($it['id']) . '"><button style="background:none;border:0;padding:0;color:var(--link);font-size:inherit;cursor:pointer;text-decoration:underline">Post the recording to Slack</button></form>'
                . ($wi ? ' &middot; WAV ' . h($wi['codec']) . ($wi['playable'] ? '' : ' &mdash; browsers cannot play this kind of WAV: use Download (Windows plays it), or set Voipfone to send MP3') : ' &middot; ' . h(strtoupper(pathinfo($it['audio'], PATHINFO_EXTENSION))))
                . '</div></div>';
         } elseif ($it['type'] === 'voicemail') {
             // 1 Oct 2026: say why there is nothing to play, instead of an empty bubble
             $why = (string)(isset($it['audio_why']) ? $it['audio_why'] : '');
-            echo '<div class=meta style="margin-top:.45rem;color:#ffd38a">'
+            echo '<div class=meta style="margin-top:.45rem;color:var(--warn)">'
                . ($why === '' && empty($it['audio_tried']) ? 'Looking for the recording &mdash; press Check now in a moment.'
                   : 'No recording: ' . h($why !== '' ? $why : 'none came with the email')
                     . (strpos($why, 'no recording in the email') === 0 ? '. Switch on <b>Include attachment</b> for this voicemail box in the Voipfone control panel, and new voicemails will play here and in Slack.' : ''))
@@ -208,7 +208,7 @@ if ($sel !== '' && isset($threads[$sel])) {
         if (empty($it['handled']) && $it['type'] !== 'sms_out') {
             echo '<form method=post style="margin-top:.4rem"><input type=hidden name=do value=handled><input type=hidden name=csrf value="' . $CSRF . '">'
                . '<input type=hidden name=id value="' . h($it['id']) . '"><input type=hidden name=on value=1>'
-               . '<button style="background:#223258">Mark handled</button></form>';
+               . '<button style="background:var(--btn2);color:var(--ink)">Mark handled</button></form>';
         }
         echo '</div>';
     }
@@ -224,7 +224,7 @@ if ($sel !== '' && isset($threads[$sel])) {
         } else {
             echo '<form method=post style="margin-top:.7rem" onsubmit="return confirm(\'Send the Google review text to ' . h($sel) . '?\')">'
                . '<input type=hidden name=do value=review><input type=hidden name=csrf value="' . $CSRF . '"><input type=hidden name=to value="' . h($sel) . '">'
-               . '<button style="background:#2a8f5b">&#11088; Ask for a Google review</button>'
+               . '<button style="background:var(--go)">&#11088; Ask for a Google review</button>'
                . '<span class=meta style="margin-left:.6rem">&ldquo;' . h(COMMS_REVIEW_TEXT) . '&rdquo;</span></form>';
         }
     } else {
@@ -237,20 +237,20 @@ if ($sel !== '' && isset($threads[$sel])) {
        . '<input type=hidden name=do value=review><input type=hidden name=csrf value="' . $CSRF . '">'
        . '<label for=rvto style="font-weight:600">&#11088; Finished a job? Ask for a Google review by text:</label>'
        . '<input id=rvto name=to type=tel inputmode=tel placeholder="07&hellip; mobile" required style="width:12rem">'
-       . '<button style="background:#2a8f5b">Send review text</button>'
+       . '<button style="background:var(--go)">Send review text</button>'
        . '<span class=meta style="flex-basis:100%">&ldquo;' . h(COMMS_REVIEW_TEXT) . '&rdquo; &middot; once a year per number</span></form></div>';
-    echo '<div class=card><table style="border-collapse:collapse;width:100%;font-size:.9rem">';
-    echo '<tr><th style="text-align:left;padding:.4rem .6rem;color:#9fb3dd">Who</th><th style="text-align:left;padding:.4rem .6rem;color:#9fb3dd">Last</th><th style="text-align:left;padding:.4rem .6rem;color:#9fb3dd">Latest item</th><th></th></tr>';
+    echo '<div class=card><table class=list style="border-collapse:collapse;width:100%;font-size:1rem">';
+    echo '<tr><th style="text-align:left;padding:.4rem .6rem;color:var(--mut)">Who</th><th style="text-align:left;padding:.4rem .6rem;color:var(--mut)">Last</th><th style="text-align:left;padding:.4rem .6rem;color:var(--mut)">Latest item</th><th></th></tr>';
     foreach ($threads as $num => $th) {
         $lastIt = end($th);
         $match = $lastIt['match'];
         $unhandled = 0;
         foreach ($th as $it) if (empty($it['handled']) && $it['type'] !== 'sms_out') $unhandled++;
         $who = $match['status'] === 'MATCH' ? $match['name'] : $num;
-        echo '<tr style="border-top:1px solid #223258"><td style="padding:.45rem .6rem"><a href="?n=' . rawurlencode($num) . '">' . h($who) . '</a>'
+        echo '<tr style="border-top:1px solid var(--line)"><td style="padding:.45rem .6rem"><a href="?n=' . rawurlencode($num) . '">' . h($who) . '</a>'
            . ($match['status'] === 'MATCH' ? ' <span class="tag tag--match">customer</span>' : '')
            . ($unhandled ? ' <span class="tag tag--new">' . $unhandled . ' new</span>' : '') . '</td>';
-        echo '<td class=mono style="padding:.45rem .6rem;white-space:nowrap">' . h(substr($lastIt['at'], 0, 16)) . '</td>';
+        echo '<td class=mono style="padding:.45rem .6rem;white-space:nowrap">' . comms_when($lastIt['at']) . '</td>';
         // 1 Oct 2026: the newest voicemail plays right here in the list; otherwise the item, in words
         if ($lastIt['type'] === 'voicemail' && $lastIt['audio'] !== '') {
             echo '<td style="padding:.3rem .6rem"><span class=meta style="margin-right:.4rem">Voicemail' . ($lastIt['duration'] !== '' ? ' &middot; ' . h($lastIt['duration']) : '') . '</span>'

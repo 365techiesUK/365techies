@@ -27,6 +27,7 @@ $PCMDATA = __DIR__ . '/pcm-data.json';
 if (!file_exists($SECRET)) { http_response_code(503); exit('Not configured: create api/pcm-admin-secret.php'); }
 require $SECRET; // $PCM_ADMIN_PASS
 require __DIR__ . '/ai-lead-lib.php';
+require_once __DIR__ . '/staff-ui.php';   // the consoles' shared look
 require_once __DIR__ . '/visitors-tally-lib.php';   // vis_staff_rec_ok() - the staff token rule
 
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES); }
@@ -54,17 +55,17 @@ if (empty($_SESSION['pcm_ok'])) {
     if ($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_GET['sso']) && !isset($_GET['login'])) {
         header('Location: /portal/?console=ai'); exit;
     }
-    echo '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>365 AI pipeline</title>';
-    echo '<body style="font-family:system-ui;background:#0b1226;color:#eef;display:grid;place-items:center;height:100vh;margin:0">';
-    echo '<form method=post style="background:#0d1530;padding:2rem;border-radius:14px;border:1px solid #2a3b63;min-width:300px">';
+    echo '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>365 AI pipeline</title>' . staff_ui_css();
+    echo '<body style="font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;place-items:center;height:100vh;margin:0">';
+    echo '<form method=post style="background:var(--panel);padding:2rem;border-radius:14px;border:1px solid var(--line2);min-width:300px">';
     echo '<h2 style="margin:0 0 1rem">365 AI pipeline</h2>';
     if (isset($_GET['sso'])) {
-        echo '<p style="margin:0 0 1rem;padding:.6rem .8rem;border:1px solid #e3b71d;border-radius:8px;color:#ffe9a8;font-size:.88rem">'
+        echo '<p style="margin:0 0 1rem;padding:.6rem .8rem;border:1px solid var(--warnln);border-radius:8px;color:var(--warn);font-size:.88rem">'
            . 'Your portal staff session has expired (they last 12 hours). '
-           . '<a href="/portal/?staffexpired=1&amp;console=ai" style="color:#6fc7ff">Sign in at the portal again</a> and you&rsquo;ll land straight back here &mdash; or use the passphrase below.</p>';
+           . '<a href="/portal/?staffexpired=1&amp;console=ai" style="color:var(--link)">Sign in at the portal again</a> and you&rsquo;ll land straight back here &mdash; or use the passphrase below.</p>';
     }
-    echo '<input type=password name=pass placeholder=Passphrase autofocus style="width:100%;padding:.7rem;border-radius:8px;border:1px solid #2a3b63;background:#0b1226;color:#fff;box-sizing:border-box">';
-    echo '<button style="margin-top:1rem;width:100%;padding:.7rem;border:0;border-radius:8px;background:#1d97e3;color:#fff;font-size:1rem;cursor:pointer">Sign in</button></form>';
+    echo '<input type=password name=pass placeholder=Passphrase autofocus style="width:100%;padding:.7rem;border-radius:8px;border:1px solid var(--line2);background:var(--field);color:var(--ink);box-sizing:border-box">';
+    echo '<button style="margin-top:1rem;width:100%;padding:.7rem;border:0;border-radius:8px;background:var(--btn);color:#fff;font-size:1rem;cursor:pointer">Sign in</button></form>';
     exit;
 }
 
@@ -95,14 +96,9 @@ $filter = preg_replace('/[^A-Z_]/', '', (string)(isset($_GET['stage']) ? $_GET['
 $stages = ai_pipe_stages();
 
 echo '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>365 AI pipeline</title>';
-echo '<body style="font-family:system-ui;background:#0b1226;color:#eef;margin:0;padding:1.2rem 1.5rem">';
-echo '<style>a{color:#6fc7ff}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{padding:.45rem .6rem;border-bottom:1px solid #223258;text-align:left;vertical-align:top}th{color:#9fb3dd;font-weight:600}
-.card{background:#0d1530;border:1px solid #2a3b63;border-radius:12px;padding:1.1rem 1.3rem;margin:0 0 1.1rem}
-.tag{display:inline-block;padding:.1rem .5rem;border-radius:999px;border:1px solid #2a3b63;font-size:.78rem;color:#bcd}
-input,select,textarea{background:#0b1226;color:#fff;border:1px solid #2a3b63;border-radius:8px;padding:.5rem;font:inherit;box-sizing:border-box}
-button{padding:.55rem 1rem;border:0;border-radius:8px;background:#1d97e3;color:#fff;font-size:.95rem;cursor:pointer}
-.ok{color:#7de3a0}.bad{color:#ffb3b3}.mono{font-family:ui-monospace,monospace}</style>';
-echo '<h1 style="margin:.2rem 0 1rem;font-size:1.3rem">365 AI pipeline <span class=tag>' . count($ops) . ' opportunities</span> <a style="float:right;font-size:.85rem" href="?logout=1">sign out</a></h1>';
+echo staff_ui_css() . '<style>table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{padding:.6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
+</style><body>' . staff_ui_bar('ai', 'AI pipeline') . '<main class=wrap>';
+echo '<div class=top><h1>AI pipeline</h1><span class=tag>' . count($ops) . (count($ops) === 1 ? ' opportunity' : ' opportunities') . '</span></div>';
 if ($msg) echo '<p class=ok>' . h($msg) . '</p>';
 if ($err) echo '<p class=bad>' . h($err) . '</p>';
 
@@ -119,7 +115,7 @@ if ($detail) {
     echo '<p><strong>Contact:</strong> ' . h($o['contact']['name']) . ' &middot; <a href="mailto:' . h($o['contact']['email']) . '">' . h($o['contact']['email']) . '</a>';
     if ($o['contact']['phone'] !== '') echo ' &middot; <a href="tel:' . h($o['contact']['phone']) . '">' . h($o['contact']['phone']) . '</a>';
     echo '</p>';
-    echo '<p class=mono style="font-size:.8rem;color:#9fb3dd">via ' . h($o['attribution']['page']) . ($o['attribution']['ref'] !== '' ? ' &larr; ' . h($o['attribution']['ref']) : '') . ' &middot; slack sync: ' . h(isset($o['sync']['slack']) ? $o['sync']['slack'] : '-') . '</p>';
+    echo '<p class=mono style="font-size:.8rem;color:var(--mut)">via ' . h($o['attribution']['page']) . ($o['attribution']['ref'] !== '' ? ' &larr; ' . h($o['attribution']['ref']) : '') . ' &middot; slack sync: ' . h(isset($o['sync']['slack']) ? $o['sync']['slack'] : '-') . '</p>';
 
     $cur = $o['stage']; $next = isset($stages[$cur]) ? $stages[$cur] : [];
     echo '<form method=post style="margin-top: .9rem;display:grid;gap:.6rem;max-width:640px">';
@@ -128,7 +124,7 @@ if ($detail) {
     foreach (array_keys($stages) as $st) { if ($st === $cur) continue;
         $mark = in_array($st, $next, true) ? '' : ' *';
         echo '<option value="' . $st . '">' . $st . $mark . '</option>'; }
-    echo '</select> <span style="font-size:.78rem;color:#9fb3dd">* = off the normal map, needs a note</span></label>';
+    echo '</select> <span style="font-size:.78rem;color:var(--mut)">* = off the normal map, needs a note</span></label>';
     echo '<label>Work state <select name=work_state><option value="">' . h($o['work_state']) . ' (keep)</option>';
     foreach (ai_pipe_work_states() as $ws) { if ($ws !== $o['work_state']) echo '<option>' . $ws . '</option>'; }
     echo '</select></label>';
@@ -143,8 +139,8 @@ if ($detail) {
     }
     echo '</table><p><a href="ai-admin.php">&larr; back to the board</a></p></div>';
 } else {
-    echo '<p style="margin:.2rem 0 .8rem">Filter: <a href="ai-admin.php">all</a>';
-    foreach (array_keys($stages) as $st) echo ' &middot; <a href="?stage=' . $st . '">' . $st . '</a>';
+    echo '<p style="margin:.2rem 0 .8rem">Filter: <a href="ai-admin.php">All</a>';
+    foreach (array_keys($stages) as $st) echo ' &middot; <a href="?stage=' . $st . '">' . ucfirst(strtolower(str_replace('_', ' ', $st))) . '</a>';
     echo '</p><div class=card><table><tr><th>Ref</th><th>Created</th><th>Stage</th><th>Waiting on</th><th>Company</th><th>Owner</th><th>Next action</th><th>Problem</th></tr>';
     foreach ($ops as $o) {
         if ($filter !== '' && $o['stage'] !== $filter) continue;

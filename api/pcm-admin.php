@@ -13,6 +13,7 @@ $SECRET = __DIR__ . '/pcm-admin-secret.php';
 $DATA   = __DIR__ . '/pcm-data.json';
 if (!file_exists($SECRET)) { http_response_code(503); exit('Not configured: create api/pcm-admin-secret.php'); }
 require $SECRET; // $PCM_ADMIN_PASS
+require_once __DIR__ . '/staff-ui.php';   // the consoles' shared look
 require_once __DIR__ . '/visitors-tally-lib.php';   // vis_staff_rec_ok() - the staff token rule
 
 // Abort on a present-but-unparseable file rather than returning an empty DB - otherwise a torn
@@ -55,12 +56,12 @@ $CSRF = $_SESSION['csrf'];
 // every mutation must carry the CSRF token
 if (($_POST['do'] ?? '') !== '' && !hash_equals($CSRF, (string)($_POST['csrf'] ?? ''))) { http_response_code(403); exit('bad token'); }
 if (empty($_SESSION['pcm_ok'])) {
-    echo '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>365 PC Manager admin</title>';
-    echo '<body style="font-family:system-ui,Segoe UI,sans-serif;background:#070d22;color:#eaf4ff;display:grid;place-items:center;min-height:100vh;margin:0;padding:1rem;box-sizing:border-box">';
-    echo '<form method=post style="background:#0d1631;padding:2rem;border-radius:16px;border:1px solid #1f2c4a;width:100%;max-width:360px;box-sizing:border-box">';
-    echo '<div style="display:flex;align-items:center;gap:.7rem;margin:0 0 1.2rem"><span style="width:34px;height:34px;border-radius:8px;background:#1d97e3;display:grid;place-items:center;font-weight:700;font-size:15px">365</span><h2 style="margin:0;font-size:1.2rem">PC Manager console</h2></div><input type=password name=pass placeholder=Passphrase autofocus style="width:100%;padding:.7rem;border-radius:8px;border:1px solid #2a3b63;background:#0b1226;color:#fff;box-sizing:border-box">';
-    echo '<button style="margin-top:1rem;width:100%;padding:.7rem;border:0;border-radius:8px;background:#1d97e3;color:#fff;font-size:1rem;cursor:pointer">Sign in</button>';
-    echo '<p style="margin:1.1rem 0 0;color:#9fb5d3;font-size:.88rem;line-height:1.5">No passphrase to hand? Sign in to the <a href="/portal/" style="color:#5cb8f0">portal</a> as staff and press <strong>Full PCM console</strong> &mdash; it opens this page already signed in.</p></form>';
+    echo '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>365 PC Manager admin</title>' . staff_ui_css();
+    echo '<body style="font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;place-items:center;min-height:100vh;margin:0;padding:1rem;box-sizing:border-box">';
+    echo '<form method=post style="background:var(--panel);padding:2rem;border-radius:16px;border:1px solid var(--line);width:100%;max-width:360px;box-sizing:border-box">';
+    echo '<div style="display:flex;align-items:center;gap:.7rem;margin:0 0 1.2rem"><span style="width:34px;height:34px;border-radius:8px;background:var(--btn);display:grid;place-items:center;font-weight:700;font-size:15px">365</span><h2 style="margin:0;font-size:1.2rem">PC Manager console</h2></div><input type=password name=pass placeholder=Passphrase autofocus style="width:100%;padding:.7rem;border-radius:8px;border:1px solid var(--line2);background:var(--field);color:var(--ink);box-sizing:border-box">';
+    echo '<button style="margin-top:1rem;width:100%;padding:.7rem;border:0;border-radius:8px;background:var(--btn);color:#fff;font-size:1rem;cursor:pointer">Sign in</button>';
+    echo '<p style="margin:1.1rem 0 0;color:var(--mut);font-size:.88rem;line-height:1.5">No passphrase to hand? Sign in to the <a href="/portal/" style="color:var(--link)">portal</a> as staff and press <strong>Full PCM console</strong> &mdash; it opens this page already signed in.</p></form>';
     exit;
 }
 
@@ -634,59 +635,42 @@ foreach($cust as $key=>$c){
     }
 }
 ?><!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>365 PC Manager console</title><style>
-@font-face{font-family:"Clash Display";font-weight:600;font-display:swap;src:url(/fonts/clash-display-600.woff2) format("woff2")}
-@font-face{font-family:Archivo;font-weight:400;font-display:swap;src:url(/fonts/archivo-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Archivo;font-weight:600;font-display:swap;src:url(/fonts/archivo-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Archivo;font-weight:700;font-display:swap;src:url(/fonts/archivo-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
-:root{color-scheme:dark}
-body{font-family:Archivo,system-ui,"Segoe UI",sans-serif;background:#070d22;color:#eaf4ff;margin:0;font-size:15px;line-height:1.45}
-a{color:#5cb8f0}
-.bar{position:sticky;top:0;z-index:20;background:rgba(7,13,34,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #1c2947}
-.bar__in{max-width:1240px;margin:0 auto;padding:.5rem 1.25rem;min-height:52px;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
-.logo{width:34px;height:34px;border-radius:8px;background:#1d97e3;color:#fff;display:grid;place-items:center;font-family:"Clash Display",Archivo,sans-serif;font-weight:700;font-size:15px}
-.bname{font-family:"Clash Display",Archivo,sans-serif;font-weight:600;font-size:1.1rem}
-.where{color:#9fb5d3}
-.sp{flex:1}
-.barlinks{display:flex;gap:.4rem;flex-wrap:wrap}
-.barlinks a{display:inline-flex;align-items:center;min-height:38px;padding:0 .85rem;border-radius:999px;border:1px solid #2a3a5e;color:#eaf4ff;text-decoration:none;font-weight:600;font-size:.88rem}
-.barlinks a:hover{border-color:#1d97e3}
+<title>365 PC Manager console</title><?=staff_ui_css()?><style>
+body{font-size:15px}.wrap,.bar__in,.nav{max-width:1400px}
+.barlinks a{min-height:38px;font-size:.88rem}
 .nav{max-width:1240px;margin:0 auto;padding:0 1.25rem;display:flex;gap:.1rem;overflow-x:auto}
-.nav a{padding:.6rem .8rem;color:#9fb5d3;text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap;border-bottom:3px solid transparent}
-.nav a:hover,.nav a:focus-visible{color:#eaf4ff;border-bottom-color:#1d97e3}
-.nav a b{display:inline-block;margin-left:.35rem;padding:0 .45rem;border-radius:999px;background:#24406b;color:#fff;font-size:.72rem;line-height:1.5}
-.nav a.hot b{background:#d2475f}
-.wrap{max-width:1240px;margin:0 auto;padding:1.4rem 1.25rem 2.5rem}
-h1{font-family:"Clash Display",Archivo,sans-serif;font-weight:600;font-size:1.7rem;margin:0}
+.nav a{padding:.6rem .8rem;color:var(--mut);text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap;border-bottom:3px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);border-bottom-color:var(--link)}
+.nav a b{display:inline-block;margin-left:.35rem;padding:0 .45rem;border-radius:999px;background:var(--btn);color:#fff;font-size:.72rem;line-height:1.5}
+.nav a.hot b{background:var(--badbtn)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:.9rem 0 1.3rem}
-.kpi{background:#0d1631;border:1px solid #1f2c4a;border-radius:14px;padding:.85rem 1rem}
-.kpi b{font-size:1.8rem;display:block;line-height:1.15}.kpi span{color:#9fb5d3;font-size:.85rem}
-.msg{background:#0e2a17;border:1px solid #1e7a3a;color:#c6f6d5;padding:.75rem 1rem;border-radius:12px;margin-bottom:1rem;font-size:.92rem}
-.sec{background:#0d1631;border:1px solid #1f2c4a;border-radius:16px;padding:1.1rem 1.25rem;margin-bottom:1.1rem;scroll-margin-top:110px}
-.sec--alert{border-color:#5a2c45;background:linear-gradient(160deg,rgba(232,99,126,.08),#0d1631 55%)}
-.sec--ask{border-color:#24406b}
-h2.sh{font-size:1.1rem;font-weight:700;margin:0 0 .35rem;color:#eaf4ff}
-h2.sh small{font-weight:600;color:#9fb5d3;font-size:.9rem;margin-left:.3rem}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:.85rem 1rem}
+.kpi b{font-size:1.8rem;display:block;line-height:1.15}.kpi span{color:var(--mut);font-size:.85rem}
+.msg{background:var(--goodbg);border:1px solid var(--goodln);color:var(--good);padding:.75rem 1rem;border-radius:12px;margin-bottom:1rem;font-size:.92rem}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:1.1rem 1.25rem;margin-bottom:1.1rem;scroll-margin-top:110px}
+.sec--alert{border-color:var(--badln);background:linear-gradient(160deg,rgba(232,99,126,.08),var(--panel) 55%)}
+.sec--ask{border-color:var(--btn)}
+h2.sh{font-size:1.1rem;font-weight:700;margin:0 0 .35rem;color:var(--ink)}
+h2.sh small{font-weight:600;color:var(--mut);font-size:.9rem;margin-left:.3rem}
 form.inline{display:inline}
 input,select,button,textarea{font:inherit}
-input,select,textarea{background:#0a1128;color:#eaf4ff;border:1px solid #2a3a5e;border-radius:9px;padding:.55rem .65rem}
-input:focus,select:focus,textarea:focus{outline:2px solid #1d97e3;outline-offset:1px}
-button{background:#1d97e3;color:#fff;border:0;border-radius:9px;padding:.5rem .95rem;cursor:pointer;font-weight:600;min-height:36px}
-button.ghost{background:transparent;border:1px solid #2a3a5e;color:#c4d6ee}
-button.warn{background:#8e2f3d}
+input,select,textarea{background:var(--field);color:var(--ink);border:1px solid var(--line2);border-radius:9px;padding:.55rem .65rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--link);outline-offset:1px}
+button{background:var(--btn);color:#fff;border:0;border-radius:9px;padding:.5rem .95rem;cursor:pointer;font-weight:600;min-height:36px}
+button.ghost{background:transparent;border:1px solid var(--line2);color:var(--ink)}
+button.warn{background:var(--badbtn)}
 button:hover{filter:brightness(1.1)}
-button:focus-visible,a:focus-visible{outline:2px solid #5cb8f0;outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 table{width:100%;border-collapse:collapse;margin-top:.5rem}
-th,td{text-align:left;padding:.65rem .55rem;border-bottom:1px solid #1c2947;font-size:.92rem;vertical-align:top}
-th{color:#9fb5d3;font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-family:"IBM Plex Mono",ui-monospace,monospace}
+th,td{text-align:left;padding:.65rem .55rem;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-family:"IBM Plex Mono",ui-monospace,monospace}
 tbody tr:hover td{background:rgba(29,151,227,.04)}
 .tblwrap{overflow-x:auto}
-.key{font-family:"IBM Plex Mono",ui-monospace,monospace;background:#0a1128;padding:.15rem .45rem;border-radius:6px;border:1px solid #2a3a5e}
-.pill{padding:.18rem .55rem;border-radius:99px;font-size:.74rem;font-weight:600}.pro{background:rgba(0,206,27,.14);color:#5fe07a}.free{background:#1a2544;color:#9fb5d3}
-.mach{color:#9fb5d3;font-size:.84rem;margin-top:.3rem}.dot{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:.3rem}
-.add{display:grid;grid-template-columns:1.3fr 1.3fr .8fr 1fr auto;gap:.7rem;align-items:end;padding:.9rem 1rem;border:1px dashed #2a3a5e;border-radius:12px;margin:.7rem 0 .4rem}
-.add label{display:block;font-size:.76rem;color:#9fb5d3;margin-bottom:.25rem}
+.key{font-family:"IBM Plex Mono",ui-monospace,monospace;background:var(--field);padding:.15rem .45rem;border-radius:6px;border:1px solid var(--line2)}
+.pill{padding:.18rem .55rem;border-radius:99px;font-size:.74rem;font-weight:600}.pro{background:var(--goodbg);color:var(--good)}.free{background:var(--btn2);color:var(--mut)}
+.mach{color:var(--mut);font-size:.84rem;margin-top:.3rem}.dot{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:.3rem}
+.add{display:grid;grid-template-columns:1.3fr 1.3fr .8fr 1fr auto;gap:.7rem;align-items:end;padding:.9rem 1rem;border:1px dashed var(--line2);border-radius:12px;margin:.7rem 0 .4rem}
+.add label{display:block;font-size:.76rem;color:var(--mut);margin-bottom:.25rem}
 .add input,.add select{width:100%;box-sizing:border-box}
 #customers td:nth-child(5){min-width:13rem}#customers td:last-child{min-width:12rem;white-space:normal !important}
 #customers td:last-child form.inline{display:inline-block;margin:0 .3rem .4rem 0}
@@ -695,7 +679,7 @@ tbody tr:hover td{background:rgba(29,151,227,.04)}
 </style></head><body>
 <header class=bar><div class=bar__in>
   <span class=logo>365</span><span class=bname>365 Techies</span><span class=where>PC Manager console</span><span class=sp></span>
-  <nav class=barlinks aria-label="Console links"><a href="/portal/">Staff area</a><a href="tm-admin.php">Text messages</a><a href="?export=1&amp;csrf=<?= htmlspecialchars($CSRF) ?>" title="Download every customer store as one zip - keep it somewhere off this server">Export data</a><a href="?logout=1">Sign out</a></nav>
+  <nav class=barlinks aria-label="Console links"><a href="/portal/">Staff area</a><a href="/portal/?console=comms">Comms inbox</a><a href="/portal/?console=ai">AI pipeline</a><a href="tm-admin.php">Text messages</a><a href="?export=1&amp;csrf=<?= htmlspecialchars($CSRF) ?>" title="Download every customer store as one zip - keep it somewhere off this server">Export data</a><a href="?logout=1">Sign out</a></nav>
 </div>
 <nav class=nav aria-label="Console sections">
   <?php if($calls): ?><a class=hot href="#calls">Worth a call<b><?=count($calls)?></b></a><?php endif; ?>
@@ -708,9 +692,9 @@ tbody tr:hover td{background:rgba(29,151,227,.04)}
 <div class=kpis>
  <div class=kpi><b><?=count($cust)?></b><span>customers</span></div>
  <div class=kpi><b><?=$pcs?></b><span>machines</span></div>
- <div class=kpi><b style="color:#39d353"><?=$active?></b><span>checked in today</span></div>
- <div class=kpi><b style="color:#1d97e3"><?=count($online)?></b><span>signed in to portal</span></div>
- <?php if($onlineNow): ?><div class=kpi><b style="color:#39d353"><?=$onlineNow?></b><span>using it right now</span></div><?php endif; ?>
+ <div class=kpi><b style="color:var(--good)"><?=$active?></b><span>checked in today</span></div>
+ <div class=kpi><b style="color:var(--link)"><?=count($online)?></b><span>signed in to portal</span></div>
+ <?php if($onlineNow): ?><div class=kpi><b style="color:var(--good)"><?=$onlineNow?></b><span>using it right now</span></div><?php endif; ?>
 </div>
 <?php if($msg) echo '<div class=msg>'.h($msg).'</div>'; ?>
 
@@ -723,18 +707,18 @@ tbody tr:hover td{background:rgba(29,151,227,.04)}
       <td><strong><?=h($ca['name'])?></strong><?php if($ca['email'])echo '<div class=mach>'.h($ca['email']).'</div>';?></td>
       <td><span class="pill <?=$ca['tier']==='pro'?'pro':'free'?>"><?=$ca['tier']==='pro'?'On support':'Free'?></span></td>
       <td><?=h($ca['pc'])?></td>
-      <td style="color:#ffb4a2"><?=h($ca['why'])?></td>
+      <td style="color:var(--bad)"><?=h($ca['why'])?></td>
       <td><?php if($ca['email'])echo '<a href="mailto:'.h($ca['email']).'?subject=Your%20PC%20flagged%20something">email</a>';?></td>
     </tr>
   <?php endforeach; ?>
   </tbody></table>
-  <p style="color:#c99;font-size:.78rem;margin:.6rem 0 0">Free-tier machines here are warm upsell leads &mdash; a quick call fixing the flag is the natural way into a support plan.</p>
+  <p style="color:var(--mut);font-size:.78rem;margin:.6rem 0 0">Free-tier machines here are warm upsell leads &mdash; a quick call fixing the flag is the natural way into a support plan.</p>
 </div>
 <?php endif; ?>
 <?php if($pendings): ?>
 <div class="sec sec--ask" id=signins>
   <h2 class=sh>Sign-in requests <small><?=count($pendings)?> to confirm</small></h2>
-  <p style="color:#9fb5d3;font-size:.82rem;margin:0 0 .6rem">Someone signed into the app with a booking account whose email matches one of your <strong>Pro</strong> customers. Approving switches their app to support mode. Only approve if you recognise them as that customer.</p>
+  <p style="color:var(--mut);font-size:.82rem;margin:0 0 .6rem">Someone signed into the app with a booking account whose email matches one of your <strong>Pro</strong> customers. Approving switches their app to support mode. Only approve if you recognise them as that customer.</p>
   <table style="margin-top:0"><thead><tr><th>Signed in as</th><th>Matches your Pro customer</th><th>When</th><th></th></tr></thead><tbody>
   <?php foreach($pendings as $pn): ?>
     <tr>
@@ -765,10 +749,10 @@ tbody tr:hover td{background:rgba(29,151,227,.04)}
   <td><strong><?=h($c['name'])?></strong><?php if(!empty($c['via']) && $c['via']==='signin')echo ' <span class="pill free" style="font-size:.66rem">signed in</span>';?>
     <form method=post class=inline style="margin-top:.35rem"><input type=hidden name=csrf value="<?=h($CSRF)?>"><input type=hidden name=do value=email><input type=hidden name=key value="<?=h($key)?>">
     <input name=email type=email value="<?=h($c['email']??'')?>" style="width:185px;font-size:.75rem" placeholder="no email - add one" title="Every email we send this customer goes here: the service report, the review ask, booking confirmations. Leave blank to send them nothing."><button class=ghost>save</button></form>
-    <?php if(empty($c['email'])): ?><div class=mach style="color:#e8a13c">no email &mdash; gets no service report</div><?php endif; ?>
+    <?php if(empty($c['email'])): ?><div class=mach style="color:var(--warn)">no email &mdash; gets no service report</div><?php endif; ?>
     <?php $rc = (isset($c['report_cc']) && is_array($c['report_cc'])) ? $c['report_cc'] : null; ?>
     <?php if ($rc && !empty($rc['email'])): ?>
-      <div class=mach style="color:#86b6e8" title="A copy of each service report goes here. The customer agreed on this date; the relative can stop it from a link in every copy.">&#128231; report copy &rarr; <?=h(($rc['name'] ?? '') !== '' ? $rc['name'] . ' ' : '')?>(<?=h($rc['email'])?>) &middot; agreed <?=h($rc['ok'] ?? '')?>
+      <div class=mach style="color:var(--link)" title="A copy of each service report goes here. The customer agreed on this date; the relative can stop it from a link in every copy.">&#128231; report copy &rarr; <?=h(($rc['name'] ?? '') !== '' ? $rc['name'] . ' ' : '')?>(<?=h($rc['email'])?>) &middot; agreed <?=h($rc['ok'] ?? '')?>
       <form method=post class=inline onsubmit="return confirm('Stop sending copies of this customer\'s service reports to this person?')"><input type=hidden name=csrf value="<?=h($CSRF)?>"><input type=hidden name=do value=reportcc><input type=hidden name=key value="<?=h($key)?>"><input type=hidden name=clear value=1><button class=ghost>stop</button></form></div>
     <?php else: ?>
       <details class=mach><summary style="cursor:pointer">+ copy their reports to family</summary>
@@ -797,15 +781,15 @@ tbody tr:hover td{background:rgba(29,151,227,.04)}
   <td>
     <?php $ms=$c['machines']??array(); if(!$ms) echo '<span class=mach>none activated yet</span>';
       $latestVer=0; $vj=@json_decode((string)@file_get_contents(__DIR__.'/../downloads/pcm/version.json'),true); if(is_array($vj)) $latestVer=intval($vj['ver']??0);
-      foreach($ms as $id=>$m){ $sc=intval($m['score']??0); $col=$sc>=80?'#39d353':($sc>=55?'#e0b341':'#e8637e');
+      foreach($ms as $id=>$m){ $sc=intval($m['score']??0); $col=$sc>=80?'var(--good)':($sc>=55?'var(--warn)':'var(--bad)');
         $seen=$m['seen']??''; $fresh=substr($seen,0,10)===$today;
         $mv=intval($m['ver']??0);
-        $vchip = $mv>0 ? ' · <span style="opacity:.75;color:'.(($latestVer>0&&$mv<$latestVer)?'#e0b341':'#8fa3bd').'">app v'.$mv.(($latestVer>0&&$mv<$latestVer)?' (v'.$latestVer.' out - updates itself)':'').'</span>' : '';
+        $vchip = $mv>0 ? ' · <span style="opacity:.75;color:'.(($latestVer>0&&$mv<$latestVer)?'var(--warn)':'var(--mut)').'">app v'.$mv.(($latestVer>0&&$mv<$latestVer)?' (v'.$latestVer.' out - updates itself)':'').'</span>' : '';
         $kh = substr(hash('sha256', $key), 0, 12);
-        $shotLink = (!empty($m['shot']) && is_readable(__DIR__.'/pcm-sos-'.$kh.'-'.$id.'.jpg')) ? ' · <a href="pcm-admin.php?shot='.h($kh.'-'.$id).'" target=_blank style="color:#1d97e3">📸 their screen ('.h($m['shot']).')</a>' : '';
+        $shotLink = (!empty($m['shot']) && is_readable(__DIR__.'/pcm-sos-'.$kh.'-'.$id.'.jpg')) ? ' · <a href="pcm-admin.php?shot='.h($kh.'-'.$id).'" target=_blank style="color:var(--link)">📸 their screen ('.h($m['shot']).')</a>' : '';
         // v36: photos sent from the customer's phone (pcm.php photoup) - newest first, the same authed viewer
-        foreach (array_reverse((array)($m['photos'] ?? array())) as $pp) { $pid = preg_replace('/[^a-f0-9\-]/', '', (string)($pp['f'] ?? '')); if ($pid !== '' && is_readable(__DIR__.'/pcm-sos-'.$pid.'.jpg')) $shotLink .= ' · <a href="pcm-admin.php?shot='.h($pid).'" target=_blank style="color:#1d97e3">📷 phone photo ('.h($pp['t'] ?? '').')</a>'; }
-        echo '<div class=mach><span class=dot style="background:'.$col.'"></span><strong style="color:#eef">'.h($m['name']?:$id).'</strong> — '.$sc.'% '.h($m['verdict']??'').' <span style="opacity:.6">· seen '.h($seen).($fresh?' ✓':'').(!empty($m['help'])?' · 🆘 '.h($m['help']):'').'</span>'.$vchip.$shotLink.'</div>';
+        foreach (array_reverse((array)($m['photos'] ?? array())) as $pp) { $pid = preg_replace('/[^a-f0-9\-]/', '', (string)($pp['f'] ?? '')); if ($pid !== '' && is_readable(__DIR__.'/pcm-sos-'.$pid.'.jpg')) $shotLink .= ' · <a href="pcm-admin.php?shot='.h($pid).'" target=_blank style="color:var(--link)">📷 phone photo ('.h($pp['t'] ?? '').')</a>'; }
+        echo '<div class=mach><span class=dot style="background:'.$col.'"></span><strong style="color:var(--ink)">'.h($m['name']?:$id).'</strong> — '.$sc.'% '.h($m['verdict']??'').' <span style="opacity:.6">· seen '.h($seen).($fresh?' ✓':'').(!empty($m['help'])?' · 🆘 '.h($m['help']):'').'</span>'.$vchip.$shotLink.'</div>';
       } ?>
   </td>
   <td style="white-space:nowrap">
@@ -831,25 +815,25 @@ tbody tr:hover td{background:rgba(29,151,227,.04)}
     <form method=post class=inline onsubmit="return confirm('Remove this customer, all their machines, and their stored WiFi surveys and screenshots?')"><input type=hidden name=csrf value="<?=h($CSRF)?>"><input type=hidden name=do value=del><input type=hidden name=key value="<?=h($key)?>"><button class=warn>×</button></form>
   </td>
 </tr>
-<?php endforeach; if(!$cust) echo '<tr><td colspan=6 style="color:#9fb5d3;padding:2rem;text-align:center">No customers yet — add your first above.</td></tr>'; ?>
+<?php endforeach; if(!$cust) echo '<tr><td colspan=6 style="color:var(--mut);padding:2rem;text-align:center">No customers yet — add your first above.</td></tr>'; ?>
 </tbody></table></div>
-<p style="color:#9fb5d3;font-size:.8rem;margin-top:1.5rem">Easiest way to put a customer on support: copy their <strong>activation link</strong> above and send it (email button, or paste into a Splashtop chat / text). They click it on their PC and 365 PC Manager activates itself. Or they can open <em>Help &amp; Shop</em> in the app, tap <em>Go on support / enter key</em>, and paste the key. Toggle a customer to Free and their app quietly drops back to free mode on its next check-in.</p>
+<p style="color:var(--mut);font-size:.8rem;margin-top:1.5rem">Easiest way to put a customer on support: copy their <strong>activation link</strong> above and send it (email button, or paste into a Splashtop chat / text). They click it on their PC and 365 PC Manager activates itself. Or they can open <em>Help &amp; Shop</em> in the app, tap <em>Go on support / enter key</em>, and paste the key. Toggle a customer to Free and their app quietly drops back to free mode on its next check-in.</p>
 </div>
 
 <?php $news = (isset($db['news']) && is_array($db['news'])) ? $db['news'] : null;
       $newsLive = $news && (empty($news['until']) || (int)$news['until'] >= time()); ?>
 <div class=sec id=news>
   <h2 class=sh>News from 365 <small>the notice on the app&rsquo;s Home page</small></h2>
-  <p style="color:#9fb5d3;font-size:.82rem;margin:0 0 .7rem">
+  <p style="color:var(--mut);font-size:.82rem;margin:0 0 .7rem">
     One short notice at a time, shown until each customer dismisses it. Use it for things customers need to know
     (an email provider change, a Windows deadline, a scam doing the rounds) &mdash; never adverts. Apps pick a change up
     within the hour. Saving again, even with the same words, shows it again to everyone.
   </p>
   <?php if ($news): ?>
-    <div style="background:#0b1226;border:1px solid #2a3b63;border-radius:10px;padding:.7rem .9rem;margin-bottom:.8rem">
-      <div style="font-size:.75rem;color:<?= $newsLive ? '#39d353' : '#e0b341' ?>"><?= $newsLive ? 'SHOWING NOW' : 'ENDED - no longer sent' ?> &middot; <?= ($news['who'] ?? 'all') === 'pro' ? 'support-plan customers' : (($news['who'] ?? 'all') === 'free' ? 'everyone not on a support plan' : 'everyone') ?><?= !empty($news['until']) ? ' &middot; until ' . h(date('j M Y', (int)$news['until'])) : '' ?> &middot; saved <?= h($news['set'] ?? '') ?> UTC</div>
+    <div style="background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:.7rem .9rem;margin-bottom:.8rem">
+      <div style="font-size:.75rem;color:<?= $newsLive ? 'var(--good)' : 'var(--warn)' ?>"><?= $newsLive ? 'SHOWING NOW' : 'ENDED - no longer sent' ?> &middot; <?= ($news['who'] ?? 'all') === 'pro' ? 'support-plan customers' : (($news['who'] ?? 'all') === 'free' ? 'everyone not on a support plan' : 'everyone') ?><?= !empty($news['until']) ? ' &middot; until ' . h(date('j M Y', (int)$news['until'])) : '' ?> &middot; saved <?= h($news['set'] ?? '') ?> UTC</div>
       <div style="font-weight:700;margin-top:.3rem"><?= h($news['title'] ?? '') ?></div>
-      <div style="color:#c9d6ea;font-size:.9rem"><?= h($news['text'] ?? '') ?></div>
+      <div style="color:var(--ink);font-size:.9rem"><?= h($news['text'] ?? '') ?></div>
       <?php if (!empty($news['url'])): ?><div style="font-size:.8rem;margin-top:.2rem"><a href="<?= h($news['url']) ?>" target="_blank" rel="noopener"><?= h($news['url']) ?></a></div><?php endif; ?>
       <form method=post class=inline style="display:block;margin-top:.5rem"><input type=hidden name=csrf value="<?=h($CSRF)?>"><input type=hidden name=do value=newsclear><button class=ghost onclick="return confirm('Remove this notice from every app?')">Remove the notice</button></form>
     </div>
@@ -857,11 +841,11 @@ tbody tr:hover td{background:rgba(29,151,227,.04)}
   <form method=post style="display:grid;grid-template-columns:1fr;gap:.5rem;max-width:640px">
     <input type=hidden name=csrf value="<?=h($CSRF)?>"><input type=hidden name=do value=news>
     <input name=news_title maxlength=60 placeholder="Heading (up to 60 characters)" value="<?= h($news['title'] ?? '') ?>">
-    <textarea name=news_text maxlength=240 rows=3 placeholder="The notice (up to 240 characters, plain text)" style="background:#0b1226;color:#fff;border:1px solid #2a3b63;border-radius:8px;padding:.5rem;font:inherit"><?= h($news['text'] ?? '') ?></textarea>
+    <textarea name=news_text maxlength=240 rows=3 placeholder="The notice (up to 240 characters, plain text)" style="background:var(--field);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:.5rem;font:inherit"><?= h($news['text'] ?? '') ?></textarea>
     <input name=news_url placeholder="Optional link - a page on https://365techies.co.uk/" value="<?= h($news['url'] ?? '') ?>">
     <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
       <select name=news_who><option value=all<?= ($news['who'] ?? 'all') === 'all' ? ' selected' : '' ?>>Everyone with the app</option><option value=pro<?= ($news['who'] ?? '') === 'pro' ? ' selected' : '' ?>>Support-plan customers only</option><option value=free<?= ($news['who'] ?? '') === 'free' ? ' selected' : '' ?>>Everyone NOT on a support plan</option></select>
-      <label style="color:#9fb5d3;font-size:.8rem">Stop showing after <input type=date name=news_until value="<?= !empty($news['until']) ? h(date('Y-m-d', (int)$news['until'])) : '' ?>"></label>
+      <label style="color:var(--mut);font-size:.8rem">Stop showing after <input type=date name=news_until value="<?= !empty($news['until']) ? h(date('Y-m-d', (int)$news['until'])) : '' ?>"></label>
       <button>Save the notice</button>
     </div>
   </form>
@@ -877,11 +861,11 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
 ?>
 <div class=sec id=engineers>
   <h2 class=sh>Engineer mode <small>one-off services</small></h2>
-  <p style="color:#9fb5d3;font-size:.82rem;margin:0 0 .6rem">The PIN an engineer types into 365 PC Manager to run <strong>one</strong> full service, with a report, on a PC that is <strong>not</strong> on a support plan. Setting a PIN replaces that engineer's old one. Letters and numbers only. It is stored as a hash: write it down when you set it, because it cannot be shown again.</p>
+  <p style="color:var(--mut);font-size:.82rem;margin:0 0 .6rem">The PIN an engineer types into 365 PC Manager to run <strong>one</strong> full service, with a report, on a PC that is <strong>not</strong> on a support plan. Setting a PIN replaces that engineer's old one. Letters and numbers only. It is stored as a hash: write it down when you set it, because it cannot be shown again.</p>
   <form method=post class=inline style="margin:0 0 .8rem">
     <input type=hidden name=csrf value="<?=h($CSRF)?>"><input type=hidden name=do value=engpin>
-    <input name=engwho placeholder="Engineer name" style="padding:.45rem;border-radius:8px;border:1px solid #2a3b63;background:#0b1226;color:#fff;width:150px">
-    <input name=engpin placeholder="New PIN (8+ letters/numbers)" autocomplete=off style="padding:.45rem;border-radius:8px;border:1px solid #2a3b63;background:#0b1226;color:#fff;width:190px">
+    <input name=engwho placeholder="Engineer name" style="padding:.45rem;border-radius:8px;border:1px solid var(--line2);background:var(--field);color:var(--ink);width:150px">
+    <input name=engpin placeholder="New PIN (8+ letters/numbers)" autocomplete=off style="padding:.45rem;border-radius:8px;border:1px solid var(--line2);background:var(--field);color:var(--ink);width:190px">
     <button>Set PIN</button>
   </form>
   <?php if($engPins): ?>
@@ -890,15 +874,15 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
     <tr>
       <td><strong><?=h((string)($ep['who'] ?? ''))?></strong></td>
       <td class=mach><?=h((string)($ep['set'] ?? ''))?></td>
-      <td><form method=post class=inline onsubmit="return confirm('Remove this engineer\'s PIN? They will not be able to start a one-off service.')"><input type=hidden name=csrf value="<?=h($CSRF)?>"><input type=hidden name=do value=engpindel><input type=hidden name=engwho value="<?=h((string)($ep['who'] ?? ''))?>"><button style="background:#3a1c1c;border-color:#7a3b2b">Remove</button></form></td>
+      <td><form method=post class=inline onsubmit="return confirm('Remove this engineer\'s PIN? They will not be able to start a one-off service.')"><input type=hidden name=csrf value="<?=h($CSRF)?>"><input type=hidden name=do value=engpindel><input type=hidden name=engwho value="<?=h((string)($ep['who'] ?? ''))?>"><button style="background:var(--badbg);border-color:var(--badln)">Remove</button></form></td>
     </tr>
     <?php endforeach; ?>
   </tbody></table>
   <?php else: ?>
-  <p style="color:#ffb4a2;font-size:.82rem;margin:0">No PIN set, so engineer mode is closed &mdash; the app refuses every attempt until one exists.</p>
+  <p style="color:var(--bad);font-size:.82rem;margin:0">No PIN set, so engineer mode is closed &mdash; the app refuses every attempt until one exists.</p>
   <?php endif; ?>
   <?php if($engRuns): ?>
-  <h3 style="margin:1rem 0 .3rem;font-size:.9rem;color:#86b6e8">Last attempts</h3>
+  <h3 style="margin:1rem 0 .3rem;font-size:.9rem;color:var(--link)">Last attempts</h3>
   <table style="margin-top:0"><thead><tr><th>When</th><th>Engineer</th><th>Customer</th><th>PC</th><th>Result</th></tr></thead><tbody>
     <?php foreach(array_reverse($engRuns) as $er): ?>
     <tr>
@@ -906,7 +890,7 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
       <td><?=h((string)($er['who'] ?? '&mdash;'))?></td>
       <td><?=h((string)($er['cust'] ?? ''))?><?php if(!empty($er['email'])): ?><div class=mach><?=h((string)$er['email'])?></div><?php endif; ?></td>
       <td class=mach><?=h((string)($er['pc'] ?? ''))?></td>
-      <td><?= !empty($er['ok']) ? '<span style="color:#7bd88f">service served</span>' : '<span style="color:#ffb4a2">' . h(str_replace('_', ' ', (string)($er['why'] ?? 'refused'))) . '</span>' ?></td>
+      <td><?= !empty($er['ok']) ? '<span style="color:var(--good)">service served</span>' : '<span style="color:var(--bad)">' . h(str_replace('_', ' ', (string)($er['why'] ?? 'refused'))) . '</span>' ?></td>
     </tr>
     <?php endforeach; ?>
   </tbody></table>
@@ -915,7 +899,7 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
 
 <div class=sec id=email>
   <h2 class=sh>Portal launch email</h2>
-  <p style="color:#9fb5d3;font-size:.82rem;margin:0 0 .7rem">
+  <p style="color:var(--mut);font-size:.82rem;margin:0 0 .7rem">
     A one&#8209;off for customers who were <strong>already signed in</strong> before the new portal existed &mdash;
     they never get the automatic welcome, because that only fires when a portal session is first created and
     theirs already exists. Everyone you sign in from now on is handled automatically.
@@ -943,12 +927,12 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
          got "0 would receive it" because everyone was wrongly stamped, and was
          left on a page with no way to send anything at all - for an hour.
          This is the break-glass tool. It is never hidden. */ ?>
-  <div style="margin-top:.7rem;padding-top:.7rem;border-top:1px solid #2a3b63">
-    <p class=mach style="margin:0 0 .45rem;color:#9fb5d3">Send to one person right now &mdash; goes
+  <div style="margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line2)">
+    <p class=mach style="margin:0 0 .45rem;color:var(--mut)">Send to one person right now &mdash; goes
       straight out, no queue, no waiting, whatever the buttons above say.</p>
     <form method=post class=inline>
       <input type=hidden name=csrf value="<?=h($CSRF)?>">
-      <input name=wcemail type=email placeholder="customer@email" style="padding:.45rem .6rem;border-radius:8px;border:1px solid #2a3b63;background:#0b1226;color:#f0f5fc;font-size:.82rem;min-width:210px">
+      <input name=wcemail type=email placeholder="customer@email" style="padding:.45rem .6rem;border-radius:8px;border:1px solid var(--line2);background:var(--field);color:var(--ink);font-size:.82rem;min-width:210px">
       <!-- both buttons name themselves, so there is no hidden 'do' for one of them to
            silently override depending on document order -->
       <button class=ghost name=do value=wcdiag>&#129514; why hasn&rsquo;t an email arrived?</button>
@@ -957,8 +941,8 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
     </form>
   </div>
 <?php if($wcOne !== null): ?>
-  <div style="margin-top:.9rem;padding:.85rem 1rem;border-radius:10px;background:<?=$wcOne['ok']?'#0c2416':'#2a0f18'?>;border:1px solid <?=$wcOne['ok']?'#1e6b3a':'#7a2740'?>">
-    <div style="font-size:.9rem;color:#f0f5fc">
+  <div style="margin-top:.9rem;padding:.85rem 1rem;border-radius:10px;background:<?=$wcOne['ok']?'var(--goodbg)':'var(--badbg)'?>;border:1px solid <?=$wcOne['ok']?'var(--goodln)':'var(--badln)'?>">
+    <div style="font-size:.9rem;color:var(--ink)">
     <?php if($wcOne['ok'] && !empty($wcOne['marked'])): ?>
       &#9986; <strong><?=h($wcOne['to'])?> marked as already emailed.</strong> Nothing was sent.
       They will be skipped by the automatic welcome and by the repair tool from now on.
@@ -972,32 +956,32 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
   </div>
 <?php endif; ?>
 <?php if($wcDiag !== null): ?>
-  <div style="margin-top:.9rem;padding:.9rem 1rem;background:#0b1226;border:1px solid #2a3b63;border-radius:10px">
-    <div style="font-size:.86rem;color:#f0f5fc;margin-bottom:.5rem"><strong>Welcome queue</strong></div>
+  <div style="margin-top:.9rem;padding:.9rem 1rem;background:var(--field);border:1px solid var(--line2);border-radius:10px">
+    <div style="font-size:.86rem;color:var(--ink);margin-bottom:.5rem"><strong>Welcome queue</strong></div>
     <p class=mach style="margin:0 0 .6rem;line-height:1.7">
-      Sending switched on: <strong style="color:<?=$wcDiag['live']===true?'#39d353':'#e8637e'?>"><?=$wcDiag['live']===true?'YES':($wcDiag['live']===false?'NO — $WC_LIVE is false':'could not read the flag')?></strong><br>
-      Server time: <?=$wcDiag['hour']?>:00 &mdash; <strong style="color:<?=$wcDiag['quiet']?'#e0b341':'#39d353'?>"><?=$wcDiag['quiet']?'QUIET HOURS, nothing sends before 9am':'inside sending hours (9am&ndash;8pm)'?></strong><br>
+      Sending switched on: <strong style="color:<?=$wcDiag['live']===true?'var(--good)':'var(--bad)'?>"><?=$wcDiag['live']===true?'YES':($wcDiag['live']===false?'NO — $WC_LIVE is false':'could not read the flag')?></strong><br>
+      Server time: <?=$wcDiag['hour']?>:00 &mdash; <strong style="color:<?=$wcDiag['quiet']?'var(--warn)':'var(--good)'?>"><?=$wcDiag['quiet']?'QUIET HOURS, nothing sends before 9am':'inside sending hours (9am&ndash;8pm)'?></strong><br>
       Queue file readable: <strong><?=$wcDiag['file']?'yes':'NO — pcm-reviewq.json missing or unreadable'?></strong><br>
       5-minute mail cron:
       <?php if($wcDiag['beat'] === null): ?>
-        <strong style="color:#e0b341">has never checked in &mdash; deploy the heartbeat, then re-check in 10 minutes</strong>
+        <strong style="color:var(--warn)">has never checked in &mdash; deploy the heartbeat, then re-check in 10 minutes</strong>
       <?php elseif($wcDiag['beat'] <= 900): ?>
-        <strong style="color:#39d353">alive, last ran <?=(int)round($wcDiag['beat']/60)?> min ago</strong>
+        <strong style="color:var(--good)">alive, last ran <?=(int)round($wcDiag['beat']/60)?> min ago</strong>
       <?php else: ?>
-        <strong style="color:#e8637e">STOPPED &mdash; last ran <?=(int)round($wcDiag['beat']/60)?> minutes ago. Nothing is being sent.</strong>
+        <strong style="color:var(--bad)">STOPPED &mdash; last ran <?=(int)round($wcDiag['beat']/60)?> minutes ago. Nothing is being sent.</strong>
       <?php endif; ?><br>
       <?php foreach($wcDiag['counts'] as $st=>$n) echo h($st).': <strong>'.(int)$n.'</strong> &nbsp; '; ?>
     </p>
     <?php if($wcDiag['look']): $L=$wcDiag['look']; ?>
-    <div style="margin:0 0 .7rem;padding:.7rem .85rem;background:#0d1530;border-left:3px solid #1d97e3;border-radius:0 8px 8px 0">
+    <div style="margin:0 0 .7rem;padding:.7rem .85rem;background:var(--panel);border-left:3px solid var(--link);border-radius:0 8px 8px 0">
       <div class=mach style="line-height:1.8">
       <?php if(!$L['found']): ?>
-        <strong style="color:#e8637e"><?=h($L['em'])?> is not a customer record at all.</strong><br>
+        <strong style="color:var(--bad)"><?=h($L['em'])?> is not a customer record at all.</strong><br>
         Nothing can be queued for an address we do not hold. Check the spelling, or the sign-in used a different address.
       <?php else: ?>
-        <strong style="color:#f0f5fc"><?=h($L['name'] ?: $L['em'])?></strong> &middot; <?=h($L['tier'])?><br>
-        Has a portal session: <strong style="color:<?=$L['session']?'#39d353':'#e0b341'?>"><?=$L['session']?'yes':'NO — they have never signed in on this device'?></strong><br>
-        Already emailed: <strong style="color:<?=$L['welcomed']?'#e0b341':'#39d353'?>"><?=$L['welcomed'] ? 'YES, at '.h($L['welcomed']).' — this is why nothing new was queued' : 'no'?></strong><br>
+        <strong style="color:var(--ink)"><?=h($L['name'] ?: $L['em'])?></strong> &middot; <?=h($L['tier'])?><br>
+        Has a portal session: <strong style="color:<?=$L['session']?'var(--good)':'var(--warn)'?>"><?=$L['session']?'yes':'NO — they have never signed in on this device'?></strong><br>
+        Already emailed: <strong style="color:<?=$L['welcomed']?'var(--warn)':'var(--good)'?>"><?=$L['welcomed'] ? 'YES, at '.h($L['welcomed']).' — this is why nothing new was queued' : 'no'?></strong><br>
         In the queue now: <strong><?=$L['inqueue'] ? h($L['inqueue']) : 'no entry'?></strong>
       <?php endif; ?>
       </div>
@@ -1006,7 +990,7 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
     <?php if($wcDiag['rows']): ?>
     <div class=mach style="max-height:210px;overflow:auto;line-height:1.8">
       <?php foreach(array_slice($wcDiag['rows'],0,25) as $r): ?>
-        <div><span style="color:<?=$r['st']==='sent'?'#39d353':($r['st']==='pending'?'#e0b341':'#e8637e')?>"><?=h($r['st'])?></span>
+        <div><span style="color:<?=$r['st']==='sent'?'var(--good)':($r['st']==='pending'?'var(--warn)':'var(--bad)')?>"><?=h($r['st'])?></span>
           &middot; <?=h($r['k'])?> &middot; <?=h($r['em'])?> &middot; <?=h($r['ts'])?><?=$r['tries']?' &middot; '.(int)$r['tries'].' attempt(s)':''?></div>
       <?php endforeach; ?>
     </div>
@@ -1016,17 +1000,17 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
   </div>
 <?php endif; ?>
 <?php if($wcPrev !== null): ?>
-  <p style="color:#9fb5d3;font-size:.84rem;margin:0 0 .5rem">
-    <strong style="color:#f0f5fc"><?=$wcPrev['eligible']?></strong> would receive it,
+  <p style="color:var(--mut);font-size:.84rem;margin:0 0 .5rem">
+    <strong style="color:var(--ink)"><?=$wcPrev['eligible']?></strong> would receive it,
     out of <?=$wcPrev['signed_in']?> signed in.
     Skipped: <?=$wcPrev['already']?> already had it,
     <?=$wcPrev['free']?> free members<?=$wcPrev['all']?' (included this time)':''?>,
     <?=$wcPrev['no_email']?> without an email, <?=$wcPrev['gone']?> deleted.
   </p>
   <?php if(!empty($wcPrev['repair'])): ?>
-  <p style="color:#9fb5d3;font-size:.84rem;margin:0 0 .5rem;padding:.6rem .8rem;border-left:3px solid #1d97e3;background:#0d1530;border-radius:0 8px 8px 0">
-    <strong style="color:#f0f5fc">Repair mode.</strong>
-    <strong style="color:#f0f5fc"><?=$wcPrev['bogus']?></strong>
+  <p style="color:var(--mut);font-size:.84rem;margin:0 0 .5rem;padding:.6rem .8rem;border-left:3px solid var(--link);background:var(--panel);border-radius:0 8px 8px 0">
+    <strong style="color:var(--ink)">Repair mode.</strong>
+    <strong style="color:var(--ink)"><?=$wcPrev['bogus']?></strong>
     <?=$wcPrev['bogus']===1?'customer was':'customers were'?> marked as emailed with nothing
     actually in the queue behind it &mdash; the bug fixed on 30 July 2026. They are included
     above. Anyone genuinely emailed keeps a queue record for ever and is still skipped, so
@@ -1034,7 +1018,7 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
   </p>
   <?php endif; ?>
   <?php if($wcPrev['who']): ?>
-  <details style="margin:0 0 .7rem"><summary style="cursor:pointer;color:#86b6e8;font-size:.82rem">Show the list</summary>
+  <details style="margin:0 0 .7rem"><summary style="cursor:pointer;color:var(--link);font-size:.82rem">Show the list</summary>
     <div class=mach style="max-height:180px;overflow:auto;margin-top:.4rem;line-height:1.7">
       <?php foreach($wcPrev['who'] as $wl) echo h($wl).'<br>'; ?>
     </div>
@@ -1047,7 +1031,7 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
     <button>&#128233; Send it to <?=$wcPrev['eligible']?> customer(s)</button>
   </form>
   <?php else: ?>
-  <p style="color:#9fb5d3;font-size:.82rem;margin:0">Nobody is waiting &mdash; everyone signed in has already had it.</p>
+  <p style="color:var(--mut);font-size:.82rem;margin:0">Nobody is waiting &mdash; everyone signed in has already had it.</p>
   <?php endif; ?>
 <?php endif; ?>
 </div>
@@ -1055,7 +1039,7 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
 <?php if($online): ?>
 <div class=sec id=online>
   <h2 class=sh>Signed in to the portal <small><?=count($online)?> customer(s)</small></h2>
-  <p style="color:#9fb5d3;font-size:.82rem;margin:0 0 .7rem">
+  <p style="color:var(--mut);font-size:.82rem;margin:0 0 .7rem">
     Sessions last a year and renew every visit, so this is everyone who can open their portal
     without signing in again. &ldquo;Last opened&rdquo; is genuinely the last time they used it.
   </p>
@@ -1066,11 +1050,11 @@ $engRuns = is_array($engRuns) ? array_slice($engRuns, -12) : array();
              : ($ago < 900 ? 'now' : ($ago < 3600 ? round($ago/60).' min ago'
              : ($ago < 172800 ? round($ago/3600).' hr ago' : round($ago/86400).' days ago'))); ?>
     <tr>
-      <td><strong><?=h($o['name'])?></strong><?php if($o['gone']): ?><div class=mach style="color:#e8637e">customer record deleted &mdash; stale session</div><?php endif; ?></td>
+      <td><strong><?=h($o['name'])?></strong><?php if($o['gone']): ?><div class=mach style="color:var(--bad)">customer record deleted &mdash; stale session</div><?php endif; ?></td>
       <td><span class="pill <?=$o['tier']==='pro'?'pro">On support':'free">Free'?></span></td>
       <td><?=(int)$o['n']?></td>
-      <td<?=$ago && $ago<900?' style="color:#39d353;font-weight:700"':''?>><?=h($lbl)?></td>
-      <td class=mach><?=$o['welcomed']?'yes':'<span style="color:#e0b341">not yet</span>'?></td>
+      <td<?=$ago && $ago<900?' style="color:var(--good);font-weight:700"':''?>><?=h($lbl)?></td>
+      <td class=mach><?=$o['welcomed']?'yes':'<span style="color:var(--warn)">not yet</span>'?></td>
     </tr>
   <?php endforeach; ?>
   </tbody></table>
