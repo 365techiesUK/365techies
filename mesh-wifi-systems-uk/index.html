@@ -75,11 +75,11 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=125" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
-  html.css-sos{background:#070d22;color:#eaf4ff;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}/*LT*/html:where([data-theme="light"]).css-sos{background:#e7e9f2;color:#0e1d2f}/*TL*/
+  html.css-sos{background:#070d22;color:#eaf4ff;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}/*LT*/html:where([data-theme="light"]).css-sos{background:#f7f9fc;color:#0e1d2f}/*TL*/
   html.css-sos body{max-width:44rem;margin:0 auto;padding:1rem 1.1rem 3rem}
   html.css-sos a{color:#6cc4f5}/*LT*/html:where([data-theme="light"]).css-sos a{color:#0a6293}/*TL*/
   html.css-sos svg,html.css-sos img{max-width:100%;max-height:64px;height:auto}
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=125&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -423,8 +423,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -712,7 +712,7 @@
 .mfilter{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:0 0 1.6rem}
 .mfilter button{font:600 .78rem/1 var(--font-mono,inherit);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;cursor:pointer;transition:color .18s,border-color .18s,background .18s}/*LT*/:where(html[data-theme="light"]) .mfilter button{background:rgba(10,16,31,.03)}/*TL*/
 .mfilter button:hover{color:#fff;border-color:var(--cyan)}/*LT*/:where(html[data-theme="light"]) .mfilter button:hover{color:#152242}/*TL*/
-.mfilter button[aria-pressed="true"]{color:#06121f;background:var(--cyan);border-color:var(--cyan)}/*LT*/:where(html[data-theme="light"]) .mfilter button[aria-pressed="true"]{color:#e9eef3}/*TL*/
+.mfilter button[aria-pressed="true"]{color:#06121f;background:var(--cyan);border-color:var(--cyan)}/*LT*/:where(html[data-theme="light"]) .mfilter button[aria-pressed="true"]{color:#f7fafc}/*TL*/
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
 .mcard{border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.25rem;background:rgba(255,255,255,.02);display:flex;flex-direction:column}/*LT*/:where(html[data-theme="light"]) .mcard{background:rgba(10,16,31,.02)}/*TL*/
 .mcard[hidden]{display:none}
@@ -795,7 +795,7 @@
 .np{border:1px solid var(--line);border-radius:18px;padding:1.4rem 1.5rem;background:rgba(255,255,255,.02);max-width:760px;margin:0 auto}/*LT*/:where(html[data-theme="light"]) .np{background:rgba(10,16,31,.02)}/*TL*/
 .np__row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
 .np label{display:block;font:600 .68rem/1 var(--font-mono,inherit);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:.4rem}
-.np select{width:100%;padding:.7rem .8rem;border-radius:10px;border:1px solid var(--line);background:#0d1526;color:#fff;font-size:.95rem}/*LT*/:where(html[data-theme="light"]) .np select{background:#e2e6ed;color:#152242}/*TL*/
+.np select{width:100%;padding:.7rem .8rem;border-radius:10px;border:1px solid var(--line);background:#0d1526;color:#fff;font-size:.95rem}/*LT*/:where(html[data-theme="light"]) .np select{background:#f4f8fb;color:#152242}/*TL*/
 .np__checks{display:flex;flex-wrap:wrap;gap:1rem;margin:.2rem 0 1.2rem}
 .np__checks label{display:flex;align-items:center;gap:.5rem;text-transform:none;letter-spacing:0;font-family:inherit;font-size:.9rem;font-weight:400;color:#dfe9f7;margin:0}/*LT*/:where(html[data-theme="light"]) .np__checks label{color:#11233c}/*TL*/
 .np__out{border-top:1px solid var(--line);padding-top:1.2rem}
@@ -998,8 +998,9 @@
   <footer class="site-footer">
     <div class="footer-areas">
       <details class="footer-fold" open>
-      <summary class="footer-areas__head mono">AREAS WE COVER &mdash; DORSET, NEW FOREST &amp; HAMPSHIRE</summary>
+      <summary class="footer-areas__head mono">REMOTE HELP UK-WIDE &mdash; LOCAL VISITS ACROSS DORSET</summary>
       <nav class="footer-areas__links" aria-label="Areas we cover">
+        <a href="/remote-it-support/">Remote help, anywhere in the UK</a>
         <a href="/it-support-dorset/">IT support near you &mdash; all Dorset</a>
         <a href="/it-support-bournemouth/">Bournemouth</a>
         <a href="/it-support-christchurch/">Christchurch</a>
@@ -1039,7 +1040,7 @@
           </svg>
           <span class="logo__text"><em>365</em>techies</span>
         </a>
-        <p>The IT support experts. A family-run business established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists, providing monthly IT support for homes and businesses across Bournemouth, Poole and Dorset.</p>
+        <p>The IT support experts. A family-run business established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists, providing monthly IT support for homes and businesses across Bournemouth, Poole and Dorset, and remote help anywhere in the UK.</p>
         <div class="partner-badges" role="group" aria-label="Accreditations">
           <span class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5"/></svg>Family Business &middot; Est. 1995</span>
           <span class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 18h18M9 22h6"/></svg>Dell Specialist</span>
@@ -1250,25 +1251,21 @@
     </nav>
     <p class="site-footer__legal mono">&copy; 2026 365 TECHIES LIMITED &middot; REGISTERED IN ENGLAND &amp; WALES 11073501 &middot; ALL SYSTEMS OPERATIONAL <span class="pulse-dot pulse-dot--green"></span></p>
     <script>
-    /* Below 768px the areas list and the five link columns fold into accordions. They ship open, so with
-       no script (and to crawlers) every link is in plain view; this closes them on phones only. From 768px
-       up they stay open and each summary is inert: out of the tab order, a click on it does nothing, and
-       CSS draws it as the plain column heading it replaced, so the desktop footer is unchanged. */
+    /* The five link groups fold into rows on every screen (21 Dec 2026); the areas list folds on phones only.
+       They ship open, so with no script (and to crawlers) every link is in plain view. From 768px up the areas
+       heading is inert: out of the tab order, and a click on it does nothing. */
     (function () {
       var f = document.currentScript.parentNode, m = matchMedia("(max-width: 767px)"),
-          d = f.querySelectorAll("details.footer-fold");
+          g = f.querySelectorAll(".site-footer__grid .footer-fold"), a = f.querySelector(".footer-areas .footer-fold");
+      for (var i = 0; i < g.length; i++) g[i].open = false;
       function fold() {
-        for (var i = 0; i < d.length; i++) {
-          d[i].open = !m.matches;
-          if (m.matches) d[i].firstElementChild.removeAttribute("tabindex");
-          else d[i].firstElementChild.setAttribute("tabindex", "-1");
-        }
+        a.open = !m.matches;
+        if (m.matches) a.firstElementChild.removeAttribute("tabindex");
+        else a.firstElementChild.setAttribute("tabindex", "-1");
       }
       fold();
       if (m.addEventListener) m.addEventListener("change", fold); else if (m.addListener) m.addListener(fold);
-      f.addEventListener("click", function (e) {
-        if (!m.matches && e.target.closest && e.target.closest(".footer-fold > summary")) e.preventDefault();
-      });
+      a.firstElementChild.addEventListener("click", function (e) { if (!m.matches) e.preventDefault(); });
     })();
     </script>
   </footer>
@@ -1292,7 +1289,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=28"></script>
+  <script type="module" src="/js/interior.min.js?v=29"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

@@ -75,11 +75,11 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=125" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
-  html.css-sos{background:#070d22;color:#eaf4ff;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}/*LT*/html:where([data-theme="light"]).css-sos{background:#e7e9f2;color:#0e1d2f}/*TL*/
+  html.css-sos{background:#070d22;color:#eaf4ff;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}/*LT*/html:where([data-theme="light"]).css-sos{background:#f7f9fc;color:#0e1d2f}/*TL*/
   html.css-sos body{max-width:44rem;margin:0 auto;padding:1rem 1.1rem 3rem}
   html.css-sos a{color:#6cc4f5}/*LT*/html:where([data-theme="light"]).css-sos a{color:#0a6293}/*TL*/
   html.css-sos svg,html.css-sos img{max-width:100%;max-height:64px;height:auto}
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=125&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -399,8 +399,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -746,7 +746,7 @@
         </div>
         <style>
         /* ===== shell (layer 0): neutral navy — the SVG scene owns the colour ===== */
-        .vlive{max-width:940px;margin:0 auto;background:linear-gradient(180deg,#0b1330 0%,#081024 100%);border:1px solid rgba(125,170,220,.14);border-radius:20px;padding:1.5rem 1.5rem 1.35rem;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 20px 60px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25)}/*LT*/:where(html[data-theme="light"]) .vlive{background:linear-gradient(180deg,#dce0ec 0%,#e5e8f1 100%);border:1px solid rgba(35,80,130,.14);box-shadow:0 1px 0 rgba(10,16,31,.05) inset,0 20px 60px rgba(0,0,0,0.105),0 2px 8px rgba(0,0,0,0.075)}/*TL*/
+        .vlive{max-width:940px;margin:0 auto;background:linear-gradient(180deg,#0b1330 0%,#081024 100%);border:1px solid rgba(125,170,220,.14);border-radius:20px;padding:1.5rem 1.5rem 1.35rem;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 20px 60px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25)}/*LT*/:where(html[data-theme="light"]) .vlive{background:linear-gradient(180deg,#f3f7fb 0%,#f6f9fc 100%);border:1px solid rgba(35,80,130,.14);box-shadow:0 1px 0 rgba(10,16,31,.05) inset,0 20px 60px rgba(24,48,92,0.105),0 2px 8px rgba(24,48,92,0.075)}/*TL*/
         /* ===== header bar = title bar ===== */
         .vlive__bar{display:flex;align-items:center;gap:.7rem;font:600 .66rem/1.3 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#a9bacd;padding-bottom:.7rem;margin-bottom:.75rem;border-bottom:1px solid rgba(125,170,220,.10);flex-wrap:wrap}/*LT*/:where(html[data-theme="light"]) .vlive__bar{color:#3d5269;border-bottom:1px solid rgba(35,80,130,.10)}/*TL*/
         .vlive__live{display:inline-flex;align-items:center;gap:.45rem;color:#39d353}/*LT*/:where(html[data-theme="light"]) .vlive__live{color:#1b792b}/*TL*/
@@ -768,8 +768,8 @@
         .vlive__alarm--ok{border:1px solid rgba(57,211,83,.35);background:rgba(57,211,83,.07);color:#39d353}/*LT*/:where(html[data-theme="light"]) .vlive__alarm--ok{border:1px solid rgba(27,121,43,.35);background:rgba(27,121,43,.07);color:#1b792b}/*TL*/
         .vlive__alarm--bad{border:1px solid rgba(224,106,74,.5);background:rgba(224,106,74,.10);color:#e06a4a}/*LT*/:where(html[data-theme="light"]) .vlive__alarm--bad{border:1px solid rgba(181,63,31,.5);background:rgba(181,63,31,.10);color:#9d371b}/*TL*/
         /* ===== HERO: recessed instrument well ===== */
-        .vflowwrap{position:relative;margin:.75rem -.6rem 0;padding:1rem 1rem .5rem;border-radius:16px;background:radial-gradient(90% 130% at 50% 0%,rgba(29,151,227,.07),transparent 62%),repeating-linear-gradient(0deg,rgba(125,170,220,.045) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(125,170,220,.045) 0 1px,transparent 1px 28px),#070e20;box-shadow:inset 0 0 0 1px rgba(125,170,220,.10),inset 0 14px 34px rgba(0,0,0,.38)}/*LT*/:where(html[data-theme="light"]) .vflowwrap{background:radial-gradient(90% 130% at 50% 0%,rgba(23,124,187,.07),transparent 62%),repeating-linear-gradient(0deg,rgba(35,80,130,.045) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(35,80,130,.045) 0 1px,transparent 1px 28px),#e8ebf2;box-shadow:inset 0 0 0 1px rgba(35,80,130,.10),inset 0 14px 34px rgba(0,0,0,0.114)}/*TL*/
-        .vflowwrap::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;background:radial-gradient(120% 100% at 50% 40%,transparent 55%,rgba(4,8,20,.55) 100%)}/*LT*/:where(html[data-theme="light"]) .vflowwrap::after{background:radial-gradient(120% 100% at 50% 40%,transparent 55%,rgba(241,242,247,.55) 100%)}/*TL*/
+        .vflowwrap{position:relative;margin:.75rem -.6rem 0;padding:1rem 1rem .5rem;border-radius:16px;background:radial-gradient(90% 130% at 50% 0%,rgba(29,151,227,.07),transparent 62%),repeating-linear-gradient(0deg,rgba(125,170,220,.045) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(125,170,220,.045) 0 1px,transparent 1px 28px),#070e20;box-shadow:inset 0 0 0 1px rgba(125,170,220,.10),inset 0 14px 34px rgba(0,0,0,.38)}/*LT*/:where(html[data-theme="light"]) .vflowwrap{background:radial-gradient(90% 130% at 50% 0%,rgba(23,124,187,.07),transparent 62%),repeating-linear-gradient(0deg,rgba(35,80,130,.045) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(35,80,130,.045) 0 1px,transparent 1px 28px),#f7f9fc;box-shadow:inset 0 0 0 1px rgba(35,80,130,.10),inset 0 14px 34px rgba(24,48,92,0.114)}/*TL*/
+        .vflowwrap::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;background:radial-gradient(120% 100% at 50% 40%,transparent 55%,rgba(4,8,20,.55) 100%)}/*LT*/:where(html[data-theme="light"]) .vflowwrap::after{background:radial-gradient(120% 100% at 50% 40%,transparent 55%,rgba(250,252,253,.55) 100%)}/*TL*/
         .vflowwrap svg{width:100%;height:auto;display:block;overflow:visible}
         .vflow{fill:none;stroke-width:3;stroke-linecap:round}
         .vflow-base{stroke:rgba(148,180,220,.14)}/*LT*/:where(html[data-theme="light"]) .vflow-base{stroke:rgba(35,67,108,.14)}/*TL*/
@@ -787,7 +787,7 @@
         [data-st="idle"] .vlive__socstate{fill:#8fb4e0}/*LT*/:where(html[data-theme="light"]) [data-st="idle"] .vlive__socstate{fill:#1f4470}/*TL*/
         .vnlabel{font:600 10px/1 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;fill:#8fa3bd}/*LT*/:where(html[data-theme="light"]) .vnlabel{fill:#4c6381}/*TL*/
         .vglow{transition:opacity .6s ease}
-        .vplate{fill:rgba(6,12,28,.88);stroke-width:1}/*LT*/:where(html[data-theme="light"]) .vplate{fill:rgba(235,237,244,.88)}/*TL*/
+        .vplate{fill:rgba(6,12,28,.88);stroke-width:1}/*LT*/:where(html[data-theme="light"]) .vplate{fill:rgba(248,250,253,.88)}/*TL*/
         .vflow-ug{fill:none;stroke-width:7;stroke-linecap:round;opacity:0;transition:opacity .6s ease}
         .vflow-dash.drop{stroke-width:4.5}
         .vnpop{animation:vpop .6s cubic-bezier(.34,1.56,.64,1) both;transform-box:fill-box;transform-origin:center}
@@ -847,11 +847,11 @@
         .vlive__histhead::before{background:#f2c14e}/*LT*/:where(html[data-theme="light"]) .vlive__histhead::before{background:#ab7c0d}/*TL*/
         .vlive__histtot{color:#f2f7ff;font-variant-numeric:tabular-nums}/*LT*/:where(html[data-theme="light"]) .vlive__histtot{color:#0c1729}/*TL*/
         .vlive__htabs{display:flex;gap:.35rem;flex-wrap:wrap}
-        .vlive__htab{font:600 .62rem/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#a3b3c7;background:rgba(8,14,32,.6);border:1px solid rgba(125,170,220,.14);border-radius:999px;padding:.42rem .8rem;cursor:pointer;transition:color .18s,border-color .18s,background .18s,transform .18s}/*LT*/:where(html[data-theme="light"]) .vlive__htab{color:#43566e;background:rgba(232,234,242,.6);border:1px solid rgba(35,80,130,.14)}/*TL*/
+        .vlive__htab{font:600 .62rem/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#a3b3c7;background:rgba(8,14,32,.6);border:1px solid rgba(125,170,220,.14);border-radius:999px;padding:.42rem .8rem;cursor:pointer;transition:color .18s,border-color .18s,background .18s,transform .18s}/*LT*/:where(html[data-theme="light"]) .vlive__htab{color:#43566e;background:rgba(247,249,252,.6);border:1px solid rgba(35,80,130,.14)}/*TL*/
         .vlive__htab:hover{color:#fff;border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.05);transform:translateY(-1px)}/*LT*/:where(html[data-theme="light"]) .vlive__htab:hover{color:#152242;border-color:rgba(10,16,31,.32);background:rgba(10,16,31,.05)}/*TL*/
         .vlive__htab:active{transform:scale(.95)}
         .vlive__htab:focus-visible{outline:2px solid #37c2c2;outline-offset:2px}/*LT*/:where(html[data-theme="light"]) .vlive__htab:focus-visible{outline:2px solid #217373}/*TL*/
-        .vlive__htab.on{color:#0b1020;background:#4ce27f;border-color:#4ce27f;font-weight:700}/*LT*/:where(html[data-theme="light"]) .vlive__htab.on{color:#e7e9f0;background:#157f39;border-color:#157f39}/*TL*/
+        .vlive__htab.on{color:#0b1020;background:#4ce27f;border-color:#4ce27f;font-weight:700}/*LT*/:where(html[data-theme="light"]) .vlive__htab.on{color:#f6f9fc;background:#157f39;border-color:#157f39}/*TL*/
         .vlive__hist{display:flex;align-items:flex-end;gap:2px;height:72px;border-bottom:1px solid rgba(125,170,220,.14);padding-bottom:1px}/*LT*/:where(html[data-theme="light"]) .vlive__hist{border-bottom:1px solid rgba(35,80,130,.14)}/*TL*/
         .vlive__bar2{flex:1 1 0;border-radius:2px 2px 0 0;min-height:2px;opacity:.9;transition:height .7s cubic-bezier(.2,.7,.3,1),background .4s,opacity .15s,filter .15s;cursor:crosshair}
         .vlive__bar2:hover{opacity:1;filter:brightness(1.35)}
@@ -860,10 +860,10 @@
         .vlive__pass{padding:1rem 1.1rem}
         .vlive__passrow{display:flex;justify-content:flex-end;margin:-.15rem 0 .45rem}
         .vlive__passtxt{font:600 .8rem/1 "Archivo",sans-serif;font-variant-numeric:tabular-nums;color:#dfe9f7}/*LT*/:where(html[data-theme="light"]) .vlive__passtxt{color:#11233c}/*TL*/
-        .vlive__passbar{position:relative;height:12px;border-radius:999px;background:rgba(8,14,32,.9);box-shadow:inset 0 1px 2px rgba(0,0,0,.5);overflow:hidden;background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.10) calc(10% - 1px) 10%)}/*LT*/:where(html[data-theme="light"]) .vlive__passbar{background:rgba(232,234,242,.9);box-shadow:inset 0 1px 2px rgba(0,0,0,0.15);background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(10,16,31,.10) calc(10% - 1px) 10%)}/*TL*/
+        .vlive__passbar{position:relative;height:12px;border-radius:999px;background:rgba(8,14,32,.9);box-shadow:inset 0 1px 2px rgba(0,0,0,.5);overflow:hidden;background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.10) calc(10% - 1px) 10%)}/*LT*/:where(html[data-theme="light"]) .vlive__passbar{background:rgba(247,249,252,.9);box-shadow:inset 0 1px 2px rgba(24,48,92,0.15);background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(10,16,31,.10) calc(10% - 1px) 10%)}/*TL*/
         .vlive__passfill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2fbf4c,#4ce27f);transition:width 1.4s cubic-bezier(.4,0,.2,1)}/*LT*/:where(html[data-theme="light"]) .vlive__passfill{background:linear-gradient(90deg,#1d772f,#157f39)}/*TL*/
         .vlive__chips{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:.85rem}
-        .vlive__chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;text-align:center;font:600 .6rem/1.3 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#93a5bb;background:rgba(8,14,32,.5);border:1px solid rgba(125,170,220,.10);border-radius:12px;padding:.7rem .4rem}/*LT*/:where(html[data-theme="light"]) .vlive__chip{color:#475a71;background:rgba(232,234,242,.5);border:1px solid rgba(35,80,130,.10)}/*TL*/
+        .vlive__chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;text-align:center;font:600 .6rem/1.3 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#93a5bb;background:rgba(8,14,32,.5);border:1px solid rgba(125,170,220,.10);border-radius:12px;padding:.7rem .4rem}/*LT*/:where(html[data-theme="light"]) .vlive__chip{color:#475a71;background:rgba(247,249,252,.5);border:1px solid rgba(35,80,130,.10)}/*TL*/
         .vlive__chip b{display:block;font:600 1.05rem/1 "Clash Display","Archivo",sans-serif;letter-spacing:0;text-transform:none;color:#f2f7ff}/*LT*/:where(html[data-theme="light"]) .vlive__chip b{color:#0c1729}/*TL*/
         /* the engine */
         .vlive__engine{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;padding:.95rem 1.1rem;font:600 .66rem/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#b4c3d6}/*LT*/:where(html[data-theme="light"]) .vlive__engine{color:#34475f}/*TL*/
@@ -880,7 +880,7 @@
         .vlive__wxtemp{font:600 1.6rem/1 "Clash Display","Archivo",sans-serif;font-variant-numeric:tabular-nums;color:#f2f7ff}/*LT*/:where(html[data-theme="light"]) .vlive__wxtemp{color:#0c1729}/*TL*/
         .vlive__wxdesc{font:600 .66rem/1.4 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#a9bacd}/*LT*/:where(html[data-theme="light"]) .vlive__wxdesc{color:#3d5269}/*TL*/
         .vlive__wxdays{display:flex;gap:.45rem;overflow-x:auto;padding-bottom:.2rem;scrollbar-width:thin;scrollbar-color:rgba(125,170,220,.25) transparent}/*LT*/:where(html[data-theme="light"]) .vlive__wxdays{scrollbar-color:rgba(35,80,130,.25) transparent}/*TL*/
-        .vlive__wxday{flex:1 0 72px;text-align:center;padding:.6rem .3rem;background:rgba(8,14,32,.55);border:1px solid rgba(125,170,220,.10);border-radius:10px;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}/*LT*/:where(html[data-theme="light"]) .vlive__wxday{background:rgba(232,234,242,.55);border:1px solid rgba(35,80,130,.10)}/*TL*/
+        .vlive__wxday{flex:1 0 72px;text-align:center;padding:.6rem .3rem;background:rgba(8,14,32,.55);border:1px solid rgba(125,170,220,.10);border-radius:10px;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}/*LT*/:where(html[data-theme="light"]) .vlive__wxday{background:rgba(247,249,252,.55);border:1px solid rgba(35,80,130,.10)}/*TL*/
         .vlive__wxday:nth-child(2){transition-delay:50ms}.vlive__wxday:nth-child(3){transition-delay:100ms}.vlive__wxday:nth-child(4){transition-delay:150ms}.vlive__wxday:nth-child(5){transition-delay:200ms}.vlive__wxday:nth-child(6){transition-delay:250ms}.vlive__wxday:nth-child(7){transition-delay:300ms}
         .vlive__wxday.in{opacity:1;transform:none}
         .vlive__wxd-n{display:block;font:600 .58rem/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#93a5bb}/*LT*/:where(html[data-theme="light"]) .vlive__wxd-n{color:#475a71}/*TL*/
@@ -898,9 +898,9 @@
         .vlive__tanks{display:flex;gap:1.1rem;padding:.9rem 1.1rem;flex-wrap:wrap;align-items:center}
         .vlive__tank{flex:1;min-width:140px}
         .vlive__tankhead{display:flex;justify-content:space-between;font:600 .66rem/1.3 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#a9bacd;margin-bottom:.35rem}/*LT*/:where(html[data-theme="light"]) .vlive__tankhead{color:#3d5269}/*TL*/
-        .vlive__tankbar{height:6px;border-radius:999px;background:rgba(8,14,32,.9);overflow:hidden}/*LT*/:where(html[data-theme="light"]) .vlive__tankbar{background:rgba(232,234,242,.9)}/*TL*/
+        .vlive__tankbar{height:6px;border-radius:999px;background:rgba(8,14,32,.9);overflow:hidden}/*LT*/:where(html[data-theme="light"]) .vlive__tankbar{background:rgba(247,249,252,.9)}/*TL*/
         .vlive__tankfill{height:100%;width:0;border-radius:999px;background:#2aa9e0;transition:width 1.2s cubic-bezier(.4,0,.2,1)}/*LT*/:where(html[data-theme="light"]) .vlive__tankfill{background:#136081}/*TL*/
-        .vlive__pump{font:600 .58rem/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#93a5bb;background:rgba(8,14,32,.6);border:1px solid rgba(125,170,220,.12);border-radius:999px;padding:.35rem .7rem;white-space:nowrap}/*LT*/:where(html[data-theme="light"]) .vlive__pump{color:#475a71;background:rgba(232,234,242,.6);border:1px solid rgba(35,80,130,.12)}/*TL*/
+        .vlive__pump{font:600 .58rem/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#93a5bb;background:rgba(8,14,32,.6);border:1px solid rgba(125,170,220,.12);border-radius:999px;padding:.35rem .7rem;white-space:nowrap}/*LT*/:where(html[data-theme="light"]) .vlive__pump{color:#475a71;background:rgba(247,249,252,.6);border:1px solid rgba(35,80,130,.12)}/*TL*/
         .vlive__pump[hidden]{display:none}
         /* footer */
         .vlive__note{font:500 .78rem/1.6 "Archivo",sans-serif;color:#8ea2bb;text-align:center;max-width:62ch;margin:1rem auto 0;padding-top:.9rem;border-top:1px solid rgba(125,170,220,.08)}/*LT*/:where(html[data-theme="light"]) .vlive__note{color:#455a72;border-top:1px solid rgba(35,80,130,.08)}/*TL*/
@@ -920,7 +920,7 @@
         }
         .vlive--sample .vlive__live{color:var(--warn)}.vlive--sample .vlive__dot{background:var(--warn)}.vlive--sample .vlive__dot::after{border-color:rgba(224,179,65,.5)}/*LT*/:where(html[data-theme="light"]) .vlive--sample .vlive__dot::after{border-color:rgba(158,120,26,.5)}/*TL*/
         /* ===== FULLSCREEN = THE DASHBOARD: the cluster scales to fill the screen; everything else steps back ===== */
-        .vlive--fs{position:fixed;inset:0;z-index:9999;max-width:none;border-radius:0;border:0;overflow:hidden;background:#070d22;animation:vfsin .45s cubic-bezier(.22,1,.36,1) 1;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + .6rem) calc(env(safe-area-inset-right,0px) + 1rem) calc(env(safe-area-inset-bottom,0px) + .8rem) calc(env(safe-area-inset-left,0px) + 1rem)}/*LT*/:where(html[data-theme="light"]) .vlive--fs{background:#e7e9f2}/*TL*/
+        .vlive--fs{position:fixed;inset:0;z-index:9999;max-width:none;border-radius:0;border:0;overflow:hidden;background:#070d22;animation:vfsin .45s cubic-bezier(.22,1,.36,1) 1;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + .6rem) calc(env(safe-area-inset-right,0px) + 1rem) calc(env(safe-area-inset-bottom,0px) + .8rem) calc(env(safe-area-inset-left,0px) + 1rem)}/*LT*/:where(html[data-theme="light"]) .vlive--fs{background:#f7f9fc}/*TL*/
         @keyframes vfsin{from{opacity:.35;transform:scale(.965)}to{opacity:1;transform:none}}
         html.vlive-lock{overflow:hidden}
         .vlive--fs .vlive__bar{flex:none;margin:0 0 .3rem;padding-bottom:.55rem}
@@ -1217,7 +1217,7 @@
           .ai-cards{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
           .ai-cards li{position:relative;padding:1.25rem 1.3rem;border-radius:var(--r-lg);background:var(--glass-deep);border:1px solid var(--line);overflow:hidden;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
           .ai-cards li::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--cyan),transparent);transform:translateX(-100%);transition:transform .5s ease}
-          .ai-cards li:hover,.ai-cards li:focus-within{transform:translateY(-4px);border-color:rgba(108,196,245,.42);box-shadow:0 18px 40px rgba(3,10,26,.5)}/*LT*/:where(html[data-theme="light"]) .ai-cards li:hover,:where(html[data-theme="light"]) .ai-cards li:focus-within{border-color:rgba(10,98,147,.42);box-shadow:0 18px 40px rgba(237,240,246,.5)}/*TL*/
+          .ai-cards li:hover,.ai-cards li:focus-within{transform:translateY(-4px);border-color:rgba(108,196,245,.42);box-shadow:0 18px 40px rgba(3,10,26,.5)}/*LT*/:where(html[data-theme="light"]) .ai-cards li:hover,:where(html[data-theme="light"]) .ai-cards li:focus-within{border-color:rgba(10,98,147,.42);box-shadow:0 18px 40px rgba(249,251,253,.5)}/*TL*/
           .ai-cards li:hover::before,.ai-cards li:focus-within::before{transform:translateX(0)}
           .ai-cards .ai-cardico{width:30px;height:30px;color:var(--cyan-soft);margin-bottom:.7rem;display:block}
           .ai-cards li:hover .ai-cardico{animation:aiNudge .6s ease}
@@ -1947,8 +1947,9 @@
   <footer class="site-footer">
     <div class="footer-areas">
       <details class="footer-fold" open>
-      <summary class="footer-areas__head mono">AREAS WE COVER &mdash; DORSET, NEW FOREST &amp; HAMPSHIRE</summary>
+      <summary class="footer-areas__head mono">REMOTE HELP UK-WIDE &mdash; LOCAL VISITS ACROSS DORSET</summary>
       <nav class="footer-areas__links" aria-label="Areas we cover">
+        <a href="/remote-it-support/">Remote help, anywhere in the UK</a>
         <a href="/it-support-dorset/">IT support near you &mdash; all Dorset</a>
         <a href="/it-support-bournemouth/">Bournemouth</a>
         <a href="/it-support-christchurch/">Christchurch</a>
@@ -1988,7 +1989,7 @@
           </svg>
           <span class="logo__text"><em>365</em>techies</span>
         </a>
-        <p>The IT support experts. A family-run business established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists, providing monthly IT support for homes and businesses across Bournemouth, Poole and Dorset.</p>
+        <p>The IT support experts. A family-run business established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists, providing monthly IT support for homes and businesses across Bournemouth, Poole and Dorset, and remote help anywhere in the UK.</p>
         <div class="partner-badges" role="group" aria-label="Accreditations">
           <span class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5"/></svg>Family Business &middot; Est. 1995</span>
           <span class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 18h18M9 22h6"/></svg>Dell Specialist</span>
@@ -2199,25 +2200,21 @@
     </nav>
     <p class="site-footer__legal mono">&copy; 2026 365 TECHIES LIMITED &middot; REGISTERED IN ENGLAND &amp; WALES 11073501 &middot; ALL SYSTEMS OPERATIONAL <span class="pulse-dot pulse-dot--green"></span></p>
     <script>
-    /* Below 768px the areas list and the five link columns fold into accordions. They ship open, so with
-       no script (and to crawlers) every link is in plain view; this closes them on phones only. From 768px
-       up they stay open and each summary is inert: out of the tab order, a click on it does nothing, and
-       CSS draws it as the plain column heading it replaced, so the desktop footer is unchanged. */
+    /* The five link groups fold into rows on every screen (21 Dec 2026); the areas list folds on phones only.
+       They ship open, so with no script (and to crawlers) every link is in plain view. From 768px up the areas
+       heading is inert: out of the tab order, and a click on it does nothing. */
     (function () {
       var f = document.currentScript.parentNode, m = matchMedia("(max-width: 767px)"),
-          d = f.querySelectorAll("details.footer-fold");
+          g = f.querySelectorAll(".site-footer__grid .footer-fold"), a = f.querySelector(".footer-areas .footer-fold");
+      for (var i = 0; i < g.length; i++) g[i].open = false;
       function fold() {
-        for (var i = 0; i < d.length; i++) {
-          d[i].open = !m.matches;
-          if (m.matches) d[i].firstElementChild.removeAttribute("tabindex");
-          else d[i].firstElementChild.setAttribute("tabindex", "-1");
-        }
+        a.open = !m.matches;
+        if (m.matches) a.firstElementChild.removeAttribute("tabindex");
+        else a.firstElementChild.setAttribute("tabindex", "-1");
       }
       fold();
       if (m.addEventListener) m.addEventListener("change", fold); else if (m.addListener) m.addListener(fold);
-      f.addEventListener("click", function (e) {
-        if (!m.matches && e.target.closest && e.target.closest(".footer-fold > summary")) e.preventDefault();
-      });
+      a.firstElementChild.addEventListener("click", function (e) { if (!m.matches) e.preventDefault(); });
     })();
     </script>
   </footer>
@@ -2241,7 +2238,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=28"></script>
+  <script type="module" src="/js/interior.min.js?v=29"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

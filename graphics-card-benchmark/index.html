@@ -75,11 +75,11 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=125" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
-  html.css-sos{background:#070d22;color:#eaf4ff;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}/*LT*/html:where([data-theme="light"]).css-sos{background:#e7e9f2;color:#0e1d2f}/*TL*/
+  html.css-sos{background:#070d22;color:#eaf4ff;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}/*LT*/html:where([data-theme="light"]).css-sos{background:#f7f9fc;color:#0e1d2f}/*TL*/
   html.css-sos body{max-width:44rem;margin:0 auto;padding:1rem 1.1rem 3rem}
   html.css-sos a{color:#6cc4f5}/*LT*/html:where([data-theme="light"]).css-sos a{color:#0a6293}/*TL*/
   html.css-sos svg,html.css-sos img{max-width:100%;max-height:64px;height:auto}
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=125&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -470,8 +470,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -732,17 +732,17 @@
         <style>
         .gpb{--gpb-accent:var(--cyan,#37c2c2);}/*LT*/:where(html[data-theme="light"]) .gpb{--gpb-accent:var(--cyan,#217373)}/*TL*/
         .gpb *{box-sizing:border-box}
-        .gpb-shell{background:var(--panel,#121a30);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:18px;padding:clamp(1rem,3vw,1.6rem);}/*LT*/:where(html[data-theme="light"]) .gpb-shell{background:var(--panel,#dadee7);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
+        .gpb-shell{background:var(--panel,#121a30);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:18px;padding:clamp(1rem,3vw,1.6rem);}/*LT*/:where(html[data-theme="light"]) .gpb-shell{background:var(--panel,#f1f6fa);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
         .gpb-gpu{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;font-size:.9rem;color:var(--muted,#9aa6c2);margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line,rgba(125,170,220,.18));}/*LT*/:where(html[data-theme="light"]) .gpb-gpu{color:var(--muted,#475676);border-bottom:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
         .gpb-gpu b{color:var(--ink,#eaf0ff);font-weight:600}/*LT*/:where(html[data-theme="light"]) .gpb-gpu b{color:var(--ink,#0e172f)}/*TL*/
-        .gpb-gpu .gpb-chip{background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:999px;padding:.2rem .7rem;font-family:ui-monospace,Consolas,monospace;font-size:.78rem}/*LT*/:where(html[data-theme="light"]) .gpb-gpu .gpb-chip{background:var(--panel2,#e2e5ec);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-stage{position:relative;border-radius:14px;overflow:hidden;background:#05070f;aspect-ratio:16/9;border:1px solid var(--line,rgba(125,170,220,.18));}/*LT*/:where(html[data-theme="light"]) .gpb-stage{background:#f4f5f8;border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
+        .gpb-gpu .gpb-chip{background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:999px;padding:.2rem .7rem;font-family:ui-monospace,Consolas,monospace;font-size:.78rem}/*LT*/:where(html[data-theme="light"]) .gpb-gpu .gpb-chip{background:var(--panel2,#f4f8fb);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
+        .gpb-stage{position:relative;border-radius:14px;overflow:hidden;background:#05070f;aspect-ratio:16/9;border:1px solid var(--line,rgba(125,170,220,.18));}/*LT*/:where(html[data-theme="light"]) .gpb-stage{background:#fbfcfe;border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
         .gpb-stage canvas{display:block;width:100%;height:100%}
         .gpb-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;}
         .gpb-hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;}
-        .gpb-fps{font-size:clamp(1.6rem,6vw,2.8rem);font-weight:700;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)}/*LT*/:where(html[data-theme="light"]) .gpb-fps{color:#152242;text-shadow:0 2px 12px rgba(0,0,0,0.24)}/*TL*/
+        .gpb-fps{font-size:clamp(1.6rem,6vw,2.8rem);font-weight:700;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)}/*LT*/:where(html[data-theme="light"]) .gpb-fps{color:#152242;text-shadow:0 2px 12px rgba(24,48,92,0.24)}/*TL*/
         .gpb-fps small{display:block;font-size:.62rem;font-weight:500;letter-spacing:.14em;color:var(--gpb-accent);text-shadow:none;margin-top:.25rem}
-        .gpb-phase{text-align:right;font-size:.72rem;color:#cfe0ff;text-shadow:0 1px 6px rgba(0,0,0,.9)}/*LT*/:where(html[data-theme="light"]) .gpb-phase{color:#132442;text-shadow:0 1px 6px rgba(0,0,0,0.27)}/*TL*/
+        .gpb-phase{text-align:right;font-size:.72rem;color:#cfe0ff;text-shadow:0 1px 6px rgba(0,0,0,.9)}/*LT*/:where(html[data-theme="light"]) .gpb-phase{color:#132442;text-shadow:0 1px 6px rgba(24,48,92,0.27)}/*TL*/
         .gpb-phase .gpb-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gpb-accent);margin-left:.4rem;animation:gpbpulse 1s infinite}
         @keyframes gpbpulse{50%{opacity:.25}}
         .gpb-graph{height:34px;display:flex;align-items:flex-end;gap:1px}
@@ -753,34 +753,34 @@
         .gpb-idle p{color:var(--muted,#9aa6c2);max-width:34ch;margin:0;font-size:.9rem}/*LT*/:where(html[data-theme="light"]) .gpb-idle p{color:var(--muted,#475676)}/*TL*/
         .gpb-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1.1rem}
         .gpb-field label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#9aa6c2);margin-bottom:.35rem}/*LT*/:where(html[data-theme="light"]) .gpb-field label{color:var(--muted,#475676)}/*TL*/
-        .gpb-seg{display:flex;background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:10px;padding:3px;gap:3px}/*LT*/:where(html[data-theme="light"]) .gpb-seg{background:var(--panel2,#e2e5ec);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
+        .gpb-seg{display:flex;background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:10px;padding:3px;gap:3px}/*LT*/:where(html[data-theme="light"]) .gpb-seg{background:var(--panel2,#f4f8fb);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
         .gpb-seg button{flex:1;border:0;background:transparent;color:var(--muted,#9aa6c2);padding:.45rem .3rem;border-radius:7px;font:inherit;font-size:.82rem;cursor:pointer}/*LT*/:where(html[data-theme="light"]) .gpb-seg button{color:var(--muted,#475676)}/*TL*/
-        .gpb-seg button[aria-pressed="true"]{background:var(--gpb-accent);color:#04121a;font-weight:600}/*LT*/:where(html[data-theme="light"]) .gpb-seg button[aria-pressed="true"]{color:#edf2f6}/*TL*/
+        .gpb-seg button[aria-pressed="true"]{background:var(--gpb-accent);color:#04121a;font-weight:600}/*LT*/:where(html[data-theme="light"]) .gpb-seg button[aria-pressed="true"]{color:#f9fbfd}/*TL*/
         .gpb-adv{margin-top:1rem;border:1px solid var(--line,rgba(125,170,220,.18));border-radius:12px;overflow:hidden}/*LT*/:where(html[data-theme="light"]) .gpb-adv{border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-adv>summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;background:var(--panel2,#0e1526)}/*LT*/:where(html[data-theme="light"]) .gpb-adv>summary{background:var(--panel2,#e2e5ec)}/*TL*/
+        .gpb-adv>summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;background:var(--panel2,#0e1526)}/*LT*/:where(html[data-theme="light"]) .gpb-adv>summary{background:var(--panel2,#f4f8fb)}/*TL*/
         .gpb-adv>summary::-webkit-details-marker{display:none}
         .gpb-adv>summary::after{content:"+";color:var(--gpb-accent);font-size:1.1rem}
         .gpb-adv[open]>summary::after{content:"\2212"}
         .gpb-advbody{padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
         .gpb-toggles{display:flex;flex-wrap:wrap;gap:.5rem}
-        .gpb-toggle{display:inline-flex;align-items:center;gap:.4rem;background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:999px;padding:.35rem .8rem;font-size:.82rem;cursor:pointer;user-select:none}/*LT*/:where(html[data-theme="light"]) .gpb-toggle{background:var(--panel2,#e2e5ec);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
+        .gpb-toggle{display:inline-flex;align-items:center;gap:.4rem;background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:999px;padding:.35rem .8rem;font-size:.82rem;cursor:pointer;user-select:none}/*LT*/:where(html[data-theme="light"]) .gpb-toggle{background:var(--panel2,#f4f8fb);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
         .gpb-toggle input{accent-color:var(--gpb-accent)}
         .gpb-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem;align-items:center}
-        .gpb-btn{border:0;border-radius:11px;padding:.8rem 1.5rem;font:inherit;font-weight:700;cursor:pointer;background:var(--gpb-accent);color:#04121a}/*LT*/:where(html[data-theme="light"]) .gpb-btn{color:#edf2f6}/*TL*/
+        .gpb-btn{border:0;border-radius:11px;padding:.8rem 1.5rem;font:inherit;font-weight:700;cursor:pointer;background:var(--gpb-accent);color:#04121a}/*LT*/:where(html[data-theme="light"]) .gpb-btn{color:#f9fbfd}/*TL*/
         .gpb-btn:disabled{opacity:.5;cursor:not-allowed}
         .gpb-btn.ghost{background:transparent;color:var(--ink,#eaf0ff);border:1px solid var(--line,rgba(125,170,220,.18))}/*LT*/:where(html[data-theme="light"]) .gpb-btn.ghost{color:var(--ink,#0e172f);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
         .gpb-note{font-size:.78rem;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) .gpb-note{color:var(--muted,#475676)}/*TL*/
         .gpb-results{margin-top:1.2rem;display:none;gap:1rem;grid-template-columns:1fr;animation:gpbfade .5s}
         @keyframes gpbfade{from{opacity:0;transform:translateY(8px)}}
-        .gpb-scorecard{background:linear-gradient(150deg,var(--panel2,#0e1526),var(--panel,#121a30));border:1px solid var(--line,rgba(125,170,220,.18));border-radius:16px;padding:1.4rem;text-align:center}/*LT*/:where(html[data-theme="light"]) .gpb-scorecard{background:linear-gradient(150deg,var(--panel2,#e2e5ec),var(--panel,#dadee7));border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
+        .gpb-scorecard{background:linear-gradient(150deg,var(--panel2,#0e1526),var(--panel,#121a30));border:1px solid var(--line,rgba(125,170,220,.18));border-radius:16px;padding:1.4rem;text-align:center}/*LT*/:where(html[data-theme="light"]) .gpb-scorecard{background:linear-gradient(150deg,var(--panel2,#f4f8fb),var(--panel,#f1f6fa));border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
         .gpb-score{font-size:clamp(2.6rem,11vw,4.4rem);font-weight:800;line-height:1;background:linear-gradient(120deg,var(--gpb-accent),#8fd4ff);-webkit-background-clip:text;background-clip:text;color:transparent}/*LT*/:where(html[data-theme="light"]) .gpb-score{background:linear-gradient(120deg,var(--gpb-accent),#00588f)}/*TL*/
         .gpb-score small{display:block;font-size:.7rem;letter-spacing:.16em;color:var(--muted,#9aa6c2);-webkit-text-fill-color:var(--muted,#9aa6c2);margin-bottom:.3rem}/*LT*/:where(html[data-theme="light"]) .gpb-score small{color:var(--muted,#475676);-webkit-text-fill-color:var(--muted,#475676)}/*TL*/
         .gpb-tier{display:inline-block;margin-top:.6rem;padding:.35rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem;border:1px solid currentColor}
         .gpb-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.7rem;margin-top:1.2rem}
-        .gpb-metric{background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:11px;padding:.7rem}/*LT*/:where(html[data-theme="light"]) .gpb-metric{background:var(--panel2,#e2e5ec);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
+        .gpb-metric{background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:11px;padding:.7rem}/*LT*/:where(html[data-theme="light"]) .gpb-metric{background:var(--panel2,#f4f8fb);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
         .gpb-metric b{display:block;font-size:1.3rem;color:var(--ink,#eaf0ff)}/*LT*/:where(html[data-theme="light"]) .gpb-metric b{color:var(--ink,#0e172f)}/*TL*/
         .gpb-metric span{font-size:.7rem;color:var(--muted,#9aa6c2);letter-spacing:.06em}/*LT*/:where(html[data-theme="light"]) .gpb-metric span{color:var(--muted,#475676)}/*TL*/
-        .gpb-verdict{background:var(--panel,#121a30);border:1px solid var(--line,rgba(125,170,220,.18));border-left:3px solid var(--gpb-accent);border-radius:12px;padding:1rem 1.2rem;font-size:.92rem;line-height:1.6}/*LT*/:where(html[data-theme="light"]) .gpb-verdict{background:var(--panel,#dadee7);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
+        .gpb-verdict{background:var(--panel,#121a30);border:1px solid var(--line,rgba(125,170,220,.18));border-left:3px solid var(--gpb-accent);border-radius:12px;padding:1rem 1.2rem;font-size:.92rem;line-height:1.6}/*LT*/:where(html[data-theme="light"]) .gpb-verdict{background:var(--panel,#f1f6fa);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
         .gpb-verdict h4{margin:0 0 .4rem}
         .gpb-best{font-size:.8rem;color:var(--muted,#9aa6c2);margin-top:.5rem}/*LT*/:where(html[data-theme="light"]) .gpb-best{color:var(--muted,#475676)}/*TL*/
         @media(prefers-reduced-motion:reduce){.gpb-phase .gpb-dot{animation:none}}
@@ -1303,8 +1303,9 @@
   <footer class="site-footer">
     <div class="footer-areas">
       <details class="footer-fold" open>
-      <summary class="footer-areas__head mono">AREAS WE COVER &mdash; DORSET, NEW FOREST &amp; HAMPSHIRE</summary>
+      <summary class="footer-areas__head mono">REMOTE HELP UK-WIDE &mdash; LOCAL VISITS ACROSS DORSET</summary>
       <nav class="footer-areas__links" aria-label="Areas we cover">
+        <a href="/remote-it-support/">Remote help, anywhere in the UK</a>
         <a href="/it-support-dorset/">IT support near you &mdash; all Dorset</a>
         <a href="/it-support-bournemouth/">Bournemouth</a>
         <a href="/it-support-christchurch/">Christchurch</a>
@@ -1344,7 +1345,7 @@
           </svg>
           <span class="logo__text"><em>365</em>techies</span>
         </a>
-        <p>The IT support experts. A family-run business established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists, providing monthly IT support for homes and businesses across Bournemouth, Poole and Dorset.</p>
+        <p>The IT support experts. A family-run business established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists, providing monthly IT support for homes and businesses across Bournemouth, Poole and Dorset, and remote help anywhere in the UK.</p>
         <div class="partner-badges" role="group" aria-label="Accreditations">
           <span class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5"/></svg>Family Business &middot; Est. 1995</span>
           <span class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 18h18M9 22h6"/></svg>Dell Specialist</span>
@@ -1555,25 +1556,21 @@
     </nav>
     <p class="site-footer__legal mono">&copy; 2026 365 TECHIES LIMITED &middot; REGISTERED IN ENGLAND &amp; WALES 11073501 &middot; ALL SYSTEMS OPERATIONAL <span class="pulse-dot pulse-dot--green"></span></p>
     <script>
-    /* Below 768px the areas list and the five link columns fold into accordions. They ship open, so with
-       no script (and to crawlers) every link is in plain view; this closes them on phones only. From 768px
-       up they stay open and each summary is inert: out of the tab order, a click on it does nothing, and
-       CSS draws it as the plain column heading it replaced, so the desktop footer is unchanged. */
+    /* The five link groups fold into rows on every screen (21 Dec 2026); the areas list folds on phones only.
+       They ship open, so with no script (and to crawlers) every link is in plain view. From 768px up the areas
+       heading is inert: out of the tab order, and a click on it does nothing. */
     (function () {
       var f = document.currentScript.parentNode, m = matchMedia("(max-width: 767px)"),
-          d = f.querySelectorAll("details.footer-fold");
+          g = f.querySelectorAll(".site-footer__grid .footer-fold"), a = f.querySelector(".footer-areas .footer-fold");
+      for (var i = 0; i < g.length; i++) g[i].open = false;
       function fold() {
-        for (var i = 0; i < d.length; i++) {
-          d[i].open = !m.matches;
-          if (m.matches) d[i].firstElementChild.removeAttribute("tabindex");
-          else d[i].firstElementChild.setAttribute("tabindex", "-1");
-        }
+        a.open = !m.matches;
+        if (m.matches) a.firstElementChild.removeAttribute("tabindex");
+        else a.firstElementChild.setAttribute("tabindex", "-1");
       }
       fold();
       if (m.addEventListener) m.addEventListener("change", fold); else if (m.addListener) m.addListener(fold);
-      f.addEventListener("click", function (e) {
-        if (!m.matches && e.target.closest && e.target.closest(".footer-fold > summary")) e.preventDefault();
-      });
+      a.firstElementChild.addEventListener("click", function (e) { if (!m.matches) e.preventDefault(); });
     })();
     </script>
   </footer>
@@ -1597,7 +1594,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=28"></script>
+  <script type="module" src="/js/interior.min.js?v=29"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

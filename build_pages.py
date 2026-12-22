@@ -233,7 +233,7 @@ except Exception:
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://365techies.co.uk"
-CSSV = "125"   # bumped 2026-12-19: the menu bar shows from 1340px wide (was 1560), buttons on the right fold to icons to make room. Earlier: v124 2026-11-13: labels in the body font (--font-mono is the label face, --font-code for real code) + SOS white on red in light. Earlier: v123 2026-11-12: light theme by default, dark by choice (light_theme.py + css/light-extra.css). Earlier: v122 2026-10-12: backdrop blur OFF on every screen (it was phones only) - the owner's video of the header and hero card flickering in Chrome on a customer's Dell 9020 (69 blurred elements on one page, two of them fixed). Earlier: v121 2026-10-10: links inside IT Advice posts styled like prose links (.article p a - they were the same colour as the text, no underline). Earlier: v120 2026-10-06: phones with big text (Chrome turns the text size into page zoom: 180-330 px wide) - the menu button stays on screen, slimmer header/Call bar, cookie note stacks, headings wrap. Earlier: v119 2026-10-03: links inside FAQ answers styled like prose links (they were invisible). Earlier: v118 2026-10-02 (2nd): the accessibility button moves into the strip left of the open phone menu, off its arrows. Earlier: v117 2026-10-02: the menus reorganised (nav check) - Services, Free Tools and Get Help open as three-column panels (.dropdown--mega). Earlier: v116 2026-09-26: the shared first-screen CSS moved into styles.css (was inlined in 520 pages) + compact phone tiles (site audit items 2 + 4). Earlier: v115 2026-09-25: phone footer folds into accordions + badge grid (it was 8,316 px at 390 wide). Earlier: v114 2026-09-14 (2nd): accessibility audit (tooltip box, breadcrumb contrast, focus ring, reveal on focus, clip). Earlier: v113 2026-09-14: performance audit (scenes paused off screen, content-visibility on phones, self-hosted body fonts, compositor glows). Earlier: v112 2026-09-13 (9th): inline form messages + jargon-term hint (UX audit item 6). Earlier: v111 2026-09-13 (8th): the phone cookie banner as one strip (UX audit item 4). Earlier: v110 2026-09-13 (7th): 12px floor for readable phone text (UX audit item 3). Earlier: v109 2026-09-13 (6th): tap-target padding on breadcrumb/towns/byline links (UX audit item 2); also retires v108, whose URL was requested before the file landed. Earlier: v108 2026-09-13 (5th): phone heroes under one screen (UX audit item 1). Earlier: v107 2026-09-13 (4th): the hero byline (.page-hero__byline). Earlier: v106 2026-09-13 (3rd): metric-matched local fallback fonts (size-adjust/ascent/descent overrides) so the web-font swap moves nothing; the lab home CLS of 0.169 was entirely the swap (SEO audit item 6). Earlier: v105 2026-09-13 (2nd): the phone cookie banner pins under the header, not over the hero Call button. Earlier: v104 2026-09-13: the Text size pill is an icon at bottom-right on phones (nav audit: it covered the hero Call button). Earlier: v103 2026-09-07: scam alert in the strip + homepage band, strip re-timed to 85s. Earlier: v102 2026-09-05 (3rd): mobile-menu contact links lifted to a 44px tap target. Earlier the same day: v101 = the >=1960 header expand moved to 2040 so "Contact" is never clipped. Earlier the same day: v100 = the A+ text steps hand the nav to the hamburger instead of clipping it (nav audit). Earlier: v99 2026-09-02: hero console card no longer tilted. Earlier: v98   # bumped 2026-09-02 again: v97 was poisoned in the SiteGround proxy by a pre-completion page load (old CSS cached under the new URL for browsers; curl variants showed MISS). NEVER load a page carrying a new ?v= until the deploy run is completed+success. v97 = 2026-09-02 (live-map launcher + overlay).   # bumped 2026-09-02 (Bournemouth365 live-map launcher + overlay). Earlier: v96 2026-08-27 (skip-link could not be outgrown by the a11y ladder). Earlier: v95 2026-08-19 (proof bar replaces the duplicate reviews teaser). Earlier: v94 2026-08-17 (status strip rebuild). Earlier the same day: v88 was poisoned in the SiteGround proxy by a pre-deploy probe (see deploy-hash-sync-blindspot); NEVER request a new ?v= URL before the deploy that ships it is confirmed complete
+CSSV = "126"   # bumped 2026-12-21: site refresh (white panels, tighter sections, folded footer). Earlier: v125 2026-12-19: the menu bar shows from 1340px wide (was 1560), buttons on the right fold to icons to make room. Earlier: v124 2026-11-13: labels in the body font (--font-mono is the label face, --font-code for real code) + SOS white on red in light. Earlier: v123 2026-11-12: light theme by default, dark by choice (light_theme.py + css/light-extra.css). Earlier: v122 2026-10-12: backdrop blur OFF on every screen (it was phones only) - the owner's video of the header and hero card flickering in Chrome on a customer's Dell 9020 (69 blurred elements on one page, two of them fixed). Earlier: v121 2026-10-10: links inside IT Advice posts styled like prose links (.article p a - they were the same colour as the text, no underline). Earlier: v120 2026-10-06: phones with big text (Chrome turns the text size into page zoom: 180-330 px wide) - the menu button stays on screen, slimmer header/Call bar, cookie note stacks, headings wrap. Earlier: v119 2026-10-03: links inside FAQ answers styled like prose links (they were invisible). Earlier: v118 2026-10-02 (2nd): the accessibility button moves into the strip left of the open phone menu, off its arrows. Earlier: v117 2026-10-02: the menus reorganised (nav check) - Services, Free Tools and Get Help open as three-column panels (.dropdown--mega). Earlier: v116 2026-09-26: the shared first-screen CSS moved into styles.css (was inlined in 520 pages) + compact phone tiles (site audit items 2 + 4). Earlier: v115 2026-09-25: phone footer folds into accordions + badge grid (it was 8,316 px at 390 wide). Earlier: v114 2026-09-14 (2nd): accessibility audit (tooltip box, breadcrumb contrast, focus ring, reveal on focus, clip). Earlier: v113 2026-09-14: performance audit (scenes paused off screen, content-visibility on phones, self-hosted body fonts, compositor glows). Earlier: v112 2026-09-13 (9th): inline form messages + jargon-term hint (UX audit item 6). Earlier: v111 2026-09-13 (8th): the phone cookie banner as one strip (UX audit item 4). Earlier: v110 2026-09-13 (7th): 12px floor for readable phone text (UX audit item 3). Earlier: v109 2026-09-13 (6th): tap-target padding on breadcrumb/towns/byline links (UX audit item 2); also retires v108, whose URL was requested before the file landed. Earlier: v108 2026-09-13 (5th): phone heroes under one screen (UX audit item 1). Earlier: v107 2026-09-13 (4th): the hero byline (.page-hero__byline). Earlier: v106 2026-09-13 (3rd): metric-matched local fallback fonts (size-adjust/ascent/descent overrides) so the web-font swap moves nothing; the lab home CLS of 0.169 was entirely the swap (SEO audit item 6). Earlier: v105 2026-09-13 (2nd): the phone cookie banner pins under the header, not over the hero Call button. Earlier: v104 2026-09-13: the Text size pill is an icon at bottom-right on phones (nav audit: it covered the hero Call button). Earlier: v103 2026-09-07: scam alert in the strip + homepage band, strip re-timed to 85s. Earlier: v102 2026-09-05 (3rd): mobile-menu contact links lifted to a 44px tap target. Earlier the same day: v101 = the >=1960 header expand moved to 2040 so "Contact" is never clipped. Earlier the same day: v100 = the A+ text steps hand the nav to the hamburger instead of clipping it (nav audit). Earlier: v99 2026-09-02: hero console card no longer tilted. Earlier: v98   # bumped 2026-09-02 again: v97 was poisoned in the SiteGround proxy by a pre-completion page load (old CSS cached under the new URL for browsers; curl variants showed MISS). NEVER load a page carrying a new ?v= until the deploy run is completed+success. v97 = 2026-09-02 (live-map launcher + overlay).   # bumped 2026-09-02 (Bournemouth365 live-map launcher + overlay). Earlier: v96 2026-08-27 (skip-link could not be outgrown by the a11y ladder). Earlier: v95 2026-08-19 (proof bar replaces the duplicate reviews teaser). Earlier: v94 2026-08-17 (status strip rebuild). Earlier the same day: v88 was poisoned in the SiteGround proxy by a pre-deploy probe (see deploy-hash-sync-blindspot); NEVER request a new ?v= URL before the deploy that ships it is confirmed complete
 HERITAGE_DIMS = {'heritage-01.jpg': (1400, 787), 'heritage-02.jpg': (787, 1400), 'heritage-03.jpg': (1400, 787), 'heritage-04.jpg': (1400, 787), 'heritage-05.jpg': (787, 1400), 'heritage-07.jpg': (1400, 787), 'heritage-kinson.jpg': (1200, 710), 'heritage-moordown.jpg': (1400, 788), 'heritage-stock.jpg': (1400, 788), 'heritage-storefront.jpg': (1024, 683)}
 try:
     from hero_scenes import SCENES as HERO_SCENES
@@ -511,8 +511,8 @@ def nav_mobile_groups():
 HEADER = '''  <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -646,8 +646,9 @@ def affiliate_block(creative_id, w, h, lead=""):
 FOOTER = '''  <footer class="site-footer">
     <div class="footer-areas">
       <details class="footer-fold" open>
-      <summary class="footer-areas__head mono">// AREAS WE COVER &mdash; DORSET, NEW FOREST &amp; HAMPSHIRE</summary>
+      <summary class="footer-areas__head mono">// REMOTE HELP UK-WIDE &mdash; LOCAL VISITS ACROSS DORSET</summary>
       <nav class="footer-areas__links" aria-label="Areas we cover">
+        <a href="/remote-it-support/">Remote help, anywhere in the UK</a>
         <a href="/it-support-dorset/">IT support near you &mdash; all Dorset</a>
         <a href="/it-support-bournemouth/">Bournemouth</a>
         <a href="/it-support-christchurch/">Christchurch</a>
@@ -687,7 +688,7 @@ FOOTER = '''  <footer class="site-footer">
           </svg>
           <span class="logo__text"><em>365</em>techies</span>
         </a>
-        <p>The IT support experts. A family-run business established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists, providing monthly IT support for homes and businesses across Bournemouth, Poole and Dorset.</p>
+        <p>The IT support experts. A family-run business established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists, providing monthly IT support for homes and businesses across Bournemouth, Poole and Dorset, and remote help anywhere in the UK.</p>
         <div class="partner-badges" role="group" aria-label="Accreditations">
           <span class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5"/></svg>Family Business &middot; Est. 1995</span>
           <span class="partner-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 18h18M9 22h6"/></svg>Dell Specialist</span>
@@ -898,25 +899,21 @@ FOOTER = '''  <footer class="site-footer">
     </nav>
     <p class="site-footer__legal mono">&copy; 2026 365 TECHIES LIMITED &middot; REGISTERED IN ENGLAND &amp; WALES 11073501 &middot; ALL SYSTEMS OPERATIONAL <span class="pulse-dot pulse-dot--green"></span></p>
     <script>
-    /* Below 768px the areas list and the five link columns fold into accordions. They ship open, so with
-       no script (and to crawlers) every link is in plain view; this closes them on phones only. From 768px
-       up they stay open and each summary is inert: out of the tab order, a click on it does nothing, and
-       CSS draws it as the plain column heading it replaced, so the desktop footer is unchanged. */
+    /* The five link groups fold into rows on every screen (21 Dec 2026); the areas list folds on phones only.
+       They ship open, so with no script (and to crawlers) every link is in plain view. From 768px up the areas
+       heading is inert: out of the tab order, and a click on it does nothing. */
     (function () {
       var f = document.currentScript.parentNode, m = matchMedia("(max-width: 767px)"),
-          d = f.querySelectorAll("details.footer-fold");
+          g = f.querySelectorAll(".site-footer__grid .footer-fold"), a = f.querySelector(".footer-areas .footer-fold");
+      for (var i = 0; i < g.length; i++) g[i].open = false;
       function fold() {
-        for (var i = 0; i < d.length; i++) {
-          d[i].open = !m.matches;
-          if (m.matches) d[i].firstElementChild.removeAttribute("tabindex");
-          else d[i].firstElementChild.setAttribute("tabindex", "-1");
-        }
+        a.open = !m.matches;
+        if (m.matches) a.firstElementChild.removeAttribute("tabindex");
+        else a.firstElementChild.setAttribute("tabindex", "-1");
       }
       fold();
       if (m.addEventListener) m.addEventListener("change", fold); else if (m.addListener) m.addListener(fold);
-      f.addEventListener("click", function (e) {
-        if (!m.matches && e.target.closest && e.target.closest(".footer-fold > summary")) e.preventDefault();
-      });
+      a.firstElementChild.addEventListener("click", function (e) { if (!m.matches) e.preventDefault(); });
     })();
     </script>
   </footer>
@@ -1222,7 +1219,7 @@ def page(slug, title, desc, og_title, schema_json, content, og_image=None, robot
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=28"></script>
+  <script type="module" src="/js/interior.min.js?v=29"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v={SEARCHV}" defer></script>
@@ -6687,16 +6684,16 @@ add(
  ]),
  content="\n".join([
    hero(bc("Areas Covered"), "// WHERE WE WORK",
-        'IT support across <em class="grad grad--cyan">Dorset</em>',
-        "We provide fast, secure remote support across the whole UK and Europe, and on-site help right across Bournemouth, Poole and the rest of Dorset (the New Forest and further out by arrangement) — for homes, businesses and digital nomads alike.",
-        cta1=("See Plans &amp; Prices", "/monthly-it-support/"), cta2=("UK &amp; Europe", "/it-support-uk-europe/"),
-        chips=["Remote across UK &amp; Europe", "On-site across Dorset", "Local, friendly techies"]),
+        'Remote IT support <em class="grad grad--cyan">across the UK</em>, visits across Dorset',
+        "Wherever you are in England, Scotland, Wales or Northern Ireland, we can connect to your Windows PC and fix it while you watch. Around Bournemouth, Poole and the rest of Dorset we also collect and visit (the New Forest and further out by arrangement).",
+        cta1=("Get remote help", "/remote-it-support/"), cta2=("See Plans &amp; Prices", "/monthly-it-support/"),
+        chips=["Remote help UK-wide", "Visits across Dorset", "A real techie on the phone"]),
    f'''    <section class="section" aria-label="Areas we cover">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow eyebrow--center mono" data-reveal>// COVERAGE</p>
-          <h2 class="section-title section-title--center" data-title>Towns we support<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Remote help reaches you wherever you are. For hands-on visits, here are the areas we cover most.</p>
+          <h2 class="section-title section-title--center" data-title>Towns we visit<span class="title-underline title-underline--center"></span></h2>
+          <p class="lede lede--center" data-reveal>Outside these towns? <a href="/remote-it-support/">Remote help</a> works anywhere in the UK. For hands-on visits and collection, these are the areas we cover most.</p>
         </div>
         <ul class="areas-grid" data-stagger>
 {area_links()}
@@ -6720,7 +6717,7 @@ add(
         </ul>
       </div>
     </section>''',
-   cta("Not sure if we cover you?", "If you&rsquo;re in or around Dorset, we can almost certainly help — and remote support works wherever you are. Just ask.",
+   cta("Not sure if we cover you?", "Anywhere in the UK, we can almost certainly help remotely. In or around Dorset, we can come to you too. Just ask.",
        primary=("Contact Us", "/contact/"), secondary=("See Plans &amp; Prices", "/monthly-it-support/")),
  ]),
 )

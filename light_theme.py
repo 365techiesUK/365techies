@@ -27,6 +27,9 @@ NOT_YET = ('bournemouth/games', 'dementia-clock')
 # rules whose every selector starts with one of these keep their dark colours.
 KEEP_DARK = re.compile(r'^\.(?:gt|gt-|gt--)[\w-]*')
 
+SURFACE_DEPTH = .3              # how much of a dark panel's depth survives on a light page (1 = the grey of Nov 2026)
+SHADOW = (24, 48, 92)           # black shadows become soft navy ones: black at low strength looks dirty on white
+
 _HEX = re.compile(r'#([0-9a-fA-F]{3,8})\b(?![0-9a-zA-Z_-])')
 _RGB = re.compile(r'\b(rgba?)\(([^()]*)\)')
 _HAS_COLOUR = re.compile(r'#[0-9a-fA-F]{3,8}\b|\brgba?\(|(?<![\w-])(?:white|black)(?![\w-])')
@@ -46,7 +49,10 @@ def _conv(r, g, b):
     else:                                        # neutrals and navy surfaces: flip the lightness
         l = 1 - l * .92
         if l > .8:
-            s *= .45
+            # 21 Dec 2026 (site refresh): a dark navy panel used to come out grey-lavender (#dbdfea). Panels are
+            # now close to white with a hint of the brand blue, so the page reads as light, not as faded dark.
+            l = 1 - (1 - l) * SURFACE_DEPTH
+            if s > .12: h, s = 212 / 360, .5
         elif l < .3:
             if s < .12: h, s = 222 / 360, .5     # white text -> navy ink, not grey
             s = min(s, .55)
@@ -78,7 +84,9 @@ def _rgbsub(m):
     if r == g == b == 0 and a is not None:       # black shadows and scrims: far lighter on a light page
         try: a = ('%.3f' % (float(a) * .3)).rstrip('0').rstrip('.')
         except ValueError: pass
-    r, g, b = _conv(r, g, b)
+        r, g, b = SHADOW
+    else:
+        r, g, b = _conv(r, g, b)
     return 'rgba(%d,%d,%d,%s)' % (r, g, b, a) if a is not None else 'rgb(%d,%d,%d)' % (r, g, b)
 
 
@@ -121,6 +129,11 @@ def _split(s, sep):
     return out
 
 
+# classes scripts put on <html> itself (21 Dec 2026: the homepage map and "Stuck right now?" stayed dark on desktop
+# because their .has-webgl twins looked for the class inside <html>)
+_ROOT_CLASS = re.compile(r'\.(?:has-webgl|scenes-live|no-motion|a11y-[\w-]+)(?![\w-])')
+
+
 def _scope_selector(sel, where=True):
     """Scope a selector list to the light theme. where=True adds NO specificity (the twin sits right
     after its rule, so the cascade is exactly the dark one); where=False outranks the rule, for CSS
@@ -132,9 +145,13 @@ def _scope_selector(sel, where=True):
         if not where:
             if s.startswith(':root'): out.append(':root[data-theme="light"]' + s[5:])
             elif re.match(r'html(?![\w-])', s): out.append(SCOPE + s[4:])
+            elif _ROOT_CLASS.match(s): out.append(SCOPE + s)
             else: out.append(SCOPE + ' ' + s)
         elif s.startswith(':root'):
             out.append(':root:where([data-theme="light"])' + s[5:])
+        elif _ROOT_CLASS.match(s):               # a class that sits ON <html>: ":where(html[..]) .has-webgl" never matches
+            m = _ROOT_CLASS.match(s)
+            out.append(m.group(0) + ':where([data-theme="light"])' + s[m.end():])
         elif re.match(r'html(?![\w-])', s):
             out.append('html:where([data-theme="light"])' + s[4:])
         else:

@@ -1320,6 +1320,9 @@ html_404 = bp.stamp_lastmod("404", html_404)
 # The blog step saved content_dates.json earlier in this file; persist the 404 entry too, or
 # the page has no recorded date and is re-stamped with the build date every day.
 bp.save_content_dates()
+# 21 Dec 2026: it also missed the light theme and the plain labels, which run inside write_all()
+import light_theme as _lt404
+html_404 = _lt404.plain_labels(_lt404.theme_page("404", html_404))
 with open(os.path.join(bp.BASE, "404.html"), "w", encoding="utf-8") as f:
     f.write(html_404)
 print("Wrote 404.html")

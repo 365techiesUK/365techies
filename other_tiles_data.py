@@ -92,9 +92,9 @@ OTHER_HERO_TILES = {
   ('hp-c-buy', 'briefcase', 'Buy a refurbished Dell', 'Tested, wiped and graded, with a new Samsung Pro SSD', 'LAPTOPS FROM &pound;510', '/dell-hardware/'),
  ],
  'areas-covered': [
+  ('hp-c-biz', 'monitor', 'Can you help me remotely?', 'Windows PCs sorted remotely, anywhere in the UK', 'WHOLE UK', '/remote-it-support/'),
   ('hp-c-fix', 'home', 'Do you come to my town?', 'On-site help across Bournemouth, Poole &amp; Dorset', 'ON-SITE IN DORSET', '/it-support-dorset/'),
   ('hp-c-care', 'calendar', 'I&rsquo;m near the New Forest', 'Lymington, New Milton, Ringwood and nearby', 'BY ARRANGEMENT', '/it-support-new-forest/'),
-  ('hp-c-biz', 'monitor', 'Can you help me remotely?', 'Windows PCs sorted remotely, anywhere in the UK', 'WHOLE UK', '/remote-it-support/'),
   ('hp-c-buy', 'phone', 'Ask if we cover you', 'One call and we&rsquo;ll tell you straight', 'CALL 01202 775566', 'tel:+441202775566'),
  ],
  'backup-support': [
