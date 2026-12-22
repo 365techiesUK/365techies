@@ -420,7 +420,8 @@ PORTAL_REFRESH = """
 @ input,@ select,@ textarea{background:#fff;border-color:#94a6c6}
 @ button.ghost,@ a.btn.ghost{background:#fff;border-color:#b4c4dc;color:#0a4f82}
 @ button.ghost:hover,@ a.btn.ghost:hover{background:#eef5fc;border-color:#0b6ba8;filter:none}
-@ .pin-card{border:1px solid #ecdcae;border-left:5px solid #d9a514;background:#fff}
+@ .cl-card{border-left:5px solid #0b6ba8}@ .cl-h--over,@ .cl-row--over .cl-when b{color:#a3231b}
+@ .cl-out button.cl-yes{border-color:#2a8f5b;color:#0a5f1c;background:#f1faf4}@ .cl-src{background:#f6f9fd;border-color:#dbe4f0}@ .cl-row{border-color:#e3eaf4}
 @ .pin-brief{background:#fdf9ec;border-color:#ecdcae}
 @ .pin-urg{background:#b3261e;color:#fff;padding:.1rem .6rem}
 @ .pin-offer{color:#0a6b1f}
@@ -441,7 +442,7 @@ PORTAL_REFRESH = """
 @ .nx-tile--help{--nxt:#fde6ea;--nxb:#efc3cc}@ .nx-tile--msg{--nxt:#e2f5e6;--nxb:#bfe2c7}
 % .nx-live{background:#e7f6ea;border-color:#9bd0a7}
 @ .nx-stabs{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:.3rem;box-shadow:0 1px 2px rgba(20,45,85,.05),0 6px 18px rgba(20,45,85,.06);width:100%}
-@ button.nx-stab{border-radius:10px;border-bottom:0;padding:.6rem 1.05rem;color:#355074;transform:none}
+@ button.nx-stab{border-radius:10px;border-bottom:0;padding:.6rem .78rem;color:#355074;transform:none}
 @ button.nx-stab:hover{background:#eef5fc;filter:none}
 @ button.nx-stab[aria-pressed="true"]{background:#0b6ba8;color:#fff}
 @ button.nx-stab[aria-pressed="true"] .nx-lcount{background:#fff;color:#0a4f82}

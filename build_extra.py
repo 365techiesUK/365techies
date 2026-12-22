@@ -26433,7 +26433,7 @@ def write_portal_page():
   #p365app .cm-filter button { margin:0; min-height:40px; padding:.4rem .75rem; font-size:.88rem; }
   #p365app .cm-filter button.on { background:var(--pcyan); border-color:var(--pcyan); color:#06101f; }
   #p365app .cm-fn { display:inline-block; min-width:1.5em; margin-left:.35rem; padding:0 .35em; border-radius:999px; background:rgba(240,198,90,.2); color:#ffe9a8; font-size:.8rem; text-align:center; }
-  #p365app .cm-filter button.on .cm-fn { background:rgba(6,16,31,.18); color:#06101f; }
+  #p365app .cm-filter button.on .cm-fn { background:rgba(6,16,31,.08); color:#06101f; }
   #p365app .cm-tag--web { border-color:#b8862e; color:#ffd89a; }
   #p365app .cm-tag--mail { border-color:#4a78c2; color:#b9d4ff; }
   #p365app .cm-it--mail { border-color:rgba(74,120,194,.45); }
@@ -26444,13 +26444,7 @@ def write_portal_page():
   #p365app .cm-it--web { border-color:rgba(240,198,90,.32); }
   #p365app .cm-it--web p { white-space:pre-line; }
   #p365app .cm-it--web .cm-k a { color:var(--pcyan); overflow-wrap:anywhere; }
-  /* 29 Oct 2026: "Call these back" - unanswered website enquiries pinned at the top of Today, each with what they want */
-  #p365app .pin-card { border-left:4px solid #e3b71d; background:linear-gradient(135deg, rgba(227,183,29,.10), rgba(227,183,29,.02)); }
-  #p365app .pin-sub { margin:-.25rem 0 .3rem; }
-  #p365app .pin-it { padding:.85rem 0 .9rem; }
-  #p365app .pin-it .cm-t { white-space:normal; }
-  #p365app .pin-mail { flex-basis:100%; font-size:.95rem; color:var(--pcyan); overflow-wrap:anywhere; text-decoration:none; }
-  #p365app .pin-mail:hover, #p365app .pin-mail:focus-visible { text-decoration:underline; }
+  /* 29 Oct 2026: "What they want" - an enquiry in plain words (comms-brief-lib.php) */
   #p365app .pin-brief { margin:.5rem 0 0; padding:.6rem .8rem; border-radius:10px; background:rgba(255,255,255,.04); border:1px solid rgba(240,198,90,.38); }
   #p365app .pin-need { margin:0; font-size:1.05rem; line-height:1.4; color:var(--pwhite); overflow-wrap:anywhere; }
   #p365app .pin-urg { display:inline-block; margin-left:.25rem; padding:.05rem .5rem; border-radius:999px; background:#7a1f1f; color:#ffd1c9; font-size:.8rem; font-weight:700; vertical-align:middle; }
@@ -26459,26 +26453,65 @@ def write_portal_page():
   #p365app .pin-when { margin:.45rem 0 0; font-size:.95rem; line-height:1.45; color:var(--pwhite); overflow-wrap:anywhere; }
   #p365app .pin-offer { margin:.45rem 0 0; font-size:.95rem; line-height:1.45; color:#9fe7bf; }
   #p365app .pin-warn { margin:.35rem 0 0; font-size:.95rem; line-height:1.45; color:#ffcf8a; }
-  #p365app .pin-wait { display:inline-block; margin-left:.2rem; padding:.05rem .45rem; border-radius:999px; border:1px solid #3a4a6b; color:var(--psoft); font-size:.8rem; }
-  #p365app .pin-wait--late { border-color:#c0392b; color:#ffb3a4; font-weight:700; }
-  #p365app .pin-vm { margin:.55rem 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .7rem; }
-  #p365app .pin-vm audio { width:100%; max-width:440px; height:40px; }
-  #p365app .pin-vm button { margin:0; min-height:44px; }
-  #p365app .pin-msg { margin:.55rem 0 0; }
-  #p365app .pin-msg summary { cursor:pointer; color:var(--pcyan); font-size:.95rem; padding:.55rem 0; }
-  #p365app .pin-msg p { margin:.2rem 0 .2rem; white-space:pre-line; font-size:.95rem; line-height:1.45; color:var(--pwhite); overflow-wrap:anywhere; }
-  /* 4 Dec 2026: David's follow-ups - his Google Calendar of call-backs (filled by his HubSpot tasks), read-only, under Call these back */
-  #p365app .fu-card { border-left:4px solid #4aa3ff; }
-  #p365app .fu-day { margin:.85rem 0 .1rem; font-size:.85rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--psoft); }
-  #p365app .fu-day:first-child { margin-top:.2rem; }
-  #p365app .fu-it { padding:.6rem 0 .65rem; }
-  #p365app .fu-time { display:inline-block; min-width:3.5rem; font-variant-numeric:tabular-nums; font-weight:700; color:var(--pcyan); }
-  #p365app .fu-time--due { color:#ffcf8a; }
-  #p365app .fu-title { overflow-wrap:anywhere; }
-  #p365app .fu-who { margin:.25rem 0 0; font-size:.95rem; color:var(--pwhite); overflow-wrap:anywhere; }
-  #p365app .fu-note { margin:.25rem 0 0; font-size:.95rem; line-height:1.45; color:var(--psoft); white-space:pre-line; overflow-wrap:anywhere; }
+  /* 22 Dec 2026: "Calls to make" - one row per person due a call (comms-calls-lib.php) */
+  #p365app .cl-card { border-left:4px solid var(--pcyan); }
+  #p365app .cl-card .cm-head > div { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .8rem; }
+  #p365app .cl-card .cm-note:empty { display:none; }
+  #p365app .cl-card .cm-head button { margin:0; min-height:40px; }
+  #p365app .cl-h { margin:1rem 0 .2rem; font-size:1.05rem; color:var(--pwhite); }
+  #p365app .cl-h span { margin-left:.35rem; font-size:.88rem; font-weight:400; color:var(--pmut); }
+  #p365app .cl-h--over { color:#ffb3a4; }
+  #p365app .cl-list { list-style:none; margin:0; padding:0; }
+  #p365app .cl-row { display:grid; grid-template-columns:6.4rem minmax(0,1fr) auto; grid-template-areas:"when main do" "when main out"; gap:.35rem 1rem; align-items:center; margin:0; padding:.7rem 0 .75rem; border-top:1px solid var(--pline); }
+  #p365app .cl-row:first-child { border-top:0; }
+  #p365app .cl-row--leaving { opacity:.3; transition:opacity .2s; pointer-events:none; }
+  #p365app .cl-when { grid-area:when; align-self:start; padding-top:.1rem; line-height:1.25; color:var(--pwhite); font-variant-numeric:tabular-nums; }
+  #p365app .cl-when b { display:block; font-size:1.02rem; }
+  #p365app .cl-when span { font-size:.8rem; color:var(--pmut); }
+  #p365app .cl-row--over .cl-when b { color:#ffb3a4; }
+  #p365app .cl-main { grid-area:main; align-self:start; min-width:0; }
+  #p365app .cl-main p { margin:0; overflow-wrap:anywhere; }
+  #p365app .cl-name { font-size:1.05rem; color:var(--pwhite); }
+  #p365app .cl-name .cm-tag { margin-left:.25rem; white-space:normal; }
+  #p365app .cl-main p.cl-need { margin-top:.1rem; color:var(--pwhite); line-height:1.4; }
+  #p365app .cl-sub { font-size:.88rem; line-height:1.45; color:var(--pmut); }
+  #p365app .cl-sub b { color:var(--pwhite); }
+  #p365app .cl-do { grid-area:do; display:flex; gap:.4rem; justify-content:flex-end; align-items:center; }
+  #p365app .cl-out { grid-area:out; display:flex; gap:.4rem; justify-content:flex-end; }
+  #p365app .cl-do .btn, #p365app .cl-do button, #p365app .cl-out button, #p365app .cl-pick button, #p365app .cl-clear button { margin:0; min-height:40px; padding:.35rem .75rem; font-size:.88rem; white-space:nowrap; }
+  #p365app .cl-call { display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-variant-numeric:tabular-nums; }
+  #p365app .cl-none { font-size:.88rem; color:var(--pmut); }
+  #p365app .cl-out button.cl-yes { border-color:#2a8f5b; color:#9fe7bf; }
+  #p365app .cl-pick, #p365app .cl-full { grid-column:2 / -1; }
+  #p365app .cl-pick { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.5rem; }
+  #p365app .cl-pick label { margin:0; }
+  #p365app .cl-pick input { width:auto; min-height:40px; margin:0; }
+  #p365app .cl-src { margin:.5rem 0 0; padding:.6rem .8rem; border:1px solid var(--pline); border-radius:10px; }
+  #p365app .cl-src audio { display:block; width:100%; max-width:440px; height:40px; margin-top:.35rem; }
+  #p365app .cl-src p.quiet { margin:.25rem 0 0; }
+  #p365app .cl-body { margin:.2rem 0 0; white-space:pre-line; font-size:.95rem; line-height:1.45; color:var(--pwhite); overflow-wrap:anywhere; }
+  #p365app .cl-said { margin-top:.5rem; }
+  #p365app .cl-link { display:inline-block; padding:.5rem 0 .2rem; color:var(--pcyan); font-size:.95rem; }
+  #p365app .cl-tip { margin:0 0 .3rem; }
+  @media (min-width:821px) { #p365app .nx-stabs { gap:0; flex-wrap:wrap; } #p365app .nx-stabs button.nx-stab { padding-left:.72rem; padding-right:.72rem; } }   /* ten tabs on one line */
+  #p365app input.cl-q { width:100%; max-width:480px; min-height:44px; margin:.2rem 0 .7rem; }
+  #p365app .cl-main p.cl-nline { margin-top:.35rem; padding:.3rem .6rem; border-left:3px solid #f0c65a; background:rgba(240,198,90,.09); border-radius:0 8px 8px 0; font-size:.92rem; line-height:1.45; color:var(--pwhite); }
+  #p365app .cl-nline span { color:var(--pmut); }
+  #p365app .cl-full.cm-rep textarea { min-height:5rem; }
+  #p365app #nxAlerts > .card { margin-bottom:1rem; }
+  #p365app .cl-clear { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-top:.8rem; color:var(--pwhite); }
+  @media (max-width:820px) {
+    #p365app .cl-row { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"main when" "do do" "out out"; gap:.5rem .6rem; padding:.85rem 0 .95rem; }
+    #p365app .cl-when { text-align:right; }
+    #p365app .cl-do { justify-content:stretch; }
+    #p365app .cl-do { flex-wrap:wrap; }
+    #p365app .cl-do .cl-call, #p365app .cl-do .cl-none { flex:1 1 100%; }
+    #p365app .cl-do button { flex:1 1 0; }
+    #p365app .cl-out { display:grid; grid-template-columns:1fr 1fr; }
+    #p365app .cl-do .btn, #p365app .cl-do button, #p365app .cl-out button { min-height:44px; }
+    #p365app .cl-pick, #p365app .cl-full { grid-column:1 / -1; justify-content:flex-start; }
+  }
   #p365app .fu-foot { margin:.75rem 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .8rem; font-size:.88rem; line-height:1.5; color:var(--pmut); }
-  #p365app .fu-foot button { margin:0; min-height:44px; }
   #p365app .fu-bad { color:#ffb3a4; }
   #p365app .nc-dlg { max-width:720px; }
   #p365app #ncmask { padding-bottom:11rem; }   /* the site's cookie banner (fixed, z 1200, outside <main>'s stacking layer) can sit over Save until it is answered: room to scroll Save clear of it */
@@ -30769,12 +30802,13 @@ def write_portal_page():
     var b = e.querySelector('b'); if (b) b.textContent = n;
     e.classList.toggle('nx-kpi--on', n > 0);
   }
+  function nxCount(id, n) { var e = document.getElementById(id); if (e) e.textContent = n ? String(n) : ''; }   // the number on a tab
   function nxKpiVisits() {
     var e = document.getElementById('kVis'); if (!e) return;
     var td = todayIso(), today = (AG || []).filter(function (b) { return b.d === td; });
     var done = today.filter(function (b) { return b.st === 'completed'; }).length;
     var on = today.filter(function (b) { return b.st === 'inprogress'; }).length;
-    nxKpi('kVis', today.length);
+    nxKpi('kVis', today.length); nxCount('nxVisN', today.length);
     var sp = e.querySelector('span'); if (sp) sp.textContent = 'visits today' + (on ? ' · ' + on + ' on now' : '') + (done ? ' · ' + done + ' done' : '');
   }
   function nxStaffLayout() {
@@ -30784,7 +30818,7 @@ def write_portal_page():
     var diary = cardOf('dday'), sos = cardOf('sosqcard'), psg = cardOf('psgcard'), invq = cardOf('invqcard'), worth = cardOf('worthcall'), fleet = cardOf('ffleet'), comms = cardOf('cmbox'),
         act = cardOf('ab'), qbo = cardOf('qbosetup'), invp = cardOf('inviteplans'), geo = cardOf('geocard'), quick = cardOf('pcmadm'), live = cardOf('vislive'), lic = null,
         plus = cardOf('pluscard'),   // 8 Oct 2026: the paid app abroad, on Setup
-        inst = cardOf('instbox'), commsV = cardOf('cmvbox'),   // 1 Oct 2026: PC Manager installs, under the fleet
+        inst = cardOf('instbox'),   // 1 Oct 2026: PC Manager installs, under the fleet
         // 11 Oct 2026 (owner couldn't find them): Techies One Mail installs, beside the PC Manager installs card - they
         // were landing at the bottom of Today because this list didn't know them
         t1inst = cardOf('t1ibox'),
@@ -30793,18 +30827,22 @@ def write_portal_page():
         m365 = cardOf('m365card'),   // 9 Oct 2026: Microsoft 365 orders, on Today under the sign-ins (shown only while one waits)
         shopc = cardOf('shopcard'),   // 14 Oct 2026: the refurbished Dells for sale + their QuickBooks entries, on its own Shop tab
         plans = cardOf('plancard'),   // 27 Oct 2026: who we invited to a support plan + their GoCardless status, on its own Plans tab
-        pin = cardOf('pinbox'),   // 29 Oct 2026: "Call these back" - unanswered website enquiries, pinned under New job
-        fu = cardOf('fubox');   // 4 Dec 2026: David's follow-ups from his calendar, under Call these back
+        calls = cardOf('clbox');   // 22 Dec 2026: Calls to make - everyone due a call, one row each, under New job
     Array.prototype.forEach.call(root.querySelectorAll('.card > h2'), function (h2) { if (/PC Manager licences/.test(h2.textContent)) lic = h2.parentNode; });
     // 14 Oct 2026 (owner: the shop card was "right down the bottom ... you can barely find it"): its own Shop tab
     // 27 Oct 2026 (owner: "an icon in the portal where we can manage it easily"): Plans, beside Invoices
-    var TABS = [['today', 'Today'], ['live', 'Live'], ['customers', 'Customers'], ['computers', 'Computers'], ['invoices', 'Invoices'], ['plans', 'Plans'], ['shop', 'Shop'], ['setup', 'Setup']];
+    // 22 Dec 2026 (owner: "we have to keep scrolling down" to the bookings; "put that on a different tab"): Today is now
+    // three tabs - Calls (its key stays 'today'), Bookings (the diary) and Messages (texts, emails, enquiries)
+    var TABS = [['today', 'Calls'], ['bookings', 'Bookings'], ['messages', 'Messages'], ['live', 'Live'], ['customers', 'Customers'], ['computers', 'Computers'], ['invoices', 'Invoices'], ['plans', 'Plans'], ['shop', 'Shop'], ['setup', 'Setup']];
     var bar = document.createElement('div'); bar.className = 'nx-sbar';
     bar.innerHTML = '<nav class="nx-stabs" aria-label="Staff sections">' + TABS.map(function (x) { return '<button type="button" class="nx-stab" data-tab="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</nav><div class="nx-cons"></div>';
+    [['today', 'nxCallsN'], ['bookings', 'nxVisN'], ['messages', 'nxMsgN']].forEach(function (x) {
+      bar.querySelector('.nx-stab[data-tab="' + x[0] + '"]').insertAdjacentHTML('beforeend', '<span class="nx-lcount" id="' + x[1] + '"></span>');
+    });
     var ltab = bar.querySelector('.nx-stab[data-tab="live"]');
     if (ltab) ltab.innerHTML = '<span class="nx-ldot"></span>Live<span class="nx-lcount" id="nxLiveTabN"></span>';
     var kp = document.createElement('div'); kp.className = 'nx-kpis';
-    kp.innerHTML = [['kVis', 'visits today', 'today'], ['kSos', 'SOS codes waiting', 'today'], ['kMsg', 'calls & messages to answer', 'today'], ['kInv', 'jobs in the last 30 days', 'invoices']]
+    kp.innerHTML = [['kVis', 'visits today', 'bookings'], ['kSos', 'SOS codes waiting', 'today'], ['kMsg', 'messages to answer', 'messages'], ['kInv', 'jobs in the last 30 days', 'invoices']]
       .map(function (k) { return '<button type="button" class="nx-kpi" id="' + k[0] + '" data-go="' + k[2] + '"><b>&ndash;</b><span>' + k[1] + '</span></button>'; }).join('');
     var panels = {};
     TABS.forEach(function (x) { var p = document.createElement('section'); p.className = 'nx-panel'; p.setAttribute('data-tab', x[0]); p.setAttribute('aria-label', x[1]); panels[x[0]] = p; });
@@ -30813,23 +30851,16 @@ def write_portal_page():
     panels.live.id = 'nxLivePanel'; panels.live.innerHTML = nxlTabHTML();
     var lstrip = document.createElement('section'); lstrip.className = 'nx-lstrip'; lstrip.id = 'nxLStrip';
     lstrip.setAttribute('aria-label', 'Live on the sites'); lstrip.innerHTML = nxlStripHTML();
-    // 1 Oct 2026 (late, owner): Diary | Texts | Voicemails, three columns at the top of Today. SOS codes (shown only
-    // while one waits) sit above them; anything else below.
-    var grid = document.createElement('div'); grid.className = 'nx-today nx-today--3';
-    var colA = document.createElement('div'), colB = document.createElement('div'), colC = document.createElement('div');
-    grid.appendChild(colA); grid.appendChild(colB); grid.appendChild(colC);
+    // SOS codes, sign-ins and orders are shown only while one waits, and need seeing whichever tab is open: they sit
+    // between the tab bar and the tabs
+    var alerts = document.createElement('div'); alerts.id = 'nxAlerts';
+    [sos, psg, m365].forEach(function (c) { if (c) alerts.appendChild(c); });
     // 12 Oct 2026 (owner, for David): New job, for a job taken on a phone call - the first thing on Today
     var njb = document.getElementById('njbar'); if (njb) panels.today.appendChild(njb);
-    if (pin) panels.today.appendChild(pin);   // 29 Oct 2026: the enquiries to ring back, straight under New job
-    if (fu) panels.today.appendChild(fu);
+    if (calls) panels.today.appendChild(calls);
     panels.today.appendChild(lstrip); panels.today.appendChild(kp);
-    if (sos) panels.today.appendChild(sos);
-    if (psg) panels.today.appendChild(psg);   // 8 Oct 2026: sign-ins waiting for approval (shown only while one waits)
-    if (m365) panels.today.appendChild(m365);
-    panels.today.appendChild(grid);
-    if (diary) colA.appendChild(diary);
-    if (comms) colB.appendChild(comms);
-    if (commsV) colC.appendChild(commsV);
+    if (diary) panels.bookings.appendChild(diary);
+    if (comms) panels.messages.appendChild(comms);
     if (live) panels.today.appendChild(live);
     [cust, lic, act].forEach(function (c) { if (c) panels.customers.appendChild(c); });
     // 28 Oct 2026 (owner: "a banner at the top just with all the different totals"): first thing on Computers
@@ -30854,6 +30885,7 @@ def write_portal_page():
     }
     var top = root.querySelector('.ptop'), anchor = top ? top.nextSibling : root.firstChild;
     root.insertBefore(bar, anchor);
+    root.insertBefore(alerts, anchor);
     TABS.forEach(function (x) { root.insertBefore(panels[x[0]], anchor); });
     Array.prototype.slice.call(root.children).forEach(function (c) { if (c.classList && c.classList.contains('card')) panels.today.appendChild(c); });
     function show(tab) {
@@ -30868,8 +30900,7 @@ def write_portal_page():
       b.onclick = function () {
         var go = b.getAttribute('data-go');
         if (go !== 'today') { show(go); return; }
-        var tg = b.id === 'kSos' ? sos : (b.id === 'kMsg' ? comms : diary);
-        if (tg && tg.offsetParent) tg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (sos && sos.offsetParent) sos.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
     });
     NXL.show = show; nxlBind(); nxlRender();
@@ -31417,17 +31448,12 @@ def write_portal_page():
       // to be able to add the new job the same way"): the voicemail's New job form, at the top of Today
       h += '<div class="njbar" id="njbar"><button type="button" class="njbtn" id="njopen">\\ud83d\\udcde New job</button>'
         + '<p class="quiet">Took a job on the phone? The same form as a voicemail\\u2019s or a text\\u2019s New job: it goes in the job list, and the \\u201cNew job in\\u201d card goes in #sos-jobs-in-out. You can book it in the diary straight after.</p></div>';
-      // 29 Oct 2026 (owner, after a website enquiry sat a day unseen under 145 messages: "pin the website inquiries at the
-      // top, so that we don't miss them ... and we know what the job's about to give them a call back"): every website
-      // enquiry and call-back request nobody has answered, with what they want (comms-brief-lib.php) and any voicemail
-      // from the same number. Shown only while one waits; renderPinned() fills it from the inbox's own list.
-      h += '<div class="card cm-card pin-card" id="pincard" style="display:none"><div class="cm-head"><h2>\\ud83d\\udccc Call these back <span class="cm-open" id="pinopen"></span></h2></div>'
-        + '<p class="quiet pin-sub">Website enquiries and call-back requests nobody has answered yet, newest first, with what they want in plain words. Press Done once you\\u2019ve spoken to them \\u2014 it ticks the Slack post too.</p>'
-        + '<div id="pinbox"></div></div>';
-      // 4 Dec 2026 (owner: David's Google Calendar of call-backs "into our portal"): his follow-ups for today (other
-      // days behind a button), read-only from the calendar his HubSpot tasks fill (api/comms-followups-lib.php). renderFu() fills it.
-      h += '<div class="card cm-card fu-card" id="fucard" style="display:none"><div class="cm-head"><h2>\\ud83d\\uddd3 David\\u2019s follow-ups <span class="cm-open" id="fuopen"></span></h2></div>'
-        + '<div id="fubox"></div></div>';
+      // 22 Dec 2026 (owner: "have it that it's easier for David to see basically which people are due a call"): one list,
+      // one row per person, in place of Call these back, David's follow-ups and Voicemails. renderCalls() fills it.
+      h += '<div class="card cm-card cl-card" id="clcard"><div class="cm-head"><h2>\\ud83d\\udcde Calls to make <span class="cm-open" id="clopen"></span></h2>'
+        + '<div><span class="cm-note" id="cmnote" aria-live="polite"></span><button type="button" class="sm ghost" id="cmcheck">Check for new</button></div></div>'
+        + '<input type="search" id="clq" class="cl-q" placeholder="Find someone: a name, a number, or a word from a note" aria-label="Find someone in the calls" autocomplete="off" />'
+        + '<div id="clbox"><p class="quiet">Loading the calls\\u2026</p></div></div>';
       h += '<div class="card"><h2>\\ud83d\\udcc5 Diary <span class="dlive" id="dlive" title="Booking statuses update automatically \\u2013 no need to refresh"><i></i>Live</span></h2>'
         + '<button class="nbbtn" id="nbopen">\\u2795 Book a new job</button>'
         + '<div class="nbwiz" id="nbwiz" style="display:none"></div>'
@@ -31466,9 +31492,6 @@ def write_portal_page():
       h += '<div class="card cm-card" id="cmcard" style="border-left:4px solid var(--pcyan)"><div class="cm-head"><h2>\\ud83d\\udcac Messages <span class="cm-open" id="cmopent"></span></h2>'
         + '<button type="button" class="sm ghost cm-sentb" id="cmsent" title="What went out from info@ and help@, and the website\\u2019s automatic emails">\\ud83d\\udce4 Sent emails</button></div>'
         + '<div id="cmbox"><p class="quiet">Loading texts, emails and enquiries\\u2026</p></div></div>';
-      h += '<div class="card cm-card" id="cmvcard" style="border-left:4px solid #8a5de3"><h2>\\ud83d\\udcde Voicemails <span class="cm-open" id="cmopenv"></span></h2>'
-        + '<div class="cm-bar"><button class="sm ghost" id="cmcheck">Check for new</button><span class="cm-note" id="cmnote" aria-live="polite"></span></div>'
-        + '<div id="cmvbox"><p class="quiet">Loading voicemails\\u2026</p></div></div>';
       h += '<div class="card" style="border-left:4px solid var(--pwarn)"><h2>\\ud83d\\udcde Worth a call today</h2>'
         + '<p class="quiet" style="margin:.1rem 0 .6rem">The PCs that could do with a friendly call \\u2014 ranked by what needs attention. Proactive care, before they even ring us.</p>'
         + '<div id="worthcall"><p class="quiet">Checking the fleet\\u2026</p></div></div>';
@@ -31531,11 +31554,11 @@ def write_portal_page():
         // 8 Oct 2026: a record a booking sign-in made that shares its email with another looks like a duplicate - and is
         // exactly the one a customer's app may be signed in to (Alex Simons: deleted, his app kept saying "Signed in as")
         var twin = c.twin && c.twin.length ? c.twin.join('\\u201d, \\u201c') : '';
-        var pwarn = c.waits ? 'A booking sign-in made this record, and the plan record \\u201c' + c.waits + '\\u201d is waiting to be approved onto it \\u2014 approve or dismiss that on Today instead. The customer\\u2019s app is signed in to this record: deleting it leaves the app signed in to nothing and every booking fails.'
+        var pwarn = c.waits ? 'A booking sign-in made this record, and the plan record \\u201c' + c.waits + '\\u201d is waiting to be approved onto it \\u2014 approve or dismiss that at the top of the page instead. The customer\\u2019s app is signed in to this record: deleting it leaves the app signed in to nothing and every booking fails.'
           : (twin ? 'A booking sign-in made this record, and it shares its email with \\u201c' + twin + '\\u201d. If that customer\\u2019s 365 PC Manager is signed in to this record, deleting it leaves the app signed in to nothing and every booking fails. Check with them first.' : '');
         h += '<tr><td><strong>' + esc(c.name) + '</strong>' + (c.fam ? ' \\ud83d\\udc6a' : '')
-          + (c.pend ? ' <span class="pill" style="background:rgba(224,179,65,.14);color:var(--pwarn)" title="A booking sign-in with this email is waiting on Today">\\u23f3 sign-in waiting</span>' : '')
-          + (c.waits ? '<br /><span class="quiet" style="margin:0;color:var(--pwarn)">\\u23f3 Made by a booking sign-in \\u2014 waiting to be approved as \\u201c' + esc(c.waits) + '\\u201d (on Today)</span>'
+          + (c.pend ? ' <span class="pill" style="background:rgba(224,179,65,.14);color:var(--pwarn)" title="A booking sign-in with this email is waiting at the top of the page">\\u23f3 sign-in waiting</span>' : '')
+          + (c.waits ? '<br /><span class="quiet" style="margin:0;color:var(--pwarn)">\\u23f3 Made by a booking sign-in \\u2014 waiting to be approved as \\u201c' + esc(c.waits) + '\\u201d (at the top of the page)</span>'
             : (twin ? '<br /><span class="quiet" style="margin:0;color:var(--pwarn)">\\u26a0 Made by a booking sign-in \\u2014 same email as \\u201c' + esc(twin) + '\\u201d. Their app may be signed in to this one.</span>' : ''))
           + '<br /><span class="quiet mono" id="kv' + esc(c.id) + '">' + esc(c.keymask) + '</span> <button class="sm ghost kb" data-cid="' + esc(c.id) + '" title="Show + copy their activation key">\\ud83d\\udd11 Key</button> <button class="sm ghost vw" data-cid="' + esc(c.id) + '" title="View the portal as this customer">\\ud83d\\udc41 View as</button></td>'
           + '<td><span class="pill ' + (c.tier === 'pro' ? 'pro">Pro' : 'free">Free') + '</span></td>'
@@ -33902,7 +33925,7 @@ def write_portal_page():
   // (api/pcm-installs.php). Default view: everyone NOT on a plan, as the owner asked.
   var INST = { who: 'free', d: null };
   // ---- 1 Oct 2026: Calls & texts - the comms inbox (voicemails + texts) on Today, through api/comms-api.php ----
-  var CM = { d: null, allT: false, allV: false, rep: '', draft: '', note: '', ndraft: '', busy: false, f: 'all', doneT: false, doneV: false, undo: null, undoT: 0, blk: '', showBlk: false, allP: false };
+  var CM = { d: null, allT: false, rep: '', draft: '', note: '', ndraft: '', busy: false, f: 'all', doneT: false, undo: null, undoT: 0, blk: '', showBlk: false };
   function cmWhen(iso) {
     var t = Date.parse(iso || ''); if (isNaN(t)) return '';
     var d = new Date(t), td = new Date(); td.setHours(0, 0, 0, 0);
@@ -33911,16 +33934,17 @@ def write_portal_page():
     return diff === 0 ? 'Today ' + hm : diff === 1 ? 'Yesterday ' + hm : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ' ' + hm;
   }
   function cmBusyNow() {   // never redraw under someone: a recording playing, or a reply being typed
-    var box = document.getElementById('cmvbox') || document.getElementById('cmbox'); if (!box) return false;
-    // 29 Oct 2026: a voicemail can also be playing in the pinned "Call these back" card
-    var pb = document.getElementById('pinbox'), aus = Array.prototype.slice.call(box.querySelectorAll('audio')).concat(pb ? Array.prototype.slice.call(pb.querySelectorAll('audio')) : []);
+    var box = document.getElementById('clbox') || document.getElementById('cmbox'); if (!box) return false;
+    var aus = Array.prototype.slice.call(box.querySelectorAll('audio'));   // a voicemail in an opened row of Calls to make
     var playing = aus.some(function (a) { return !a.paused && !a.ended; });
-    var typing = document.activeElement && (document.activeElement.id === 'cmtxt' || document.activeElement.id === 'cmnotetxt' || document.activeElement.id === 'cmnedtxt');
+    var typing = document.activeElement && (document.activeElement.id === 'cmtxt' || document.activeElement.id === 'cmnotetxt' || document.activeElement.id === 'cmnedtxt' || document.activeElement.id === 'clday');
     return playing || typing;
   }
   function loadComms(act, extra, quiet) {
-    if (CM.busy || !document.getElementById('cmbox')) return;
+    if (!document.getElementById('cmbox')) return;
+    if (CM.busy) { if (/^(call|callundo|note)$/.test(act || '')) setTimeout(function () { loadComms(act, extra); }, 250); return; }   // David ticking people off faster than the server answers: none is lost
     if (quiet && cmBusyNow()) return;
+    if (act) CL.html = '';   // a button was pressed: draw the list again whatever the answer, so none stays greyed out
     var body = { stoken: S.stoken, machine: mid(), do: act || 'list' };
     if (extra) Object.keys(extra).forEach(function (k) { body[k] = extra[k]; });
     CM.busy = true;
@@ -33928,13 +33952,14 @@ def write_portal_page():
     if (act === 'check' && note) { note.className = 'cm-note'; note.textContent = 'Checking for new voicemails and texts\\u2026'; }
     post('/api/comms-api.php', body)
       .then(function (d) {
-        CM.busy = false; CM.d = d;
+        CM.busy = false; CM.d = d; if (d && d.ok && d.calls) CL.d = d.calls;
+        if (act === 'call' && d && d.ok) { if (d.undo) cmUndoShow({ act: 'callundo', token: d.undo }, d.note); else cmUndoShow(null, d.err); }
         if (act === 'reply' && d && d.ok && !d.err) { CM.rep = ''; CM.draft = ''; }
-        if (act === 'note' && d && d.ok && !d.err) { CM.note = ''; CM.ndraft = ''; }
+        if ((act === 'note' || (act === 'call' && extra && extra.text)) && d && d.ok && !d.err) { CM.note = ''; CM.ndraft = ''; }
         if ((act === 'noteedit' || act === 'notedel') && d && d.ok && !d.err) { CM.ned = ''; CM.ndel = ''; CM.nedraft = ''; }
         if (act === 'done' && d && d.ok && !d.err && /^Marked done/.test(d.note || '')) cmUndoShow(extra);
         if (act === 'block' && d && d.ok && !d.err && d.block_key) { CM.blk = ''; cmUndoShow({ act: 'unblock', key: d.block_key, reopen: 1 }, 'Blocked'); }
-        if (act === 'undone' || act === 'unblock') cmUndoHide();
+        if (act === 'undone' || act === 'unblock' || act === 'callundo') cmUndoHide();
         renderComms();
       })
       .catch(function () { CM.busy = false; CM.d = CM.d && CM.d.ok ? CM.d : { ok: false, error: 'no answer' }; renderComms(); if (note) { note.className = 'cm-note cm-note--bad'; note.textContent = 'No answer from the server - try again.'; } });
@@ -33960,7 +33985,7 @@ def write_portal_page():
       var nk = n.id && n.k ? n.id + '|' + n.k : '';
       var head = '<span class="cm-k">\\ud83d\\udcdd <b>' + esc(n.by || 'Staff') + '</b>' + (n.src === 'slack' ? ' in Slack' : '') + ' \\u00b7 ' + esc(cmWhen(n.at)) + (n.edited ? ' \\u00b7 changed' : '') + '</span>';
       if (nk && CM.ned === nk) return '<div class="cm-ni cm-rep">' + head
-        + '<label for="cmnedtxt" class="cm-k">Change this note' + (n.src === 'slack' ? ' \\u2014 it was typed in Slack, so Slack keeps the original' : ' \\u2014 it changes in Slack too') + '</label>'
+        + '<label for="cmnedtxt" class="cm-k">Change this note' + (n.src === 'slack' ? ' \\u2014 it was typed in Slack, so Slack keeps the original' : /^fu:/.test(nk) ? '' : ' \\u2014 it changes in Slack too') + '</label>'
         + '<textarea id="cmnedtxt" maxlength="1000">' + esc(CM.nedraft) + '</textarea>'
         + '<div><button type="button" class="sm" data-cmnes="' + esc(nk) + '">Save</button><button type="button" class="sm ghost" data-cmx="1">Cancel</button></div></div>';
       var tools = !nk ? '' : CM.ndel === nk
@@ -33971,6 +33996,7 @@ def write_portal_page():
   }
   function cmNoteText(nk) {   // the note's words, for Edit to start from
     var d = CM.d || {}, found = '';
+    ((CL.d && CL.d.people) || []).forEach(function (p) { p.src.forEach(function (x) { (x.notes || []).forEach(function (n) { if (n.id + '|' + n.k === nk) found = n.text || ''; }); }); });
     ['texts', 'vms', 'webs', 'mails'].forEach(function (g) { (d[g] || []).forEach(function (x) { (x.notes || []).forEach(function (n) { if (n.id + '|' + n.k === nk) found = n.text || ''; }); }); });
     return found;
   }
@@ -33997,20 +34023,6 @@ def write_portal_page():
       + (t.note_id ? '<button type="button" class="sm ghost" data-cmn="' + esc(key) + '">Note</button>' : '')
       + (t.open ? '<button type="button" class="sm ghost" data-cmd="' + esc(t.n) + '">Done</button>' : '') + '</div>'
       + cmReplyBox(key, t.n, t.who) + cmNoteBox(key, t.note_id) + '</div>';
-  }
-  function cmVoicemail(v) {   // each voicemail on its own
-    var key = 'v:' + v.id;
-    return '<div class="cm-th cm-th--vm' + (v.done ? ' cm-th--done' : ' cm-th--open') + '"><div class="cm-hd">' + cmWho(v)
-      + '<span class="cm-t">' + esc(cmWhen(v.at)) + (v.dur ? ' \\u00b7 ' + esc(v.dur) : '') + (v.done ? ' \\u00b7 done' : '') + '</span></div>'
-      + (v.audio ? '<audio controls preload="none" src="' + esc(v.audio) + '"></audio>'
-         : '<p class="quiet" style="margin:.35rem 0 0">' + (v.why ? 'No recording: ' + esc(v.why) : 'Looking for the recording\\u2026') + '</p>')
-      + cmNotes(v.notes)
-      + '<div class="cm-act"><a class="btn sm" href="tel:' + esc(v.n) + '">\\ud83d\\udcde Call back</a>'
-      + (v.mobile ? '<button type="button" class="sm ghost" data-cmr="' + esc(key) + '">Text back</button>' : '')
-      + cmNewBtn(key, v.src === 'customer' || v.src === 'job' ? v.who : '')
-      + '<button type="button" class="sm ghost" data-cmn="' + esc(key) + '">Note</button>'
-      + (v.done ? '' : '<button type="button" class="sm ghost" data-cmid="' + esc(v.id) + '">Done</button>') + '</div>'
-      + cmReplyBox(key, v.n, v.who) + cmNoteBox(key, v.id) + '</div>';
   }
   // ---- 2 Oct 2026 (owner): "will inquiries from the web page turn up in there as well? ... a sort of inbox for
   // everything". Website enquiries, Dell quotes, AI enquiries, PC Manager's "please ring" and unfinished bookings come
@@ -34070,148 +34082,202 @@ def write_portal_page():
     if (b.found) h += '<p class="cm-k" style="margin-top:.4rem">Found us: ' + esc(b.found) + '</p>';
     return h + '</div>';
   }
-  // 29 Oct 2026: "Call these back" - the same enquiries as Messages' Website & call-backs, the unanswered ones only,
-  // pinned at the top of Today. A voicemail or text from the same number rides along, so one call answers all of them.
-  function pinKey(n) { return String(n || '').replace(/\\D/g, '').slice(-10); }
+  // 22 Dec 2026, "Calls to make" (owner: "have it that it's easier for David to see basically which people are due a call"):
+  // one row per person, in place of Call these back (29 Oct), David's follow-ups (4 Dec) and the Voicemails column. The
+  // server joins and sorts them (api/comms-calls-lib.php); this draws them. Every answer from comms-api carries the list.
+  var CL = { d: null, view: 'now', open: {}, all: {}, day: '', sure: '', fuBusy: false, fuAt: 0, html: '' };
   function pinUk(n) {   // cmUk, plus landlines spaced as people say them: 01202 775566, 020 7946 0000
     var u = cmUk(n);
     return /^01\\d{9}$/.test(u) ? u.slice(0, 5) + ' ' + u.slice(5) : /^02\\d{9}$/.test(u) ? u.slice(0, 3) + ' ' + u.slice(3, 7) + ' ' + u.slice(7) : u;
   }
-  function pinWait(at) {   // how long they have been waiting; over two hours shows red
-    var t = Date.parse(at || ''); if (isNaN(t)) return '';
-    var m = Math.max(0, Math.round((Date.now() - t) / 60000));
-    return '<span class="pin-wait' + (m > 120 ? ' pin-wait--late' : '') + '">waiting ' + (m < 60 ? m + ' min' : m < 2880 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + ' days') + '</span>';
-  }
-  function pinItem(w, d) {
-    var key = 'w:' + w.id, k = pinKey(w.n);
-    var vms = k ? (d.vms || []).filter(function (v) { return !v.done && pinKey(v.n) === k; }) : [];
-    var tx = k ? (d.texts || []).filter(function (t) { return t.open > 0 && pinKey(t.n) === k; })[0] : null;
-    var hd = '<b>' + esc(w.who || (w.n ? pinUk(w.n) : (w.email || 'No name given'))) + '</b>'
-      + (w.n ? '<span class="cm-num">' + esc(pinUk(w.n)) + '</span>' : '')
-      + '<span class="cm-tag cm-tag--web">' + esc(w.label || 'Website enquiry') + '</span>'
-      + (w.cust ? '<span class="cm-tag">' + (w.cust_src === 'job' ? 'job record: ' : 'customer: ') + esc(w.cust) + '</span>' : '')
-      + '<span class="cm-t">' + esc(cmWhen(w.at)) + ' ' + pinWait(w.at) + '</span>'
-      // 29 Oct 2026 (owner, for David: the email address was only behind the Email button - "one of the most important bits")
-      + (w.email ? '<a class="pin-mail" href="mailto:' + esc(w.email) + '?subject=' + encodeURIComponent('Your enquiry to 365 Techies') + '">\\u2709 ' + esc(w.email) + '</a>' : '');
-    var also = vms.map(function (v) {
-      return '<div class="pin-vm"><span class="cm-k">\\ud83d\\udcde They also left a voicemail \\u00b7 ' + esc(cmWhen(v.at)) + (v.dur ? ' \\u00b7 ' + esc(v.dur) : '') + '</span>'
-        + (v.audio ? '<audio controls preload="none" src="' + esc(v.audio) + '"></audio>' : '')
-        + '<button type="button" class="sm ghost" data-cmid="' + esc(v.id) + '">Voicemail done</button></div>';
-    }).join('') + (tx ? '<p class="cm-k pin-vm">\\ud83d\\udcac They texted us too \\u2014 ' + tx.open + ' new in Messages.</p>' : '');
-    return '<div class="cm-th pin-it"><div class="cm-hd">' + hd + '</div>'
-      + cmBrief(w.brief || { need: w.topic || w.label || 'Website enquiry' }) + also
-      + (w.body ? '<details class="pin-msg"><summary>What they wrote</summary><p>' + esc(w.body) + '</p></details>' : '')
-      + cmNotes(w.notes)
-      + '<div class="cm-act">' + (w.n ? '<a class="btn sm" href="tel:' + esc(w.n) + '">\\ud83d\\udcde Call ' + esc(pinUk(w.n)) + '</a>' : '')
-      + (w.email ? '<a class="btn sm ghost" href="mailto:' + esc(w.email) + '?subject=' + encodeURIComponent('Your enquiry to 365 Techies') + '">Email</a>' : '')
-      + (w.mobile ? '<button type="button" class="sm ghost" data-pj="r:' + esc(key) + '">Text</button>' : '')
-      + cmNewBtn(key, w.cust)
-      + '<button type="button" class="sm ghost" data-pj="n:' + esc(key) + '">Note</button>'
-      + (w.cust || !w.email ? '' : '<button type="button" class="sm ghost" data-pj="b:' + esc(key) + '">Block</button>')   // spam: the Messages card's block box
-      + '<button type="button" class="sm" data-cmid="' + esc(w.id) + '">\\u2714 Done</button></div></div>';
-  }
-  function renderPinned(d) {
-    var card = document.getElementById('pincard'), box = document.getElementById('pinbox'), cnt = document.getElementById('pinopen'); if (!card || !box) return;
-    var open = d && d.ok ? (d.webs || []).filter(function (w) { return !w.done; }) : [];
-    open.sort(function (a, b) { return (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0); });
-    card.style.display = open.length ? '' : 'none';
-    if (!open.length) { box.innerHTML = ''; return; }
-    if (cnt) cnt.textContent = open.length + ' waiting';
-    var show = CM.allP ? open : open.slice(0, 4);
-    box.innerHTML = show.map(function (w) { return pinItem(w, d); }).join('')
-      + (open.length > show.length ? '<button type="button" class="sm ghost cm-more" id="pinmore">Show all ' + open.length + '</button>' : '');
-  }
-  /* 4 Dec 2026 (owner: "David has a Google Calendar, which he's got all the callbacks and all the appointment things on
-     ... how can we integrate his Google Calendar basically into our portal"): David's follow-ups. The calendar is the
-     one his HubSpot tasks fill; the server reads its private feed (comms-api do=followups, comms-followups-lib.php) and
-     this card shows today, with the days ahead and the week behind each behind a button. READ-ONLY: nothing here changes
-     the calendar or HubSpot, and a feed cannot say a task was ticked off - so earlier days are folded and say so. */
-  var FU = { d: null, busy: false, at: 0, old: false, later: false, all: false, html: '' };
-  function loadFu(fresh) {
-    if (FU.busy || !document.getElementById('fubox')) return;
-    if (!fresh && FU.at && Date.now() - FU.at < 300000) return;
-    FU.busy = true;
-    var cb = document.getElementById('fucheck');   // only the button changes while it looks, so an open note stays open
-    if (fresh && cb) { cb.disabled = true; cb.textContent = 'Checking\\u2026'; }
-    post('/api/comms-api.php', { stoken: S.stoken, machine: mid(), do: 'followups', fresh: fresh ? 1 : 0 })
-      .then(function (d) { FU.busy = false; FU.at = Date.now(); if (d && d.ok) FU.d = d; renderFu(); })
-      .catch(function () { FU.busy = false; FU.at = Date.now(); renderFu(); });
-  }
-  function fuDayName(day) {
+  function clDay(day, long) {
     var p = String(day || '').split('-'); if (p.length !== 3) return '';
-    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-GB', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'short', day: 'numeric', month: 'short' });
   }
-  function fuNextDay(day) {
-    var p = String(day || '').split('-'), t = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + 1));
-    return t.getUTCFullYear() + '-' + ('0' + (t.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + t.getUTCDate()).slice(-2);
+  function clPlus(day, n) {
+    var p = String(day || '').split('-'), t = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n));
+    return t.toISOString().slice(0, 10);
   }
-  function fuNameKey(s) { return String(s || '').toLowerCase().replace(/\\([^)]*\\)/g, ' ').replace(/[^a-z0-9' ]+/g, ' ').replace(/\\s+/g, ' ').trim(); }
-  function fuItem(x, today, pins) {
-    var hm = x.allday ? 'All day' : String(x.at || '').slice(11, 16);
-    var due = !x.allday && x.day === today && Date.parse(x.at) < Date.now();
-    var tel = x.n ? '+44' + String(x.n).slice(1) : '';
-    var pinned = (tel && pins.n[pinKey(tel)]) || (x.who && pins.w[fuNameKey(x.who)]);
-    var note = String(x.note || ''), cut = note.length > 200;
-    var task = /^https:\\/\\/[a-z0-9.\\-]*hubspot\\.com\\//i.test(x.task || '') ? x.task : '';
-    return '<div class="cm-th fu-it"><div class="cm-hd"><span class="fu-time' + (due ? ' fu-time--due' : '') + '">' + esc(hm) + '</span><b class="fu-title">' + esc(x.title) + '</b>'
-      + (x.recur ? '<span class="cm-tag cm-tag--soft">repeats</span>' : '')
-      + (pinned ? '<span class="cm-tag">\\ud83d\\udccc also in Call these back</span>' : '') + '</div>'
-      + (x.who ? '<p class="fu-who">' + esc(x.who) + (x.company ? ' \\u00b7 ' + esc(x.company) : '') + '</p>' : '')
-      + (note ? (cut ? '<p class="fu-note">' + esc(note.slice(0, 200)) + '\\u2026</p><details class="pin-msg"><summary>Read the whole note</summary><p>' + esc(note) + '</p></details>'
-        : '<p class="fu-note">' + esc(note) + '</p>') : '')
-      + ((tel || task) ? '<div class="cm-act">' + (tel ? '<a class="btn sm" href="tel:' + esc(tel) + '">\\ud83d\\udcde Call ' + esc(pinUk(tel)) + '</a>' : '')
-        + (task ? '<a class="btn sm ghost" href="' + esc(task) + '" target="_blank" rel="noopener noreferrer">Open in HubSpot</a>' : '') + '</div>' : '')
-      + '</div>';
+  function clWait(at) {
+    var m = Math.max(0, Math.round((Date.now() - (Date.parse(at) || Date.now())) / 60000));
+    return m < 60 ? m + ' min' : m < 1440 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + (Math.round(m / 1440) === 1 ? ' day' : ' days');
   }
-  function renderFu() {
-    var card = document.getElementById('fucard'), box = document.getElementById('fubox'), cnt = document.getElementById('fuopen'); if (!card || !box) return;
-    var d = FU.d;
-    if (!d || !d.ok) { card.style.display = 'none'; return; }
-    card.style.display = '';
-    if (!card.getAttribute('data-bound')) {
-      card.setAttribute('data-bound', '1');
-      card.addEventListener('click', function (e) {
-        var b = e.target && e.target.closest ? e.target.closest('button') : null; if (!b || !card.contains(b)) return;
-        if (b.id === 'fucheck') { loadFu(true); return; }
-        if (b.id === 'fuold') FU.old = !FU.old; else if (b.id === 'fulater') FU.later = !FU.later; else if (b.id === 'fuall') FU.all = !FU.all; else return;
-        renderFu();
-      });
-    }
-    var h = '';
-    if (!d.configured) {
-      if (cnt) cnt.textContent = 'not connected';
-      h = '<p class="quiet">Not connected yet. Steve needs to put the calendar\\u2019s secret address in api/followups-ical.php on the server (the steps are in followups-ical.php.example).</p>';
+  function clFind(key) { return ((CL.d && CL.d.people) || []).filter(function (p) { return p.key === key; })[0] || null; }
+  function clFirst(p, type) { return p.src.filter(function (s) { return s.type === type; }).pop() || null; }   // the newest of that kind
+  function loadFu(fresh) {   // the calendar: read again at most every ten minutes by the server, asked for every five here
+    if (CL.fuBusy || !document.getElementById('clbox')) return;
+    if (!fresh && CL.fuAt && Date.now() - CL.fuAt < 300000) return;
+    CL.fuBusy = true;
+    post('/api/comms-api.php', { stoken: S.stoken, machine: mid(), do: 'followups', fresh: fresh ? 1 : 0 })
+      .then(function (d) { CL.fuBusy = false; CL.fuAt = Date.now(); if (d && d.ok && d.calls && !CM.busy) { CL.d = d.calls; if (!cmBusyNow()) renderCalls(); } })
+      .catch(function () { CL.fuBusy = false; CL.fuAt = Date.now(); });
+  }
+  function clWhen(p) {   // the left-hand column: how late, or when
+    var day = function () { return '<b>' + esc(clDay(p.due)) + '</b>'; };
+    if (p.bucket === 'over') return '<b>' + esc(clWait(p.since)) + '</b><span>' + (p.put ? 'since first contact' : 'waiting') + '</span>';
+    if (p.bucket === 'today') return p.time ? '<b>' + esc(p.time) + '</b><span>today</span>' : p.put ? '<b>Today</b><span>ring back</span>' : '<b>' + esc(clWait(p.since)) + '</b><span>waiting</span>';
+    if (p.bucket === 'next') { var f = clFirst(p, 'fu'); return day() + '<span>' + (f && !p.put && !f.allday ? esc(String(f.at).slice(11, 16)) : p.put ? 'ring back' : 'all day') + '</span>'; }
+    if (p.bucket === 'old') return '<b>' + esc(clWait(p.since)) + '</b><span>old</span>';
+    return day() + '<span>past</span>';
+  }
+  function clNeed(p) {   // one line: what it is about
+    var w = clFirst(p, 'web'), f = clFirst(p, 'fu'), v = clFirst(p, 'vm');
+    if (w) return esc((w.brief && w.brief.need) || w.topic || w.label || 'Website enquiry');
+    if (f) return esc(f.title);
+    return v ? 'Left a voicemail' + (v.dur ? ' \\u00b7 ' + esc(v.dur) : '') : '';
+  }
+  function clSub(p) {   // what else is known, small
+    var c = { web: 0, vm: 0, fu: 0 }, o = [];
+    p.src.forEach(function (s) { c[s.type]++; });
+    if (c.web) o.push(c.web > 1 ? c.web + ' enquiries' : esc(clFirst(p, 'web').label || 'Website enquiry'));
+    if (c.vm && (c.web || c.fu || c.vm > 1)) o.push(c.vm > 1 ? c.vm + ' voicemails' : 'left a voicemail');
+    if (c.fu) o.push(c.fu > 1 ? c.fu + ' follow-ups' : 'follow-up in the calendar');
+    if (p.texts) o.push('texted us too');
+    if (p.tries) o.push('<b>tried ' + (p.tries === 1 ? 'once' : p.tries === 2 ? 'twice' : p.tries + ' times') + '</b>, last ' + esc(cmWhen(p.last)) + (p.last_by ? ' by ' + esc(p.last_by) : ''));
+    if (p.later) o.push('also in the calendar for ' + esc(clDay(p.later)));
+    return o.join(' \\u00b7 ');
+  }
+  function clSrc(s) {   // one enquiry, voicemail or follow-up in full, inside an opened row
+    var h = '<div class="cl-src">';
+    if (s.type === 'web') {
+      h += '<span class="cm-k">' + esc(s.label || 'Website enquiry') + ' \\u00b7 ' + esc(cmWhen(s.at)) + (s.company ? ' \\u00b7 ' + esc(s.company) : '') + (s.page ? ' \\u00b7 on ' + esc(s.page) : '') + '</span>'
+        + cmBrief(s.brief) + (s.body ? '<span class="cm-k cl-said">What they wrote</span><p class="cl-body">' + esc(s.body) + '</p>' : '') + cmNotes(s.notes);
+    } else if (s.type === 'vm') {
+      h += '<span class="cm-k">Voicemail \\u00b7 ' + esc(cmWhen(s.at)) + (s.dur ? ' \\u00b7 ' + esc(s.dur) : '') + '</span>'
+        + (s.audio ? '<audio controls preload="none" src="' + esc(s.audio) + '"></audio>' : '<p class="quiet">' + (s.why ? 'No recording: ' + esc(s.why) : 'Looking for the recording\\u2026') + '</p>') + cmNotes(s.notes);
     } else {
-      var today = d.today, tom = fuNextDay(today), g = { old: [], today: [], tom: [], later: [] };
-      (d.items || []).forEach(function (x) { (x.day < today ? g.old : x.day === today ? g.today : x.day === tom ? g.tom : g.later).push(x); });
-      var pins = { n: {}, w: {} };
-      ((CM.d && CM.d.ok && CM.d.webs) || []).forEach(function (w) { if (w.done) return; var k = pinKey(w.n); if (k) pins.n[k] = 1; var nk = fuNameKey(w.who); if (nk.indexOf(' ') > 0) pins.w[nk] = 1; });
-      var row = function (x) { return fuItem(x, today, pins); };
-      var days = function (list) {   // a heading per day, for the folded lists
-        var out = '', last = '';
-        list.forEach(function (x) { if (x.day !== last) { last = x.day; out += '<p class="fu-day">' + esc(fuDayName(x.day)) + '</p>'; } out += row(x); });
-        return out;
-      };
-      if (cnt) { cnt.textContent = g.today.length ? g.today.length + ' today' : 'nothing today'; cnt.className = 'cm-open' + (g.today.length ? '' : ' cm-open--ok'); }
-      // today is what the card is for: the first five, the rest and the other days behind a button each, so Today stays short
-      var shown = FU.all ? g.today : g.today.slice(0, 5), next = g.tom.concat(g.later);
-      h += '<p class="fu-day">Today \\u00b7 ' + esc(fuDayName(today)) + '</p>'
-        + (g.today.length ? shown.map(row).join('') : '<p class="quiet">Nothing in the calendar for today.</p>')
-        + (g.today.length > 5 ? '<button type="button" class="sm ghost cm-more" id="fuall">' + (FU.all ? 'Show fewer' : 'Show all ' + g.today.length + ' for today') + '</button>' : '');
-      if (next.length) h += '<button type="button" class="sm ghost cm-more" id="fulater">' + (FU.later ? 'Hide' : 'Show') + ' tomorrow and the next two weeks (' + next.length + ')</button>'
-        + (FU.later ? (g.tom.length ? '<p class="fu-day">Tomorrow \\u00b7 ' + esc(fuDayName(tom)) + '</p>' + g.tom.map(row).join('') : '') + days(g.later) : '');
-      if (g.old.length) h += '<button type="button" class="sm ghost cm-more" id="fuold">' + (FU.old ? 'Hide' : 'Show') + ' the last seven days (' + g.old.length + ')</button>'
-        + (FU.old ? '<p class="quiet">The calendar can\\u2019t tell us what has been ticked off in HubSpot, so some of these may already be done.</p>' + days(g.old.slice().reverse()) : '');
+      var task = /^https:\\/\\/[a-z0-9.\\-]*hubspot\\.com\\//i.test(s.task || '') ? s.task : '';
+      h += '<span class="cm-k">Follow-up \\u00b7 ' + esc(clDay(s.day)) + (s.allday ? '' : ' ' + esc(String(s.at).slice(11, 16))) + (s.recur ? ' \\u00b7 repeats' : '') + (s.company ? ' \\u00b7 ' + esc(s.company) : '') + '</span>'
+        + '<p class="cl-body"><b>' + esc(s.title) + '</b>' + (s.note ? '\\n' + esc(s.note) : '') + '</p>'
+        + cmNotes(s.notes) + (task ? '<a class="cl-link" href="' + esc(task) + '" target="_blank" rel="noopener noreferrer">Open in HubSpot</a>' : '');
     }
-    var read = d.at ? new Date(d.at * 1000) : null;
-    h += '<p class="fu-foot"><span>From the \\u201cHubspot Task\\u201d Google Calendar' + (read ? ', read at ' + ('0' + read.getHours()).slice(-2) + ':' + ('0' + read.getMinutes()).slice(-2) : '')
-      + '. Look only \\u2014 tick tasks off in HubSpot as you do now.</span>'
-      + (d.error ? '<span class="fu-bad">Could not read it just now (' + esc(d.error) + ') \\u2014 this is the last list we got.</span>' : '')
-      + (d.configured ? '<button type="button" class="sm ghost" id="fucheck">Check now</button>' : '') + '</p>';
-    if (h !== FU.html) { FU.html = h; box.innerHTML = h; }   // an unchanged list is left alone, so an open note stays open
-    var cb = document.getElementById('fucheck');
-    if (cb) { cb.disabled = FU.busy; cb.textContent = FU.busy ? 'Checking\\u2026' : 'Check now'; }
+    return h + '</div>';
   }
+  // 22 Dec 2026 (owner: "can we put like notes in there ... it's difficult to find where everything is"): the newest note
+  // is on the row itself, Note is on every row, and what was noted last time shows when they ring again
+  function clNotes(p) { var o = (p.before || []).slice(); p.src.forEach(function (s) { o = o.concat(s.notes || []); }); return o.sort(function (a, b) { return (Date.parse(a.at) || 0) - (Date.parse(b.at) || 0); }); }
+  function clNoteId(p) { var m = p.src.filter(function (s) { return s.type !== 'fu'; }).pop() || p.src[p.src.length - 1]; return m.id; }   // a message's note has a Slack copy; a follow-up's is kept here
+  function clNoteLine(p) {
+    var a = clNotes(p), n = a[a.length - 1]; if (!n) return '';
+    return '<p class="cl-nline">\\ud83d\\udcdd <b>' + esc(n.by || 'Staff') + '</b>, ' + esc(cmWhen(n.at)) + ': ' + esc(n.text.length > 180 ? n.text.slice(0, 180) + '\\u2026' : n.text) + (a.length > 1 ? ' <span>(' + a.length + ' notes)</span>' : '') + '</p>';
+  }
+  function clNoteBox(p) {
+    if (CM.note !== 'c:' + p.key) return '';
+    return '<div class="cl-full cm-rep"><label for="cmnotetxt" class="cm-k">Your note. Save it now, or press Spoke, No answer or Ring back and it saves with that.</label>'
+      + '<textarea id="cmnotetxt" maxlength="1000">' + esc(CM.ndraft) + '</textarea>'
+      + '<div><button type="button" class="sm" data-cmns="' + esc(clNoteId(p)) + '">Save note</button><button type="button" class="sm ghost" data-cmx="1">Cancel</button></div></div>';
+  }
+  function clDone(q) {   // finished lately: who, what happened, the notes
+    var how = { spoke: 'Spoke to them', skip: 'Not needed' }[q.how] || 'Done';
+    return '<li class="cl-row cl-row--done"><div class="cl-when"><b>' + esc(cmWhen(q.at)) + '</b><span>' + how + (q.by ? ', ' + esc(q.by) : '') + '</span></div>'
+      + '<div class="cl-main"><p class="cl-name"><b>' + esc(q.who || (q.n ? pinUk(q.n) : q.email || 'No name given')) + '</b></p><p class="cl-need">' + esc(q.need) + '</p>' + cmNotes(q.notes) + '</div>'
+      + '<div class="cl-do">' + (q.n ? '<a class="btn sm ghost cl-call" href="tel:' + esc(q.n) + '">\\ud83d\\udcde ' + esc(pinUk(q.n)) + '</a>' : '') + '</div></li>';
+  }
+  function clHit(p, q) {   // the Find box: name, number, email, what it is about, or a word from a note
+    var t = [p.who, p.email, p.cust, p.need].concat((p.src || []).map(function (s) { return [s.title, s.note, s.topic, s.body, s.company].join(' '); }), (p.src ? clNotes(p) : p.notes || []).map(function (n) { return n.text; })).join(' ').toLowerCase();
+    var dg = q.replace(/\\D/g, '').replace(/^(44|0)/, '');
+    return t.indexOf(q) >= 0 || (dg.length > 3 && !/[a-z]/.test(q) && String(p.n || '').replace(/\\D/g, '').indexOf(dg) >= 0);
+  }
+  function clRow(p) {
+    var k = esc(p.key), op = !!CL.open[p.key], ck = 'c:' + p.key, nm = p.who || (p.n ? pinUk(p.n) : (p.email || 'No name given'));
+    var f = clFirst(p, 'fu'), task = f && /^https:\\/\\/[a-z0-9.\\-]*hubspot\\.com\\//i.test(f.task || '') ? f.task : '';
+    var web = clFirst(p, 'web');
+    var mail = p.email ? 'mailto:' + esc(p.email) + '?subject=' + encodeURIComponent('Your enquiry to 365 Techies') : '';
+    var first = p.n ? '<a class="btn sm cl-call" href="tel:' + esc(p.n) + '">\\ud83d\\udcde ' + esc(pinUk(p.n)) + '</a>'
+      : mail ? '<a class="btn sm cl-call" href="' + mail + '">\\u2709 Email</a>'
+      : task ? '<a class="btn sm cl-call" href="' + esc(task) + '" target="_blank" rel="noopener noreferrer">Open in HubSpot</a>' : '<span class="cl-none">No number</span>';
+    var say = function (w, t, c) { return '<button type="button" class="sm ghost' + (c ? ' ' + c : '') + '" data-clw="' + w + '" data-clp="' + k + '">' + t + '</button>'; };
+    var h = '<li class="cl-row cl-row--' + p.bucket + (op ? ' cl-row--open' : '') + '" data-clk="' + k + '"><div class="cl-when">' + clWhen(p) + '</div>'
+      + '<div class="cl-main"><p class="cl-name"><b>' + esc(nm) + '</b>' + (p.urgent ? ' <span class="pin-urg">Urgent</span>' : '')
+      + (p.cust ? ' <span class="cm-tag">' + (p.cust_src === 'job' ? 'had a job' : 'customer') + (p.cust !== nm ? ': ' + esc(p.cust) : '') + '</span>' : '') + '</p>'
+      + '<p class="cl-need">' + clNeed(p) + '</p><p class="cl-sub">' + clSub(p) + '</p>' + (op ? '' : clNoteLine(p)) + '</div>'
+      + '<div class="cl-do">' + first + '<button type="button" class="sm ghost" data-cmn="' + esc(ck) + '">\\ud83d\\udcdd Note</button><button type="button" class="sm ghost cl-more" data-clo="' + k + '" aria-expanded="' + op + '">' + (op ? 'Less' : p.src.some(function (s) { return s.audio; }) ? '\\u25b6 Listen' : 'Details') + '</button></div>'
+      + '<div class="cl-out" role="group" aria-label="What happened with ' + esc(nm) + '">' + say('spoke', '\\u2714 Spoke to them', 'cl-yes') + say('noans', 'No answer') + say('later', 'Ring back\\u2026') + say('skip', 'Not needed') + '</div>';
+    if (CL.day === p.key) h += '<div class="cl-pick"><label for="clday">Ring back on</label><input type="date" id="clday" min="' + clPlus(CL.d.today, 1) + '" max="' + clPlus(CL.d.today, 365) + '" value="' + esc(CL.d['try']) + '" />'
+      + '<button type="button" class="sm" data-cld="' + k + '">Save</button><button type="button" class="sm ghost" data-clx="1">Cancel</button></div>';
+    h += clNoteBox(p);
+    if (op) h += '<div class="cl-full">' + p.src.slice().reverse().map(clSrc).join('')
+      + (p.before && p.before.length ? '<div class="cl-src"><span class="cm-k">Noted before</span>' + cmNotes(p.before) + '</div>' : '') + '<div class="cm-act">'
+      + (mail && p.n ? '<a class="btn sm ghost" href="' + mail + '">\\u2709 ' + esc(p.email) + '</a>' : '')
+      + (p.mobile ? '<button type="button" class="sm ghost" data-cmr="' + esc(ck) + '">Text</button>' : '')
+      + cmNewBtn(ck, p.cust)
+      + (web && !p.cust && web.email ? '<button type="button" class="sm ghost" data-cmb="' + esc(ck) + '">Block</button>' : '') + '</div>'
+      + cmReplyBox(ck, p.n, p.who) + (web ? cmBlockBox(ck, web.id, web.email, web.block_dom) : '') + '</div>';
+    return h + '</li>';
+  }
+  function clList(id, list, cap) {   // the first few, then the rest behind one button
+    var show = CL.all[id] ? list : list.slice(0, cap);
+    return '<ul class="cl-list">' + show.map(clRow).join('') + '</ul>'
+      + (list.length > cap ? '<button type="button" class="sm ghost cm-more" data-cla="' + id + '">' + (CL.all[id] ? 'Show fewer' : 'Show all ' + list.length) + '</button>' : '');
+  }
+  function renderCalls(err) {
+    var box = document.getElementById('clbox'), cnt = document.getElementById('clopen'); if (!box) return;
+    var d = CL.d;
+    if (!d || err) { box.innerHTML = err || '<p class="quiet">Loading the calls\\u2026</p>'; if (cnt) cnt.textContent = ''; CL.html = ''; return; }
+    var dy = document.getElementById('clday'), dv = dy ? dy.value : '';
+    var nt = box.querySelector('#cmnotetxt'); if (nt && CM.note) CM.ndraft = nt.value;   // a half-typed note survives a redraw
+    var g = { over: [], today: [], next: [], old: [], check: [], done: d.done || [] }, n = d.n, now = n.over + n.today;
+    nxCount('nxCallsN', now);
+    d.people.forEach(function (p) { g[p.bucket].push(p); });
+    if (CL.view !== 'now' && !g[CL.view].length) CL.view = 'now';
+    if (cnt) { cnt.textContent = now ? (n.over ? n.over + ' overdue' : '') + (n.over && n.today ? ' \\u00b7 ' : '') + (n.today ? n.today + ' due today' : '') : 'nobody waiting'; cnt.className = 'cm-open' + (now ? '' : ' cm-open--ok'); }
+    var h = '<div class="cm-filter" role="group" aria-label="Which calls">' + [['now', 'To ring now', now], ['next', 'Coming up', n.next], ['old', 'Over two weeks old', n.old], ['check', 'Past follow-ups', n.check], ['done', 'Finished lately', g.done.length]].map(function (c) {
+      return c[0] !== 'now' && !c[2] ? '' : '<button type="button" class="sm ghost' + (CL.view === c[0] ? ' on' : '') + '" data-clv="' + c[0] + '" aria-pressed="' + (CL.view === c[0]) + '">' + c[1] + '<span class="cm-fn">' + c[2] + '</span></button>';
+    }).join('') + '</div>';
+    var q = String(CL.q || '').trim().toLowerCase();
+    if (q) {
+      var hit = d.people.filter(function (p) { return clHit(p, q); }), hd = g.done.filter(function (p) { return clHit(p, q); });
+      h = '<h3 class="cl-h">' + (hit.length ? hit.length + (hit.length === 1 ? ' person' : ' people') + ' on the list' : 'Nobody on the list matches') + '</h3>' + (hit.length ? clList('find', hit, 12) : '')
+        + (hd.length ? '<h3 class="cl-h">Finished lately</h3><ul class="cl-list">' + hd.slice(0, 20).map(clDone).join('') + '</ul>' : '');
+    } else if (CL.view === 'done') {
+      h += '<p class="quiet cl-tip">Everyone taken off the list in the last two weeks, with the notes.</p><ul class="cl-list">' + (CL.all.done ? g.done : g.done.slice(0, 12)).map(clDone).join('') + '</ul>'
+        + (g.done.length > 12 ? '<button type="button" class="sm ghost cm-more" data-cla="done">' + (CL.all.done ? 'Show fewer' : 'Show all ' + g.done.length) + '</button>' : '');
+    } else if (CL.view === 'now') {
+      if (g.over.length) h += '<h3 class="cl-h cl-h--over">Overdue <span>longest wait first</span></h3>' + clList('over', g.over, 8);
+      if (g.today.length) h += '<h3 class="cl-h">Due today <span>' + esc(clDay(d.today, true)) + '</span></h3>' + clList('today', g.today, 12);
+      if (!now) h += '<p class="cm-clear">\\u2714 Nobody is waiting for a call.</p>';
+    } else {
+      h += '<p class="quiet cl-tip">' + (CL.view === 'next' ? 'Follow-ups from the calendar, and people we said we\\u2019d ring back.'
+        : CL.view === 'old' ? 'Enquiries and voicemails from over two weeks ago that nobody has marked done. Most have probably been dealt with, so go through them once.'
+        : 'Follow-ups from the last seven days. The calendar can\\u2019t tell us what was ticked off in HubSpot, so some may already be done.') + '</p>' + clList(CL.view, g[CL.view], 12);
+      if (CL.view !== 'next') h += '<div class="cl-clear">' + (CL.sure === CL.view
+        ? '<span>Take all ' + g[CL.view].length + ' off the list?</span><button type="button" class="sm" data-clz="' + CL.view + '">Yes, clear them</button><button type="button" class="sm ghost" data-clx="1">Keep them</button>'
+        : '<button type="button" class="sm ghost" data-cls="' + CL.view + '">Clear all ' + g[CL.view].length + '</button>') + '</div>';
+    }
+    var c = d.cal || {}, rd = c.at ? new Date(c.at * 1000) : null;
+    h += '<p class="fu-foot"><span>' + (c.configured ? 'Follow-ups come from the \\u201cHubspot Task\\u201d calendar' + (rd ? ', read at ' + ('0' + rd.getHours()).slice(-2) + ':' + ('0' + rd.getMinutes()).slice(-2) : '') + '. Tick those tasks off in HubSpot too.'
+        : 'The follow-ups calendar isn\\u2019t connected.') + '</span>' + (c.error ? '<span class="fu-bad">Could not read the calendar just now (' + esc(c.error) + ').</span>' : '') + '</p>';
+    if (h === CL.html && !document.querySelector('#clbox .cl-row--leaving')) return;   // unchanged: left alone
+    CL.html = h; box.innerHTML = h;
+    if (dv) { var d2 = document.getElementById('clday'); if (d2) d2.value = dv; }
+  }
+  function clAct(what, people, day) {   // -> comms-api do=call; the row fades at once, and the answer redraws the list
+    var ids = [];
+    people.forEach(function (p) { ids = ids.concat(p.ids); });
+    if (!ids.length) return;
+    CL.day = ''; CL.sure = '';
+    var x = { what: what, ids: ids, day: day || '' }, t = document.querySelector('#clbox #cmnotetxt');
+    if (people.length === 1 && t && CM.note === 'c:' + people[0].key && t.value.trim()) { x.text = CM.ndraft = t.value.trim(); x.note_id = clNoteId(people[0]); }   // the note they were typing goes with it
+    loadComms('call', x);
+  }
+  function clClick(b) {   // -> true when the click was one of this card's own buttons
+    var a = function (n) { return b.getAttribute(n); }, p;
+    if (b.hasAttribute('data-clv')) { CL.view = a('data-clv'); CL.day = ''; CL.sure = ''; renderCalls(); return true; }
+    if (b.hasAttribute('data-cla')) { CL.all[a('data-cla')] = !CL.all[a('data-cla')]; renderCalls(); return true; }
+    if (b.hasAttribute('data-clo')) { var k = a('data-clo'); CL.open[k] = !CL.open[k]; renderCalls(); clFocus('data-clo', k); return true; }
+    if (b.hasAttribute('data-cls')) { CL.sure = a('data-cls'); renderCalls(); clFocus('data-clx', '1'); return true; }
+    if (b.hasAttribute('data-clx')) { CL.day = ''; CL.sure = ''; renderCalls(); return true; }
+    if (b.hasAttribute('data-clz')) { b.disabled = true; clAct('skip', CL.d.people.filter(function (x) { return x.bucket === a('data-clz'); })); return true; }
+    if (b.hasAttribute('data-cld')) { p = clFind(a('data-cld')); var v = (document.getElementById('clday') || {}).value; if (p && v) { clFade(b); clAct('later', [p], v); } return true; }
+    if (b.hasAttribute('data-clw')) {
+      p = clFind(a('data-clp')); if (!p) return true;
+      if (a('data-clw') === 'later') { CL.day = p.key; renderCalls(); var i = document.getElementById('clday'); if (i) i.focus(); return true; }
+      clFade(b); clAct(a('data-clw'), [p]); return true;
+    }
+    return false;
+  }
+  function clFade(b) { var r = b.closest('.cl-row'); if (r) r.classList.add('cl-row--leaving'); }
+  function clFocus(at, v) { Array.prototype.forEach.call(document.querySelectorAll('#clbox [' + at + ']'), function (x) { if (x.getAttribute(at) === v) x.focus({ preventScroll: true }); }); }
   // 2 Oct 2026 (owner: "yes add the emails too"): emails from people in the company mailboxes. Reply opens a new email to
   // them in this PC's email program; a reply sent from Outlook itself marks the email done here on the next look.
   function cmMail(m) {
@@ -34282,11 +34348,12 @@ def write_portal_page():
       var last = (t.items || []).filter(function (it) { return it.type === 'sms_in'; }).pop();
       p.issue = last ? 'Texted ' + cmWhen(last.at) + ' - ' + last.body : '';   // not "23:45: " - the Slack reader strips :45: as an emoji code
       p.from_label = 'the text from ' + cmUk(t.n);
-    } else if (k === 'v') {
-      var v = (d.vms || []).filter(function (x) { return x.id === id; })[0]; if (!v) return p;
-      num = v.n; p.name = named(v); p.from = v.id;
-      p.issue = 'Left a voicemail ' + cmWhen(v.at) + (v.dur ? ' (' + v.dur + ')' : '');
-      p.from_label = 'the voicemail from ' + cmUk(v.n);
+    } else if (k === 'c') {   // a row of Calls to make
+      var c = clFind(id); if (!c) return p;
+      var cw = clFirst(c, 'web'), cv = clFirst(c, 'vm'), cf = clFirst(c, 'fu'), cm = cw || cv;
+      num = c.n; p.name = c.who || ''; p.email = c.email || ''; p.from = cm ? cm.id : '';
+      p.issue = cw ? (cw.topic ? cw.topic + ': ' : '') + (cw.body || '') : cf ? cf.title + (cf.note ? '\\n' + cf.note : '') : cv ? 'Left a voicemail ' + cmWhen(cv.at) + (cv.dur ? ' (' + cv.dur + ')' : '') : '';
+      p.from_label = (cw ? 'the ' + String(cw.label || 'website enquiry').toLowerCase() : cf ? 'the follow-up' : 'the voicemail') + (c.who ? ' from ' + c.who : num ? ' from ' + cmUk(num) : '');
     } else if (k === 'w') {
       var w = (d.webs || []).filter(function (x) { return x.id === id; })[0]; if (!w) return p;
       num = w.n; p.name = w.who || ''; p.email = w.email || ''; p.from = w.id;
@@ -34799,36 +34866,34 @@ def write_portal_page():
   }
   function cbkBook(p) {   // the diary's Book a new job, for this customer (their SimplyBook client when we know it)
     var w = document.getElementById('nbwiz'); if (!w) return;
-    if (NXL.show) NXL.show('today');
+    if (NXL.show) NXL.show('bookings');
     NB = { cid: p.sb || 0, cname: cbkWho(p), cphone: p.fields.mobile || p.fields.phone || '', cemail: p.fields.email || '', svc: 0, svcName: '', date: '', time: '' };
     w.style.display = 'block'; wizWhat();
     w.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function ncBook(j) {   // straight into the diary's Book a new job, at "What service?"
     var w = document.getElementById('nbwiz'); if (!w) return;
-    if (NXL.show) NXL.show('today');
+    if (NXL.show) NXL.show('bookings');
     NB = { cid: 0, cname: j.name, cphone: j.mobile || j.phone || '', cemail: j.email || '', svc: 0, svcName: '', date: '', time: '' };
     w.style.display = 'block'; wizWhat();
     w.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function renderComms() {
-    var box = document.getElementById('cmbox'), vbox = document.getElementById('cmvbox'); if (!box) return;
+    var box = document.getElementById('cmbox'); if (!box) return;
     var ta = document.getElementById('cmtxt'); if (ta) CM.draft = ta.value;
     var tn = document.getElementById('cmnotetxt'); if (tn) CM.ndraft = tn.value;
-    var d = CM.d, note = document.getElementById('cmnote'), ot = document.getElementById('cmopent'), ov = document.getElementById('cmopenv');
+    var d = CM.d, note = document.getElementById('cmnote'), ot = document.getElementById('cmopent');
     if (!d) { box.innerHTML = '<p class="quiet">Loading texts\\u2026</p>'; return; }
     if (!d.ok) {
       var msg = '<p class="quiet">' + (d.error === 'auth' ? 'Your staff session has expired \\u2014 sign out and in again.' : 'Voicemails and texts could not load (' + esc(d.error || 'no answer') + ').') + '</p>';
-      box.innerHTML = msg; if (vbox) vbox.innerHTML = msg;
-      renderPinned(null);
+      box.innerHTML = msg;
+      renderCalls(msg);
       return;
     }
-    renderPinned(d);   // 29 Oct 2026: the unanswered enquiries, pinned at the top of Today
-    renderFu();   // 4 Dec 2026: a follow-up for someone pinned above says so
-    nxKpi('kMsg', d.open || 0);
+    renderCalls();   // 22 Dec 2026: everyone due a call, at the top of Today
     var openM = (d.open_texts || 0) + (d.open_webs || 0) + (d.open_mails || 0);
+    nxKpi('kMsg', openM); nxCount('nxMsgN', openM);
     if (ot) { ot.textContent = openM ? openM + ' to answer' : 'all answered'; ot.className = 'cm-open' + (openM ? '' : ' cm-open--ok'); }
-    if (ov) { ov.textContent = d.open_vms ? d.open_vms + ' not done' : 'all done'; ov.className = 'cm-open' + (d.open_vms ? '' : ' cm-open--ok'); }
     if (note && (d.note || d.err)) {
       note.className = 'cm-note' + (d.err ? ' cm-note--bad' : ''); note.textContent = d.err || d.note;
       // a result line ("Marked done.", "2 new voicemails") is news for a moment, not a fixture: it goes after 20 s
@@ -34837,15 +34902,13 @@ def write_portal_page():
     }
     // 3 Oct 2026 (owner, for David): each list is what is STILL TO ANSWER - Done takes an item off and the next one moves
     // up; "Show done" brings the finished ones back (greyed) so nothing is lost
-    var tx = d.texts || [], wb = d.webs || [], ml = d.mails || [], vmAll = d.vms || [];
-    var vDone = vmAll.filter(function (v) { return v.done; }).length;
-    var vm = CM.doneV ? vmAll : vmAll.filter(function (v) { return !v.done; }), vShow = CM.allV ? vm : vm.slice(0, 6);
+    var tx = d.texts || [], wb = d.webs || [], ml = d.mails || [];
     var msgs = (CM.f === 'all' || CM.f === 't' ? tx.map(function (t) { return { k: 't', at: t.last, x: t }; }) : [])
       .concat(CM.f === 'all' || CM.f === 'm' ? ml.map(function (m) { return { k: 'm', at: m.at, x: m }; }) : [])
-      // 29 Oct 2026: in All, an unanswered enquiry is pinned in Call these back instead, so it isn't shown twice
+      // 29 Oct 2026: in All, an unanswered enquiry is in Calls to make instead, so it isn't shown twice
       .concat(CM.f === 'all' || CM.f === 'w' ? wb.filter(function (w) { return CM.f === 'w' || w.done; }).map(function (w) { return { k: 'w', at: w.at, x: w }; }) : []);
     var pinPtr = CM.f === 'all' && d.open_webs ? '<p class="cm-mstat">\\ud83d\\udccc ' + d.open_webs + (d.open_webs === 1 ? ' website enquiry is' : ' website enquiries are')
-      + ' pinned at the top of Today, under <b>Call these back</b>.</p>' : '';
+      + ' in the <b>Calls</b> tab.</p>' : '';
     var cmOpen = function (m) { return m.k === 't' ? m.x.open > 0 : !m.x.done; };
     var mDone = msgs.filter(function (m) { return !cmOpen(m); }).length;
     if (!CM.doneT) msgs = msgs.filter(cmOpen);
@@ -34861,11 +34924,7 @@ def write_portal_page():
           : '<p class="quiet">' + (CM.f === 'w' ? 'No website enquiries in the last week.' : CM.f === 't' ? 'No texts yet.' : CM.f === 'm' ? 'No emails from people yet.' : 'No texts, emails or enquiries yet.') + '</p>'))
       + (msgs.length > mShow.length ? '<button type="button" class="sm ghost cm-more" id="cmmoret">Show all ' + msgs.length + '</button>' : '')
       + (mDone ? '<button type="button" class="sm ghost cm-more" id="cmdonet">' + (CM.doneT ? 'Hide done' : 'Show done (' + mDone + ')') + '</button>' : '')
-      + '<p class="quiet" style="margin-top:.7rem">Older messages and the review text: <a href="#" id="cmfull">the full comms inbox</a>.</p>';
-    if (vbox) vbox.innerHTML = (vShow.length ? vShow.map(cmVoicemail).join('')
-        : (vDone && !CM.doneV ? '<p class="cm-clear">\\u2714 All done \\u2014 no voicemails waiting.</p>' : '<p class="quiet">No voicemails yet.</p>'))
-      + (vm.length > vShow.length ? '<button type="button" class="sm ghost cm-more" id="cmmorev">Show all ' + vm.length + ' voicemails</button>' : '')
-      + (vDone ? '<button type="button" class="sm ghost cm-more" id="cmdonev">' + (CM.doneV ? 'Hide done' : 'Show done (' + vDone + ')') + '</button>' : '');
+      + '<p class="quiet" style="margin-top:.7rem">Older messages, finished voicemails and the review text: <a href="#" id="cmfull">the full comms inbox</a>.</p>';
     if (CM.rep) { var t2 = document.getElementById('cmtxt'); if (t2) { t2.focus(); t2.setSelectionRange(t2.value.length, t2.value.length); } }
     if (CM.note) { var t3 = document.getElementById('cmnotetxt'); if (t3) { t3.focus(); t3.setSelectionRange(t3.value.length, t3.value.length); } }
   }
@@ -34873,39 +34932,28 @@ def write_portal_page():
   // 3 Oct 2026: a Done can be taken back for 8 seconds (the server allows it for 10 minutes, portal Dones only)
   function cmUndoShow(what, label) {
     cmUndoHide();
-    if (!what) return;
+    if (!what && !label) return;   // no way back = a message only (what went wrong)
     CM.undo = what;
     var t = document.createElement('div'); t.id = 'cmundo'; t.className = 'cm-undo'; t.setAttribute('role', 'status');
-    t.innerHTML = '<span>' + (label === 'Blocked' ? '\\u26d4 Blocked' : '\\u2714 Marked done') + '</span><button type="button" class="sm" id="cmundob">Undo</button>';
+    t.innerHTML = '<span>' + (label === 'Blocked' ? '\\u26d4 Blocked' : label ? esc(label) : '\\u2714 Marked done') + '</span>' + (what ? '<button type="button" class="sm" id="cmundob">Undo</button>' : '');
     el.appendChild(t);
-    document.getElementById('cmundob').onclick = function () { var u = CM.undo; cmUndoHide(); if (u) loadComms(u.act || 'undone', u); };
+    if (what) document.getElementById('cmundob').onclick = function () { var u = CM.undo; cmUndoHide(); if (u) loadComms(u.act || 'undone', u); };
     CM.undoT = setTimeout(cmUndoHide, 8000);
   }
   function cmUndoHide() { clearTimeout(CM.undoT); CM.undo = null; var t = document.getElementById('cmundo'); if (t && t.parentNode) t.parentNode.removeChild(t); }
-  function cmBind() { ['cmcard', 'cmvcard', 'pincard'].forEach(cmBindCard); }
+  function cmBind() { ['cmcard', 'clcard'].forEach(cmBindCard); }
   function cmBindCard(cid) {
     var card = document.getElementById(cid); if (!card || card.getAttribute('data-bound')) return;
     card.setAttribute('data-bound', '1');
+    var fq = card.querySelector('#clq'); if (fq) { fq.value = CL.q || ''; fq.addEventListener('input', function () { CL.q = fq.value; renderCalls(); }); }
     card.addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('button, a') : null; if (!b || !card.contains(b)) return;
-      if (b.id === 'cmcheck') { loadComms('check'); return; }
+      if (clClick(b)) return;
+      if (b.id === 'cmcheck') { loadComms('check'); loadFu(true); return; }
       if (b.id === 'cmsent') { snOpen(); return; }
       if (b.id === 'cmmoret') { CM.allT = true; renderComms(); return; }
-      if (b.id === 'cmmorev') { CM.allV = true; renderComms(); return; }
       if (b.id === 'cmdonet') { CM.doneT = !CM.doneT; renderComms(); return; }
-      if (b.id === 'cmdonev') { CM.doneV = !CM.doneV; renderComms(); return; }
       if (b.id === 'cmfull') { e.preventDefault(); var ca = document.getElementById('commsadm'); if (ca) ca.click(); return; }
-      if (b.id === 'pinmore') { CM.allP = true; renderComms(); return; }
-      if (b.hasAttribute('data-pj')) {   // 29 Oct 2026: Note, Text or Block on a pinned enquiry opens its box on the full card in Messages
-        var pj = b.getAttribute('data-pj'), pk = pj.slice(2), wid = pk.slice(2);
-        CM.f = 'w'; CM.allT = true; CM.doneT = false; CM.draft = ''; CM.ndraft = '';
-        CM.rep = pj.charAt(0) === 'r' ? pk : ''; CM.note = pj.charAt(0) === 'n' ? pk : ''; CM.blk = pj.charAt(0) === 'b' ? pk : '';
-        renderComms();
-        var tgt = null;
-        Array.prototype.forEach.call(document.querySelectorAll('#cmbox [data-wid]'), function (x) { if (x.getAttribute('data-wid') === wid) tgt = x; });
-        if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
       if (b.hasAttribute('data-cmf')) { CM.f = b.getAttribute('data-cmf'); CM.allT = false; renderComms(); return; }
       if (b.hasAttribute('data-cmc')) { var pre = cmPrefill(b.getAttribute('data-cmc')); pre.known = b.getAttribute('data-known') || ''; ncOpen(pre); return; }
       if (b.hasAttribute('data-cmr')) { CM.rep = b.getAttribute('data-cmr'); CM.draft = ''; CM.note = ''; CM.blk = ''; renderComms(); return; }
