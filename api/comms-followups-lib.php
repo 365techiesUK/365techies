@@ -306,7 +306,7 @@ function fu_board($occ, $phones, $tzName = FU_TZ) {
 }
 
 /* ---------------- read, keep, answer ---------------- */
-/* -> array(ok, configured, at, error, today, items). $opt (tests): file, cfg, now, fetch (callable($url, &$err)), people, jobs. */
+/* -> array(ok, configured, at, error, today, items). $opt['peek'] (22 Dec 2026): the kept copy as it is, never a read of Google. $opt (tests): file, cfg, now, fetch (callable($url, &$err)), people, jobs. */
 function fu_load($fresh = false, $opt = array()) {
     $file = isset($opt['file']) ? $opt['file'] : __DIR__ . '/comms-followups.json';
     $now = isset($opt['now']) ? (int)$opt['now'] : time();
@@ -317,7 +317,7 @@ function fu_load($fresh = false, $opt = array()) {
     $c = @json_decode((string)@file_get_contents($file), true);
     if (!is_array($c) || !isset($c['items']) || !is_array($c['items'])) $c = array('at' => 0, 'tried' => 0, 'error' => '', 'items' => array());
     $age = $now - (int)(isset($c['tried']) ? $c['tried'] : 0);
-    if ($age < 0 || $age >= ($fresh ? FU_FORCE_SECS : FU_CACHE_SECS)) {
+    if (empty($opt['peek']) && ($age < 0 || $age >= ($fresh ? FU_FORCE_SECS : FU_CACHE_SECS))) {
         $err = '';
         $ics = isset($opt['fetch']) ? call_user_func_array($opt['fetch'], array($url, &$err)) : fu_fetch($url, $err);
         $c['tried'] = $now;

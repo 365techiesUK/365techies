@@ -32,7 +32,10 @@
  *   do=sentmsg {box, folder, uid} | {auto: id} -> one of those in full: {msg: {to, cc, subject, at, wrote, full, attach}}
  *   do=followups {fresh?} -> 4 Dec 2026, David's follow-ups from his Google Calendar (comms-followups-lib.php), read-only:
  *              {configured, at, error, today, items: [{id, at, day, allday, title, who, company, note, task, n, recur}]}.
- *              Answers on its own (no inbox list).
+ *              Answers on its own (no inbox list), with calls rebuilt from the fresh calendar.
+ *   do=call    {what: spoke|skip|noans|later, ids: [...], day?} -> 22 Dec 2026, "Calls to make": what happened on a call
+ *              (comms-calls-lib.php); undo: the token for do=callundo {token}, good for ten minutes. Then the list.
+ *   every list answer carries calls: {today, try, people: [...], n: {over, today, next, old, check}, cal} - the one call list.
  * GET ?a=<recording>&e=<expiry>&s=<signature> -> the recording itself (comms_stream_audio), for the card's players.
  *   The link is signed with the server-only admin secret and lasts 3 hours, so an <audio> element needs no cookie.
  *
@@ -46,6 +49,8 @@ require $SECRET;   // $PCM_ADMIN_PASS - also the key the play links are signed w
 require __DIR__ . '/comms-lib.php';
 require_once __DIR__ . '/visitors-tally-lib.php';   // vis_staff_ok()
 require_once __DIR__ . '/pcm-custbook-lib.php';     // cb_book_names(): the names staff set in the customer book
+require_once __DIR__ . '/comms-followups-lib.php';
+require_once __DIR__ . '/comms-calls-lib.php';      // 22 Dec 2026: Calls to make
 
 /* the recording: a signed, unexpired link only */
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['a'])) {
@@ -67,9 +72,20 @@ if (!vis_staff_ok($in, __DIR__)) { http_response_code(403); ca_out(array('ok' =>
 $do = (string)($in['do'] ?? 'list');
 // 4 Dec 2026 (owner: David's Google Calendar of call-backs "into our portal"): his follow-ups, read-only from the
 // calendar's private feed (comms-followups-lib.php). Answered on its own; nothing here touches the inbox or sends anything.
+function ca_snap() { return comms_locked(function ($d) { return array('__result' => array('items' => $d['items'], 'names' => $d['checkpoints']['names'] ?? array(),
+    'mailstat' => $d['checkpoints']['mail_status'] ?? array(), 'blocked' => $d['checkpoints']['blocked'] ?? array(), 'calls' => $d['checkpoints']['calls'] ?? array())); }); }
+// 2 Oct 2026: people written up as a job (Slack's New job in, or New customer here) are named by it
+// ... and emails from people we hold are named by our records or the job list (comms_mail_known_map: 'mail:<address>')
+// 6 Oct 2026: then the names staff set in the customer book (pcm-custbook-lib.php) - over the job cards' names
+function ca_names($snap) { return comms_names_with_jobs(comms_names_with_jobs(comms_names_with_jobs($snap['names'], comms_job_names()), comms_mail_known_map()), cb_book_names()); }
+// 22 Dec 2026: a note on anyone in Calls to make - an inbox item's own (with its Slack copy), or a calendar follow-up's
+function ca_note_id($raw) { $raw = (string)$raw; return calls_id_ok($raw) ? $raw : preg_replace('/[^A-Za-z0-9\-]/', '', $raw); }
+function ca_note_add($id, $text, $by) { return strpos($id, 'fu:') === 0 ? calls_note($id, '', $text, $by, fu_load(false, array('peek' => 1))['items'], time()) : comms_add_note($id, $text, $by); }
 if ($do === 'followups') {
-    require_once __DIR__ . '/comms-followups-lib.php';
-    ca_out(fu_load(!empty($in['fresh'])));
+    $f = fu_load(!empty($in['fresh']));
+    list($okS, $snS) = ca_snap();
+    if ($okS) $f['calls'] = calls_payload($snS, ca_names($snS), $PCM_ADMIN_PASS, $f);
+    ca_out($f);
 }
 // 7 Oct 2026 (owner, for David): Sent emails - read-only, and answered on its own, before anything below touches the inbox
 if ($do === 'sent' || $do === 'sentmsg') {
@@ -102,7 +118,7 @@ if ($do === 'sent' || $do === 'sentmsg') {
     $log = sentlog_all();
     ca_out(array('ok' => true, 'items' => $items, 'boxes' => $boxes, 'auto_since' => $log ? (int)$log[0]['at'] : 0, 'q' => $q, 'more' => !empty($in['more'])));
 }
-$note = ''; $err = ''; $jobOut = null; $blockKey = '';
+$note = ''; $err = ''; $jobOut = null; $blockKey = ''; $undoTok = '';
 $num = function ($raw) { $r = (string)$raw; if ($r !== '' && $r[0] === ' ') $r = '+' . ltrim($r); return substr(preg_replace('/[^0-9+]/', '', $r), 0, 20); };
 if ($do === 'check') {
     $sw = comms_sweep();
@@ -127,25 +143,26 @@ if ($do === 'check') {
     }
 } elseif ($do === 'note') {
     // 1 Oct 2026 (late): a note on a text or voicemail - into its Slack thread in #365-job-tracker, and kept here
-    $id = preg_replace('/[^A-Za-z0-9\-]/', '', (string)($in['id'] ?? ''));
+    $id = ca_note_id($in['id'] ?? '');
     $tokS = preg_replace('/[^a-f0-9]/', '', (string)($in['stoken'] ?? ''));
     $dbS = @json_decode((string)@file_get_contents(__DIR__ . '/pcm-data.json'), true);
     $by = comms_staff_name((string)($dbS['staff'][$tokS]['login'] ?? $dbS['staff'][$tokS]['email'] ?? ''));
-    $rn = comms_add_note($id, (string)($in['text'] ?? ''), $by);
-    if (!empty($rn['ok']) && empty($rn['error'])) $note = 'Note added - it is in the Slack thread too.';
-    elseif (!empty($rn['ok'])) $err = $rn['error'];
+    $rn = ca_note_add($id, (string)($in['text'] ?? ''), $by);
+    if (!empty($rn['ok']) && empty($rn['error'])) $note = $rn['say'] ?? 'Note saved - there is a copy in Slack too.';
+    elseif (!empty($rn['ok'])) $note = $rn['error'];   // saved here, only the Slack copy failed: not an error, or it gets typed twice
     else $err = $rn['error'];
 } elseif ($do === 'noteedit' || $do === 'notedel') {
     // 2 Nov 2026 (David, through the owner): change or delete a note, so the cards don't fill up with old ones
-    $id = preg_replace('/[^A-Za-z0-9\-]/', '', (string)($in['id'] ?? ''));
+    $id = ca_note_id($in['id'] ?? '');
     $k = preg_replace('/[^A-Za-z0-9.]/', '', (string)($in['k'] ?? ''));
     $tokS = preg_replace('/[^a-f0-9]/', '', (string)($in['stoken'] ?? ''));
     $dbS = @json_decode((string)@file_get_contents(__DIR__ . '/pcm-data.json'), true);
     $by = comms_staff_name((string)($dbS['staff'][$tokS]['login'] ?? $dbS['staff'][$tokS]['email'] ?? ''));
     $rn = ($id === '' || $k === '') ? array('ok' => false, 'error' => 'Which note? Reload and try again.')
-        : comms_edit_note($id, $k, $do === 'notedel' ? null : (string)($in['text'] ?? ''), $by);
+        : (strpos($id, 'fu:') === 0 ? calls_note($id, $k, $do === 'notedel' ? null : (string)($in['text'] ?? ''), $by, fu_load(false, array('peek' => 1))['items'], time())
+            : comms_edit_note($id, $k, $do === 'notedel' ? null : (string)($in['text'] ?? ''), $by));
     if (empty($rn['ok'])) $err = $rn['error'];
-    elseif ($rn['warn'] !== '') $err = $rn['warn'];
+    elseif (($rn['warn'] ?? '') !== '') $err = $rn['warn'];
     else $note = $rn['say'];
 } elseif ($do === 'newjob') {
     // 2 Oct 2026 (owner): "shouldn't there be a new customer button, like we've done in Slack" - the same "New job in"
@@ -174,6 +191,28 @@ if ($do === 'check') {
         if (!$rj['slack']) $err = 'Saved in the portal, but Slack did not take the card (' . $rj['slack_error'] . ').';
         if ($fromIt) comms_add_note($fromIt['id'], 'Made a customer record: ' . $rj['name'] . ($rj['slack'] ? ' (New job in posted to #sos-jobs-in-out)' : ''), $by);
     }
+} elseif ($do === 'call') {
+    // 22 Dec 2026, "Calls to make": what happened when David rang them
+    $tokS = preg_replace('/[^a-f0-9]/', '', (string)($in['stoken'] ?? ''));
+    $dbS = @json_decode((string)@file_get_contents(__DIR__ . '/pcm-data.json'), true);
+    $by = comms_staff_name((string)($dbS['staff'][$tokS]['login'] ?? $dbS['staff'][$tokS]['email'] ?? ''));
+    $what = (string)($in['what'] ?? ''); $f = fu_load(false, array('peek' => 1));
+    // a note typed before the button was pressed is saved first, so it is never lost - and if it can't be, nothing moves
+    $noteT = trim((string)($in['text'] ?? ''));
+    $rn = $noteT !== '' ? ca_note_add(ca_note_id($in['note_id'] ?? ''), $noteT, $by) : array('ok' => true);
+    $r = !empty($rn['ok']) ? calls_act($what, $in['ids'] ?? array(), (string)($in['day'] ?? ''), $by, $f['items'], time())
+        : array('ok' => false, 'error' => 'The note did not save: ' . (string)$rn['error']);
+    if (!$r['ok']) $err = $r['error'];
+    else {
+        $undoTok = $r['token'];
+        $dn = $r['due'] !== '' ? (new DateTimeImmutable($r['due']))->format('D j M') : '';
+        $note = $what === 'spoke' ? 'Spoke to them - off the list.' : ($what === 'skip' ? 'Not needed - off the list.' : ($what === 'noans' ? 'No answer - back on the list ' . $dn . '.' : 'Ring back ' . $dn . '.'));
+        foreach (array_slice($r['closed'], 0, 8) as $t) comms_slack_tick($t);
+    }
+} elseif ($do === 'callundo') {
+    $r = calls_undo($in['token'] ?? '', time());
+    if (!$r['ok']) $err = $r['error'];
+    else { $note = 'Back as it was.'; foreach (array_slice($r['opened'], 0, 8) as $t) comms_slack_untick($t); }
 } elseif ($do === 'done') {
     // one voicemail ({id}), or a caller's texts ({n, kind: 'text'}), or everything from a number ({n})
     $id = preg_replace('/[^A-Za-z0-9\-]/', '', (string)($in['id'] ?? ''));
@@ -279,13 +318,11 @@ if ($do === 'check') {
         foreach ((array)$back as $t) if ($t !== '' && $unticks < 8) { comms_slack_untick($t); $unticks++; }
     }
 }
-list($ok, $snap) = comms_locked(function ($d) { return array('__result' => array('items' => $d['items'], 'names' => $d['checkpoints']['names'] ?? array(),
-    'mailstat' => $d['checkpoints']['mail_status'] ?? array(), 'blocked' => $d['checkpoints']['blocked'] ?? array())); });
+list($ok, $snap) = ca_snap();
 if (!$ok) ca_out(array('ok' => false, 'error' => 'busy'));
-// 2 Oct 2026: people written up as a job (Slack's New job in, or New customer here) are named by it
-// ... and emails from people we hold are named by our records or the job list (comms_mail_known_map: 'mail:<address>')
-// 6 Oct 2026: then the names staff set in the customer book (pcm-custbook-lib.php) - over the job cards' names
-$b = comms_board($snap['items'], comms_names_with_jobs(comms_names_with_jobs(comms_names_with_jobs($snap['names'], comms_job_names()), comms_mail_known_map()), cb_book_names()), $PCM_ADMIN_PASS);
+$names = ca_names($snap);
+$b = comms_board($snap['items'], $names, $PCM_ADMIN_PASS);
+$calls = calls_payload($snap, $names, $PCM_ADMIN_PASS, fu_load(false, array('peek' => 1)));   // the kept calendar: never waits for Google here
 // 2 Oct 2026: each mailbox's last look - when, how many came in, how many were left out and why - so the card can say so
 $boxes = array();
 foreach (comms_mail_config() as $bx) {
@@ -296,5 +333,5 @@ foreach (comms_mail_config() as $bx) {
 ca_out(array('ok' => true, 'texts' => $b['texts'], 'vms' => $b['vms'], 'webs' => $b['webs'], 'mails' => $b['mails'], 'open' => $b['open'], 'open_texts' => $b['open_texts'], 'open_vms' => $b['open_vms'],
     'open_webs' => $b['open_webs'], 'open_mails' => $b['open_mails'], 'total_texts' => $b['total_texts'], 'total_vms' => $b['total_vms'], 'total_webs' => $b['total_webs'],
     'total_mails' => $b['total_mails'], 'mailboxes' => $boxes,
-    'blocked' => comms_blocked_out($snap['blocked']), 'block_key' => $blockKey,
+    'blocked' => comms_blocked_out($snap['blocked']), 'block_key' => $blockKey, 'calls' => $calls, 'undo' => $undoTok,
     'note' => $note, 'err' => $err, 'job' => $jobOut, 'at' => time()));
