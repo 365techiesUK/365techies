@@ -1,11 +1,11 @@
 {
-  "ver": 53,
-  "version": "1.0.53",
-  "url": "https://365techies.co.uk/downloads/pcm/pcm-v53.exe",
-  "sha256": "c74b4bcf1fd29096dceaeca63cf420f6fa6727bccecf4a97a641650020c8913a",
-  "notes": "Version 36.11: your free month, made clearer. Home says when the full service hasn't been run yet, and one notice reminds you a few days in. When a free-month service finishes, its card has a plain button to keep the service afterwards. When a month ends, one optional question asks what stopped you. In countries where the key isn't on sale, the full service now simply stays free. Signed by 365 Techies Ltd.",
+  "ver": 54,
+  "version": "1.0.54",
+  "url": "https://365techies.co.uk/downloads/pcm/pcm-v54.exe",
+  "sha256": "d2dbbb4d32180900d7f9ec2d25bae14ebd55223c30375da70a3dfc0704a9226e",
+  "notes": "Version 36.12: moving your Virgin email. Two new tick boxes on the form, both off unless you tick them. \"Email me when my move has finished, and ask me how it went\" sends one email to your Gmail address when the move is done, saying what arrived and what to do next - we don't keep the address. \"Also send me occasional PC tips and offers\" is the only thing that keeps it, and every email has a link to stop them. Signed by 365 Techies Ltd.",
   "installer": {
-    "url": "https://365techies.co.uk/downloads/pcm/365-pc-manager-setup-v53.exe",
-    "sha256": "b4d9844f1662d76de46d628d62ef74580c8f63169bc7fbdc77da7a43f6b4f638"
+    "url": "https://365techies.co.uk/downloads/pcm/365-pc-manager-setup-v54.exe",
+    "sha256": "c6b104e60fa8a7db45d857c1f50095801850123746db410c99875dc9181573b8"
   }
 }
