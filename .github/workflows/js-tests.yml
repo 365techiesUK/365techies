@@ -1,0 +1,37 @@
+# Runs all the website's JavaScript tests on every push to any branch, and once a day: the games' rules and the three
+# Cloudflare Workers.
+#
+# A failing test turns this run red. It is a warning only: deploy.yml does not wait for it, so the site still goes live.
+#
+# Why once a day too: a test can break with nobody pushing anything (php-tests.yml says how). GitHub runs the daily one
+# for master only.
+name: JavaScript tests
+
+on:
+  push:
+    branches: ["**"]
+  schedule:
+    - cron: "53 6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: JavaScript tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Use Node 26, like the office PC
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Run the tests
+        run: bash tools/run-js-tests.sh
