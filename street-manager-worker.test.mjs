@@ -88,7 +88,8 @@ test('SSRF GUARD: a forged cert URL is never fetched', async () => {
   const env = envWith();
   let fetched = false;
   const realFetch = globalThis.fetch;
-  globalThis.fetch = async (...a) => { fetched = true; return realFetch(...a); };
+  // A stand-in, not the real one: if the Worker's check ever breaks, this test must not be what goes online.
+  globalThis.fetch = async () => { fetched = true; return new Response('', { status: 404 }); };
   try {
     for (const url of [
       'https://evil.example/cert.pem',

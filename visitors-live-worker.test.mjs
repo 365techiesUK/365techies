@@ -209,11 +209,11 @@ const entryFor = (env, path) => [...env.VISITS._m.values()].find((e) => JSON.par
 
 test('a game page: one write per player per game per day, kept until midnight UTC; other pages unchanged', async () => {
   const env = { VISITS: fakeKv(), VIS_TOKEN: 'tok' };
+  const toMidnight = 86400 - (Math.floor(Date.now() / 1000) % 86400);   // (read before the visit: the second may tick over)
   await ping(env, { site: 't365', path: '/games/solitaire/', ref: '' });
   assert.equal(env.VISITS.puts, 1);
   const e = entryFor(env, '/games/solitaire/');
   assert.equal(e.metadata.g, 1);
-  const toMidnight = 86400 - (Math.floor(Date.now() / 1000) % 86400);
   assert.ok(e.ttl >= 300 && e.ttl <= Math.max(300, toMidnight), 'ttl ' + e.ttl);
   // the same player opens Solitaire again ten minutes later, and again after lunch: nothing more is written
   age(env, '/games/solitaire/', 600);
