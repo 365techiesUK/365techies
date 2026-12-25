@@ -48,6 +48,7 @@ function qq() { global $RV_Q; return json_decode((string)file_get_contents($RV_Q
 echo "-- it is switched on (owner, 1 Nov 2026)\n";
 ck('LA_LIVE is on in the file', strpos(file_get_contents(__DIR__ . '/pcm-review.php'), "\$LA_LIVE = true;") !== false);
 
+$LA_UNTIL = time() + 30 * 86400;   // a running campaign, whatever today is: the real one ends on 31 Dec 2026
 echo "-- seeding\n";
 // K5 opted out of our emails before (one shared list with the review asks)
 list($lk, $q) = rvq_open(); $q['optout'][sha1('gone@example.com')] = time(); rvq_save($q); rvq_close($lk);

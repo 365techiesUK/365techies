@@ -82,7 +82,7 @@ foreach (glob(__DIR__ . '/geoip/*.bin') as $f) copy($f, $srv . '/api/geoip/' . b
 file_put_contents($srv . '/downloads/t1/version.json', json_encode($good));
 $port = 18500 + random_int(0, 400);
 $proc = proc_open(array(PHP_BINARY, '-S', '127.0.0.1:' . $port, '-t', $srv), array(array('pipe', 'r'), array('file', $tmp . '/srv.log', 'a'), array('file', $tmp . '/srv.log', 'a')), $pipes);
-usleep(800000);
+for ($i = 0; $i < 50 && !($up = @fsockopen('127.0.0.1', $port, $e, $es, 0.2)); $i++) usleep(100000);   // until it answers
 function post($url, $body) {
     $ctx = stream_context_create(array('http' => array('method' => 'POST', 'ignore_errors' => true, 'timeout' => 10, 'header' => 'Content-Type: application/json', 'content' => $body)));
     $out = @file_get_contents($url, false, $ctx); $code = 0;

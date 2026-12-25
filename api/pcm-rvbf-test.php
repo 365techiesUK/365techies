@@ -94,7 +94,7 @@ $url = rv_unsub_url('Plan.One@Example.com', $salt);
 ck('no plaintext email in the unsub URL', stripos($url, 'plan.one') === false && stripos($url, 'example.com') === false, $url);
 preg_match('/u=([a-f0-9]+)&t=([a-f0-9]+)/', $url, $m);
 ck('token verifies', hash_equals(rv_unsub_token($m[1], $salt), $m[2]));
-ck('tampered token rejected', !hash_equals(rv_unsub_token($m[1], $salt), substr($m[2], 0, -1) . 'f'));
+ck('tampered token rejected', !hash_equals(rv_unsub_token($m[1], $salt), substr($m[2], 0, -1) . (substr($m[2], -1) === 'f' ? '0' : 'f')));
 ck('wrong-email token rejected', !hash_equals(rv_unsub_token(sha1('someone.else@example.com'), $salt), $m[2]));
 
 /* ---- 5. an opt-out beats everything ----------------------------------- */

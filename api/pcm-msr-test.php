@@ -60,6 +60,7 @@ ck('MSR_LIVE is on in the file', strpos($src, "\$MSR_LIVE = true;") !== false);
 ck('MSR_FROM is 11 Nov 2026', gmdate('Y-m-d H:i', $MSR_FROM) === '2026-11-11 00:00');
 ck('MSR_UNTIL is 31 Jan 2027', gmdate('Y-m-d H:i', $MSR_UNTIL) === '2027-01-31 00:00');
 ck('the gap is a fortnight', $MSR_GAP === 14 * 86400);
+$MSR_UNTIL = time() + 30 * 86400;   // a running campaign, whatever today is
 
 echo "-- seeding: everyone who uses PC Manager\n";
 list($lk, $q) = rvq_open(); $q['optout'][sha1('gone@example.com')] = time(); rvq_save($q); rvq_close($lk);

@@ -79,7 +79,7 @@ function freeport() { for ($i = 0; $i < 50; $i++) { $p = mt_rand(8600, 8990); $s
 $procs = array();
 function serve($args, $env, $port) {
     global $procs, $PHP;
-    $p = proc_open(array_merge(array($PHP, '-d', 'extension=curl', '-S', '127.0.0.1:' . $port), $args), array(0 => array('pipe', 'r'), 1 => array('file', 'NUL', 'w'), 2 => array('file', 'NUL', 'w')), $pipes, null, $env);
+    $p = proc_open(array_merge(array($PHP, '-d', 'extension=curl', '-S', '127.0.0.1:' . $port), $args), array(0 => array('pipe', 'r'), 1 => array('null'), 2 => array('null')), $pipes, null, $env);
     $procs[] = $p;
     for ($i = 0; $i < 50; $i++) { $s = @fsockopen('127.0.0.1', $port, $e, $es, 0.2); if ($s) { fclose($s); return true; } usleep(100000); }
     return false;

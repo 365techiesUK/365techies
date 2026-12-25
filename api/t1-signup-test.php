@@ -117,7 +117,7 @@ copy(__DIR__ . '/pcm-review.php', $srv . '/api/pcm-review.php');   // the real m
 $port = 18000 + random_int(0, 999);
 // an argument list, not a command line: no shell in between, so stopping it stops PHP itself
 $proc = proc_open(array(PHP_BINARY, '-S', '127.0.0.1:' . $port, '-t', $srv), array(array('pipe', 'r'), array('file', $tmp . '/srv.log', 'a'), array('file', $tmp . '/srv.log', 'a')), $pipes);
-usleep(800000);
+for ($i = 0; $i < 50 && !($up = @fsockopen('127.0.0.1', $port, $e, $es, 0.2)); $i++) usleep(100000);   // until it answers
 function http($method, $url, $body = null, $headers = array()) {
     $ctx = stream_context_create(array('http' => array('method' => $method, 'ignore_errors' => true, 'timeout' => 10,
         'header' => implode("\r\n", $headers), 'content' => $body)));

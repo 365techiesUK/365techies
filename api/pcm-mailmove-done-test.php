@@ -133,7 +133,7 @@ file_put_contents($API . '/pcm-reviewq.json', json_encode(array('optout' => arra
 $MAIL = $TMP . DIRECTORY_SEPARATOR . 'mail.log';
 function freeport() { for ($i = 0; $i < 50; $i++) { $p = mt_rand(8600, 8990); $s = @fsockopen('127.0.0.1', $p, $e, $es, 0.2); if (!$s) return $p; fclose($s); } return 8778; }
 $PORT = freeport();
-$proc = proc_open(array(PHP_BINARY, '-S', '127.0.0.1:' . $PORT, '-t', $API), array(0 => array('pipe', 'r'), 1 => array('file', 'NUL', 'w'), 2 => array('file', 'NUL', 'w')), $pipes, null, getenv() + array('MM_FAKE_MAIL' => $MAIL));
+$proc = proc_open(array(PHP_BINARY, '-S', '127.0.0.1:' . $PORT, '-t', $API), array(0 => array('pipe', 'r'), 1 => array('null'), 2 => array('null')), $pipes, null, getenv() + array('MM_FAKE_MAIL' => $MAIL));
 $up = false; for ($i = 0; $i < 50; $i++) { $s = @fsockopen('127.0.0.1', $PORT, $e, $es, 0.2); if ($s) { fclose($s); $up = true; break; } usleep(100000); }
 ok($up, 'api up');
 function req($body, $method = 'POST', $hdr = '') {
