@@ -1,0 +1,36 @@
+# Runs all the website's PHP tests on every push to any branch, and once a day.
+#
+# A failing test turns this run red. It is a warning only: deploy.yml does not wait for it, so the site still goes live.
+#
+# Why once a day too: a test can break with nobody pushing anything. The shop's payment test did on 13 Nov 2026, when a
+# date written into it got too old, and nothing ran it for six weeks. (GitHub runs the daily one for master only.)
+name: PHP tests
+
+on:
+  push:
+    branches: ["**"]
+  schedule:
+    - cron: "43 6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: PHP tests
+    runs-on: ubuntu-24.04   # comes with PHP 8.3, like the live site; ubuntu-latest has moved on to 8.5
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check this machine has PHP 8.3, mbstring and curl
+        run: |
+          php -v | head -1
+          php -r 'exit(PHP_VERSION_ID >= 80300 && PHP_VERSION_ID < 80400 && extension_loaded("mbstring") && extension_loaded("curl") ? 0 : 1);'
+
+      - name: Run the tests
+        run: bash tools/run-php-tests.sh
