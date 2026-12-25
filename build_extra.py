@@ -17307,6 +17307,23 @@ info_page(
 )
 
 # ---- Cookie Policy
+# 25 Dec 2026 (owner: "take it out"): HubSpot's script has no live chat in it any more, it only counts visits, so nothing here or
+# in the cookie note promises one. Dated by its own words from now on (it still said June 2026).
+_COOKIE_BODY = """          <p class="mono" style="color:var(--cyan)">%s</p>
+          <h2>What are cookies?</h2>
+          <p>Cookies are small text files stored on your device when you visit a website. They help the site work, remember your preferences and understand how it&rsquo;s used.</p>
+          <h2>How we use cookies</h2>
+          <ul>
+            <li><strong>Essential cookies</strong> &mdash; needed for the website to work properly.</li>
+            <li><strong>Analytics cookies</strong> &mdash; help us understand how visitors use the site so we can improve it.</li>
+            <li><strong>Third-party cookies</strong> &mdash; set by tools we use, such as HubSpot (visitor stats) and our booking system (SimplyBook), and any embedded content.</li>
+          </ul>
+          <h2>Managing cookies</h2>
+          <p>You can control and delete cookies through your browser settings, and set your browser to refuse them. Some parts of the site may not work as well if you do.</p>
+          <h2>Changes</h2>
+          <p>We may update this policy; the current version will always be here.</p>
+          <h2>Contact us</h2>
+          <p>Questions about cookies? Email <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>.</p>"""
 info_page(
   slug="cookie-policy", crumb_name="Cookie Policy", eyebrow="// COOKIES",
   hero_cta1=('Contact us', '/contact/'), hero_cta2=('Call 01202 775566', 'tel:+441202775566'),   # 28 Sep 2026: its own buttons, not the defaults
@@ -17314,21 +17331,7 @@ info_page(
   lede="What cookies are, how our website uses them, and how you can control them.",
   desc="Cookie policy for 365 Techies — the cookies our website uses, why, and how to manage them in your browser.",
   chips=["Transparent","Your choice","Plain English"],
-  inner="""          <p class="mono" style="color:var(--cyan)">%s</p>
-          <h2>What are cookies?</h2>
-          <p>Cookies are small text files stored on your device when you visit a website. They help the site work, remember your preferences and understand how it&rsquo;s used.</p>
-          <h2>How we use cookies</h2>
-          <ul>
-            <li><strong>Essential cookies</strong> &mdash; needed for the website to work properly.</li>
-            <li><strong>Analytics cookies</strong> &mdash; help us understand how visitors use the site so we can improve it.</li>
-            <li><strong>Third-party cookies</strong> &mdash; set by tools we use, such as our live chat (HubSpot) and our booking system (SimplyBook), and any embedded content.</li>
-          </ul>
-          <h2>Managing cookies</h2>
-          <p>You can control and delete cookies through your browser settings, and set your browser to refuse them. Some parts of the site may not work as well if you do.</p>
-          <h2>Changes</h2>
-          <p>We may update this policy; the current version will always be here.</p>
-          <h2>Contact us</h2>
-          <p>Questions about cookies? Email <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>.</p>""" % UPDATED,
+  inner=_COOKIE_BODY % _policy_stamp("cookies", _COOKIE_BODY),
   cta_args=("More on your data", "See how we protect your personal information.",
             ("Privacy Policy", "/privacy-policy/"), ("Contact Us", "/contact/")),
 )
