@@ -688,6 +688,7 @@ ErrorDocument 404 /404.html
 # for the mobile theme colour and the icon/name on a deliberate bookmark.
 <IfModule mod_mime.c>
   AddType application/manifest+json .webmanifest
+  AddType image/avif .avif
 </IfModule>
 
 # ============================================================
@@ -712,6 +713,7 @@ ErrorDocument 404 /404.html
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/x-icon "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
@@ -748,7 +750,12 @@ ErrorDocument 404 /404.html
   # portal page mid-fix is undebuggable ("nowhere to enter the code").
   SetEnvIf Request_URI "^/(portal|family|activate)/" PCMNOSTORE
   # Versioned assets (?v=) are safe to cache forever
-  <FilesMatch "\.(css|js|svg|jpe?g|png|ico|webp|woff2)$">
+  <FilesMatch "\.(css|js|svg|jpe?g|png|ico|webp|avif|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # The scroll section's picture packs (images/svc/d0-d4, m0-m4), asked for with ?v=. By NAME, never "\.bin":
+  # downloads/speedtest/50mb.bin is the WiFi test's file and must not be kept, or the test reads false speeds.
+  <FilesMatch "^[dm][0-9]\.bin$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   # HTML must always revalidate so updates show immediately

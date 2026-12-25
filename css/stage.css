@@ -1,0 +1,449 @@
+/* ==========================================================================
+   STAGE (24 Dec 2026, site revamp)
+   The parts that look the same in light and dark: the navy end of every page (closing panel and footer, one
+   piece, with our own laptop model on it), plus the readability fixes from the December audit.
+   build_blog.py appends this file to styles.min.css AFTER light-extra.css and WITHOUT light twins, so a colour
+   written here is the colour in both themes. Start every selector with ":root body" (it has to beat
+   html[data-theme="light"] rules), or with html[data-theme="light"] when only the light theme should change.
+   Pictures: images/stage/, drawn by D:/claude/site-revamp-3d/hero.py. Never version-less: bump ?v= with them.
+   ========================================================================== */
+
+/* ---- 1. the navy end of the page ---- */
+:root body main>.cta-band,:root body .site-footer{
+  color-scheme:dark;
+  --ink:#ffffff;--ink-2:#e4edfa;--ink-3:#cbd9ee;--muted:#bccde7;--faint:#a4b9d8;
+  --cyan:#7cc7ff;--cyan-soft:#a8d9ff;--green:#3ac77b;--green-soft:#74e3a0;--gold:#ffcf5c;
+  --line:rgba(150,190,240,.2);--glass:rgba(255,255,255,.06);--glass-strong:rgba(255,255,255,.1);
+}
+:root body main>.cta-band{
+  isolation:isolate;content-visibility:visible;contain:none;color:#d5e3f6;text-align:left;
+  margin:clamp(4.5rem,9vw,8rem) 0 0;padding:clamp(3rem,5.5vw,4.8rem) var(--pad-x) clamp(3rem,5vw,4.4rem);
+  border-radius:clamp(28px,3.4vw,46px) clamp(28px,3.4vw,46px) 0 0;
+  background:radial-gradient(46% 100% at 80% 34%,#1d5aae 0,rgba(29,90,174,0) 74%),radial-gradient(48% 90% at 2% 108%,rgba(16,120,90,.34),rgba(16,120,90,0) 72%),#081631;
+}
+:root body main>.cta-band .cta-band__inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:clamp(1.5rem,4vw,4rem);justify-items:start;align-content:center}
+:root body main>.cta-band .cta-band__inner>*{grid-column:1}
+:root body main>.cta-band .cta-band__inner::after{
+  content:"";grid-column:2;grid-row:1/span 9;align-self:center;justify-self:center;width:min(118%,600px);aspect-ratio:960/688;margin:-7.5rem -6% -1rem;
+  background:url(/images/stage/laptop-960.webp?v=1) center/contain no-repeat;
+  background:image-set(url(/images/stage/laptop-960.avif?v=1) type("image/avif"),url(/images/stage/laptop-960.webp?v=1) type("image/webp")) center/contain no-repeat;
+  filter:drop-shadow(0 34px 26px rgba(1,7,22,.5));pointer-events:none;
+}
+:root body main>.cta-band h2{color:#fff;font-size:clamp(1.95rem,3.7vw,3rem);line-height:1.08;margin:0 0 1rem;max-width:15em;text-wrap:balance}
+:root body main>.cta-band .title-underline{display:none}
+:root body main>.cta-band .lede{color:#d5e3f6;max-width:34em;margin:0 0 1.7rem;text-align:left}
+:root body main>.cta-band .hero-buttons{justify-content:flex-start;margin-top:0;gap:.8rem}
+:root body main>.cta-band .hero-buttons--center{justify-content:flex-start}
+:root body main>.cta-band .button.primary,:root body main>.cta-band .button.secondary{min-height:56px;padding:.8rem 1.8rem;font-size:1.08rem;box-shadow:none;animation:none;transition:transform .2s ease,background-color .2s ease,border-color .2s ease}
+:root body main>.cta-band .button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;white-space:nowrap}
+:root body main>.cta-band .button svg{width:20px;height:20px;flex:none}
+:root body main>.cta-band .button.primary{background:#fff;color:#0b2a55;border-color:#fff}
+:root body main>.cta-band .button.primary:hover{background:#dff0ff;transform:translateY(-2px)}
+:root body main>.cta-band .button.secondary{background:transparent;color:#fff;border:1.5px solid rgba(190,220,255,.6)}
+:root body main>.cta-band .button.secondary:hover{background:rgba(255,255,255,.08);border-color:#fff;transform:translateY(-2px)}
+:root body main>.cta-band .button::after,:root body main>.cta-band .button::before{content:none}
+:root body main>.cta-band .next-strip{color:#a9d7ff;margin:1.4rem 0 0;text-align:left;font-size:.8rem;letter-spacing:.05em}
+:root body main>.cta-band .cta__contact{margin:1.5rem 0 0;color:#bccde7;text-align:left;letter-spacing:.02em}
+:root body main>.cta-band a:not(.button){color:#a8d9ff}
+:root body main>.cta-band p:not([class]){color:#d5e3f6}
+:root body main>.cta-band :focus-visible,:root body .site-footer :focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
+
+/* a closing panel with more page after it is a card of its own */
+:root body main>.cta-band:has(~ :is(section,article,aside,form,nav,ul,p,div:not(#pcmbar))){border-radius:clamp(24px,3vw,38px);width:min(100% - 2*var(--pad-x),1240px);margin-inline:auto;margin-bottom:clamp(3rem,6vw,5rem);padding-inline:clamp(1.3rem,4vw,3.6rem)}
+
+@media (max-width:899px){
+  :root body main>.cta-band{margin-top:7.2rem;padding-top:0}
+  :root body main>.cta-band .cta-band__inner{display:block;max-width:36rem}
+  :root body main>.cta-band .cta-band__inner::before{
+    content:"";display:block;width:min(74vw,340px);aspect-ratio:520/373;margin:0 auto 1.3rem;transform:translateY(-1px);margin-top:-5.4rem;
+    background:url(/images/stage/laptop-520.webp?v=1) center/contain no-repeat;
+    background:image-set(url(/images/stage/laptop-520.avif?v=1) type("image/avif"),url(/images/stage/laptop-520.webp?v=1) type("image/webp")) center/contain no-repeat;
+    filter:drop-shadow(0 22px 18px rgba(1,7,22,.5));
+  }
+  :root body main>.cta-band .cta-band__inner::after{content:none}
+  :root body main>.cta-band{background:radial-gradient(90% 20rem at 50% 0,#1d5aae 0,rgba(29,90,174,0) 78%),#081631}
+}
+@media (max-width:559px){
+  :root body main>.cta-band .hero-buttons{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
+  :root body main>.cta-band .hero-buttons .button{width:100%;white-space:normal}
+}
+
+/* the footer carries on in the same navy; on a page without a closing panel it brings its own rounded top */
+:root body .site-footer{background:linear-gradient(#081631,#050e22 16rem);border-top:0;color:#bccde7;border-radius:clamp(28px,3.4vw,46px) clamp(28px,3.4vw,46px) 0 0;margin-top:clamp(2rem,5vw,4rem)}
+:root body:has(main>.cta-band):not(:has(main>.cta-band ~ :is(section,article,aside,form,nav,ul,p,div:not(#pcmbar)))) .site-footer{border-radius:0;margin-top:0;box-shadow:inset 0 1px 0 rgba(150,190,240,.16)}
+:root body .site-footer .logo__text{color:#fff}
+:root body .site-footer .logo__text em{color:#5db8ff}
+:root body .site-footer__grid nav a:hover,:root body .footer-areas__links a:hover,:root body .site-footer__legal-links a:hover{color:#fff}
+:root body .site-footer .footer-fold>summary{color:#e4edfa}
+:root body .site-footer .footer-fold>summary:hover{color:#fff}
+:root body .site-footer .footer-fold,:root body .site-footer__grid>nav:first-of-type .footer-fold,:root body .site-footer .footer-areas,:root body .site-footer__legal,:root body .site-footer__legal-links{border-color:rgba(150,190,240,.18)}
+:root body .site-footer .partner-badge{background:rgba(255,255,255,.055);border-color:rgba(150,190,240,.24);color:#dbe7f8}
+:root body .site-footer a.partner-badge:hover{border-color:#7cc7ff;color:#fff}
+:root body .site-footer__legal{color:#a4b9d8}
+
+/* ---- 2. page tops: early light over Poole Bay, not bare white ---- */
+html[data-theme="light"] body{background:
+  radial-gradient(44rem 25rem at 100% -3rem,rgba(255,176,96,.25),rgba(255,176,96,0) 72%),
+  radial-gradient(76rem 38rem at 66% -13rem,rgba(20,118,200,.24),rgba(20,118,200,0) 70%),
+  radial-gradient(52rem 32rem at -6% -5rem,rgba(24,160,146,.15),rgba(24,160,146,0) 72%),
+  var(--bg)}
+
+@media (min-width:768px){:root body .page-hero{padding-top:calc(var(--header-h) + var(--ticker-h) + clamp(1.9rem,6vh,4.2rem))}}
+
+@media (max-width:767px){html[data-theme="light"] body{background:
+  radial-gradient(15rem 12rem at 104% -1rem,rgba(255,170,84,.3),rgba(255,170,84,0) 72%),
+  radial-gradient(30rem 21rem at 10% -5rem,rgba(20,124,214,.3),rgba(20,124,214,0) 72%),
+  var(--bg)}}
+
+/* ---- 3. phones and tablets: page text no longer shows through the header or the bar at the bottom ---- */
+@media (max-width:767px){
+  :root body .page-hero{padding-top:calc(var(--header-h) + 1.5rem)}   /* the moving strip is not shown on phones, so its 30px went spare */
+  :root body .mobile-cta-bar{background:#070d22}
+  html[data-theme="light"] body .mobile-cta-bar{background:#fbfcfe}
+}
+@media (max-width:1339px){
+  :root body .site-header .header-bar{background:#050c1a}
+  html[data-theme="light"] body .site-header .header-bar{background:#fbfcfe}
+}
+
+/* ---- 4. words that were too faint (checked at 4.5 to 1 or better) ---- */
+:root[data-theme="light"]{--cyan:#0a66a3;--cyan-soft:#09568a;--green:#0a7a22;--green-soft:#0a6b1e}
+html[data-theme="light"] .dh-quote p{color:#805600}
+html[data-theme="light"] .dh-quote blockquote{color:#34466b}
+html[data-theme="light"] :is(.apcall--fact .apcall__tag,.apbadge--ok){color:#0a5c1c}
+html[data-theme="light"] :is(.b365-sub,.b365-foot,.bm-powered){color:#4b5d7b;opacity:1}
+:root body :is(.cmp-wrap>p.mono,.apt__note,.apcall__src,.bm-powered){opacity:1!important}
+html[data-theme="light"] .plan-card__tag{color:var(--green-soft)}
+/* two sign-up forms carry dark boxes in their own markup */
+html[data-theme="light"] :is(#jrm-form,#tbe-form) :is(input:not([type=checkbox],[type=radio]),select,textarea){background:#fff!important;color:#152242!important;border-color:rgba(20,50,95,.34)!important}
+:root body .bm-past{opacity:.8}
+:root body .breadcrumb [aria-current]{opacity:1}
+:root body .breadcrumb span:not([aria-current]){opacity:.75}
+
+/* ---- 5. phones: long addresses, commands and file paths wrap instead of running off the edge ---- */
+@media (max-width:767px){
+  main :is(p,li,td,dd,figcaption,summary) :is(code,strong,b,em,a,kbd,samp){overflow-wrap:anywhere}
+  main code{white-space:normal}
+  main pre code{white-space:pre}
+  :root body main .apcall{flex-wrap:wrap}
+  :root body main .apcall__body{min-width:0;flex:1 1 100%}
+  :root body main .apcall__tag{white-space:normal;max-width:100%}
+  #hdDots>button,#wdDots>button{position:relative}
+  #hdDots>button::after,#wdDots>button::after{content:"";position:absolute;inset:-12px -4px}     /* the little dots are easier to hit with a finger */
+  :root body main .apbadge{white-space:normal;max-width:100%}
+}
+:root body main .vtr__grid--one{margin-inline:auto}             /* the one-card "who we are" box lines up with the steps above it */
+:root body main .section-title--center>.title-underline,:root body main .section-head>.section-title>.title-underline{margin-inline:auto;transform-origin:center}
+@media (min-width:900px){                                       /* home dashboard demo: the first screen fills the box the camera screen needs */
+  .hd:not(:fullscreen) .hd__screen{display:flex;flex-direction:column;gap:0}
+  .hd:not(:fullscreen) .hd__screen>.hd__row{flex:1 1 auto}
+  .hd:not(:fullscreen) .hd__cams--big .hd__cam{aspect-ratio:16/6}
+}
+html[data-theme="light"] .hd .hd__cam{border-color:#1d2c46;background:radial-gradient(90% 60% at 50% 100%,rgba(126,190,214,.34),transparent 70%),linear-gradient(#0f1a2e 0 46%,#1b2a42 46% 58%,#24364f 58%)}   /* cameras look like cameras at night, not empty white boxes */
+html[data-theme="light"] .hd .hd__cam span{color:#e6f0fc;font-size:.72rem;text-shadow:0 1px 3px #000}
+html[data-theme="light"] .hd .hd__cam i{background:#39d353;box-shadow:0 0 8px #39d353}
+html[data-theme="light"] body [id^="wxp-v-"]>.go,html[data-theme="light"] body .gh-hofb{color:#6f5000}
+:root{--mono:var(--font-mono)}                                  /* numbers on the Bournemouth pages use the site's own font, not the typewriter fallback */
+.b365,.bwr-table,[class^="wxp-"]{font-variant-numeric:tabular-nums}
+.tile-grid>figure.b365-tile>img{aspect-ratio:3/2;object-fit:cover;object-position:50% 58%}   /* one tall photo no longer leaves its neighbours half empty */
+html[data-theme="light"] .b365{--b365-mute:#4f6478}            /* Bournemouth pages: the grey was a shade too light to read easily */
+html[data-theme="light"] .dh-rating{color:var(--muted)}
+html:not([data-theme="light"]) .bm-cancelled td{color:#f2879b}
+html:not([data-theme="light"]) body main span[style*="#e5484d"]{color:#ff8a8e!important}
+html:not([data-theme="light"]) body .gh-qb--go{background:linear-gradient(135deg,#1a86cd,#1656ad)}
+main pre{max-width:100%;overflow-x:auto}                       /* a long line of code scrolls in its own box */
+main .prose pre:not([class]){padding:1rem 1.15rem;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--cyan) 7%,transparent);line-height:1.6}
+main .prose pre:not([class]) code{display:block;padding:0;border:0;background:none}
+
+/* ...and anything to press is big enough for a thumb */
+@media (max-width:767px){
+  :root body main :is(.faq,.hvf-says,.elv-says,.t1p-says,.sckm__more,details)>summary{padding-block:.62rem}
+  :root body main :is(.mfilter button,.hub-chip,.iid-cat,.qg-chip,.hd__btn,.wd__btn){min-height:44px}
+  :root body main .quiz__back button{padding-block:.85rem}
+  :root body main .cc-stepctr button{min-width:44px;min-height:44px}
+  :root body main :is(#wdDots,#hdDots) button{position:relative}
+  :root body main :is(#wdDots,#hdDots) button::after{content:"";position:absolute;inset:-16px -3px}
+  :root body main :is(.dspin__turn>button,.sigmap-mode>button,.pw-eye,#fixflow .ff-copy){min-height:44px}
+  :root body main :is(.vlive__wxmore>summary,#fixflow .ff-oslink){min-height:44px;display:inline-flex;align-items:center}:root body main #fixflow .ff-oslink[hidden]{display:none}
+  :root body #pcmbarx{min-width:44px;min-height:44px}
+  :root body #pcmbar .pcmbar__more{display:none}                 /* the app page's download bar: short, and clear of the round button */
+  :root body #pcmbar>.wrap{padding-right:4.6rem!important}
+  :root body main #wf-feedback{padding-block:.6rem}
+}
+
+/* ---- 6. computers: "Text size" is a tab on the edge of the window. The old pill sat on top of the page (on a 1366 x 768
+   laptop it covered part of the homepage's Call button) ---- */
+@media (min-width:768px){
+  :root body .a11y{left:0;bottom:clamp(14px,8vh,80px)}
+  :root body .a11y__toggle{flex-direction:column;gap:.2rem;width:3.3rem;min-height:0;padding:.65rem .15rem .6rem;border-radius:0 14px 14px 0;border-left:0;font-size:.8rem;line-height:1.08;text-align:center}
+  :root body .a11y__togglelabel{white-space:normal;width:min-content}
+  :root body .a11y__panel{left:calc(100% + .5rem);bottom:0}
+}
+
+/* ---- 7. inner pages: bands of soft colour instead of ruled lines, so white cards stand out ---- */
+html[data-theme="light"] body .section--alt{background:linear-gradient(180deg,rgba(204,225,246,.46),rgba(204,225,246,.2));border-color:transparent}
+
+@media print{:root body main>.cta-band,:root body .site-footer{background:none;color:#000}}
+
+/* 8. Pages that open with a task or a tool (.taskhead), on computers: a shorter heading, so the tool itself is on the
+      first screen. The rating line and the "Reviewed" line share a row. */
+@media (min-width:1000px){
+  :root body .taskhead{padding-top:calc(var(--header-h) + var(--ticker-h) + 1.1rem)}
+  :root body .taskhead .breadcrumb{margin-bottom:.6rem}
+  :root body .taskhead__in{display:flex;flex-wrap:wrap;align-items:center;column-gap:1.6rem}
+  :root body .taskhead__in>:is(.breadcrumb,h1,.taskhead__lede){flex:0 0 100%}
+  :root body .taskhead__h{font-size:clamp(2.1rem,2.95vw,2.75rem)}
+  :root body .taskhead__lede{max-width:64rem;margin-bottom:.5rem}
+  :root body .taskhead .page-hero__byline{margin-top:0}
+  :root body .taskhead + .section{padding-top:1.4rem}
+}
+/* a short window (a laptop with its text enlarged): the small print moves up beside the breadcrumb, so the tool starts sooner */
+@media (min-width:900px) and (max-height:700px){
+  :root body .taskhead{padding-top:calc(var(--header-h) + var(--ticker-h) + .6rem)}
+  :root body .taskhead .breadcrumb{order:-3;flex:1 1 auto;margin:0}
+  :root body .taskhead__trust{order:-2}:root body .taskhead__trust span:nth-child(n+2){display:none}
+  :root body .taskhead .page-hero__byline{order:-1}
+  :root body .taskhead__h{margin:.2rem 0 .4rem}
+  :root body .taskhead + .section{padding-top:.8rem}
+}
+@media (max-width:767px){
+  :root body .taskhead{padding-top:calc(var(--header-h) + 1.5rem)}
+  :root body .taskhead .breadcrumb{margin-bottom:.6rem}
+  :root body .taskhead__lede{margin-bottom:.5rem}
+  :root body .taskhead__trust span:nth-child(n+3){display:none}
+  :root body .taskhead .page-hero__byline{margin-top:.2rem}
+  :root body .taskhead + .section{padding-top:1.3rem}
+}
+
+/* 9. Tool panels. .tp is the navy instrument panel a free tool lives in (the same navy in light and dark), .tp__btn its
+      buttons, .tp-under the grid of cards that follows a result, .tp-card one card. They lay themselves out by their own
+      width, so .tp-wrap goes round the lot. Used by pcbench_panel.py, spec_panel.py and wifi_panel.py. */
+.tp-wrap{container-type:inline-size;max-width:1180px;margin-inline:auto}
+.tp{--w:#fff;--s:#b9cbe6;--g:#46e08a;--a:#ffc54d;--p:#ff8372;--i:#8fd0ff;--hl:rgba(150,195,255,.18);position:relative;overflow:hidden;isolation:isolate;border-radius:clamp(26px,3.4vw,40px);padding:clamp(1.3rem,3.2vw,2.8rem);color:var(--s);text-align:left;scroll-margin-top:calc(var(--header-h) + var(--ticker-h) + 1rem);background:radial-gradient(60% 70% at 18% 30%,#174a92 0,rgba(23,74,146,0) 72%),radial-gradient(46% 60% at 100% 104%,rgba(14,122,92,.5),rgba(14,122,92,0) 74%),#081631;box-shadow:0 30px 60px -22px rgba(6,20,52,.55)}
+.tp::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,rgba(160,200,255,.05) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(160,200,255,.05) 0 1px,transparent 1px 64px)}
+.tp__acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}.tp__acts[hidden]{display:none}
+.tp__btn{appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.6rem 1.45rem;border-radius:99px;border:1.5px solid rgba(190,220,255,.6);background:transparent;color:#fff;font:700 1.03rem/1.2 var(--font-body);text-decoration:none;text-align:center}
+.tp__btn--w{background:#fff;border-color:#fff;color:#0b2a55}.tp__btn:hover{background:rgba(190,220,255,.16)}.tp__btn--w:hover{background:#e3f0ff}.tp__btn:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}.tp__btn[hidden]{display:none}
+.tp-under{display:grid;gap:1.2rem;margin-top:1.2rem;text-align:left}.tp-under[hidden]{display:none}
+.tp-card{border:1px solid var(--line);border-radius:26px;background:var(--glass);box-shadow:var(--shadow-1);padding:clamp(1.3rem,3.2vw,2.2rem);color:var(--muted);font-size:1.03rem;line-height:1.55;text-align:left}.tp-card[hidden]{display:none}
+.tp-card h3{margin:0 0 .6rem;font:600 clamp(1.25rem,2.2vw,1.55rem)/1.2 var(--font-display);color:var(--ink);letter-spacing:-.01em}
+.tp-card p{margin:0 0 .8rem}.tp-card b{color:var(--ink)}.tp-card a:not(.button){color:var(--cyan-soft)}
+.tp-card>ul{list-style:none;margin:0 0 1.1rem;padding:0;display:grid;gap:.75rem}.tp-card>ul>li{margin:0;padding-left:1.9rem;position:relative}
+.tp-card>ul>li::before{content:"";position:absolute;left:0;top:.18em;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--green)}
+.tp-card>ul>li::after{content:"";position:absolute;left:.42rem;top:.42em;width:.32rem;height:.58rem;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.tp-ghost{background:transparent;border:1.5px solid var(--line);border:1.5px solid color-mix(in srgb,var(--ink) 34%,transparent);color:var(--ink)}
+@container (min-width:900px){.tp-under{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}.tp-under>.ask{grid-row:span 2}.tp-under>.tp-wide{grid-column:1/-1}}
+@container (max-width:560px){.tp__acts{display:grid;grid-template-columns:1fr 1fr}.tp__acts .tp__btn{padding-inline:.25rem;font-size:1rem}.tp__acts .tp__btn--w{grid-column:1/-1}}
+
+/* 10. The smaller tests (mini_tools.py), each in one .tp panel: .mt__h heading, .mt__p line under it, .mt__say a live
+       message, .mt__ans a row of answers, .mt__tick a tick box, .mt__fine the small print. .toolnote is the page's own
+       how-to line, straight under the tool. */
+.mt__h{margin:0;color:#fff;font:600 clamp(1.6rem,3.3cqw,2.4rem)/1.1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+.mt__p,.mt__fine,.mt__say{text-wrap:pretty}.mt__p{margin:.5rem 0 0;max-width:36em;color:var(--s);font-size:1.06rem;line-height:1.5}.mt__p b,.mt__fine b{color:#fff}.mt a:not(.tp__btn){color:var(--i)}
+.mt__say{margin:.9rem 0 0;color:#ffd08a;font-size:1.02rem;line-height:1.45}.mt__say:empty{display:none}
+.mt__fine{margin:1.1rem 0 0;color:#9fb6d8;font-size:.95rem;line-height:1.5}
+.mt__tick{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;color:#fff;font-size:1rem;font-weight:600;line-height:1.3;cursor:pointer}.mt__tick input{flex:none;width:22px;height:22px;margin:0;accent-color:#46e08a}
+.mt__ans{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.2rem 0 0}.mt__ans[hidden]{display:none}
+.tp-under{scroll-margin-top:calc(var(--header-h) + var(--ticker-h) + 1rem)}
+.wrap>.toolnote{max-width:1180px;margin:1.6rem auto 0;padding:0}.toolnote>p{max-width:62rem}
+.taskhead~.toc{margin-top:.4rem}
+@container (max-width:560px){.mt__ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(100%,20rem);margin-inline:auto}.mt__ans:has(>:only-child){width:100%}.mt__ans>.tp__btn{padding-inline:.4rem;font-size:1rem}.mt__ans>.is-wide{grid-column:1/-1}}
+
+/* 11. The short quizzes and checkers (.quiz, 15 pages): the same navy panel, one big question, answers as wide rows with a
+       round marker. Inside it the colour tokens are the dark ones; a result or a form is a solid white card in the light
+       theme, with the light tokens put back, so nothing in it has to know which panel it sits on. */
+:root body .quiz{--ink:#eaf4ff;--ink-2:#dfe9f7;--ink-3:#c4d6ee;--muted:#b9cbe6;--faint:#a9bddb;--cyan:#6cc4f5;--cyan-soft:#8fd0ff;--green:#46e08a;--green-soft:#5fe07a;--line:rgba(160,205,255,.3);color:var(--ink-2);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;max-width:900px;padding:clamp(1.4rem,4vw,3.2rem);border:0;border-radius:clamp(26px,3.4vw,40px);background:radial-gradient(60% 70% at 18% 20%,#174a92 0,rgba(23,74,146,0) 72%),radial-gradient(46% 60% at 100% 104%,rgba(14,122,92,.5),rgba(14,122,92,0) 74%),#081631;box-shadow:0 30px 60px -22px rgba(6,20,52,.55)}
+:root body .quiz::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,rgba(160,200,255,.05) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(160,200,255,.05) 0 1px,transparent 1px 64px)}
+:root body .quiz :is(h2,h3,.quiz__q):not(:where(.quiz__result *,.contact-form *)){color:#fff}
+:root body .quiz .mono:not(:where(.quiz__result *)){font-size:1rem;letter-spacing:.01em;text-transform:none}
+:root body .quiz .quiz__count{margin:0 0 .7rem;color:#8fd0ff;font-family:var(--font-body);font-weight:600}
+:root body .quiz .quiz__q{font-size:clamp(1.6rem,4.6cqw,2.5rem);line-height:1.14;letter-spacing:-.02em;margin:0 0 1.7rem;text-wrap:balance}
+:root body .quiz .quiz__opts{gap:.75rem}
+:root body .quiz .quiz__opt{min-height:66px;padding:.95rem 1.35rem;border:1.5px solid rgba(160,205,255,.3);border-radius:20px;background:rgba(160,205,255,.08);color:#fff;font-size:1.12rem;font-weight:600;line-height:1.35;box-shadow:none}
+:root body .quiz .quiz__opt::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #86a4d0;transition:border-width .15s ease,border-color .15s ease}
+:root body .quiz .quiz__opt:has(.q-ico)::before{display:none}:root body .quiz .quiz__opt .q-ico{color:#8fd0ff}
+:root body .quiz .quiz__opt:hover{border-color:#fff;background:rgba(160,205,255,.18);transform:none}:root body .quiz .quiz__opt:hover::before,:root body .quiz .quiz__opt:active::before{border-width:8px;border-color:#46e08a}
+:root body .quiz :is(.quiz__opt,button,input):focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
+:root body .quiz .quiz__back{margin-top:1.2rem}:root body .quiz .quiz__back button{min-height:48px;padding:.5rem 1.2rem;color:#b9cbe6;font-family:var(--font-body);font-size:1rem;font-weight:600;letter-spacing:0;text-transform:none}:root body .quiz .quiz__back button:hover{color:#fff}
+:root body .quiz:has(>.quiz__step:first-child.is-active) .quiz__back{display:none}    /* nothing to start again yet */
+:root body .quiz .hc-meter--top{height:10px;border-radius:9px;background:rgba(160,205,255,.18)}
+:root body .quiz .quiz__step>.quiz__actions .button{width:100%;min-height:58px;justify-content:center;font-size:1.08rem}
+:root body .quiz .button:is(.ghost,.secondary):not(:where(.quiz__result *,.contact-form *)){background:rgba(160,205,255,.12);border:1.5px solid rgba(160,205,255,.6);color:#fff;box-shadow:none}
+:root body .quiz .button.primary:not(:where(.quiz__result *,.contact-form *)){background:#fff;border-color:#fff;color:#0b2a55;box-shadow:none}:root body .quiz .button.primary:not(:where(.quiz__result *,.contact-form *)):hover{background:#e3f0ff}
+:root body .quiz .cov-row{max-width:560px}:root body .quiz .cov-row input{min-width:0;min-height:60px;padding:.6rem 1.2rem;border:0;border-radius:16px;background:#fff;color:#101c38;color-scheme:light;font-size:1.15rem}:root body .quiz .cov-row input::placeholder{color:#5b6b86;opacity:1}:root body .quiz .cov-row .button{min-height:60px}
+:root body .quiz .quiz__result{max-width:none;border-radius:28px}:root body .quiz .quiz__result:empty{display:none!important}:root body .quiz .contact-form{border-radius:28px;max-width:620px;margin-inline:auto}
+:root body .quiz .quiz__result .tag{font-family:var(--font-body);font-size:1rem;font-weight:600;letter-spacing:.01em;text-transform:none}:root body .quiz .quiz__result h3{line-height:1.2}
+:root body .quiz .quiz__result .hc-bandlabel{font-size:clamp(1.45rem,3.6cqw,1.9rem);line-height:1.2}:root body .quiz .quiz__result p:not(.price,.tag,.hc-bandlabel){font-size:1.05rem;line-height:1.55}:root body .quiz .quiz__result .price{font-size:clamp(2.3rem,6cqw,3rem);line-height:1.15}:root body .quiz .quiz__result .hc-disclaimer{font-size:.95rem;margin-bottom:0}
+:root body .quiz .field label{font:600 1rem/1.4 var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink)}
+:root body .quiz .quiz__result .hc-note{font-family:var(--font-body);font-size:1rem;letter-spacing:0}
+html[data-theme="light"] body .quiz :is(.quiz__result,.contact-form){--ink:#152242;--ink-2:#22304f;--ink-3:#34466b;--muted:#4b5d7b;--faint:#566884;--cyan:#0a66a3;--cyan-soft:#09568a;--green:#0a7a22;--green-soft:#0a6b1e;--line:rgba(20,50,95,.18);color:#22304f;background:linear-gradient(170deg,#fff 40%,#eef5ff);border:0;box-shadow:0 18px 40px -14px rgba(2,10,30,.55)}
+html:not([data-theme="light"]) body .quiz :is(.quiz__result,.contact-form){background:linear-gradient(170deg,#0f2347,#0a1833);border:1px solid rgba(160,205,255,.26);box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+@container (max-width:560px){:root body .quiz .quiz__result{padding:1.6rem 1.2rem}:root body .quiz .quiz__result .hc-actions a{padding:.8rem .9rem}}
+
+/* 12. A guide's heading on computers (guide_pics.py): words on the left, our laptop on the right with its screen showing
+       what the visitor is looking at. Phones and tablets held upright keep the words only, and never fetch the picture. */
+.gpic{display:none}
+@media (min-width:1000px){
+  :root body .page-hero:has(.gpic){--gw:clamp(430px,42vw,680px);--over:clamp(0px,calc(50vw - 590px - 1.5rem),160px)}
+  :root body .page-hero:has(.gpic) .page-hero__inner{position:relative;padding-right:calc(var(--gw) - var(--over) + 1.4rem);min-height:calc(var(--gw)*.67)}
+  :root body .page-hero:has(.gpic) h1{font-size:clamp(2.3rem,3.9vw,3.4rem);line-height:1.06;text-wrap:balance}
+  :root body .page-hero:has(.gpic) .gpic{display:block;position:absolute;isolation:isolate;top:clamp(1.4rem,5vh,3.2rem);right:calc(var(--over)*-1);width:var(--gw);margin:0}
+  :root body .page-hero:has(.gpic) .lede{font-size:clamp(1.05rem,1.5vw,1.2rem);max-width:none}
+  :root body .page-hero:has(.gpic--long) h1{font-size:clamp(1.9rem,2.9vw,2.6rem);line-height:1.12}
+  .gpic img{display:block;width:100%;height:auto}
+  .gpic::after{content:"";position:absolute;z-index:-1;left:3%;right:9%;bottom:-3%;height:15%;border-radius:50%;background:radial-gradient(closest-side,rgba(8,22,52,.55),rgba(8,22,52,0));filter:blur(9px)}
+}
+@media (min-width:1000px) and (prefers-reduced-motion:no-preference){.gpic img{animation:gpicIn .8s cubic-bezier(.2,.75,.2,1) both}@keyframes gpicIn{from{transform:translateY(22px) scale(.975)}}}
+@media (min-width:1000px) and (max-height:700px){   /* a short window: bring the first button onto the first screen */
+  :root body .page-hero:has(.gpic) .eyebrow{display:none}:root body .page-hero:has(.gpic) .breadcrumb{margin-bottom:1rem}
+  :root body .page-hero:has(.gpic) h1{font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:.8rem}
+  :root body .page-hero:has(.gpic) .lede{font-size:1.05rem;line-height:1.5}:root body .page-hero:has(.gpic) .page-hero__cta{margin-top:1.1rem}
+}
+
+/* 13. Monthly plan cards (plan_ui.card, six pages): price and button first, then what you get. The rows of neighbouring
+       cards line up. .is-top is the most popular one. The software cards (.swb-card, .swo-card) sit beside them. */
+:root body .support-options{padding:1.9rem var(--pad-x) clamp(2.4rem,5vw,3.6rem)}
+:root body .plan-grid{gap:clamp(1rem,1.8vw,1.4rem);max-width:1180px;align-items:stretch}
+:root body .plan-card{overflow:visible;display:flex;flex-direction:column;padding:clamp(1.35rem,2.1vw,1.9rem);border:1.5px solid var(--line);border-radius:30px;background:linear-gradient(165deg,#0f2347,#0a1833);box-shadow:var(--shadow-1);-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-theme="light"] body .plan-card{background:#fff}
+:root body .plan-card.is-top{border:2.5px solid transparent;background:linear-gradient(170deg,#12305f,#0b1d3e) padding-box,linear-gradient(135deg,#1d97e3,#12b85a) border-box;box-shadow:0 26px 54px -24px rgba(10,90,170,.55)}
+:root[data-theme="light"] body .plan-card.is-top{background:linear-gradient(170deg,#fff 30%,#eef8ff) padding-box,linear-gradient(135deg,#0a66a3,#0f9a45) border-box}
+:root body .plan-card__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .8rem}
+:root body .plan-card :is(h2,h3){margin:0;font-size:clamp(1.4rem,1.85vw,1.65rem);line-height:1.16;letter-spacing:-.015em;color:var(--ink)}
+:root body .plan-card__badge{position:absolute;top:-1.05rem;right:1.5rem;display:inline-flex;align-items:center;gap:.35rem;margin:0;padding:.42rem .95rem .42rem .75rem;border-radius:99px;background:#0a7a22;box-shadow:0 8px 18px -6px rgba(10,90,40,.6);color:#fff;font:700 .93rem/1.2 var(--font-body);letter-spacing:0;white-space:nowrap}
+:root body .plan-card__badge svg{width:1rem;height:1rem;fill:#ffd36b}
+:root body .plan-card__desc{max-width:none;margin:.45rem 0 0;color:var(--muted);font-size:1.03rem;line-height:1.5}
+:root body .plan-card__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .45rem;margin:1.05rem 0 1.1rem;color:var(--ink);font:400 1.08rem/1.3 var(--font-body)}
+:root body .plan-card__price b{font:600 clamp(2.6rem,3.7vw,3.35rem)/1 var(--font-display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+:root body .plan-card__price .from{margin:0;font-size:1.08rem;vertical-align:0;color:var(--muted)}
+:root body .plan-card__price .mo{font-weight:600}
+:root body .plan-card__price .per{flex:0 0 100%;margin-top:.25rem;color:var(--muted);font-size:1.02rem}
+:root body .plan-card__cta{width:100%;min-height:56px;justify-content:center;font-size:1.08rem;text-align:center}
+:root body .plan-card:not(.is-top) .plan-card__cta{background:transparent;border:2px solid var(--cyan);color:var(--cyan-soft);box-shadow:none}
+:root body .plan-card:not(.is-top) .plan-card__cta:hover{background:color-mix(in srgb,var(--cyan) 11%,transparent)}
+:root body .plan-card__note{margin:.75rem 0 0;color:var(--muted);font-size:.98rem;line-height:1.5;text-align:center;text-wrap:balance}.plan-card__note a{display:inline-block;max-width:100%;color:var(--cyan-soft);font-weight:600}
+:root body .plan-card__features{list-style:none;display:grid;gap:.6rem 1.2rem;align-content:start;margin:1.15rem 0 0;padding:1.15rem 0 0;border-top:1px solid var(--line)}
+:root body .plan-card__features li{position:relative;margin:0;padding:0 0 0 1.95rem;border:0;color:var(--ink-2);font-size:1.03rem;line-height:1.42}
+:root body .plan-card__features li::before{content:"";position:absolute;left:0;top:.1em;width:1.25rem;height:1.25rem;border-radius:50%;background:color-mix(in srgb,var(--green) 16%,transparent)}
+:root body .plan-card__features li::after{content:"";position:absolute;left:.45rem;top:.34em;width:.32rem;height:.58rem;border:solid var(--green);border-width:0 2.4px 2.4px 0;transform:rotate(42deg)}
+@media (min-width:1100px){:root body .plan-grid:not(.plan-grid--3) .plan-card__features{grid-template-columns:1fr 1fr}:root body .plan-card__features li:has(>strong:only-child){grid-column:1/-1}}
+@media (max-width:767px){:root body .support-options{padding-top:1.5rem}}
+@supports (grid-template-rows:subgrid){@media (min-width:981px){:root body .plan-grid{row-gap:0}:root body .plan-card{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-content:start}}}
+@media (max-width:980px){:root body .plan-grid{grid-template-columns:minmax(0,1fr);max-width:620px;gap:1.7rem}:root body .plan-card__desc{order:2;margin-top:1rem}:root body .plan-card__features{order:3}:root body .plan-card__price{margin-top:.55rem}}
+/* four across, on the pricing page */
+:root body .plan-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+:root body .plan-grid--4 .plan-card{padding:1.35rem 1.25rem 1.4rem;border-radius:26px}
+:root body .plan-grid--4 .plan-card :is(h2,h3){font-size:1.28rem}
+:root body .plan-grid--4 .plan-card__price b{font-size:clamp(2.1rem,2.75vw,2.45rem)}:root body .plan-card__price b.w{font-size:clamp(1.6rem,2.1vw,1.95rem);line-height:1.25;letter-spacing:-.025em}
+:root body .plan-grid--4 .plan-card__cta{padding-inline:.8rem;font-size:1.03rem}:root body .plan-grid--4 .plan-card .plan-card__features{grid-template-columns:minmax(0,1fr)}
+:root body .plan-card__features a{color:var(--cyan-soft);font-weight:600}
+@media (min-width:1320px){:root body .plan-grid--4 .plan-card__price{column-gap:.3rem}:root body .plan-grid--4 .plan-card__price b:not(.w){font-size:2.1rem}:root body .plan-grid--4 .plan-card__price :is(.from,.mo){font-size:.98rem}}   /* "from £24.38 a month" stays on one line */
+@media (max-width:1319px){:root body .plan-grid--4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;column-gap:1.2rem}:root body .plan-grid--4 .plan-card{margin-bottom:1.5rem}}
+@media (max-width:700px){:root body .plan-grid--4{grid-template-columns:minmax(0,1fr)}:root body .plan-grid--4 .plan-card{margin-bottom:0}:root body .plan-grid--4 .plan-card :is(h2,h3){font-size:1.4rem}:root body .plan-grid--4 .plan-card__price b:not(.w){font-size:2.75rem}}
+:root body .cmp-table--fit{font-size:1.02rem}:root[data-theme="light"] body .cmp-wrap:has(>.cmp-table--fit){background:#fff}
+:root body .cmp-table--fit .cmp-cta a{font:600 1rem/1.3 var(--font-body);letter-spacing:0;text-transform:none}:root body .cmp-table--fit .yes{font-size:1.2rem}
+@media (max-width:767px){:root body .cmp-table--fit{min-width:20rem;table-layout:fixed;font-size:.92rem;line-height:1.35}:root body .cmp-table--fit :is(th,td){padding:.75rem .3rem}:root body .cmp-table--fit :is(th,td):first-child{width:34%;padding-left:.8rem}
+  :root body .cmp-table--fit thead th{font-size:.86rem;line-height:1.25;letter-spacing:-.01em}:root body .cmp-table--fit .cmp-price td{font-size:1rem;letter-spacing:-.03em}:root body .cmp-table--fit .cmp-price td span{display:block;font-size:.84rem;letter-spacing:0}:root body .cmp-table--fit .cmp-cta a{font-size:.92rem}}
+:root[data-theme="light"] body :is(.swb-card,.swo-card){background:#fff;border-color:var(--line);box-shadow:var(--shadow-1)}
+:root body :is(.swb-card,.swo-card){border-radius:26px;border-width:1.5px}
+:root body :is(.swb-card,.swo-card) .button{width:100%;min-height:52px;justify-content:center;white-space:normal;text-align:center}
+:root body .swo-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:1180px}
+@media (min-width:1000px){:root body .swo-grid:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+:root body #trades .title-underline{margin-inline:auto}
+:root body .swb-list{list-style:none;padding:0;gap:.6rem;font-size:1.02rem}:root body .swb-list li{position:relative;padding-left:1.95rem}
+:root body .swb-list li::before{content:"";position:absolute;left:0;top:.1em;width:1.25rem;height:1.25rem;border-radius:50%;background:color-mix(in srgb,var(--green) 16%,transparent)}
+:root body .swb-list li::after{content:"";position:absolute;left:.45rem;top:.34em;width:.32rem;height:.58rem;border:solid var(--green);border-width:0 2.4px 2.4px 0;transform:rotate(42deg)}
+:root body :is(.swb-price,.swo-price) b{font-family:var(--font-display);font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+:root body :is(.swb-price,.swo-price) span{font-size:.98rem}:root body .swo-what{font-size:1rem}:root body .swo-in{font-size:.95rem}:root body .swo-note{font-size:.95rem;line-height:1.6}
+:root body .dh-steps li{padding:3.1rem 1.1rem 1.1rem;border-radius:22px}:root body .dh-steps li::before{width:1.8rem;height:1.8rem;font-size:.95rem}
+:root body .dh-steps b{font-size:1.1rem;line-height:1.3}:root body .dh-steps span{font-size:1rem;line-height:1.5}
+/* GoCardless's own mark is pale yellow: it needs its navy behind it on a light page */
+:root[data-theme="light"] .gc-badge{background:#0b1d3c!important;border-color:#0b1d3c!important}:root[data-theme="light"] .gc-badge>span{color:#cfe0f5!important}
+@media (max-width:767px){
+  :root body .dh-steps li{padding:1rem 1.1rem 1rem 3.4rem}:root body .dh-steps li::before{top:1rem}
+  :root body .site-footer .partner-badge{letter-spacing:.02em;overflow-wrap:anywhere}
+  /* a table with two things to compare fits a phone: no sideways scrolling */
+  :root body .price-table-wrap:has(thead th:nth-child(3):last-child)::before{display:none}
+  :root body .price-table-wrap .price-table:has(thead th:nth-child(3):last-child){min-width:0;table-layout:fixed}
+  :root body .price-table:has(thead th:nth-child(3):last-child) :is(th,td){padding:.75rem .5rem;font-size:1rem;line-height:1.35}
+  :root body .price-table:has(thead th:nth-child(3):last-child) :is(th,td):first-child{width:42%;padding-left:.95rem;position:static}
+  :root body .price-table:has(thead th:nth-child(3):last-child) thead .price{font-size:1.3rem}:root body .price-table:has(thead th:nth-child(3):last-child) thead .per{display:block;font-size:.9rem;line-height:1.3}
+}
+
+/* 14. the footer: badges run along the bottom in rows (they were a tall stack beside empty space) */
+@media (min-width:768px){
+  :root body .site-footer .site-footer__brand{display:contents}
+  :root body .site-footer .site-footer__brand>.logo{grid-column:1;grid-row:1;align-self:center;justify-self:start}
+  :root body .site-footer .site-footer__brand>p{grid-column:1;grid-row:2/span 4;margin:.5rem 0 0;max-width:21em}
+  :root body .site-footer .site-footer__grid>nav{grid-column:2}
+  :root body .site-footer .partner-badges{grid-column:1/-1;grid-row:6;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem .7rem;margin:clamp(1.6rem,3vw,2.4rem) 0 0}
+}
+
+/* 15. the two main buttons sit side by side on a computer (one page in nine dropped the second to a new line, and jumped as it did) */
+@media (min-width:768px){:root body main .page-hero__cta>.button--lg{padding-inline:1.65rem}}
+@media (min-width:1000px) and (max-width:1240px){:root body main .page-hero__cta>.button--lg{padding-inline:1.2rem;font-size:1rem}}
+
+/* 16. the "Reviewed" line keeps a place for its Share button, so the page no longer moves down when the button arrives */
+:root body .page-hero__byline{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.1rem}
+:root body .page-hero__byline:not(.has-share)::after{content:"";flex:none;width:6.15rem;height:2.6rem}
+@media (max-width:767px){
+  :root body .page-hero__byline{flex-wrap:nowrap;justify-content:space-between;gap:.8rem}
+  :root body .page-hero__byline:not(.has-share)::after{width:2.75rem;height:2.75rem}
+}
+
+/* 17. the last faint words, measured against the real pixels behind them */
+html[data-theme="light"] body :is(.hp-btn,.dh-btn,.dpan__btn,.hp-plan__badge){background-image:linear-gradient(135deg,color-mix(in srgb,var(--c2) 84%,#061226),color-mix(in srgb,var(--c1) 84%,#061226))}
+:root[data-theme="light"]{--warn:#7d5a00}
+:root body main figure>figcaption[style*="var(--muted)"]{color:var(--ink-3)!important;font-size:.86rem!important;line-height:1.5}
+:root body main p.mono[style*="font-size:.7"]{font-size:.82rem!important}
+:root[data-theme="light"] body main .cmp-table thead th:last-child{color:var(--green-soft)}
+:root[data-theme="light"] body main span[style*="#e5484d"]{color:#a3121a!important}
+:root[data-theme="light"] body main [style*="color:#6cc4f5"]{color:var(--cyan-soft)!important}
+:root[data-theme="light"] body main [style*="color:#9fb0c3"]{color:var(--muted)!important}
+:root[data-theme="light"] body main a[style*="--pgood"]{color:var(--green-soft)!important}
+:root[data-theme="light"] body main .mchip--yes,:root[data-theme="light"] body main .kb .kb-plan .kb-tag{color:var(--green-soft)}
+:root[data-theme="light"] body main .mchip--no{color:var(--ink-3)}
+:root[data-theme="light"] body main .ytw>span{color:var(--cyan-soft)}
+:root[data-theme="light"] body main .vmc__also{color:var(--muted)}
+:root body main :is(summary>span[style*="opacity:.7"],#cc-m365-label>span){opacity:.92!important}
+/* the games page: the daily-challenge calendar is a paper calendar in both themes, and its gold bar is deep enough for white words */
+:root body main .gt-cal .cal{background:#fffaf0;color:#1c1508}
+:root body main .gt-cal .cal-w{color:#735511}
+:root body main .gt-cal .cal-week span{color:#1c1100}
+:root body main .gt-cal .cal-week i{background:rgba(255,250,240,.35);box-shadow:0 0 0 2px rgba(60,38,0,.55) inset;color:#1c1100}
+:root body main .gt-cal .cal-week .on i{background:#0a6b1e;box-shadow:0 0 0 2px #d9f7e0 inset;color:#fff}
+:root body main .gt-cal .cal-week .now i{box-shadow:0 0 0 2px #1c1100 inset,0 0 0 2px rgba(255,250,240,.8)}
+:root body main .gt--daily .gt-bar{background:linear-gradient(#a56f00,#8a5b00 55%,#6d4700)}
+
+/* THE COOKIE NOTE on computers and tablets (24 Dec 2026): a slim strip under the menu bar, as phones have had since
+   13 Sep. As a card at the bottom it sat on "Book a fix", "Set up Direct Debit" or "Call" for every first-time visitor
+   on a laptop. z-index 49 = under the menu bar (50), so an open menu is never behind it. */
+@media (min-width:768px){
+  :root body .cookie-banner{top:calc(var(--header-h) + var(--ticker-h));bottom:auto;left:0;right:0;z-index:49;max-width:none;margin:0;border-width:0 0 1px;border-radius:0;padding:4px 1rem;flex-wrap:nowrap;justify-content:center;gap:1.2rem;box-shadow:0 16px 30px -20px rgba(6,19,49,.5)}
+  :root body .cookie-banner p{flex:0 1 auto;font-size:.95rem;line-height:1.25}
+  :root body .cookie-banner__actions{flex-wrap:nowrap;gap:.5rem}
+  :root body .cookie-banner .button{min-height:36px;padding:.15rem 1.15rem;font-size:.92rem;line-height:1.1}
+}
+/* an upright iPad with the larger text settings: the menu button ran off the right edge (24 Dec 2026) */
+@media (min-width:768px) and (max-width:900px){
+  :root[class*="a11y-text-"] body .header-actions{gap:.35rem}
+  :root[class*="a11y-text-"] body .header-actions :is(.nav-phone,.nav-book,.nav-sos){padding-inline:.6rem}
+  :root[class*="a11y-text-"] body .header-actions :is(.nav-phone,.nav-book) svg{display:none}
+}
+
+/* 24 Dec 2026: when the van is offline only its readings go grey. The words, links and buttons around them used to fade to half strength too. */
+:root body :is(.vhx,.vlive,.vgx)[data-state=stale]{opacity:1;filter:none}
+:root body :is(.vhx,.vlive,.vgx)[data-state=stale] :is(.vhx-tile,.vlive-tile,.vgx-k,.vgx-v){filter:grayscale(1)}
+:root body .dkb__btns a.dck__say{color:#7cc8fb}
+:root body .sckm__leg-more span[style*="opacity"]{opacity:1!important}
+.cta__contact .nw{white-space:nowrap}
+
+/* 24 Dec 2026: review cards. The round initial floated in the middle above a left-hand name. It now sits beside the name,
+   the names line up along the bottom of a row, and two reviews on their own share the middle instead of leaving a gap. */
+.review blockquote{margin-bottom:1.4rem}
+.review figcaption{margin-top:auto}
+.review figcaption[data-initial]{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:.9rem;align-items:center}
+.review figcaption[data-initial]::before{grid-row:1/span 2;margin:0}
+.review figcaption[data-initial] strong{align-self:end;line-height:1.25}
+.review figcaption[data-initial] .mono{align-self:start}
+@media (min-width:921px){.reviews__grid:has(>.review:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));max-width:780px}}

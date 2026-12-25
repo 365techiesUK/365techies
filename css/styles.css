@@ -27,7 +27,7 @@
    exists the browser falls through to the generic family exactly as before. Re-measure with
    dorset-live/gods-eye-view/scripts/_font-metrics.mjs if a font changes. */
 @font-face { font-family: "Clash Display Fallback"; font-weight: 500; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 96.45%; ascent-override: 92.27%; descent-override: 25.92%; line-gap-override: 9.33%; }
-@font-face { font-family: "Clash Display Fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 98.72%; ascent-override: 90.15%; descent-override: 25.32%; line-gap-override: 9.12%; }
+@font-face { font-family: "Clash Display Fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 102.2%; ascent-override: 87.08%; descent-override: 24.46%; line-gap-override: 8.81%; }
 @font-face { font-family: "Clash Display Fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 100.79%; ascent-override: 88.30%; descent-override: 24.80%; line-gap-override: 8.93%; }
 @font-face { font-family: "Clash Display Fallback Android"; font-weight: 500 700; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 105.49%; ascent-override: 84.36%; descent-override: 23.70%; line-gap-override: 8.53%; }
 @font-face { font-family: "Archivo Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"); size-adjust: 98.34%; ascent-override: 89.48%; descent-override: 21.35%; line-gap-override: 0%; }

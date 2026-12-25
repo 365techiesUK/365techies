@@ -29,6 +29,13 @@ const fx = { home: 0, biz: 0, split: 0, safe: 0, converge: 0, map: 0 };
    ========================================================================== */
 
 const header = document.querySelector(".site-header");
+/* The menu bar turns solid once the page has moved. It must not wait for the animation library: with "reduce motion"
+   switched on that never loads, and page text showed through the bar (24 Dec 2026). */
+if (header) {
+  const solid = () => header.classList.toggle("is-scrolled", window.scrollY > 70);
+  window.addEventListener("scroll", solid, { passive: true });
+  solid();
+}
 const menuButton = document.querySelector(".mobile-menu-button");
 const mobileMenu = document.querySelector(".mobile-menu");
 const menuBackdrop = document.querySelector(".menu-backdrop");
@@ -177,13 +184,6 @@ function initUI() {
   /* 21 Dec 2026 (site refresh): the hero, headings, text and cards no longer fade or slide in, on load or on scroll.
      Content was blank for about half a second as people scrolled. Everything is simply there. */
 
-  /* ---- header darkens after scrolling past the hero top ---- */
-  ScrollTrigger.create({
-    start: 70,
-    onEnter: () => header.classList.add("is-scrolled"),
-    onLeaveBack: () => header.classList.remove("is-scrolled"),
-  });
-
   /* ---- button hover micro-interaction ---- */
   if (window.matchMedia("(hover: hover)").matches) {
     document.querySelectorAll(".button, .nav-cta, .nav-sos").forEach((button) => {
@@ -210,7 +210,7 @@ function initUI() {
     scene("#help .hp-head", "home", "top 92%", "bottom 8%", 0.25); // beside "Fix it, look after it..."
     scene("#plans .hp-head", "biz", "top 92%", "bottom 8%", 0.25); // beside the plans heading
     scene("#plans", "split"); // dots part so the plan cards read cleanly
-    scene("#faq", "safe", "top 85%", "bottom 15%", 0.25); // safe remote support, under "Before you call"
+    /* "Before you call" has a lifelike laptop picture now (Dec 2026), so the "safe" line drawing is no longer timed in */
     scene("#areas .hp-map", "map", "top 90%", "bottom 10%", 0.25); // the real towns on the map
 
     /* CTA convergence ramps up and stays */
@@ -1171,6 +1171,12 @@ async function initBackground() {
       clock.getDelta();
       render();
     }
+  });
+  /* the take-apart section on the homepage covers the whole window: the background rests while it does */
+  window.addEventListener("tt:cover", (e) => {
+    _bgPaused = !!e.detail;
+    if (_bgPaused) { if (rafId) cancelAnimationFrame(rafId); rafId = null; }
+    else if (!rafId && !document.hidden) { clock.getDelta(); render(); }
   });
   // Background animates the FULL length of the page on desktop (it's desktop-only and
   // deferred to idle). It only pauses when the browser tab is hidden (handled above),

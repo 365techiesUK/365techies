@@ -17,6 +17,13 @@ const isMobile = () => window.innerWidth < 920;
 
 /* ---------------- header + mobile menu ---------------- */
 const header = document.querySelector(".site-header");
+/* The menu bar turns solid once the page has moved. It must not wait for the animation library: with "reduce motion"
+   switched on that never loads, and page text showed through the bar (24 Dec 2026). Same lines in main.js. */
+if (header) {
+  const solid = () => header.classList.toggle("is-scrolled", window.scrollY > 70);
+  window.addEventListener("scroll", solid, { passive: true });
+  solid();
+}
 const menuButton = document.querySelector(".mobile-menu-button");
 const mobileMenu = document.querySelector(".mobile-menu");
 const menuBackdrop = document.querySelector(".menu-backdrop");
@@ -130,12 +137,6 @@ function initCounters() {
 function initUI() {
   /* 21 Dec 2026 (site refresh): headings, text and cards no longer fade or slide in, on load or on scroll. Content was
      blank for about half a second as people scrolled, which reads as a broken page. Everything is simply there. */
-  ScrollTrigger.create({
-    start: 70,
-    onEnter: () => header && header.classList.add("is-scrolled"),
-    onLeaveBack: () => header && header.classList.remove("is-scrolled"),
-  });
-
   if (window.matchMedia("(hover: hover)").matches) {
     document.querySelectorAll(".button, .nav-cta, .nav-sos").forEach((b) => {
       b.addEventListener("mouseenter", () => gsap.to(b, { scale: 1.05, duration: 0.25, ease: "power2.out" }));
@@ -591,7 +592,7 @@ if (WANT_BG) {
   }
   const css = document.createElement("style");
   css.textContent =
-    ".tshare-top{margin:.7rem 0 0}"
+    ".tshare-top{margin:.7rem 0 0}.has-share{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.1rem}.has-share .tshare-btn{min-height:2.6rem;padding:.35rem .95rem;font-size:.92rem;letter-spacing:0}.has-share .tshare-btn svg{width:1.05rem;height:1.05rem}@media (max-width:767px){.has-share{flex-wrap:nowrap;justify-content:space-between;gap:.8rem}.has-share .tshare-btn{flex:none;width:2.75rem;height:2.75rem;padding:0;justify-content:center}.has-share .tshare-btn span{display:none}}"
     + ".tshare-btn,.tshare__opt{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:999px;border:1px solid rgba(120,160,230,.38);background:rgba(125,170,220,.08);color:#e6eefc;font-family:inherit;font-weight:600;font-size:.95rem;line-height:1.2;text-decoration:none;cursor:pointer;box-sizing:border-box}"
     + ".tshare-btn:hover,.tshare-btn:focus-visible,.tshare__opt:hover,.tshare__opt:focus-visible{border-color:#4fb3ff;background:rgba(29,151,227,.16);color:#fff}"
     + ".tshare-btn svg,.tshare__opt svg{width:1.2rem;height:1.2rem;flex:none}"
@@ -657,11 +658,16 @@ if (WANT_BG) {
   // 1. under the byline, or under the opening summary of pages without one
   const top = document.createElement("p");
   top.className = "tshare-top";
-  top.innerHTML = '<button type="button" class="tshare-btn">' + svg("share") + "<span>Share this page</span></button>";
+  top.innerHTML = '<button type="button" class="tshare-btn" aria-label="Share this page">' + svg("share") + "<span>Share</span></button>";
   const by = document.querySelector(".page-hero__byline");
   const hero = h1.closest("section");
   const lede = hero && hero.querySelector(".lede");
-  if (by) by.insertAdjacentElement("afterend", top);
+  if (by) {                                           // on the "Reviewed" line, not on a line of its own (24 Dec 2026)
+    const words = document.createElement("span");
+    while (by.firstChild) words.appendChild(by.firstChild);
+    by.classList.add("has-share");
+    by.append(words, top.firstChild);
+  }
   else if (lede) lede.insertAdjacentElement("afterend", top);
   else h1.insertAdjacentElement("afterend", top);
 

@@ -34,3 +34,13 @@ html[data-theme="light"] .tshare-box__in{background:#fff;border-color:#dbe4f0}
 html[data-theme="light"] main div[style*="background:rgba(10,20,40,.5)"]{background:#fff !important;border-color:#dbe4f0 !important}
 html[data-theme="light"] .callout .eyebrow,html[data-theme="light"] .t1m .eyebrow,html[data-theme="light"] .t1m__note{color:var(--cyan-soft)}
 html[data-theme="light"] .reviews__badge,html[data-theme="light"] .reviews__badge span,html[data-theme="light"] .review__stars{color:#805600}
+/* 24 Dec 2026: small print, measured against what is really behind it (tools/playwright-check/truecontrast.mjs). These few fell short of 4.5 to 1. */
+html[data-theme="light"] :is(.pcm-new,.t1p-new,.tpp-new,.tmv-new) b{background:#0a7a22}
+html[data-theme="light"] .pkeep__col--keep .pkeep__h,html[data-theme="light"] .pnew__tag:not(.pnew__tag--up){color:#0a7a22}
+html[data-theme="light"] .kx__card--plan .kx__tag,html[data-theme="light"] :is(.dp-eff,.do2-eff).good,html[data-theme="light"] .og-card:not(.og-card--dash) .og-go a,html[data-theme="light"] .og-tool :is(small,i){color:#0a6b1f !important}
+html[data-theme="light"] :is(.dp-tab,.do2-tab).is-on{color:#085488 !important}
+html[data-theme="light"] .apbadge--soon{color:#6b4f0c}
+html[data-theme="light"] #sg-preview>span[style]{color:#6b7280 !important}
+html[data-theme="light"] :is(.vmf-note,.priv-powered,.st-caption,.do-caption,.d3-caption,.ht-note,.pb-links-note,.vb-links-note,.vb-price-note){opacity:1 !important}
+html[data-theme="light"] main p[style*="opacity:.8"]{opacity:1 !important}
+html[data-theme="light"] .sckm__view[aria-pressed="true"]:not(.sckm__view--gap){background:#0f6aa6}
