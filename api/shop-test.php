@@ -67,7 +67,9 @@ $api = function ($cr, $method, $path, $body = null, $extra = array()) use (&$PP)
     return array(404, null);
 };
 $capturesMade = function () use (&$PP) { return count(array_filter($PP['calls'], function ($c) { return substr($c, -8) === '/capture'; })); };
-$now = 1792000000;
+// the real clock, never a fixed date: shop_locked() forgets an unpaid order after 30 days by the real clock, so the 14 Oct 2026
+// date that was here made this test's own orders vanish from 13 Nov 2026 and stopped it half-way, before the payment checks
+$now = time();
 
 echo "A  the build's catalogue\n";
 $c = shop_catalogue($TMP . '/none.php'); check($c['units'] === array() && $c['delivery'] === '15.00', 'no catalogue: nothing to sell (no crash)');

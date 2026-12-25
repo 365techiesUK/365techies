@@ -61,7 +61,7 @@ check(ack_web_skip("Caf\u{00e9} owner here, Wi-Fi keeps dropping", '01202 123456
 check(ack_queue('web', 'Spammer', 'x@msn.com', '', 'Get leads now https://cutt.ly/abc', at('2026-10-06 10:00')) === 'skip-link', 'ack_queue refuses a pitch');
 check(ack_queue('web', 'Claire', 'c@startmail.com', '07779 159584', 'I need help with Microsoft 365', at('2026-10-06 10:00')) === 'queued', 'ack_queue takes a real enquiry');
 check(ack_queue('dell', 'Dee', 'd@example.com', '', "machine: Latitude 5430\nsee https://365techies.co.uk/dell-hardware/", at('2026-10-06 10:00')) === 'queued', 'the spam filter is for general enquiries only (a Dell request with our own link still queues)');
-$noJs = (string)file_get_contents(__DIR__ . '/form-relay.php');
+$noJs = str_replace("\r\n", "\n", (string)file_get_contents(__DIR__ . '/form-relay.php'));   // a Windows checkout ends its lines with CRLF
 check(strpos($noJs, "require_once __DIR__ . '/pcm-ack-lib.php'") !== false && strpos($noJs, 'ack_queue(') !== false && (bool)preg_match('/catch \(Throwable \$\w+\)/', $noJs), 'the no-JS fallback queues replies too, guarded');
 check(strpos($noJs, 'ack_queue(') < strpos($noJs, "header('Location: /contact/#message-sent', true, 303);\nexit;"), 'and before its redirect');
 

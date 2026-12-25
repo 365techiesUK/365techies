@@ -41,7 +41,7 @@ check(!preg_match('/journey|bing\.com/u', $b['when'] . implode(' ', $b['facts'])
 echo "B  the jobs\n";
 $r = function ($topic, $body, $label = 'Website enquiry', $company = '') { return comms_lead_brief(array('label' => $label, 'topic' => $topic, 'company' => $company, 'body' => $body)); };
 $x = $r('', 'My laptop takes ages to start and keeps freezing.');
-check($x['need'] === 'PC slow, crashing or not starting' && strpos($x['offer'], "\u{00a3}20") !== false, 'slow laptop -> remote fix from 20', json_encode($x));
+check($x['need'] === 'PC slow, crashing or not starting' && strpos($x['offer'], "usually \u{00a3}60, quoted before we start") !== false, 'slow laptop -> remote fix, usually 60, quoted first', json_encode($x));
 check(has($x['facts'], 'Uses: laptop'), 'a laptop', json_encode($x['facts']));
 $x = $r('', 'Our broadband keeps dropping out every evening.');
 check($x['need'] === 'Internet or Wi-Fi problem' && !in_array('PC slow, crashing or not starting', $x['also'], true), 'broadband dropping is the internet, not a slow PC', json_encode($x));

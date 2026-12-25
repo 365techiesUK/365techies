@@ -139,9 +139,12 @@ check(strpos($loSrc, "if (!\$ukk && \$loCc !== '' && !plus_is_uk(\$loCc)) lo_fai
 // live order was created by PayPal (the owner's own account was refused as the merchant itself); a real purchase + refund is
 // still to be made, by card as a guest, when convenient.
 check(preg_match("/^\\\$BUY_UK = 'on';/m", $src) === 1, "shipped: \$BUY_UK = 'on' (owner's go, 18 Oct 2026)");
-// 29 Oct 2026 (owner: "move the prices off GitHub"): this file is public, so it names no price at all. The prices are in
-// api/pcm-buy-prices.php - server-only: gitignored, denied over HTTP, and read first by plus_config()
-check(preg_match('/^[ \t]*\$(BUY_PRICE|BUY_USD|BUY_LOW_USD|BUY_LOW_PRICE|BUY_LOW_CODE|UK_GBP|UK_PRICE)\s*=/m', $src) === 0 && preg_match('/\d\.\d\d\b/', $src) === 0, 'shipped: the public config names no price');
+// 29 Oct 2026 (owner: "move the prices off GitHub"): this file is public, so it never names what the key costs. Those prices are
+// in api/pcm-buy-prices.php - server-only: gitignored, denied over HTTP, and read first by plus_config(). One line here may hold
+// a figure: $PLAN_FROM, the support plans' "from" price (10 Dec 2026), which is on the website's plans page anyway. That one line
+// is set aside, whatever its amount; a price anywhere else in the file still fails, even in a comment or on the end of that line.
+$srcRest = preg_replace("/^\\\$PLAN_FROM = '\u{00A3}\\d{1,4}(\\.\\d\\d)?';\\r?$/m", '', $src, 1);
+check(preg_match('/^[ \t]*\$(BUY_PRICE|BUY_USD|BUY_LOW_USD|BUY_LOW_PRICE|BUY_LOW_CODE|UK_GBP|UK_PRICE)\s*=/m', $src) === 0 && preg_match('/\d\.\d\d\b/', $srcRest) === 0, "shipped: the public config never names the key's price (the support plans' from-price is the one figure allowed)");
 check(preg_match('#^api/pcm-buy-prices\.php\r?$#m', (string)file_get_contents(__DIR__ . '/../.gitignore')) === 1
     && strpos((string)file_get_contents(__DIR__ . '/../.htaccess'), 'pcm-buy-(config|prices)\.php') !== false, 'the prices file: gitignored, and denied over HTTP');
 // the real prices file, where there is one (the server; a developer's copy): complete, and the UK line (18 Oct 2026, owner:
