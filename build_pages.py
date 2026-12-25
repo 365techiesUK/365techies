@@ -5280,17 +5280,18 @@ def home_plan_cards():
 def biz_plan_cards():
     # MOST POPULAR = Business Premium (owner, 29 Sep 2026; every business still gets a custom quote).
     # Standard and Premium start from the same price as Starter: the service level is what changes (owner's prices).
+    # Priority response comes with EVERY monthly plan (owner, 25 Dec 2026): never list it as a Premium extra.
     per, frm = "per person, per computer", _SWO.SUPPORT_FROM
     ask = lambda p: f"/contact/?topic=business-it-support&amp;product=Business%20{p}%20plan"
     return "\n".join([
       _PU.card("Business Starter", "For sole traders and very small businesses.", frm, per,
-               ["Support for 1 to 3 computers", "<strong>Remote fixes included</strong>", "Email support", "Microsoft 365 help", "Basic security checks", "Computer maintenance with written Service Reports", "Loyalty discount on on-site &amp; hardware work", "Your own 365 estate dashboard"],
+               ["Support for 1 to 3 computers", "<strong>Remote fixes included</strong>", "Priority response", "Email support", "Microsoft 365 help", "Basic security checks", "Computer maintenance with written Service Reports", "Loyalty discount on on-site &amp; hardware work", "Your own 365 estate dashboard"],
                "Get a quote", GOCARDLESS.get("business-starter") or ask("Starter"), note="We look at what you have, then confirm your price.", frm=True),
       _PU.card("Business Standard", "For small businesses needing regular IT support.", frm, per,
                ["<strong>Everything in Starter, plus Microsoft 365 administration, backup checks and new-user setup</strong>", "Support for multiple users", "Outlook, Teams &amp; OneDrive", "Cybersecurity guidance", "Monthly maintenance", "Written Service Report each service"],
                "Get a Standard quote", ask("Standard"), note="Starts at the same price as Starter. You choose the service level.", frm=True),
       _PU.card("Business Premium", "For businesses that rely on IT every day.", frm, per,
-               ["<strong>Everything in Standard, plus priority response, on-site help included and full Microsoft 365 management</strong>", "Cybersecurity &amp; backup planning", "Staff onboarding &amp; offboarding", "Device setup &amp; technology planning"],
+               ["<strong>Everything in Standard, plus <span style=\"white-space:nowrap\">on-site</span> help and full Microsoft 365 management included</strong>", "Cybersecurity &amp; backup planning", "Staff onboarding &amp; offboarding", "Device setup &amp; technology planning"],
                "Get a Premium quote", ask("Premium"), note="Starts at the same price as Starter. You choose the service level.", frm=True, top=True),
     ])
 
@@ -5557,6 +5558,7 @@ add(
       </div>
     </section>''',
    f'''    <section class="section section--alt" id="compare" aria-label="Compare business plans">
+      <style>/* the shaded column is the plan marked Most popular: Premium, the fourth (the shared rule shades the third) */#compare .price-table td:nth-child(3){{background:none}}#compare .price-table td:nth-child(4){{background:rgba(0,206,27,.05)}}</style>
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow eyebrow--center mono" data-reveal>// COMPARE</p>
@@ -5569,13 +5571,13 @@ add(
               <tr><th scope="row">Computers</th><td>1&ndash;3</td><td>Multiple</td><td>Multiple</td></tr>
               <tr><th scope="row">Remote support</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
               <tr><th scope="row">Remote fixes included</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+              <tr><th scope="row">Priority response</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
               <tr><th scope="row">Loyalty discount on on-site &amp; hardware work</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
               <tr><th scope="row">Microsoft 365</th><td>Help</td><td>Administration</td><td>Full management</td></tr>
               <tr><th scope="row">Cybersecurity</th><td>Basic checks</td><td>Guidance</td><td>Planning</td></tr>
               <tr><th scope="row">Backup checks</th><td class="no">&ndash;</td><td class="yes">&#10003;</td><td>+ recovery planning</td></tr>
               <tr><th scope="row">Onboarding / offboarding</th><td class="no">&ndash;</td><td>New user setup</td><td class="yes">&#10003;</td></tr>
               <tr><th scope="row">On-site support</th><td class="no">&ndash;</td><td>On request</td><td class="yes">&#10003;</td></tr>
-              <tr><th scope="row">Priority response</th><td class="no">&ndash;</td><td class="no">&ndash;</td><td class="yes">&#10003;</td></tr>
             </tbody>
           </table>
         </div>
