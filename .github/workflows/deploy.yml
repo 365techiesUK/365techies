@@ -70,6 +70,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The PHP tests stay off the live server. Taken out of this copy, NOT listed in FTP_EXCLUDE: the upload action
+      # hides excluded files from its record of the server as well, so the 72 copies it uploaded before Dec 2026 would
+      # have stayed there for good. Missing from this copy, it deletes them from the server itself.
+      # php-tests.yml runs them.
+      - name: Leave the PHP tests out of the upload
+        run: rm -v api/*-test.php | wc -l
+
       # Fail loudly if the exclude list ever resolves to nothing. Belt to the
       # braces of .htaccess denying .py/.toml/.yml: an empty list would also add
       # .git and src/** to the sync, widening a 23 MB upload enough to hit the
