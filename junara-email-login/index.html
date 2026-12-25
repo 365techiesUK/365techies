@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -349,10 +355,10 @@
         },
         {
           "@type": "Question",
-          "name": "Why can&rsquo;t I sign in to Junara?",
+          "name": "Why can’t I sign in to Junara?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The usual reasons: your mailbox hasn&rsquo;t been transferred yet, you typed only part of the email address, the browser filled in an old password, the code it wants is in your authenticator app rather than your inbox, or the account is suspended. <a href=\"#s3\">What to check, in full</a>."
+            "text": "The usual reasons: your mailbox hasn’t been transferred yet, you typed only part of the email address, the browser filled in an old password, the code it wants is in your authenticator app rather than your inbox, or the account is suspended. What to check, in full."
           }
         },
         {
@@ -368,7 +374,7 @@
           "name": "How do I reset my Junara password?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Go to account.junara.com, type your email address, choose Continue, then Forgot your password? Give your email address and the UK mobile number you registered, and type in the PIN Junara texts you. If you can still read your email in Outlook or on a phone, Sign in another way sends a one-time code by email instead. <a href=\"#s4\">The steps in full</a>."
+            "text": "Go to account.junara.com, type your email address, choose Continue, then Forgot your password? Give your email address and the UK mobile number you registered, and type in the PIN Junara texts you. If you can still read your email in Outlook or on a phone, Sign in another way sends a one-time code by email instead. The steps in full."
           }
         },
         {
@@ -376,7 +382,7 @@
           "name": "What are the Junara email settings for Outlook?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Incoming: imap.junara.com, port 993, SSL/TLS. Outgoing: smtp.junara.com, port 465, SSL/TLS, or port 587 with STARTTLS in older programs. The username is your full email address, and the password is your email password or an app-specific password. <a href=\"#s5\">All the settings</a>."
+            "text": "Incoming: imap.junara.com, port 993, SSL/TLS. Outgoing: smtp.junara.com, port 465, SSL/TLS, or port 587 with STARTTLS in older programs. The username is your full email address, and the password is your email password or an app-specific password. All the settings."
           }
         },
         {
@@ -392,23 +398,23 @@
           "name": "Is there a Junara app?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Junara&rsquo;s help centre has no app of its own. Its set-up guides are for ordinary email programs: Outlook, Thunderbird, the Mail app on an iPhone, iPad or Mac, and the Gmail app on Android, plus webmail in a browser."
+            "text": "Junara’s help centre has no app of its own. Its set-up guides are for ordinary email programs: Outlook, Thunderbird, the Mail app on an iPhone, iPad or Mac, and the Gmail app on Android, plus webmail in a browser."
           }
         },
         {
           "@type": "Question",
-          "name": "What is Junara&rsquo;s contact number?",
+          "name": "What is Junara’s contact number?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Junara&rsquo;s help centre gives 020 3977 0077 (+44 20 3977 0077), open 8am to 10pm every day except five bank holidays. Junara asks people to use the chat on support.junara.com or email support@junara.com first. We are not Junara: check the number on junara.com yourself, and never ring one given in an email or text."
+            "text": "Junara’s help centre gives 020 3977 0077 (+44 20 3977 0077), open 8am to 10pm every day except five bank holidays. Junara asks people to use the chat on support.junara.com or email support@junara.com first. We are not Junara: check the number on junara.com yourself, and never ring one given in an email or text."
           }
         },
         {
           "@type": "Question",
-          "name": "I haven&rsquo;t signed up with Junara. Where do I log in to my Virgin email?",
+          "name": "I haven’t signed up with Junara. Where do I log in to my Virgin email?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At mail.virginmedia.com, with your full email address and your Virgin Media Mail password, as before. The Junara sign-in is only for mailboxes that have been transferred. <a href=\"/ntlworld-blueyonder-email-not-working/\">Virgin, ntlworld or blueyonder email not working</a> covers that sign-in."
+            "text": "At mail.virginmedia.com, with your full email address and your Virgin Media Mail password, as before. The Junara sign-in is only for mailboxes that have been transferred. Virgin, ntlworld or blueyonder email not working covers that sign-in."
           }
         },
         {
@@ -424,14 +430,13 @@
           "name": "Can you sort out my Junara sign-in for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, remotely on a Windows PC while you watch: the sign-in, the password reset, Outlook or Thunderbird, usually &pound;60, agreed before we start. You type your own passwords; we never ask for them. Or we move the mailbox to Gmail for &pound;60 per address, from any device. Ring 01202 775566."
+            "text": "Yes, remotely on a Windows PC while you watch: the sign-in, the password reset, Outlook or Thunderbird, usually £60, agreed before we start. You type your own passwords; we never ask for them. Or we move the mailbox to Gmail for £60 per address, from any device. Ring 01202 775566."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -469,8 +474,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -563,7 +568,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -699,7 +704,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -710,11 +715,11 @@
         <h1>Junara email login: <em class="grad grad--cyan">signing in after the move</em></h1>
         <p class="lede">Once your Virgin Media, blueyonder, ntlworld or virgin.net mailbox has moved to Junara, you sign in at <strong>webmail.junara.com</strong> with your full email address and the same email password as before. Not moved yet? You still sign in with Virgin Media. Rated 4.9 on Google.</p>
         <div class="page-hero__cta">
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="#s3" class="button secondary button--lg">Login not working? What to check</a>
         </div>
         <ul class="page-hero__chips mono"><li>&#9679; Family-run since 1995</li><li>&#9679; Rated 4.9 on Google</li><li>&#9679; Email sorted remotely, usually &pound;60</li></ul>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 19 December 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 19 December 2026</span></p>
       </div>
     </section>
     <nav class="toc mono" aria-label="On this page" data-reveal><a href="#s1">01 &mdash; HOW TO SIGN IN</a><a href="#s2">02 &mdash; WHICH ADDRESS?</a><a href="#s3">03 &mdash; LOGIN NOT WORKING</a><a href="#s4">04 &mdash; FORGOTTEN PASSWORD</a><a href="#s5">05 &mdash; OUTLOOK AND PHONES</a><a href="#s6">06 &mdash; CONTACT JUNARA</a><a href="#s7">07 &mdash; FAKE SIGN-IN PAGES</a><a href="#s8">08 &mdash; RATHER NOT DEPEND ON IT?</a></nav>
@@ -815,14 +820,14 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Sorted{mins}. Nice work.</h3><p>Send yourself a test email to be sure it has stuck.</p><div class="ff-plan"><b>Rather have it looked after?</b> On a 365 support plan every computer gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time. Home &pound;18.25 per computer a month, business from &pound;24.38, rolling monthly.</div><div class="ff-cta"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Still not working after all five steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Still not working after all five steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">Junara email login: signing in after the move - the fix order (365techies.co.uk/junara-email-login/)
 1. Check your mailbox has moved: The Junara sign-in works once Junara has emailed you to say your transfer is complete. Until then, read your email at mail.virginmedia.com.
 2. Go to webmail.junara.com yourself: Type webmail.junara.com into your browser rather than clicking a link in an email. The Sign in button at junara.com goes to the same place.
 3. Type your full email address: Type the whole address, including the part after the @, then choose Continue.
 4. Type your email password: Type the email password you used with Virgin Media, or the one you have set at Junara since, then choose Submit. If it asks for a verification code, use the code from your authenticator app.
 5. Forgotten the password?: Choose Sign in another way for a one-time code by email, or reset the password at account.junara.com with Forgot your password? and a code sent to your UK mobile.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -883,7 +888,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">LOGIN NOT WORKING</p>
         <h2 class="section-title" data-title>Junara login not working? What to check<span class="title-underline"></span></h2>
-<ul><li><strong>Your mailbox hasn&rsquo;t moved yet.</strong> After you sign up and pay, Junara prepares the transfer and emails you when it is complete. Until that email arrives, use mail.virginmedia.com.</li><li><strong>Only part of the address.</strong> Type the whole thing, with the @ and what follows it.</li><li><strong>The browser is filling in an old password.</strong> Junara&rsquo;s own advice: check that a saved password isn&rsquo;t overriding what you type. Delete what the browser filled in and type it by hand.</li><li><strong>You changed your Virgin Media password since the move.</strong> That no longer changes your email password. The email password is the one it had when it moved, or the one you have set at Junara since.</li><li><strong>It wants a code you haven&rsquo;t got.</strong> The code comes from the authenticator app on your phone (Microsoft Authenticator or Google Authenticator, for instance), not by email. Lost the phone or the app? Use one of the <strong>recovery codes</strong> you were given when you set it up.</li><li><strong>The text-message code never arrives.</strong> Check the mobile number, starting with 0 or +44. After several tries Junara blocks more codes for a while: wait 15 minutes before trying again.</li><li><strong>The account is suspended.</strong> A suspended mailbox can&rsquo;t be opened in webmail or in Outlook, and it stops forwarding. Sign in at account.junara.com and choose <strong>Pay now</strong>. If you missed your Virgin sign-up date instead, you have 120 days from that date to sign up before the mailbox is deleted.</li><li><strong>It signed you out by itself.</strong> Webmail signs you out when it has been left idle, after a 30-second warning. Sign in again.</li><li><strong>Webmail works, but Outlook or the phone keeps asking for the password.</strong> Then the sign-in is fine and the email program needs its settings or its password checking: <a href="#s5">see the settings</a>.</li></ul><p>Still stuck? <a href="#s6">How to reach Junara</a>. Or ring us on <strong>01202 775566</strong> and we&rsquo;ll sort it on your Windows PC while you watch.</p>
+<ul><li><strong>Your mailbox hasn&rsquo;t moved yet.</strong> After you sign up and pay, Junara prepares the transfer and emails you when it is complete. Until that email arrives, use mail.virginmedia.com.</li><li><strong>Only part of the address.</strong> Type the whole thing, with the @ and what follows it.</li><li><strong>The browser is filling in an old password.</strong> Junara&rsquo;s own advice: check that a saved password isn&rsquo;t overriding what you type. Delete what the browser filled in and type it by hand.</li><li><strong>You changed your Virgin Media password since the move.</strong> That no longer changes your email password. The email password is the one it had when it moved, or the one you have set at Junara since.</li><li><strong>It wants a code you haven&rsquo;t got.</strong> The code comes from the authenticator app on your phone (Microsoft Authenticator or Google Authenticator, for instance), not by email. Lost the phone or the app? Use one of the <strong>recovery codes</strong> you were given when you set it up.</li><li><strong>The text-message code never arrives.</strong> Check the mobile number, starting with 0 or +44. After several tries Junara blocks more codes for a while: wait 15 minutes before trying again.</li><li><strong>The account is suspended.</strong> A suspended mailbox can&rsquo;t be opened in webmail or in Outlook, and it stops forwarding. Sign in at account.junara.com and choose <strong>Pay now</strong>. If you missed your Virgin sign-up date instead, you have 120 days from that date to sign up before the mailbox is deleted.</li><li><strong>It signed you out by itself.</strong> Webmail signs you out when it has been left idle, after a 30-second warning. Sign in again.</li><li><strong>Webmail works, but Outlook or the phone keeps asking for the password.</strong> Then the sign-in is fine and the email program needs its settings or its password checking: <a href="#s5">see the settings</a>.</li></ul><p>Still stuck? <a href="#s6">How to reach Junara</a>. Or ring us on <strong>01202&nbsp;775566</strong> and we&rsquo;ll sort it on your Windows PC while you watch.</p>
       </div>
     </section>
     <section id="s4" class="section section--alt" aria-label="Forgotten your Junara password? How to reset it">
@@ -904,14 +909,14 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">CONTACT JUNARA</p>
         <h2 class="section-title" data-title>Junara contact number, email and chat<span class="title-underline"></span></h2>
-<p>We are not Junara, so we can&rsquo;t look at your Junara account. These are Junara&rsquo;s own contact details, read on its help centre on 19 December 2026:</p><ul><li><strong>Chat:</strong> the support assistant on <strong>support.junara.com</strong>. Junara says this is the best place to start. If you can&rsquo;t see it, your browser may be blocking pop-ups.</li><li><strong>Email:</strong> support@junara.com, from the address you need help with if you can, with the error message in full.</li><li><strong>Phone:</strong> <strong>020 3977 0077</strong> (+44 20 3977 0077), 8am to 10pm every day, closed on New Year&rsquo;s Day, Good Friday, Easter Monday, Christmas Day and Boxing Day. Junara asks people to use chat or email first, and keeps the phone for when your email isn&rsquo;t working and you can&rsquo;t ask online.</li></ul><p><strong>Not signed up with Junara yet?</strong> Then your mailbox is still Virgin Media&rsquo;s, and Junara sends sign-in problems back to Virgin. Check any number against junara.com yourself, and never ring a number given in an email or text about your email closing.</p>
+<p>We are not Junara, so we can&rsquo;t look at your Junara account. These are Junara&rsquo;s own contact details, read on its help centre on 19 December 2026:</p><ul><li><strong>Chat:</strong> the support assistant on <strong>support.junara.com</strong>. Junara says this is the best place to start. If you can&rsquo;t see it, your browser may be blocking pop-ups.</li><li><strong>Email:</strong> support@junara.com, from the address you need help with if you can, with the error message in full.</li><li><strong>Phone:</strong> <strong>020&nbsp;3977&nbsp;0077</strong> (+44 20 3977 0077), 8am to 10pm every day, closed on New Year&rsquo;s Day, Good Friday, Easter Monday, Christmas Day and Boxing Day. Junara asks people to use chat or email first, and keeps the phone for when your email isn&rsquo;t working and you can&rsquo;t ask online.</li></ul><p><strong>Not signed up with Junara yet?</strong> Then your mailbox is still Virgin Media&rsquo;s, and Junara sends sign-in problems back to Virgin. Check any number against junara.com yourself, and never ring a number given in an email or text about your email closing.</p>
       </div>
     </section>
     <section id="s7" class="section" aria-label="Fake Junara sign-in pages, and how to tell">
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">FAKE SIGN-IN PAGES</p>
         <h2 class="section-title" data-title>Fake Junara sign-in pages, and how to tell<span class="title-underline"></span></h2>
-<p>A new name that millions of people are suddenly searching for is exactly what scammers copy. A fake sign-in page looks right and simply keeps the password you type.</p><ul><li><strong>Type the address yourself.</strong> webmail.junara.com and account.junara.com are the real ones. Don&rsquo;t sign in through a link in an email, a text or an advert.</li><li><strong>Look at the address bar before you type.</strong> It should end in <strong>junara.com</strong>, with nothing added after it such as junara.com.something-else.</li><li>Junara says genuine payment notices come only from <strong>noreply@junara.com</strong>, and that you should never pay by phone or through an unexpected email link.</li><li>Forward a suspicious email to <strong>report@phishing.gov.uk</strong>, the National Cyber Security Centre&rsquo;s reporting address.</li><li>Already typed your password into a page you&rsquo;re unsure of? Change it straight away at account.junara.com and see <a href="/i-think-ive-been-hacked/">I think I&rsquo;ve been hacked</a>.</li></ul><p>Not sure about a message? Don&rsquo;t click. Ring us on <strong>01202 775566</strong> first.</p>
+<p>A new name that millions of people are suddenly searching for is exactly what scammers copy. A fake sign-in page looks right and simply keeps the password you type.</p><ul><li><strong>Type the address yourself.</strong> webmail.junara.com and account.junara.com are the real ones. Don&rsquo;t sign in through a link in an email, a text or an advert.</li><li><strong>Look at the address bar before you type.</strong> It should end in <strong>junara.com</strong>, with nothing added after it such as junara.com.something-else.</li><li>Junara says genuine payment notices come only from <strong>noreply@junara.com</strong>, and that you should never pay by phone or through an unexpected email link.</li><li>Forward a suspicious email to <strong>report@phishing.gov.uk</strong>, the National Cyber Security Centre&rsquo;s reporting address.</li><li>Already typed your password into a page you&rsquo;re unsure of? Change it straight away at account.junara.com and see <a href="/i-think-ive-been-hacked/">I think I&rsquo;ve been hacked</a>.</li></ul><p>Not sure about a message? Don&rsquo;t click. Ring us on <strong>01202&nbsp;775566</strong> first.</p>
       </div>
     </section>
     <section id="s8" class="section section--alt" aria-label="Tired of it? Move the address to Gmail and keep every email">
@@ -929,7 +934,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -969,7 +974,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>What is Junara&rsquo;s contact number?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Junara&rsquo;s help centre gives 020 3977 0077 (+44 20 3977 0077), open 8am to 10pm every day except five bank holidays. Junara asks people to use the chat on support.junara.com or email support@junara.com first. We are not Junara: check the number on junara.com yourself, and never ring one given in an email or text.</p></div>
+          <div class="faq__ans"><p>Junara&rsquo;s help centre gives 020&nbsp;3977&nbsp;0077 (+44 20 3977 0077), open 8am to 10pm every day except five bank holidays. Junara asks people to use the chat on support.junara.com or email support@junara.com first. We are not Junara: check the number on junara.com yourself, and never ring one given in an email or text.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>I haven&rsquo;t signed up with Junara. Where do I log in to my Virgin email?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -981,7 +986,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Can you sort out my Junara sign-in for me?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Yes, remotely on a Windows PC while you watch: the sign-in, the password reset, Outlook or Thunderbird, usually &pound;60, agreed before we start. You type your own passwords; we never ask for them. Or we move the mailbox to Gmail for &pound;60 per address, from any device. Ring 01202 775566.</p></div>
+          <div class="faq__ans"><p>Yes, remotely on a Windows PC while you watch: the sign-in, the password reset, Outlook or Thunderbird, usually &pound;60, agreed before we start. You type your own passwords; we never ask for them. Or we move the mailbox to Gmail for &pound;60 per address, from any device. Ring 01202&nbsp;775566.</p></div>
         </details>
         </div>
       </div>
@@ -1000,7 +1005,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
               <li>Fixes usually &pound;60, agreed before we start</li>
               <li>We phone first, and you watch every step</li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202 775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
           </div>
           <div class="dpan__col hp-c-care">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span>Stop it happening again</p>
@@ -1261,8 +1266,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1317,7 +1322,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

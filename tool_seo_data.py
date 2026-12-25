@@ -310,8 +310,8 @@ TOOL_SEO = {'ai-roi-calculator': {'answer': 'This free ROI calculator estimates 
                              'howto': {'name': 'How to benchmark your graphics card online',
                                        'steps': [('Pick a test', 'Choose Quick, Standard or Extreme &mdash; Extreme pushes powerful cards past your screen&rsquo;s frame-rate cap.'),
                                                  ('Press Start', 'A live 3D scene renders while the tool measures your frame rate; you watch it run.'),
-                                                 ('Read your score and tier', 'You get a graphics score, average and 1% low FPS, and a tier from integrated to enthusiast.'),
-                                                 ('Try the advanced options', 'Change render scale, detail and effects (shadows, reflections) for a proper stress test, then save your score card.')]},
+                                                 ('Read your score and tier', 'You get a graphics score, how many times a second your card drew the scene, and a level from basic to enthusiast.'),
+                                                 ('Try the advanced options', 'Change the picture size, detail and effects (shadows, reflections) for a harder test, then save your score card.')]},
                              'webapp': False},
  'is-it-down': {'answer': "To tell if your broadband is down or it's just you, run this page's live connection test — if it says your connection is fine but a service's official feed shows problems, it's them; if several unrelated "
                           "services all fail from your line while their feeds look healthy, it's you or your router.",
@@ -641,9 +641,9 @@ TOOL_SEO = {'ai-roi-calculator': {'answer': 'This free ROI calculator estimates 
                                "Yes — the video and audio never leave your device. The test runs entirely in your browser with no recording and no uploading, and everything stops the moment you leave the page or close the tab. We can't "
                                'see your camera or hear your mic at any point.']],
                      'howto': {'name': 'How to test your webcam and mic before a Teams meeting',
-                               'steps': [['Test your camera', "Click Test my camera and allow access — you'll see a live preview of exactly what your camera sees."],
-                                         ['Test your microphone', 'Click Test my microphone, allow access and speak normally — the on-screen meter moves to show your mic is picking up sound.'],
-                                         ['Test your speakers', 'Play the tone through Left, Right and Both to confirm both sides of your speakers or headset work.'],
+                               'steps': [['Test your camera', "Click Test my camera and mic, and say yes when your browser asks. You'll see exactly what your camera sees."],
+                                         ['Test your microphone', 'Speak normally. The green bars beside You move, and Microphone says it can hear you.'],
+                                         ['Test your speakers', 'Click Play a sound, then say whether you heard it.'],
                                          ['Fix a black screen', 'If the camera shows black, close Teams, Zoom or Skype running in the background, check any physical privacy shutter, and check Windows Settings, Privacy & security, Camera.'],
                                          ['Get it working in Teams', "If it works here but not in Teams, the meeting app usually has permission blocked or the wrong device selected — check the app's device settings."]]},
                      'webapp': False},

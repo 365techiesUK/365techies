@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -375,7 +381,7 @@
         "name": "365 Techies",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://365techies.co.uk/logo.jpg"
+          "url": "https://365techies.co.uk/images/logo-365-techies.png"
         }
       }
     },
@@ -388,7 +394,7 @@
           "name": "Are these new or refurbished?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They&rsquo;re professionally refurbished &mdash; genuine ex-business Dell Latitude laptops and OptiPlex desktops that we test, securely wipe, clean, grade and set up before they go out. Not new, and we&rsquo;d never pretend otherwise &mdash; that&rsquo;s rather the point: proper business-grade kit for a lot less."
+            "text": "They’re professionally refurbished — genuine ex-business Dell Latitude laptops and OptiPlex desktops that we test, securely wipe, clean, grade and set up before they go out. Not new, and we’d never pretend otherwise — that’s rather the point: proper business-grade kit for a lot less."
           }
         },
         {
@@ -396,15 +402,15 @@
           "name": "How much do refurbished Dells cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our refurbished Dell Latitude laptops <strong>start from &pound;510</strong> and OptiPlex desktops <strong>from &pound;545</strong>. Every machine includes a brand-new <strong>1TB Samsung 990 PRO SSD</strong>, Windows 11 Home or Pro professionally set up, and data transfer in the price. The exact figure depends on the model, spec and condition grade you choose. Tell us your budget and what you&rsquo;ll use it for, and we&rsquo;ll match you the best machine for the money. Every one is tested, set up, supported and backed by our warranties."
+            "text": "Our refurbished Dell Latitude laptops start from £510 and OptiPlex desktops from £545. Every machine includes a brand-new 1TB Samsung 990 PRO SSD, Windows 11 Home or Pro professionally set up, and data transfer in the price. The exact figure depends on the model, spec and condition grade you choose. Tell us your budget and what you’ll use it for, and we’ll match you the best machine for the money. Every one is tested, set up, supported and backed by our warranties."
           }
         },
         {
           "@type": "Question",
-          "name": "I&rsquo;m not very confident with technology &mdash; is this still for me?",
+          "name": "I’m not very confident with technology — is this still for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Absolutely &mdash; you don&rsquo;t need to know any of the technical words, that&rsquo;s our job, not yours. We help plenty of people who&rsquo;d rather not deal with the technical side. We choose the right computer for you, set it all up, and can make it easier to use with larger text and other accessibility options. And there&rsquo;s always a real local person to phone if you ever get stuck. The same friendly faces, year after year, on a number that&rsquo;s been ours for years (01202 775566)."
+            "text": "Absolutely — you don’t need to know any of the technical words, that’s our job, not yours. We help plenty of people who’d rather not deal with the technical side. We choose the right computer for you, set it all up, and can make it easier to use with larger text and other accessibility options. And there’s always a real local person to phone if you ever get stuck. The same friendly faces, year after year, on a number that’s been ours for years (01202 775566)."
           }
         },
         {
@@ -412,7 +418,7 @@
           "name": "Are refurbished business laptops any good?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Genuinely, yes. Business-grade Dell Latitudes and OptiPlexes are built to work hard for years &mdash; tougher materials and, for Latitude laptops, tested to military-standard durability methods. A well-refurbished one often outlasts a brand-new budget laptop that was built down to a price."
+            "text": "Genuinely, yes. Business-grade Dell Latitudes and OptiPlexes are built to work hard for years — tougher materials and, for Latitude laptops, tested to military-standard durability methods. A well-refurbished one often outlasts a brand-new budget laptop that was built down to a price."
           }
         },
         {
@@ -420,7 +426,7 @@
           "name": "Is it safe to buy refurbished?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "From us, yes. Every machine is fully tested and securely wiped. You&rsquo;re buying from a real local firm, a Dorset family business you can phone, text or email, here since 1995, and you&rsquo;re covered by our own warranty plus your Consumer Rights Act protection. That is very different from an untested bargain off a marketplace."
+            "text": "From us, yes. Every machine is fully tested and securely wiped. You’re buying from a real local firm, a Dorset family business you can phone, text or email, here since 1995, and you’re covered by our own warranty plus your Consumer Rights Act protection. That is very different from an untested bargain off a marketplace."
           }
         },
         {
@@ -428,7 +434,7 @@
           "name": "What do the condition grades mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We grade Dell Latitude laptops <strong>A, B or C</strong> by how they <em>look</em>, not by how they work. A is near-mint, B has light cosmetic wear, C has more visible marks. Every grade is fully tested and working, and we tell you the exact grade before you buy."
+            "text": "We grade Dell Latitude laptops A, B or C by how they look, not by how they work. A is near-mint, B has light cosmetic wear, C has more visible marks. Every grade is fully tested and working, and we tell you the exact grade before you buy."
           }
         },
         {
@@ -436,7 +442,7 @@
           "name": "What about the storage and battery?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every machine is fitted with a <strong>brand-new Samsung Pro SSD</strong> (with a 5-year guarantee) for speed and reliability. Laptop batteries wear with use, so we check each one and tell you its condition up front &mdash; and can fit a fresh battery if you&rsquo;d like."
+            "text": "Every machine is fitted with a brand-new Samsung Pro SSD (with a 5-year guarantee) for speed and reliability. Laptop batteries wear with use, so we check each one and tell you its condition up front — and can fit a fresh battery if you’d like."
           }
         },
         {
@@ -444,7 +450,7 @@
           "name": "Is this the Dell Outlet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Dell runs its own UK outlet on dell.com, selling Dell Certified Refurbished machines. We&rsquo;re an independent Dell reseller (since 2001): our refurbished Latitude laptops and OptiPlex desktops are ex-business machines we test, wipe and fit with a brand-new Samsung Pro SSD, then set up for you, with a local firm to ring if anything goes wrong. Compare the two before you buy."
+            "text": "No. Dell runs its own UK outlet on dell.com, selling Dell Certified Refurbished machines. We’re an independent Dell reseller (since 2001): our refurbished Latitude laptops and OptiPlex desktops are ex-business machines we test, wipe and fit with a brand-new Samsung Pro SSD, then set up for you, with a local firm to ring if anything goes wrong. Compare the two before you buy."
           }
         },
         {
@@ -452,7 +458,7 @@
           "name": "What warranty do I get?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every machine comes with a <strong>12-month return-to-base guarantee</strong> as standard. That becomes a <strong>5-year guarantee for as long as you&rsquo;re on a 365 support plan</strong> (home &pound;18.25/month per computer, business from &pound;24.38). On top of that: any remaining Dell warranty where applicable, and the new Samsung 990 PRO SSD&rsquo;s own 5-year guarantee. Your Consumer Rights Act protection applies too, including a 30-day right to reject if something&rsquo;s faulty."
+            "text": "Every machine comes with a 12-month return-to-base guarantee as standard. That becomes a 5-year guarantee for as long as you’re on a 365 support plan (home £18.25/month per computer, business from £24.38). On top of that: any remaining Dell warranty where applicable, and the new Samsung 990 PRO SSD’s own 5-year guarantee. Your Consumer Rights Act protection applies too, including a 30-day right to reject if something’s faulty."
           }
         },
         {
@@ -460,7 +466,7 @@
           "name": "Can I check availability and get a quote online?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; use the <a href=\"#pick\">picker</a> on this page: choose laptop or desktop, pick the model, add your details and it goes straight to the team. Because refurbished stock changes week to week, we don&rsquo;t promise every model is in at once. A real 365 techie will confirm availability and your exact quote shortly, or suggest the nearest equivalent. No payment online, no obligation."
+            "text": "Yes — use the picker on this page: choose laptop or desktop, pick the model, add your details and it goes straight to the team. Because refurbished stock changes week to week, we don’t promise every model is in at once. A real 365 techie will confirm availability and your exact quote shortly, or suggest the nearest equivalent. No payment online, no obligation."
           }
         },
         {
@@ -468,7 +474,7 @@
           "name": "Can you supply screens, webcams and other accessories?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; we&rsquo;ll supply and set up whatever you need alongside your Dell: monitors, webcams, backup drives, speakers, keyboards, mice and more, all configured and ready to use."
+            "text": "Yes — we’ll supply and set up whatever you need alongside your Dell: monitors, webcams, backup drives, speakers, keyboards, mice and more, all configured and ready to use."
           }
         },
         {
@@ -476,7 +482,7 @@
           "name": "Can you wipe and recycle my old computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; we can move your files across to your new Dell, then securely wipe (with a certificate) and responsibly recycle your old machine. See our <a href=\"/secure-it-disposal/\">secure IT disposal</a> page."
+            "text": "Yes — we can move your files across to your new Dell, then securely wipe (with a certificate) and responsibly recycle your old machine. See our secure IT disposal page."
           }
         },
         {
@@ -484,7 +490,7 @@
           "name": "Do you set it up and support it too?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Always. Every Dell we supply is set up ready to use: Windows, Microsoft 365, security, backups and your data moved across. You can keep it looked after on a <a href=\"/home-it-support-plans/\">home</a> or <a href=\"/business-it-support-plans/\">business</a> support plan."
+            "text": "Always. Every Dell we supply is set up ready to use: Windows, Microsoft 365, security, backups and your data moved across. You can keep it looked after on a home or business support plan."
           }
         },
         {
@@ -492,14 +498,13 @@
           "name": "Do you supply second-hand computers for a business or office?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; refurbished business-grade Dell OptiPlex desktops and Latitude laptops are ideal, affordable office machines. See our page on <a href=\"/second-hand-office-computers-poole/\">second-hand office computers in Poole</a>, or setting up <a href=\"/new-laptop-set-up-bournemouth/\">a new laptop ready to use</a> for home."
+            "text": "Yes — refurbished business-grade Dell OptiPlex desktops and Latitude laptops are ideal, affordable office machines. See our page on second-hand office computers in Poole, or setting up a new laptop ready to use for home."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -537,8 +542,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -631,7 +636,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -767,7 +772,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main" data-cv>
@@ -780,10 +785,10 @@
           <p class="lede">Tested ex-business Dells from &pound;510, each with a new 1TB Samsung 990&nbsp;PRO, set up for you and backed by our 5-year guarantee on a 365 support plan. A real local firm that comes to you.</p>
           <div class="page-hero__cta">
             <a href="#pick" class="button primary button--lg">Pick a machine &amp; get a quote</a>
-            <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Dell reseller since 2001 &middot; family-run since 1995</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What are you after?">
           <p class="hp-intents__q">What are you after?</p>
@@ -1003,7 +1008,7 @@
               <label class="field"><span>Anything we should know? (optional)</span><textarea name="message" rows="3" placeholder="What you&rsquo;ll use it for, screen-size preference, Windows 11 Home or Pro, your old monitor&rsquo;s connector, part-exchange&hellip;"></textarea></label>
               <button type="submit" class="button primary button--lg" style="width:100%">Check availability &amp; get my quote &#8594;</button>
               <p class="form-status mono" role="status" style="margin-top:.9rem"></p>
-              <p class="mono" style="margin-top:.4rem;color:var(--faint);font-size:.72rem">NO PAYMENT NOW &middot; NO OBLIGATION &middot; MON&ndash;FRI 9&ndash;5 &middot; OR CALL 01202 775566</p>
+              <p class="mono" style="margin-top:.4rem;color:var(--faint);font-size:.72rem">NO PAYMENT NOW &middot; NO OBLIGATION &middot; MON&ndash;FRI 9&ndash;5 &middot; OR CALL 01202&nbsp;775566</p>
             </form>
           </div>
         </div>
@@ -1389,9 +1394,9 @@
           </label>
           <label class="field"><span>Anything else?</span><textarea name="message" placeholder="The kind of work you do, screen size, must-haves, or an old machine to trade in&hellip;"></textarea></label>
           <button type="submit" class="button primary button--lg" style="width:100%">Find me a refurbished Dell</button>
-          <p class="form-status mono" role="status" style="margin-top:1rem;color:var(--faint);font-size:.75rem">NO OBLIGATION &middot; NO HARD SELL &middot; A REAL PERSON REPLIES WITHIN ONE WORKING DAY (MON&ndash;FRI) &middot; OR CALL 01202 775566</p>
+          <p class="form-status mono" role="status" style="margin-top:1rem;color:var(--faint);font-size:.75rem">NO OBLIGATION &middot; NO HARD SELL &middot; A REAL PERSON REPLIES WITHIN ONE WORKING DAY (MON&ndash;FRI) &middot; OR CALL 01202&nbsp;775566</p>
         </form>
-        <p class="mono" style="text-align:center;max-width:62ch;margin:1.6rem auto 0;color:var(--muted)" data-reveal>Prefer to just talk it through? Call <a href="tel:+441202775566">01202 775566</a>, text <a href="sms:+447520615332">07520 615332</a> or <a href="mailto:help@365techies.co.uk">email us</a> &mdash; a real Dorset family firm, here since 1995.</p>
+        <p class="mono" style="text-align:center;max-width:62ch;margin:1.6rem auto 0;color:var(--muted)" data-reveal>Prefer to just talk it through? Call <a href="tel:+441202775566">01202&nbsp;775566</a>, text <a href="sms:+447520615332">07520&nbsp;615332</a> or <a href="mailto:help@365techies.co.uk">email us</a> &mdash; a real Dorset family firm, here since 1995.</p>
       </div>
     </section>
     <section class="how" aria-label="How it works">
@@ -1538,7 +1543,7 @@
             </ul>
           </div>
         </div>
-        <p class="mono" style="text-align:center;max-width:70ch;margin:1.8rem auto 0;color:var(--muted)" data-reveal>In plain English: if anything ever goes wrong, you pick up the phone &mdash; <strong>01202 775566</strong> &mdash; and a real local person who knows your machine answers. We run a full repair service, so we fix it ourselves &mdash; no manufacturer&rsquo;s call centre, no automated returns portal, no being passed from pillar to post. Just the family firm that sold it to you, putting it right.</p>
+        <p class="mono" style="text-align:center;max-width:70ch;margin:1.8rem auto 0;color:var(--muted)" data-reveal>In plain English: if anything ever goes wrong, you pick up the phone &mdash; <strong>01202&nbsp;775566</strong> &mdash; and a real local person who knows your machine answers. We run a full repair service, so we fix it ourselves &mdash; no manufacturer&rsquo;s call centre, no automated returns portal, no being passed from pillar to post. Just the family firm that sold it to you, putting it right.</p>
       </div>
     </section>
     <section data-hw-fold class="section section--alt" aria-label="Your data is safe">
@@ -1698,7 +1703,7 @@
           <tr><td><strong>Dell Pro Tower Plus (QBT1250)</strong><br><span class="ndell__succ">OptiPlex Plus Tower successor</span></td><td>Core Ultra 7 265 (20 cores) &middot; 16GB &middot; 512GB SSD &middot; configurable tower</td><td class="ndell__p">from &pound;1,666</td><td><a href="https://www.dell.com/en-uk/shop/desktop-computers/dell-pro-tower-plus-desktop/spd/dell-pro-qbt1250-plus-desktop/gcto_qbt1250_emea" target="_blank" rel="noopener noreferrer">View at Dell UK &#8599;</a></td></tr>
           </tbody>
         </table></div>
-        <p class="mono ndell__note" data-reveal>DELL UK FROM-PRICES CHECKED 16 JULY 2026 &mdash; THEIR PRICES AND OFFERS CHANGE OFTEN; THE LINKS SHOW TODAY&rsquo;S. WANT NEW RATHER THAN REFURBISHED? WE&rsquo;VE BEEN A DELL RESELLER SINCE 2001 &mdash; WE&rsquo;LL ORDER IT, SET IT UP AND SUPPORT IT THE SAME WAY. CALL 01202 775566.</p>
+        <p class="mono ndell__note" data-reveal>DELL UK FROM-PRICES CHECKED 16 JULY 2026 &mdash; THEIR PRICES AND OFFERS CHANGE OFTEN; THE LINKS SHOW TODAY&rsquo;S. WANT NEW RATHER THAN REFURBISHED? WE&rsquo;VE BEEN A DELL RESELLER SINCE 2001 &mdash; WE&rsquo;LL ORDER IT, SET IT UP AND SUPPORT IT THE SAME WAY. CALL 01202&nbsp;775566.</p>
       </div>
       <style>
         .ndell td{vertical-align:top}
@@ -1746,7 +1751,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>I&rsquo;m not very confident with technology &mdash; is this still for me?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Absolutely &mdash; you don&rsquo;t need to know any of the technical words, that&rsquo;s our job, not yours. We help plenty of people who&rsquo;d rather not deal with the technical side. We choose the right computer for you, set it all up, and can make it easier to use with larger text and other accessibility options. And there&rsquo;s always a real local person to phone if you ever get stuck. The same friendly faces, year after year, on a number that&rsquo;s been ours for years (01202 775566).</p></div>
+          <div class="faq__ans"><p>Absolutely &mdash; you don&rsquo;t need to know any of the technical words, that&rsquo;s our job, not yours. We help plenty of people who&rsquo;d rather not deal with the technical side. We choose the right computer for you, set it all up, and can make it easier to use with larger text and other accessibility options. And there&rsquo;s always a real local person to phone if you ever get stuck. The same friendly faces, year after year, on a number that&rsquo;s been ours for years (01202&nbsp;775566).</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Are refurbished business laptops any good?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1967,9 +1972,9 @@
         <p class="lede lede--center" data-reveal>Tell us what you need and we&rsquo;ll match you a tested, refurbished Dell from &pound;510 &mdash; set up, supported and backed by our own warranty.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="#match" class="button primary button--lg">Find me a refurbished Dell</a>
-          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
     <style>@media (max-width:767px){
@@ -2230,8 +2235,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -2286,7 +2291,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

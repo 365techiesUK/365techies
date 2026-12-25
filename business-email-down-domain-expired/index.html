@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -296,10 +302,16 @@
       "name": "Business Email & Domain Recovery",
       "description": "Your business email died when the domain lapsed? Here's how to renew fast, restore your MX and DNS records and get email flowing again. UK help on 01202 775566.",
       "serviceType": "Business Email & Domain Recovery",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -314,15 +326,15 @@
           "name": "How quickly will my email work again after I renew the domain?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Once the domain is renewed and live again, email returns as soon as DNS <strong>propagates</strong> &mdash; usually within a few hours, sometimes up to a day. If your MX records survived the lapse, mail flows on its own; if they were reset, they need re-adding first. Send a test message in and out to confirm, and don&rsquo;t worry if the first few minutes are quiet.</p>"
+            "text": "Once the domain is renewed and live again, email returns as soon as DNS propagates — usually within a few hours, sometimes up to a day. If your MX records survived the lapse, mail flows on its own; if they were reset, they need re-adding first. Send a test message in and out to confirm, and don’t worry if the first few minutes are quiet."
           }
         },
         {
           "@type": "Question",
-          "name": "My domain expired a few weeks ago &mdash; can I still get it back?",
+          "name": "My domain expired a few weeks ago — can I still get it back?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Very likely, yes. A <strong>.co.uk</strong> or <strong>.uk</strong> domain can be renewed at the standard price for up to 90 days after expiry. A <strong>.com</strong>, <strong>.net</strong> or <strong>.org</strong> usually has around a 30-day renewal grace period, after which it enters a redemption period where recovery costs extra. Act fast &mdash; the sooner you renew, the cheaper and simpler it is.</p>"
+            "text": "Very likely, yes. A .co.uk or .uk domain can be renewed at the standard price for up to 90 days after expiry. A .com, .net or .org usually has around a 30-day renewal grace period, after which it enters a redemption period where recovery costs extra. Act fast — the sooner you renew, the cheaper and simpler it is."
           }
         },
         {
@@ -330,7 +342,7 @@
           "name": "What if the domain has already been deleted or someone else has registered it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Once a domain fully drops, it&rsquo;s released for anyone to register, and if a third party has taken it we usually can&rsquo;t force it back &mdash; that&rsquo;s an honest limit worth knowing. If that&rsquo;s happened, we&rsquo;ll help you assess the options, and where recovery isn&rsquo;t possible we&rsquo;ll set you up on a new domain and <a href=\"/email-migration/\">migrate your email</a> with as little disruption as we can.</p>"
+            "text": "Once a domain fully drops, it’s released for anyone to register, and if a third party has taken it we usually can’t force it back — that’s an honest limit worth knowing. If that’s happened, we’ll help you assess the options, and where recovery isn’t possible we’ll set you up on a new domain and migrate your email with as little disruption as we can."
           }
         },
         {
@@ -338,7 +350,7 @@
           "name": "Can I recover the emails people sent while my domain was down?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Partly, sometimes. Some sending servers retry for a day or two, so if you renew quickly a share of that mail still lands once you&rsquo;re back. Anything that hard-bounced, though, is gone &mdash; it was never stored where you can reach it, and the sender would need to resend. The best move is to get the domain live fast, then ask key contacts to resend anything from the affected dates.</p>"
+            "text": "Partly, sometimes. Some sending servers retry for a day or two, so if you renew quickly a share of that mail still lands once you’re back. Anything that hard-bounced, though, is gone — it was never stored where you can reach it, and the sender would need to resend. The best move is to get the domain live fast, then ask key contacts to resend anything from the affected dates."
           }
         },
         {
@@ -346,23 +358,23 @@
           "name": "Will my website come back too, or just email?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Both come back. Your website and email rely on the same domain, so when it lapses they go down together and return together once the domain is renewed and DNS propagates. If your site sits on separate hosting, the pages and files are untouched &mdash; only the domain that points visitors to them went offline, and renewing restores that link.</p>"
+            "text": "Both come back. Your website and email rely on the same domain, so when it lapses they go down together and return together once the domain is renewed and DNS propagates. If your site sits on separate hosting, the pages and files are untouched — only the domain that points visitors to them went offline, and renewing restores that link."
           }
         },
         {
           "@type": "Question",
-          "name": "Why didn&rsquo;t I get a renewal reminder?",
+          "name": "Why didn’t I get a renewal reminder?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Usually because the reminder was sent to an email address <strong>on the domain that expired</strong> &mdash; so it bounced along with everything else. That&rsquo;s a common way businesses get caught out. Set your registrar account to use an off-domain contact address, turn on auto-renew, and check the payment card on file is current so it can&rsquo;t happen again.</p>"
+            "text": "Usually because the reminder was sent to an email address on the domain that expired — so it bounced along with everything else. That’s a common way businesses get caught out. Set your registrar account to use an off-domain contact address, turn on auto-renew, and check the payment card on file is current so it can’t happen again."
           }
         },
         {
           "@type": "Question",
-          "name": "My registrar is asking for a large redemption fee &mdash; is that normal?",
+          "name": "My registrar is asking for a large redemption fee — is that normal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>For a <strong>.com</strong>, <strong>.net</strong> or <strong>.org</strong> that has passed its renewal grace period, yes &mdash; a redemption or restore fee on top of the renewal is standard, and it varies widely between registrars. <strong>.uk</strong> domains work differently and can usually be renewed at the standard price within 90 days. If you&rsquo;re unsure whether a fee is fair or worth paying, call us and we&rsquo;ll take a look.</p>"
+            "text": "For a .com, .net or .org that has passed its renewal grace period, yes — a redemption or restore fee on top of the renewal is standard, and it varies widely between registrars. .uk domains work differently and can usually be renewed at the standard price within 90 days. If you’re unsure whether a fee is fair or worth paying, call us and we’ll take a look."
           }
         },
         {
@@ -370,14 +382,13 @@
           "name": "Can you just sort this out for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes &mdash; that&rsquo;s exactly the sort of thing we do. Give us a call on <a href=\"tel:+441202775566\">01202 775566</a> and we&rsquo;ll confirm the cause, get into your registrar, renew or restore the domain, and check your MX and DNS records so email flows again. We work remotely across the UK on a no-fix-no-fee basis, usually the same day. You don&rsquo;t need to understand any of the technical detail.</p>"
+            "text": "Yes — that’s exactly the sort of thing we do. Give us a call on 01202 775566 and we’ll confirm the cause, get into your registrar, renew or restore the domain, and check your MX and DNS records so email flows again. We work remotely across the UK on a no-fix-no-fee basis, usually the same day. You don’t need to understand any of the technical detail."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -415,8 +426,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -509,7 +520,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -645,7 +656,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -657,11 +668,11 @@
           <h1>Business email stopped working after your <em class="grad grad--cyan">domain expired</em>?</h1>
           <p class="lede">When a domain lapses, the email and website that depend on it can go dark fast &mdash; inbound mail bounces and customers can&rsquo;t reach you. Here&rsquo;s exactly how to confirm the cause, renew or restore the domain, get your MX and DNS records right, and stop it ever happening again.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="#fixflow" class="button secondary button--lg">Fix it with me</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -762,12 +773,12 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Email back{mins}. Nice work.</h3><p>Send a test email from outside the company to be sure it lands, then read the section on what happened to mail sent while you were down.</p><div class="ff-plan"><b>Rather have it watched from now on?</b> On a 365 business plan every computer in the office gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time, with remote support for the day-to-day. From &pound;24.38 per computer a month, no lock-in.</div><div class="ff-cta"><a class="button primary" href="/business-it-support-plans/">See Business Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Stuck at a step? Every hour counts here, so ring us.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Stuck at a step? Every hour counts here, so ring us.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">Business email stopped working after your domain expired? - the fix order (365techies.co.uk/business-email-down-domain-expired/)
 1. Confirm the domain really is the problem: Before you change anything, make sure an expired domain is genuinely the cause and not a mailbox or password issue. The quickest check is a WHOIS lookup, which shows the registration status and expiry date.
 2. Renew the domain fast: Recovery means renewing with your registrar (the company you bought the domain from). Log in, pay the outstanding renewal, and in most cases the domain switches back on.
 3. Check the MX and DNS records, then let email flow: Renewing the domain switches it back on, but email won’t always spring back instantly. Two things need to be right: the domain has to start resolving again, and your mail records need to point to the correct mail provider.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -826,7 +837,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
               <tr><th scope="row">How long to fix?</th><td>Once the domain is renewed, email usually returns as DNS propagates &mdash; typically within a few hours, occasionally up to a day.</td></tr>
               <tr><th scope="row">Will I lose my emails?</th><td>Renew in time and your mailbox contents and settings are untouched; some mail sent while you were down is retried for a day or two, but hard-bounced messages are gone.</td></tr>
               <tr><th scope="row">How long can I leave it?</th><td>.co.uk and .uk domains renew at the standard price for up to 90 days after expiry; .com, .net and .org have roughly 30 days before redemption fees apply.</td></tr>
-              <tr><th scope="row">Can it be fixed remotely?</th><td>Yes &mdash; remote help across the UK, usually same-day and no-fix-no-fee, Mon&ndash;Fri 9am&ndash;5pm on 01202 775566.</td></tr>
+              <tr><th scope="row">Can it be fixed remotely?</th><td>Yes &mdash; remote help across the UK, usually same-day and no-fix-no-fee, Mon&ndash;Fri 9am&ndash;5pm on 01202&nbsp;775566.</td></tr>
             </tbody></table></div>
       </div>
     </section>
@@ -834,10 +845,10 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap" style="max-width:860px;margin:0 auto">
         <div class="callout callout--good callout--center" data-reveal>
           <p class="eyebrow eyebrow--center mono" style="margin-bottom:0.5rem">NEED THIS FIXED RIGHT NOW?</p>
-          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202 775566</strong> and we can be looking at your screen within minutes. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
+          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202&nbsp;775566</strong> and we can be looking at your screen within minutes, wherever you are in the UK. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
           <p class="callout__row">
             <a class="button primary" href="/sos/">Start SOS Remote Support</a>
-            <a class="button secondary" href="tel:+441202775566">Call 01202 775566</a>
+            <a class="button secondary" href="tel:+441202775566">Call 01202&nbsp;775566</a>
           </p>
         </div>
       </div>
@@ -892,7 +903,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -928,7 +939,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Can you just sort this out for me?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p><p>Yes &mdash; that&rsquo;s exactly the sort of thing we do. Give us a call on <a href="tel:+441202775566">01202 775566</a> and we&rsquo;ll confirm the cause, get into your registrar, renew or restore the domain, and check your MX and DNS records so email flows again. We work remotely across the UK on a no-fix-no-fee basis, usually the same day. You don&rsquo;t need to understand any of the technical detail.</p></p></div>
+          <div class="faq__ans"><p><p>Yes &mdash; that&rsquo;s exactly the sort of thing we do. Give us a call on <a href="tel:+441202775566">01202&nbsp;775566</a> and we&rsquo;ll confirm the cause, get into your registrar, renew or restore the domain, and check your MX and DNS records so email flows again. We work remotely across the UK on a no-fix-no-fee basis, usually the same day. You don&rsquo;t need to understand any of the technical detail.</p></p></div>
         </details>
         </div>
       </div>
@@ -947,7 +958,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
               <li>Fixes usually &pound;60, agreed before we start</li>
               <li>We phone first, and you watch every step</li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202 775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
           </div>
           <div class="dpan__col hp-c-care">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span>Stop it happening again</p>
@@ -1208,8 +1219,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1264,7 +1275,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

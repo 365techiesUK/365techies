@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -288,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-11-16"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "WebApplication",
@@ -314,7 +320,7 @@
           "name": "Where does this data come from?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Straight from the domain registries&rsquo; own official lookup service (RDAP &mdash; the modern successor to WHOIS). It&rsquo;s the same record your registrar works from, so the expiry date is authoritative."
+            "text": "Straight from the domain registries’ own official lookup service (RDAP — the modern successor to WHOIS). It’s the same record your registrar works from, so the expiry date is authoritative."
           }
         },
         {
@@ -322,7 +328,7 @@
           "name": "What happens if my domain expires?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your website goes down, your email stops, and after a short grace period the domain can be auctioned or snapped up by someone else &mdash; sometimes a competitor or a squatter who&rsquo;ll charge dearly to give it back. It&rsquo;s one of the most avoidable disasters in small business IT."
+            "text": "Your website goes down, your email stops, and after a short grace period the domain can be auctioned or snapped up by someone else — sometimes a competitor or a squatter who’ll charge dearly to give it back. It’s one of the most avoidable disasters in small business IT."
           }
         },
         {
@@ -330,15 +336,15 @@
           "name": "How do I make sure it never happens?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Turn on auto-renew with your registrar, keep the payment card up to date, and make sure the account email is one you still read. Or let us manage the domain for you &mdash; we keep renewals, DNS and ownership records straight for Dorset businesses."
+            "text": "Turn on auto-renew with your registrar, keep the payment card up to date, and make sure the account email is one you still read. Or let us manage the domain for you — we keep renewals, DNS and ownership records straight for Dorset businesses."
           }
         },
         {
           "@type": "Question",
-          "name": "The tool says my domain is registered with a company I don&rsquo;t recognise",
+          "name": "The tool says my domain is registered with a company I don’t recognise",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Very common &mdash; domains often end up registered through whoever built the website years ago. It matters: whoever controls the registrar account controls your domain. We can help you <a href=\"/contact/\">trace it and get it into your own name</a>."
+            "text": "Very common — domains often end up registered through whoever built the website years ago. It matters: whoever controls the registrar account controls your domain. We can help you trace it and get it into your own name."
           }
         },
         {
@@ -346,7 +352,7 @@
           "name": "Why is there no expiry date for some domains?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A few country registries don&rsquo;t publish expiry dates publicly. The lookup still confirms the domain is registered, its status and (usually) the registrar."
+            "text": "A few country registries don’t publish expiry dates publicly. The lookup still confirms the domain is registered, its status and (usually) the registrar."
           }
         },
         {
@@ -354,7 +360,7 @@
           "name": "Does Nominet run .co.uk domains?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; Nominet is the official registry for all .uk domains including .co.uk. Your day-to-day renewals go through your registrar (such as your web host or a company like GoDaddy), but the authoritative record sits with Nominet, which is what this checker reads."
+            "text": "Yes — Nominet is the official registry for all .uk domains including .co.uk. Your day-to-day renewals go through your registrar (such as your web host or a company like GoDaddy), but the authoritative record sits with Nominet, which is what this checker reads."
           }
         },
         {
@@ -362,7 +368,7 @@
           "name": "Why doesn't my .co.uk domain show a Nominet expiry date?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nominet doesn't always publish the full expiry date in the public RDAP record for .co.uk. The checker will still confirm the domain is registered and show its status and registrar &mdash; to see the exact renewal date, log in to your registrar account or check with Nominet directly."
+            "text": "Nominet doesn't always publish the full expiry date in the public RDAP record for .co.uk. The checker will still confirm the domain is registered and show its status and registrar — to see the exact renewal date, log in to your registrar account or check with Nominet directly."
           }
         },
         {
@@ -370,7 +376,7 @@
           "name": "Do I renew a .co.uk domain with Nominet or my registrar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "With your registrar &mdash; the company you (or whoever built your site) bought the domain through. Nominet keeps the master record for .uk, but you can't renew directly with them; the checker shows which registrar to log in to."
+            "text": "With your registrar — the company you (or whoever built your site) bought the domain through. Nominet keeps the master record for .uk, but you can't renew directly with them; the checker shows which registrar to log in to."
           }
         }
       ]
@@ -413,8 +419,7 @@
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -452,8 +457,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -546,7 +551,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -682,114 +687,102 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
-    <section class="page-hero" aria-label="Introduction">
-      <div class="page-hero__inner">
+    <section class="taskhead" aria-label="Introduction">
+      <div class="wrap"><div class="taskhead__in">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Domain Expiry Checker</span></nav>
-        <p class="eyebrow mono">FREE DOMAIN CHECK</p>
-        <h1>When does your <em class="grad grad--cyan">domain expire?</em></h1>
-        <p class="lede">Check any domain&rsquo;s renewal date, registrar and lock status &mdash; straight from the official registry. Because losing your domain means losing your website and your email, overnight.</p>
-        <div class="page-hero__cta">
-          <a href="#dxtool" class="button primary button--lg">Check a Domain</a>
-          <a href="/dns-lookup/" class="button secondary button--lg">DNS Lookup</a>
-        </div>
-        <ul class="page-hero__chips mono"><li>&#9679; Official registry data</li><li>&#9679; Renewal countdown</li><li>&#9679; No sign-up</li></ul>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 16 November 2026</p>
-      </div>
+        <h1 class="taskhead__h">When does your <em class="grad grad--cyan">domain expire?</em></h1>
+        <p class="taskhead__lede">Check any domain&rsquo;s renewal date, registrar and lock status &mdash; straight from the official registry. Because losing your domain means losing your website and your email, overnight.</p>
+        <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; Rated 4.9 on Google</a></span><span>Family-run since 1995</span><span>No fix, no fee</span></p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
+      </div></div>
+      <style>
+        .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
+        .taskhead__in{max-width:1180px;margin:0 auto}
+        .taskhead .breadcrumb{margin:0 0 .9rem}
+        .taskhead__h{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.4vw,3rem);line-height:1.06;margin:0 0 .6rem}
+        .taskhead__lede{color:var(--muted);font-size:1.06rem;line-height:1.55;margin:0 0 .75rem;max-width:48rem}
+        .taskhead__lede a{color:var(--cyan-soft)}
+        .taskhead__trust{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;margin:0;font-size:.8rem;letter-spacing:.03em;color:#9fb5d3}/*LT*/:where(html[data-theme="light"]) .taskhead__trust{color:#355074}/*TL*/
+        .taskhead__trust a{color:#9fb5d3;text-decoration:none}/*LT*/:where(html[data-theme="light"]) .taskhead__trust a{color:#355074}/*TL*/
+        .taskhead .page-hero__byline{margin-top:.55rem}
+        .taskhead + .section{padding-top:2rem}
+        .taskmore{text-align:center;margin:0 auto;padding:0 var(--pad-x) 2.6rem;color:var(--muted);font-size:.95rem;line-height:1.7;max-width:62rem}
+        .taskmore a{color:var(--cyan-soft)}
+      </style>
     </section>
     <section class="section" aria-label="Domain expiry checker" id="dxtool">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>FREE DOMAIN CHECK</p>
-          <h2 class="section-title section-title--center" data-title>When does your domain expire?<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Businesses really do lose their domain &mdash; and with it their website and email &mdash; because a renewal slipped by. Check any domain&rsquo;s renewal date straight from the official registry.</p>
-        </div>
-        <div id="dx" data-reveal>
-          <form class="dx-form" id="dx-form" novalidate>
-            <input type="text" id="dx-domain" inputmode="url" autocomplete="off" spellcheck="false" placeholder="yourbusiness.co.uk" aria-label="Domain to check">
-            <button type="submit" class="button primary dx-go">Check expiry date</button>
-          </form>
-          <p class="dx-hint">Live from the registry&rsquo;s official records (RDAP) &mdash; free, nothing stored.</p>
-          <div class="dx-loading" id="dx-loading" hidden><div class="dx-spinner" aria-hidden="true"></div><p>Asking the registry&hellip;</p></div>
-          <div class="dx-error" id="dx-error" hidden></div>
-          <div class="dx-results" id="dx-results" hidden>
-            <div id="dx-verdict"></div>
-            <div class="dx-rows" id="dx-rows"></div>
-            <div class="dx-fix">
-              <h3>Domains, quietly looked after</h3>
-              <p>We manage domains, DNS and renewals for Dorset businesses so nothing ever lapses &mdash; and if your domain is with a registrar you&rsquo;ve lost track of, we&rsquo;ll untangle it.</p>
-              <div class="dx-fix-cta"><a class="button primary" href="/contact/">Look after my domain &#8594;</a><a class="button dx-ghost" href="/dns-lookup/">DNS lookup</a></div>
-            </div>
+      <div class="wrap"><div class="tp-wrap">
+<div class="tp mt dx" id="dx">
+  <form class="dx__win" id="dx-form" novalidate><div class="dx__bar"><i></i><i></i><i></i><label class="dx__addr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+    <input type="text" id="dx-domain" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.co.uk" aria-label="Web address to check"></label><button type="submit" class="tp__btn tp__btn--w" id="dx-go">Check it</button></div>
+    <div class="dx__page"><div class="dx__cal" id="dx-cal" aria-hidden="true"><b id="dx-m">RENEW BY</b><strong id="dx-d">?</strong><span id="dx-y">day, month, year</span></div>
+      <div class="dx__say" aria-live="polite"><h2 class="mt__h" id="dx-h">When does your domain run out?</h2><p class="mt__p" id="dx-p">Type the web address and press Check it. The date comes straight from the official registry.</p><dl id="dx-rows"></dl></div></div></form>
+  <p class="mt__fine">Free, with no sign-up. It works for any address: yours, or one you&rsquo;re thinking of buying.</p>
+</div>
+<div class="tp-under" id="dx-under" hidden><div class="tp-card"><h3>Never lose it by accident</h3><ul><li><b>Switch on auto-renew</b> with the company it&rsquo;s registered with.</li><li><b>Check the card on file</b> hasn&rsquo;t expired. That&rsquo;s the usual reason a renewal fails.</li><li><b>Check the account&rsquo;s email address</b> is one you still read, so you see the reminders.</li></ul><p>Registered with a company you don&rsquo;t recognise? <a href="/website-held-hostage/">How to get your own domain back</a>.</p></div><style data-no-theme>.ask{container-type:inline-size;scroll-margin-top:calc(var(--header-h) + var(--ticker-h) + 1rem);border:1px solid var(--line);border-radius:26px;background:var(--glass);box-shadow:var(--shadow-1);padding:clamp(1.3rem,3.2vw,2.2rem);text-align:left}.ask h3{margin:0 0 .45rem;font:600 clamp(1.35rem,2.4vw,1.75rem)/1.18 var(--font-display);color:var(--ink);letter-spacing:-.01em}.ask__l{margin:0 0 1.2rem;color:var(--muted);font-size:1.05rem;line-height:1.55;max-width:38em}.ask .ask__f{margin:0;padding:0;border:0;background:none;box-shadow:none;display:grid;gap:.9rem 1rem;grid-template-columns:minmax(0,1fr)}.ask__f .field{margin:0}.ask__f .field>span{color:var(--ink);font-weight:600;font-size:1rem}.ask__f .field input,.ask__f .field textarea{min-height:52px;font-size:1.05rem}.ask__f .field textarea{min-height:84px}:root[data-theme="light"] .ask__f .field input,:root[data-theme="light"] .ask__f .field textarea{background:#fff;border-color:#9fb1ca}.ask__got{margin:0;padding:.7rem 1rem;border-radius:14px;background:color-mix(in srgb,var(--cyan) 10%,transparent);color:var(--ink);font-size:1rem;line-height:1.45}.ask__got b{font-weight:700}.ask__got:empty{display:none}.ask__go{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem}.ask__go .button{min-height:54px;padding-inline:1.7rem;font-size:1.05rem}.ask__or{margin:0;color:var(--muted);font-size:1rem;line-height:1.5}.ask__or a{color:var(--cyan-soft);font-weight:600;white-space:nowrap;display:inline-block;padding:.35rem 0}.ask__txt{display:none}@media (hover:none) and (pointer:coarse){.ask__txt{display:inline}}.ask__fine{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}.ask .form-status{margin:0;min-height:0;font-size:1.02rem;font-weight:600}.ask .form-status:empty{display:none}.ask__next{display:none;list-style:none;margin:1.5rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);counter-reset:n;gap:.7rem 1.2rem;grid-template-columns:repeat(3,minmax(0,1fr));color:var(--muted);font-size:.98rem;line-height:1.45}.ask__next li{margin:0;counter-increment:n}.ask__next li::before{content:counter(n);display:grid;place-items:center;width:1.9rem;height:1.9rem;margin-bottom:.45rem;border-radius:50%;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan-soft);font-weight:700}.ask__next b{color:var(--ink)}@container (min-width:480px){.ask__next{display:grid}.ask .ask__f{grid-template-columns:1fr 1fr}.ask__wide{grid-column:1/-1}}</style><script>(function(){if(window.ttAskResult)return;window.ttAskResult=function(id,t,sees){var a=document.getElementById(id);if(!a)return;var h=a.querySelector("[name=result]"),g=a.querySelector(".ask__got"),s=a.querySelector(".ask__txt a");if(h)h.value=t;if(g){g.textContent="";var b=document.createElement("b");b.textContent="We\u2019ll see: ";g.appendChild(b);g.appendChild(document.createTextNode(sees||t))}if(s)s.href=s.href.split("?")[0]+"?&body="+encodeURIComponent("Hello, can you tell me about this? "+t)};document.addEventListener("input",function(e){var x=e.target;if(!x.hasAttribute||!x.hasAttribute("data-either"))return;var f=x.form,v=x.value.trim(),m=/@/.test(v);f.querySelector("[name=email]").value=m?v:"";f.querySelector("[name=phone]").value=m?"":v})})();</script><div class="ask" id="dx-ask"><h3>Want it looked after for you?</h3><p class="ask__l">We look after web addresses, renewals and email settings for businesses, and we can untangle one that&rsquo;s registered with a company you&rsquo;ve lost track of.</p><form class="contact-form ask__f" method="post" action="/api/form-relay.php" data-ga-event="tool_ask" data-success="&#10003; Sent. A techie will look at it and get back to you within one working day."><input type="hidden" name="topic" value="Domain expiry check"><input type="hidden" name="result" value=""><input type="text" name="company_website" tabindex="-1" autocomplete="one-time-code" style="position:absolute;left:-5000px" aria-hidden="true"><label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label><label class="field"><span>Phone number or email</span><input type="text" data-either required autocapitalize="none" spellcheck="false"><input type="hidden" name="email" value=""><input type="hidden" name="phone" value=""></label><label class="field ask__wide"><span>What would you like us to do? (optional)</span><textarea name="message" rows="2"></textarea></label><p class="ask__got ask__wide"></p><div class="ask__go ask__wide"><button type="submit" class="button primary">Send it to a techie</button><p class="ask__or">Rather talk? <a href="tel:+441202775566">01202&nbsp;775566</a>, Monday to Friday, 9 to 5.<span class="ask__txt"> Or <a href="sms:+447520615332">text it to us</a>.</span></p></div><p class="form-status ask__wide" role="status"></p><p class="ask__fine ask__wide">It&rsquo;s free to ask, and we&rsquo;ll tell you if nothing needs doing. We only use your details to answer you.</p></form><ol class="ask__next" aria-label="What happens next"><li><b>We read it.</b> A person, not a robot.</li><li><b>We get back to you</b> within one working day.</li><li><b>You decide.</b> There&rsquo;s no pressure either way.</li></ol></div></div>
+</div></div>
+      <style data-no-theme>
+.dx__win{margin:0;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#fdfefe,#eaf0f6);box-shadow:0 0 0 1px rgba(255,255,255,.7),0 36px 50px -20px rgba(0,0,0,.7)}
+.dx__bar{display:flex;align-items:center;gap:.55rem;padding:.85rem 1rem;background:linear-gradient(180deg,#e3e9f0,#cdd6e1);border-bottom:1px solid #b2bfce}.dx__bar i{flex:none;width:13px;height:13px;border-radius:50%;background:#ff6b5e;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.dx__bar i:nth-child(2){background:#ffbf47}.dx__bar i:nth-child(3){background:#3ecb72}
+.dx__addr{flex:1;min-width:0;display:flex;align-items:center;gap:.6rem;margin-left:.5rem;padding:0 1.1rem;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px #a9b8ca,inset 0 2px 5px rgba(40,60,90,.14)}.dx__addr:focus-within{box-shadow:inset 0 0 0 2.5px #0b6cc4}.dx__addr svg{flex:none;width:24px;height:24px;fill:none;stroke:#54688a;stroke-width:1.7}
+.dx__addr input{flex:1;min-width:0;min-height:56px;padding:0;border:0;background:none;color:#0d1f3c;font:600 1.2rem var(--font-body);outline:none}.dx .dx__addr input:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important;border:0}.dx__addr input::placeholder{color:#64748d;opacity:1;font-weight:500}
+.dx .tp__btn--w{background:#0b6cc4;border-color:#0b6cc4;color:#fff;min-height:56px}.dx .tp__btn--w:hover{background:#095aa3}.dx .tp__btn--w:disabled{opacity:.7;cursor:default}
+.dx__page{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4rem clamp(1.4rem,4cqw,3rem);align-items:center;padding:clamp(1.4rem,4cqw,2.8rem)}
+.dx__cal{--c:#5b6f8f;position:relative;width:clamp(150px,20cqw,214px);padding-bottom:1rem;border-radius:18px;background:linear-gradient(180deg,#fff,#f0f4f8);text-align:center;color:#101c33;box-shadow:0 0 0 1px #cdd7e3,0 4px 0 -1px #e4eaf1,0 5px 0 0 #c4cfdc,0 9px 0 -1px #e4eaf1,0 10px 0 0 #c4cfdc,0 26px 26px -10px rgba(20,40,80,.4)}
+.dx__cal::before,.dx__cal::after{content:"";position:absolute;top:-13px;width:12px;height:30px;border-radius:8px;background:linear-gradient(90deg,#8492a6,#f4f7fa 45%,#6d7c92);box-shadow:0 2px 3px rgba(0,0,0,.3);left:24%}.dx__cal::after{left:auto;right:24%}
+.dx__cal b{display:block;padding:1.35rem .4rem .6rem;border-radius:18px 18px 0 0;background:var(--c);color:#fff;font-size:1.05rem;letter-spacing:.06em}.dx__cal strong{display:block;font:600 clamp(4rem,9.5cqw,6.2rem)/1.12 var(--font-display);letter-spacing:-.04em}.dx__cal span{color:#51627e;font-size:1.05rem;font-weight:600}
+.dx__cal.good{--c:#0b7a43}.dx__cal.avg{--c:#a85b00}.dx__cal.poor{--c:#c22a20}.dx__cal.turn{animation:dxt .5s ease}@keyframes dxt{from{transform:perspective(700px) rotateX(-70deg);transform-origin:50% 0;opacity:.2}}
+.dx__say .mt__h{color:#0d1f3c}.dx__say .mt__p{color:#3e5170;font-size:1.1rem}.dx__say dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35rem 1.1rem;margin:1rem 0 0;color:#3e5170;font-size:1.02rem}.dx__say dl:empty{display:none}.dx__say dt{color:#0d1f3c;font-weight:700}.dx__say dd{margin:0;overflow-wrap:anywhere}
+@container (max-width:760px){.dx__bar{flex-wrap:wrap}.dx__bar i{display:none}.dx__addr{flex:1 1 100%;margin:0}.dx__bar .tp__btn{flex:1 1 100%}.dx__page{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.dx__say dl{text-align:left}}
+@media (prefers-reduced-motion:reduce){.dx__cal.turn{animation:none}}
+      </style>
+      <script>(function(){var F=document.getElementById("dx-form");if(!F)return;function $(i){return document.getElementById(i)}var I=$("dx-domain"),B=$("dx-go"),C=$("dx-cal"),busy=false;
+var ST={"client transfer prohibited":"locked, so nobody can move it away","clienttransferprohibited":"locked, so nobody can move it away","active":"active","registered until expiry date":"registered","server hold":"on hold","serverhold":"on hold","client hold":"on hold","clienthold":"on hold","pending delete":"about to be deleted","redemption period":"expired, but can still be rescued"};
+function cal(c,m,d,y){C.className="dx__cal "+c;$("dx-m").textContent=m;$("dx-d").textContent=d;$("dx-y").textContent=y;void C.offsetWidth;C.classList.add("turn")}
+function say(h,p){$("dx-h").textContent=h;$("dx-p").textContent=p}
+function row(k,v){if(!v)return;var a=document.createElement("dt"),b=document.createElement("dd");a.textContent=k;b.textContent=v;$("dx-rows").appendChild(a);$("dx-rows").appendChild(b)}
+function no(h,p){cal("","NO DATE","?","");say(h,p);$("dx-under").hidden=true}
+F.addEventListener("submit",function(e){e.preventDefault();var v=I.value.trim();if(!v||busy){I.focus();return}busy=true;B.disabled=true;B.textContent="Checking\u2026";$("dx-rows").textContent="";say("Asking the registry\u2026","It usually takes a few seconds.");
+fetch("/api/domain-check.php?domain="+encodeURIComponent(v),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+if(!j||!j.ok){var k=j&&j.error;k==="bad-domain"?no("That doesn\u2019t look right","Type just the web address, such as yourbusiness.co.uk."):k==="not-found"?no("No record of that one","Check the spelling. If it\u2019s right, nobody has registered it, or its registry doesn\u2019t publish its records."):k==="rate"?no("It\u2019s busy right now","Try again in a minute."):no("That didn\u2019t work","Something went wrong at our end. Please try again.");return}
+var d=j.daysLeft,x=(j.expires||"").split(" "),c="good",h,t;
+if(d==null){c="";h="It\u2019s registered";t="This registry doesn\u2019t publish the renewal date, so ask "+(j.registrar||"the company it\u2019s registered with")+"."}
+else if(d<0){c="poor";h="It has run out";t="If it\u2019s yours, ring the company it\u2019s registered with today. There\u2019s often a short time when you can still save it."}
+else if(d<30){c="poor";h=d===0?"It runs out today":"Only "+d+(d===1?" day left":" days left");t="Renew it now. If it lapses, the website and every email address on it stop working."}
+else if(d<60){c="avg";h=d+" days left";t="It\u2019s coming up. Take two minutes to check auto-renew is on and the card on file is still good."}
+else{h="Safe for "+(d>730?Math.floor(d/365)+" years":d+" days");t="Nothing to do for now, as long as auto-renew is on and the card on file is up to date."}
+x.length===3?cal(c,x[1].toUpperCase(),x[0],x[2]):cal("","NO DATE","\u2013","not published");say(h,t);row("Address",j.domain);row("Registered with",j.registrar);row("First registered",j.created);
+var s=[];(j.statuses||[]).forEach(function(q){var z=ST[String(q).toLowerCase()];if(z&&s.indexOf(z)<0)s.push(z)});row("Status",s.join(", "));
+window.ttAskResult&&window.ttAskResult("dx-ask","Domain check: "+j.domain+(j.expires?" runs out on "+j.expires+" ("+d+" days)":" is registered, no date published")+(j.registrar?", registered with "+j.registrar:"")+".",j.domain+(j.expires?", renewal "+j.expires:""));$("dx-under").hidden=false;window.ttToolDone&&window.ttToolDone("domain-expiry-checker")
+},function(){no("That didn\u2019t work","We couldn\u2019t run the check just now. Please try again.")}).then(function(){busy=false;B.disabled=false;B.textContent="Check it"})})})();</script>
+    </section>
+    <section class="dh dh-sec toolnext" aria-label="What next">
+      <div class="toolnext__in">
+        <nav class="hp-intents" aria-label="What next?">
+          <p class="hp-intents__q">What next?</p>
+          <div class="hp-intents__grid toolnext__grid toolnext__grid--4">
+            <a class="hp-intent hp-c-fix" href="/ssl-checker/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="hp-intent__t">Is the padlock healthy?</span><span class="hp-intent__d">When the website&rsquo;s security certificate runs out</span><span class="hp-intent__p">FREE CHECK</span></a>
+            <a class="hp-intent hp-c-care" href="/email-security-checker/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6l9 7 9-7"/></svg></span><span class="hp-intent__t">Can others fake your email?</span><span class="hp-intent__d">Check the three records that stop them</span><span class="hp-intent__p">FREE CHECK</span></a>
+            <a class="hp-intent hp-c-biz" href="/dns-lookup/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18a4.5 4.5 0 0 1-.8-8.9A6 6 0 0 1 17.8 9.5 4 4 0 0 1 17 18z"/></svg></span><span class="hp-intent__t">Where does it point?</span><span class="hp-intent__d">Every DNS record, in plain English</span><span class="hp-intent__p">FREE LOOKUP</span></a>
+            <a class="hp-intent hp-c-buy" href="/website-held-hostage/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span class="hp-intent__t">Someone else holds it?</span><span class="hp-intent__d">How to get your own domain back</span><span class="hp-intent__p">WHAT TO DO</span></a>
           </div>
-        </div>
+        </nav>
       </div>
       <style>
-      #dx{max-width:720px;margin:0 auto}
-      #dx .dx-form{display:flex;gap:.6rem;flex-wrap:wrap}
-      #dx #dx-domain{flex:1 1 240px;min-width:0;padding:.95rem 1.1rem;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:inherit;font:inherit}/*LT*/:where(html[data-theme="light"]) #dx #dx-domain{border:1px solid rgba(10,16,31,.16);background:rgba(10,16,31,.04)}/*TL*/
-      #dx #dx-domain:focus{outline:none;border-color:var(--cyan,#37c2c2)}/*LT*/:where(html[data-theme="light"]) #dx #dx-domain:focus{border-color:var(--cyan,#217373)}/*TL*/
-      #dx .dx-hint{font-size:.78rem;color:var(--muted,#9aa6c2);margin:.6rem 0 0}/*LT*/:where(html[data-theme="light"]) #dx .dx-hint{color:var(--muted,#475676)}/*TL*/
-      #dx .dx-loading{text-align:center;padding:2rem 1rem}
-      #dx .dx-spinner{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:var(--cyan,#37c2c2);margin:0 auto 1rem;animation:dx-spin 1s linear infinite}/*LT*/:where(html[data-theme="light"]) #dx .dx-spinner{border:3px solid rgba(10,16,31,.14);border-top-color:var(--cyan,#217373)}/*TL*/
-      @keyframes dx-spin{to{transform:rotate(360deg)}}
-      #dx .dx-error{margin-top:1.3rem;padding:1rem 1.2rem;border-radius:12px;border:1px solid rgba(231,76,60,.45);background:rgba(231,76,60,.1);font-size:.92rem;line-height:1.55}/*LT*/:where(html[data-theme="light"]) #dx .dx-error{border:1px solid rgba(191,39,23,.45);background:rgba(191,39,23,.1)}/*TL*/
-      #dx .dx-results{margin-top:1.8rem}
-      #dx .dx-verdict-box{text-align:center;padding:1.6rem;border-radius:16px;border:1px solid rgba(255,255,255,.12);margin-bottom:1.2rem}/*LT*/:where(html[data-theme="light"]) #dx .dx-verdict-box{border:1px solid rgba(10,16,31,.12)}/*TL*/
-      #dx .dx-v-dom{margin:0;font-size:.85rem;color:var(--muted,#9aa6c2);word-break:break-all}/*LT*/:where(html[data-theme="light"]) #dx .dx-v-dom{color:var(--muted,#475676)}/*TL*/
-      #dx .dx-v-g{margin:.2rem 0 .4rem;font-size:1.7rem;font-weight:800}
-      #dx .dx-v-m{margin:0 auto;max-width:52ch;font-size:.94rem;line-height:1.6;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #dx .dx-v-m{color:var(--muted,#475676)}/*TL*/
-      #dx .good{border-color:rgba(46,204,113,.4);background:rgba(46,204,113,.08)}/*LT*/:where(html[data-theme="light"]) #dx .good{border-color:rgba(27,121,67,.4);background:rgba(27,121,67,.08)}/*TL*/ #dx .good .dx-v-g{color:#2ecc71}/*LT*/:where(html[data-theme="light"]) #dx .good .dx-v-g{color:#1b7943}/*TL*/
-      #dx .avg{border-color:rgba(241,196,15,.4);background:rgba(241,196,15,.08)}/*LT*/:where(html[data-theme="light"]) #dx .avg{border-color:rgba(173,141,10,.4);background:rgba(173,141,10,.08)}/*TL*/ #dx .avg .dx-v-g{color:#f1c40f}/*LT*/:where(html[data-theme="light"]) #dx .avg .dx-v-g{color:#7d6607}/*TL*/
-      #dx .poor{border-color:rgba(231,76,60,.4);background:rgba(231,76,60,.1)}/*LT*/:where(html[data-theme="light"]) #dx .poor{border-color:rgba(191,39,23,.4);background:rgba(191,39,23,.1)}/*TL*/ #dx .poor .dx-v-g{color:#e74c3c}/*LT*/:where(html[data-theme="light"]) #dx .poor .dx-v-g{color:#a42114}/*TL*/
-      #dx .dx-rows{display:flex;flex-direction:column;gap:.55rem}
-      #dx .dx-row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 1rem;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);font-size:.88rem}/*LT*/:where(html[data-theme="light"]) #dx .dx-row{background:rgba(10,16,31,.03);border:1px solid rgba(10,16,31,.08)}/*TL*/
-      #dx .dx-row b{color:#fff;font-weight:600}/*LT*/:where(html[data-theme="light"]) #dx .dx-row b{color:#152242}/*TL*/
-      #dx .dx-row span{color:var(--muted,#9aa6c2);text-align:right;word-break:break-word}/*LT*/:where(html[data-theme="light"]) #dx .dx-row span{color:var(--muted,#475676)}/*TL*/
-      #dx .dx-fix{margin-top:1.8rem;padding:1.6rem;border-radius:16px;border:1px solid rgba(55,194,194,.35);background:rgba(55,194,194,.07);text-align:center}/*LT*/:where(html[data-theme="light"]) #dx .dx-fix{border:1px solid rgba(33,115,115,.35);background:rgba(33,115,115,.07)}/*TL*/
-      #dx .dx-fix h3{margin:0 0 .5rem;font-size:1.2rem}
-      #dx .dx-fix p{margin:0 auto 1.1rem;max-width:52ch;color:var(--muted,#9aa6c2);font-size:.95rem;line-height:1.6}/*LT*/:where(html[data-theme="light"]) #dx .dx-fix p{color:var(--muted,#475676)}/*TL*/
-      #dx .dx-fix-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
-      #dx .dx-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}/*LT*/:where(html[data-theme="light"]) #dx .dx-ghost{border:1px solid rgba(10,16,31,.25)}/*TL*/
-      @media(max-width:560px){#dx .dx-go{flex:1 1 100%}}
+        .toolnext{padding-block:1.6rem 2.4rem}
+        .toolnext__in{max-width:1180px;margin:0 auto}
+        .toolnext .hp-intents__q{font-size:1.15rem;margin:0 0 .75rem}
+        @media (min-width:900px){.dh .toolnext__grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}.dh .toolnext__grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+        .toolnext__also{margin:.95rem 0 0;color:var(--hp-soft);font-size:.95rem;line-height:1.7}
+        .toolnext__also a{color:var(--cyan-soft)}
+        .toolfirst__head{margin-bottom:1.3rem}
+        .toolfirst__head .toolfirst__h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 .45rem}
+        .toolfirst__head .toolfirst__lede{font-size:1rem;margin-top:0}
       </style>
-      <script>
-      (function(){
-        var root=document.getElementById('dx'); if(!root) return;
-        var form=root.querySelector('#dx-form'), input=root.querySelector('#dx-domain');
-        var load=root.querySelector('#dx-loading'), err=root.querySelector('#dx-error'), res=root.querySelector('#dx-results');
-        function esc(s){ var d=document.createElement('div'); d.textContent=(s==null?'':s); return d.innerHTML; }
-        var STATUS={ 'client transfer prohibited':'Transfer-locked (good)','clienttransferprohibited':'Transfer-locked (good)','client delete prohibited':'Delete-locked (good)','clientdeleteprohibited':'Delete-locked (good)','client update prohibited':'Update-locked','clientupdateprohibited':'Update-locked','active':'Active','registered until expiry date':'Registered','server hold':'&#9888; On hold','serverhold':'&#9888; On hold' };
-        form.addEventListener('submit',function(e){
-          e.preventDefault();
-          var v=input.value.trim(); if(!v){ input.focus(); return; }
-          res.hidden=true; err.hidden=true; load.hidden=false; var btn=form.querySelector('.dx-go'); btn.disabled=true;
-          fetch('/api/domain-check.php?domain='+encodeURIComponent(v),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-            load.hidden=true; btn.disabled=false;
-            if(!j||!j.ok){ var m={'bad-domain':'That doesn&rsquo;t look like a valid domain name.','not-found':'The registry has no record of that domain &mdash; check the spelling (some country domains don&rsquo;t publish records).','rate':'The checker is busy &mdash; try again in a minute.'}[(j&&j.error)||'']; err.innerHTML=m||'Something went wrong &mdash; please try again.'; err.hidden=false; return; }
-            var d=j.daysLeft, v2;
-            if(d==null) v2={g:'Registered',c:'good',m:'This registry doesn&rsquo;t publish an expiry date, but the domain is registered'+(j.registrar?(' with '+esc(j.registrar)):'')+'.'};
-            else if(d<0) v2={g:'EXPIRED',c:'poor',m:'This domain&rsquo;s registration has lapsed &mdash; if it&rsquo;s yours, contact the registrar immediately; there&rsquo;s often a short grace period to save it.'};
-            else if(d<30) v2={g:'Renew NOW &mdash; '+d+' days left',c:'poor',m:'Under a month to renewal. If auto-renew isn&rsquo;t on (or the card on file has expired), the website and email on this domain will stop.'};
-            else if(d<60) v2={g:'Renewal coming up &mdash; '+d+' days',c:'avg',m:'Renewal is close. Two minutes now to confirm auto-renew is on saves a very bad week later.'};
-            else v2={g:'Safe &mdash; '+d+' days to renewal',c:'good',m:'No action needed for a while. Still worth having auto-renew on and card details current with your registrar.'};
-            root.querySelector('#dx-verdict').innerHTML='<div class="dx-verdict-box '+v2.c+'"><p class="dx-v-dom">'+esc(j.domain)+'</p><p class="dx-v-g">'+v2.g+'</p><p class="dx-v-m">'+v2.m+'</p></div>';
-            function row(k,val){ return val?('<div class="dx-row"><b>'+k+'</b><span>'+val+'</span></div>'):''; }
-            var sts=(j.statuses||[]).map(function(s){ var k=String(s).toLowerCase(); return STATUS[k]||esc(s); }).join(' &middot; ');
-            root.querySelector('#dx-rows').innerHTML=
-              row('Expires',esc(j.expires))+
-              row('Registrar',esc(j.registrar))+
-              row('Registered since',esc(j.created))+
-              row('Status',sts);
-            res.hidden=false;
-            window.ttToolDone&&window.ttToolDone("domain-expiry-checker");
-            try{ res.scrollIntoView({behavior:'smooth',block:'start'}); }catch(x){}
-          }).catch(function(){ load.hidden=true; btn.disabled=false; err.innerHTML='We couldn&rsquo;t run the check just now &mdash; please try again.'; err.hidden=false; });
-        });
-      })();
-      </script>
     </section>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
@@ -841,7 +834,7 @@
           <a href="/contact/" class="button primary button--lg">Look After My Domain</a>
           <a href="/web-design-hosting/" class="button secondary button--lg">Web Design &amp; Hosting</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
     <section class="section section--alt" aria-label="How this tool works">
@@ -1106,8 +1099,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1162,7 +1155,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

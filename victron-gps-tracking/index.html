@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -330,7 +336,7 @@
           "name": "Is Victron GPS tracking realtime?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Nearly &mdash; with honest numbers. Position reaches the VRM portal at the GX log interval, which is 15 minutes by default and configurable down to one minute (about 25&nbsp;MB of data a month). VRM&rsquo;s realtime mode then streams updates roughly every two seconds while you&rsquo;re actually watching an installation. Underneath, the GX publishes position event-driven over MQTT &mdash; Victron doesn&rsquo;t specify a rate, but in practice it&rsquo;s near-live, typically updating every second or two &mdash; and that&rsquo;s the feed a custom route dashboard uses for its moving map pin.</p>"
+            "text": "Nearly — with honest numbers. Position reaches the VRM portal at the GX log interval, which is 15 minutes by default and configurable down to one minute (about 25 MB of data a month). VRM’s realtime mode then streams updates roughly every two seconds while you’re actually watching an installation. Underneath, the GX publishes position event-driven over MQTT — Victron doesn’t specify a rate, but in practice it’s near-live, typically updating every second or two — and that’s the feed a custom route dashboard uses for its moving map pin."
           }
         },
         {
@@ -338,7 +344,7 @@
           "name": "Does VRM have geofencing?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes &mdash; the VRM geofence is a built-in, free feature that has been in customer use since at least early 2019. Under Settings &rarr; Geofence you draw a circle, rectangle or free shape around the current position; VRM raises an alarm when the system leaves it, and also when location data stops arriving &mdash; so an unplugged GPS gets noticed too. A slider disarms it before legitimate trips, and Victron notes it&rsquo;s typically used for RVs and boats. Give the antenna clear sky, as GPS drift can otherwise cause false alarms.</p>"
+            "text": "Yes — the VRM geofence is a built-in, free feature that has been in customer use since at least early 2019. Under Settings → Geofence you draw a circle, rectangle or free shape around the current position; VRM raises an alarm when the system leaves it, and also when location data stops arriving — so an unplugged GPS gets noticed too. A slider disarms it before legitimate trips, and Victron notes it’s typically used for RVs and boats. Give the antenna clear sky, as GPS drift can otherwise cause false alarms."
           }
         },
         {
@@ -346,7 +352,7 @@
           "name": "What happens to the tracking when the van or boat has no internet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>You lose the live layer, not the route. The GX device buffers its datalogs &mdash; GPS positions included &mdash; in non-volatile internal memory that holds several days of logs, and a microSD card or USB stick stretches that to years; it then continually attempts to reconnect and uploads the stored backlog. So while offline there&rsquo;s no moving pin and no geofence push, but the moment connectivity returns the missing track backfills. Live tracking whenever it has internet; a complete route history even when it doesn&rsquo;t.</p>"
+            "text": "You lose the live layer, not the route. The GX device buffers its datalogs — GPS positions included — in non-volatile internal memory that holds several days of logs, and a microSD card or USB stick stretches that to years; it then continually attempts to reconnect and uploads the stored backlog. So while offline there’s no moving pin and no geofence push, but the moment connectivity returns the missing track backfills. Live tracking whenever it has internet; a complete route history even when it doesn’t."
           }
         },
         {
@@ -354,7 +360,7 @@
           "name": "Which USB GPS works with a Cerbo GX?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Most third-party receivers that output NMEA 0183 at 4800 or 38400 baud are auto-recognised, per the official Cerbo GX manual. Officially tested examples include the GlobalSat BU-353S4 and BU353-W; the u-blox VK-162 (around &pound;17.50 from UK retailers at the time of writing, sometimes sold specifically for Victron use) meets the same criterion and is widely used in the community, though it isn&rsquo;t on the official tested list. Avoid the USB port nearest the HDMI connector &mdash; it&rsquo;s power-only. Full guide: <a href=\"/cerbo-gx-gps/\">Cerbo GX GPS</a>.</p>"
+            "text": "Most third-party receivers that output NMEA 0183 at 4800 or 38400 baud are auto-recognised, per the official Cerbo GX manual. Officially tested examples include the GlobalSat BU-353S4 and BU353-W; the u-blox VK-162 (around £17.50 from UK retailers at the time of writing, sometimes sold specifically for Victron use) meets the same criterion and is widely used in the community, though it isn’t on the official tested list. Avoid the USB port nearest the HDMI connector — it’s power-only. Full guide: Cerbo GX GPS."
           }
         },
         {
@@ -362,7 +368,7 @@
           "name": "Can I see my whole fleet on one map?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes. The free VRM multi-installation map shows every installation on your account on one map, and Victron&rsquo;s own documentation pitches it for fleets of vehicles with GX devices and GPS &mdash; there&rsquo;s no minimum count. (Don&rsquo;t confuse it with the VRM Fleet Dashboard homepage, which needs ten or more linked sites and is a health-and-alarms view, not a tracking map.) When you want charge state beside position, your own branding and a screen for reception, that&rsquo;s the <a href=\"/motorhome-hire-fleet-monitoring/\">custom fleet dashboard</a> we build.</p>"
+            "text": "Yes. The free VRM multi-installation map shows every installation on your account on one map, and Victron’s own documentation pitches it for fleets of vehicles with GX devices and GPS — there’s no minimum count. (Don’t confuse it with the VRM Fleet Dashboard homepage, which needs ten or more linked sites and is a health-and-alarms view, not a tracking map.) When you want charge state beside position, your own branding and a screen for reception, that’s the custom fleet dashboard we build."
           }
         },
         {
@@ -370,7 +376,7 @@
           "name": "How far back does VRM GPS route history go?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Victron staff state that detailed VRM data &mdash; which is where GPS positions live &mdash; is stored for at least six months; only aggregated energy totals are kept for five years or more. The GPS widget on the Advanced page shows location history and the track can be exported as .kml for Google Earth, but you shouldn&rsquo;t rely on VRM alone as a permanent route archive. Our route dashboards store every track themselves, so the history is yours for as long as you want it.</p>"
+            "text": "Victron staff state that detailed VRM data — which is where GPS positions live — is stored for at least six months; only aggregated energy totals are kept for five years or more. The GPS widget on the Advanced page shows location history and the track can be exported as .kml for Google Earth, but you shouldn’t rely on VRM alone as a permanent route archive. Our route dashboards store every track themselves, so the history is yours for as long as you want it."
           }
         },
         {
@@ -378,7 +384,7 @@
           "name": "Can a Victron GPS replace a Thatcham-approved tracker?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No &mdash; and we&rsquo;ll say it plainly rather than let you find out at claim time. A Victron GPS setup has no Thatcham S5 or S7 certification, isn&rsquo;t recognised by insurers, is powered from the house battery (isolate the battery and tracking stops), isn&rsquo;t concealed, and has no internal backup battery. If your insurance requires a tracker or theft recovery is the goal, buy a dedicated certified unit. What Victron honestly offers is the geofence plus its data-loss alarm &mdash; a useful early warning, not a security product.</p>"
+            "text": "No — and we’ll say it plainly rather than let you find out at claim time. A Victron GPS setup has no Thatcham S5 or S7 certification, isn’t recognised by insurers, is powered from the house battery (isolate the battery and tracking stops), isn’t concealed, and has no internal backup battery. If your insurance requires a tracker or theft recovery is the goal, buy a dedicated certified unit. What Victron honestly offers is the geofence plus its data-loss alarm — a useful early warning, not a security product."
           }
         },
         {
@@ -386,7 +392,7 @@
           "name": "Can the route tracker live on our own website?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes. The dashboards we build are a static front end plus a small server-side relay, so they deploy happily to a subdomain you own on ordinary hosting. Your VRM token lives in one server-side file that the relay reads &mdash; it&rsquo;s never placed in the page code &mdash; and you grant FTP access scoped to just that directory, revocable whenever you like. It&rsquo;s exactly how our own <a href=\"/custom-vrm-dashboards/\">365 Crafter dashboards</a> run; the detail is on <a href=\"/embed-victron-vrm-on-website/\">embedding VRM on your website</a>.</p>"
+            "text": "Yes. The dashboards we build are a static front end plus a small server-side relay, so they deploy happily to a subdomain you own on ordinary hosting. Your VRM token lives in one server-side file that the relay reads — it’s never placed in the page code — and you grant FTP access scoped to just that directory, revocable whenever you like. It’s exactly how our own 365 Crafter dashboards run; the detail is on embedding VRM on your website."
           }
         },
         {
@@ -394,14 +400,13 @@
           "name": "Do you build Victron GPS tracking dashboards outside the UK?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes &mdash; delivery is remote, and neither the GX device nor VRM cares where we sit, so we build and host these worldwide. You source the GPS hardware from a local retailer (we&rsquo;ll tell you exactly what to buy), and we handle the dashboard, hosting and support remotely from Dorset &mdash; see <a href=\"/victron-for-business/\">Victron for business</a> for fleets and commercial sites &mdash; with office hours Monday to Friday, 9&ndash;5 UK time. If you&rsquo;re local to Dorset we can fit the hardware too &mdash; see <a href=\"/victron-installer-dorset/\">Victron installer Dorset</a>.</p>"
+            "text": "Yes — delivery is remote, and neither the GX device nor VRM cares where we sit, so we build and host these worldwide. You source the GPS hardware from a local retailer (we’ll tell you exactly what to buy), and we handle the dashboard, hosting and support remotely from Dorset — see Victron for business for fleets and commercial sites — with office hours Monday to Friday, 9–5 UK time. If you’re local to Dorset we can fit the hardware too — see Victron installer Dorset."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -439,8 +444,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -533,7 +538,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -669,7 +674,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -681,11 +686,11 @@
           <h1>Put your van, boat or fleet on a <em class="grad grad--cyan">live map</em> with Victron GPS tracking</h1>
           <p class="lede">GPS tracking is one of the cheapest upgrades a Victron system can take &mdash; often a single USB dongle costing around &pound;18 from UK retailers at the time of writing &mdash; and the VRM portal already knows what to do with it: a map, a geofence and downloadable history, all included. This page covers the three ways to add GPS to a GX device, what Victron gives you free, how live the data honestly is, and the custom route dashboards we build on top. We&rsquo;re an independent service, listed in Victron Energy&rsquo;s Recommended Software Integrator Program &mdash; though not a Victron dealer, distributor or reseller.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get a quote</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 26 September 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 26 September 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -776,7 +781,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -829,7 +834,7 @@
           <a href="/custom-vrm-dashboards/" class="button primary button--lg">See a live custom dashboard</a>
           <a href="/contact/" class="button secondary button--lg">Get a quote</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1071,8 +1076,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1127,7 +1132,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

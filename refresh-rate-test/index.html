@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -288,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-11-13"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "HowTo",
@@ -348,10 +354,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I check my monitor&rsquo;s refresh rate?",
+          "name": "How do I check my monitor’s refresh rate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Run the test on this page, or look in Settings, System, Display, Advanced display, where Windows shows the refresh rate it&rsquo;s using.</p>"
+            "text": "Run the test on this page, or look in Settings, System, Display, Advanced display, where Windows shows the refresh rate it’s using."
           }
         },
         {
@@ -359,7 +365,7 @@
           "name": "Why is my 144 Hz monitor running at 60 Hz?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Usually the refresh rate hasn&rsquo;t been chosen in Windows, or the cable or socket can&rsquo;t carry more than 60 Hz. See <a href=\"/monitor-stuck-at-60hz/\">monitor stuck at 60Hz</a>.</p>"
+            "text": "Usually the refresh rate hasn’t been chosen in Windows, or the cable or socket can’t carry more than 60 Hz. See monitor stuck at 60Hz."
           }
         },
         {
@@ -367,7 +373,7 @@
           "name": "Is the test accurate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>It measures how often your browser draws the page, which follows the screen&rsquo;s refresh rate. If other programs are busy the result can wobble; close them and measure again.</p>"
+            "text": "It measures how often your browser draws the page, which follows the screen’s refresh rate. If other programs are busy the result can wobble; close them and measure again."
           }
         },
         {
@@ -375,7 +381,7 @@
           "name": "Why does my laptop show 60 Hz on battery?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Many laptops lower the refresh rate on battery or in battery saver to save power. Plug the charger in and measure again.</p>"
+            "text": "Many laptops lower the refresh rate on battery or in battery saver to save power. Plug the charger in and measure again."
           }
         },
         {
@@ -383,14 +389,13 @@
           "name": "Does a higher refresh rate matter for everyday use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>It makes scrolling and moving windows look smoother, and matters most for games. For email and browsing, 60 Hz is fine.</p>"
+            "text": "It makes scrolling and moving windows look smoother, and matters most for games. For email and browsing, 60 Hz is fine."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -428,8 +433,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -522,7 +527,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -658,31 +663,110 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
-    <section class="page-hero" aria-label="Introduction">
-      <div class="page-hero__inner">
+    <section class="taskhead" aria-label="Introduction">
+      <div class="wrap"><div class="taskhead__in">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Refresh Rate Test</span></nav>
-        <p class="eyebrow mono">FREE REFRESH RATE TEST</p>
-        <h1>Free <em class="grad grad--cyan">refresh rate</em> test</h1>
-        <p class="lede">See how many times a second your screen is really refreshing, in hertz (Hz), and compare smooth and half-speed motion side by side. Bought a 144 Hz monitor or a gaming laptop? Check it isn&rsquo;t stuck at 60. Nothing to install. Rated 4.9 on Google.</p>
-        <div class="page-hero__cta">
-          <a href="#s1" class="button primary button--lg">Test my screen</a>
-          <a href="/gaming-pc-tune-up/" class="button secondary button--lg">Gaming PC tune-up</a>
-        </div>
-        <ul class="page-hero__chips mono"><li>&#9679; Measures in seconds</li><li>&#9679; Any screen, any browser</li><li>&#9679; How to fix a 60 Hz screen</li></ul>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 13 November 2026</p>
+        <h1 class="taskhead__h">Free <em class="grad grad--cyan">refresh rate</em> test</h1>
+        <p class="taskhead__lede">See how many times a second your screen is really refreshing, in hertz (Hz), and compare smooth and half-speed motion side by side. Bought a 144 Hz monitor or a gaming laptop? Check it isn&rsquo;t stuck at 60. Nothing to install.</p>
+        <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; Rated 4.9 on Google</a></span><span>Family-run since 1995</span><span>No fix, no fee</span></p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
+      </div></div>
+      <style>
+        .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
+        .taskhead__in{max-width:1180px;margin:0 auto}
+        .taskhead .breadcrumb{margin:0 0 .9rem}
+        .taskhead__h{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.4vw,3rem);line-height:1.06;margin:0 0 .6rem}
+        .taskhead__lede{color:var(--muted);font-size:1.06rem;line-height:1.55;margin:0 0 .75rem;max-width:48rem}
+        .taskhead__lede a{color:var(--cyan-soft)}
+        .taskhead__trust{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;margin:0;font-size:.8rem;letter-spacing:.03em;color:#9fb5d3}/*LT*/:where(html[data-theme="light"]) .taskhead__trust{color:#355074}/*TL*/
+        .taskhead__trust a{color:#9fb5d3;text-decoration:none}/*LT*/:where(html[data-theme="light"]) .taskhead__trust a{color:#355074}/*TL*/
+        .taskhead .page-hero__byline{margin-top:.55rem}
+        .taskhead + .section{padding-top:2rem}
+        .taskmore{text-align:center;margin:0 auto;padding:0 var(--pad-x) 2.6rem;color:var(--muted);font-size:.95rem;line-height:1.7;max-width:62rem}
+        .taskmore a{color:var(--cyan-soft)}
+      </style>
+    </section>
+    <section id="s1" class="section" aria-label="Test your screen&rsquo;s refresh rate">
+      <div class="wrap">
+<style data-no-theme>
+.rr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.2rem clamp(1.4rem,4cqw,3.4rem);align-items:center}
+.rr__dial{position:relative;width:min(100%,360px);aspect-ratio:1;margin:0 auto -8%}.rr__svg{position:absolute;inset:0;width:100%;height:100%}
+.rr__track,.rr__val{fill:none;stroke-width:20;stroke-linecap:round}.rr__track{stroke:rgba(150,195,255,.16)}.rr__val{stroke:url(#rrg);stroke-dasharray:0 200;transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 10px rgba(80,180,255,.6))}
+.rr__tk{stroke:rgba(190,220,255,.42);stroke-width:2}.rr__tk--b{stroke:#d9ebff;stroke-width:3}.rr__lb text{fill:#d5e4f8;font:600 17px var(--font-body);text-anchor:middle}
+.rr__num{position:absolute;inset:0;margin:0;display:grid;place-content:center;justify-items:center;color:#fff}.rr__num b{font:600 clamp(3rem,8.4cqw,5rem)/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.rr__num span{color:var(--s);font-weight:700;font-size:1.3rem}
+.rr__lanes{grid-column:1/-1;position:relative;padding-top:1.1rem;border-top:1px solid var(--hl)}.rr__lab{margin:.2rem 0 .5rem;color:var(--s);font-size:1.02rem}.rr__lab b{color:#fff}
+.rr__lane{position:relative;height:66px;margin:0 0 .9rem;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 34px,transparent 34px 78px) 0 84%/100% 3px no-repeat,linear-gradient(180deg,#1b2536,#111927);box-shadow:inset 0 2px 8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(160,205,255,.14)}
+.rr__car{position:absolute;left:0;top:8px;width:120px;will-change:transform}.rr__car svg{display:block;width:120px;height:40px}.rr__stop{min-height:46px;font-size:1rem}
+@container (max-width:760px){.rr{grid-template-columns:minmax(0,1fr)}.rr__dial{width:min(74cqw,290px)}.rr__num b{font-size:3.4rem}}
+@container (max-width:560px){.rr .mt__ans{grid-template-columns:1fr}}
+</style><div class="tp-wrap">
+<div class="tp mt rr" id="rrt">
+  <div class="rr__dial"><svg class="rr__svg" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="rrg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f8dff"/><stop offset="1" stop-color="#6be3ff"/></linearGradient></defs><path d="M81.21 318.79A168 168 0 1 1 318.79 318.79" class="rr__track"/><path d="M81.21 318.79A168 168 0 1 1 318.79 318.79" class="rr__val" id="rrt-ring" pathLength="100"/><path d="M74.4 283.9L81.1 279.4M60.5 257.8L67.9 254.7M51.9 229.5L59.7 227.9M49.0 200.0L57.0 200.0M51.9 170.5L59.7 172.1M74.4 116.1L81.1 120.6M93.2 93.2L98.9 98.9M116.1 74.4L120.6 81.1M142.2 60.5L145.3 67.9M170.5 51.9L172.1 59.7M229.5 51.9L227.9 59.7M257.8 60.5L254.7 67.9M283.9 74.4L279.4 81.1M306.8 93.2L301.1 98.9M325.6 116.1L318.9 120.6M348.1 170.5L340.3 172.1M351.0 200.0L343.0 200.0M348.1 229.5L340.3 227.9M339.5 257.8L332.1 254.7M325.6 283.9L318.9 279.4" class="rr__tk"/><path d="M93.2 306.8L105.2 294.8M60.5 142.2L76.2 148.7M200.0 49.0L200.0 66.0M339.5 142.2L323.8 148.7M306.8 306.8L294.8 294.8" class="rr__tk rr__tk--b"/><g class="rr__lb"><text x="120.1" y="285.9">0</text><text x="95.6" y="162.8">60</text><text x="200.0" y="93.0">120</text><text x="304.4" y="162.8">180</text><text x="279.9" y="285.9">240</text></g></svg><p class="rr__num"><b id="rrt-hz">&ndash;</b><span>Hz</span></p></div>
+  <div class="rr__txt"><h2 class="mt__h" id="rrt-h">Measuring your screen&hellip;</h2><p class="mt__p" id="rrt-msg" role="status">It takes about three seconds. Keep this window in view.</p>
+    <div class="mt__ans"><button type="button" class="tp__btn tp__btn--w" id="rrt-go">Measure again</button><button type="button" class="tp__btn" id="rrt-slow" hidden>It should be faster</button></div>
+    <p class="mt__fine">Two screens? Drag this window to the other one and measure again. Nothing is sent anywhere.</p></div>
+  <div class="rr__lanes" id="rrt-lanes"><p class="rr__lab"><b>Every refresh:</b> your screen at full speed</p><div class="rr__lane" aria-hidden="true"><span class="rr__car" id="rrt-a"><svg viewBox="0 0 120 40"><defs><linearGradient id="rrc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ff0b4"/><stop offset="1" stop-color="#17a35c"/></linearGradient></defs><path d="M5 29c0-8 5-10 18-12L39 7.500C43 5 47 4 53 4h20c8 0 14 4 22 11 13 1 20 4 20 12v3c0 2-1 3-3 3H8c-2 0-3-1-3-3z" fill="url(#rrc1)"/><path d="M41 15.500l9-6c2-1.500 4-2 7-2h7v8zM68 7.500h5c6 0 10 3 15 8H68z" fill="#d9f0ff" opacity=".92"/><path d="M7 24h5M108 23h6" stroke="#fff6cf" stroke-width="3" stroke-linecap="round"/><g fill="#0a0f18"><circle cx="30" cy="32" r="7.500"/><circle cx="91" cy="32" r="7.500"/></g><g fill="#c5d0de"><circle cx="30" cy="32" r="3.600"/><circle cx="91" cy="32" r="3.600"/></g></svg></span></div>
+    <p class="rr__lab"><b>Every other refresh:</b> what half the speed looks like</p><div class="rr__lane" aria-hidden="true"><span class="rr__car" id="rrt-b"><svg viewBox="0 0 120 40"><defs><linearGradient id="rrc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd08a"/><stop offset="1" stop-color="#e07b14"/></linearGradient></defs><path d="M5 29c0-8 5-10 18-12L39 7.500C43 5 47 4 53 4h20c8 0 14 4 22 11 13 1 20 4 20 12v3c0 2-1 3-3 3H8c-2 0-3-1-3-3z" fill="url(#rrc2)"/><path d="M41 15.500l9-6c2-1.500 4-2 7-2h7v8zM68 7.500h5c6 0 10 3 15 8H68z" fill="#d9f0ff" opacity=".92"/><path d="M7 24h5M108 23h6" stroke="#fff6cf" stroke-width="3" stroke-linecap="round"/><g fill="#0a0f18"><circle cx="30" cy="32" r="7.500"/><circle cx="91" cy="32" r="7.500"/></g><g fill="#c5d0de"><circle cx="30" cy="32" r="3.600"/><circle cx="91" cy="32" r="3.600"/></g></svg></span></div>
+    <button type="button" class="tp__btn rr__stop" id="rrt-stop">Stop the cars</button></div>
+</div>
+<div class="tp-under" id="rrt-under" hidden><div class="tp-card" id="rrt-res" tabindex="-1"><h3>Getting it up to speed</h3><ul>
+<li><b>Choose the higher rate in Windows:</b> Settings, System, Display, Advanced display, then Choose a refresh rate. Pick the highest number.</li>
+<li><b>Use the right cable and socket:</b> DisplayPort, or the HDMI cable that came with the monitor, plugged into the graphics card, not the motherboard.</li>
+<li><b>On a laptop,</b> plug the charger in and switch off battery saver.</li></ul><p>Then measure again. Every step in detail: <a href="/monitor-stuck-at-60hz/">monitor stuck at 60Hz</a>.</p></div><style data-no-theme>.ask{container-type:inline-size;scroll-margin-top:calc(var(--header-h) + var(--ticker-h) + 1rem);border:1px solid var(--line);border-radius:26px;background:var(--glass);box-shadow:var(--shadow-1);padding:clamp(1.3rem,3.2vw,2.2rem);text-align:left}.ask h3{margin:0 0 .45rem;font:600 clamp(1.35rem,2.4vw,1.75rem)/1.18 var(--font-display);color:var(--ink);letter-spacing:-.01em}.ask__l{margin:0 0 1.2rem;color:var(--muted);font-size:1.05rem;line-height:1.55;max-width:38em}.ask .ask__f{margin:0;padding:0;border:0;background:none;box-shadow:none;display:grid;gap:.9rem 1rem;grid-template-columns:minmax(0,1fr)}.ask__f .field{margin:0}.ask__f .field>span{color:var(--ink);font-weight:600;font-size:1rem}.ask__f .field input,.ask__f .field textarea{min-height:52px;font-size:1.05rem}.ask__f .field textarea{min-height:84px}:root[data-theme="light"] .ask__f .field input,:root[data-theme="light"] .ask__f .field textarea{background:#fff;border-color:#9fb1ca}.ask__got{margin:0;padding:.7rem 1rem;border-radius:14px;background:color-mix(in srgb,var(--cyan) 10%,transparent);color:var(--ink);font-size:1rem;line-height:1.45}.ask__got b{font-weight:700}.ask__got:empty{display:none}.ask__go{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem}.ask__go .button{min-height:54px;padding-inline:1.7rem;font-size:1.05rem}.ask__or{margin:0;color:var(--muted);font-size:1rem;line-height:1.5}.ask__or a{color:var(--cyan-soft);font-weight:600;white-space:nowrap;display:inline-block;padding:.35rem 0}.ask__txt{display:none}@media (hover:none) and (pointer:coarse){.ask__txt{display:inline}}.ask__fine{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}.ask .form-status{margin:0;min-height:0;font-size:1.02rem;font-weight:600}.ask .form-status:empty{display:none}.ask__next{display:none;list-style:none;margin:1.5rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);counter-reset:n;gap:.7rem 1.2rem;grid-template-columns:repeat(3,minmax(0,1fr));color:var(--muted);font-size:.98rem;line-height:1.45}.ask__next li{margin:0;counter-increment:n}.ask__next li::before{content:counter(n);display:grid;place-items:center;width:1.9rem;height:1.9rem;margin-bottom:.45rem;border-radius:50%;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan-soft);font-weight:700}.ask__next b{color:var(--ink)}@container (min-width:480px){.ask__next{display:grid}.ask .ask__f{grid-template-columns:1fr 1fr}.ask__wide{grid-column:1/-1}}</style><script>(function(){if(window.ttAskResult)return;window.ttAskResult=function(id,t,sees){var a=document.getElementById(id);if(!a)return;var h=a.querySelector("[name=result]"),g=a.querySelector(".ask__got"),s=a.querySelector(".ask__txt a");if(h)h.value=t;if(g){g.textContent="";var b=document.createElement("b");b.textContent="We\u2019ll see: ";g.appendChild(b);g.appendChild(document.createTextNode(sees||t))}if(s)s.href=s.href.split("?")[0]+"?&body="+encodeURIComponent("Hello, can you tell me about this? "+t)};document.addEventListener("input",function(e){var x=e.target;if(!x.hasAttribute||!x.hasAttribute("data-either"))return;var f=x.form,v=x.value.trim(),m=/@/.test(v);f.querySelector("[name=email]").value=m?v:"";f.querySelector("[name=phone]").value=m?"":v})})();</script><div class="ask" id="rrt-ask" hidden><h3>Still stuck? Send us the result</h3><p class="ask__l">We connect with your permission and set it to its full speed while you watch. If it&rsquo;s the cable or the screen, we&rsquo;ll say so.</p><form class="contact-form ask__f" method="post" action="/api/form-relay.php" data-ga-event="tool_ask" data-success="&#10003; Sent. A techie will look at it and get back to you within one working day."><input type="hidden" name="topic" value="Refresh rate test"><input type="hidden" name="result" value=""><input type="text" name="company_website" tabindex="-1" autocomplete="one-time-code" style="position:absolute;left:-5000px" aria-hidden="true"><label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label><label class="field"><span>Phone number or email</span><input type="text" data-either required autocapitalize="none" spellcheck="false"><input type="hidden" name="email" value=""><input type="hidden" name="phone" value=""></label><label class="field ask__wide"><span>What make of monitor or laptop is it? (optional)</span><textarea name="message" rows="2"></textarea></label><p class="ask__got ask__wide"></p><div class="ask__go ask__wide"><button type="submit" class="button primary">Send it to a techie</button><p class="ask__or">Rather talk? <a href="tel:+441202775566">01202&nbsp;775566</a>, Monday to Friday, 9 to 5.<span class="ask__txt"> Or <a href="sms:+447520615332">text it to us</a>.</span></p></div><p class="form-status ask__wide" role="status"></p><p class="ask__fine ask__wide">It&rsquo;s free to ask, and we&rsquo;ll tell you if nothing needs doing. We only use your details to answer you.</p></form><ol class="ask__next" aria-label="What happens next"><li><b>We read it.</b> A person, not a robot.</li><li><b>We get back to you</b> within one working day.</li><li><b>You decide.</b> There&rsquo;s no pressure either way.</li></ol></div></div>
+</div><script>(function(){var R=document.getElementById("rrt");if(!R||!window.requestAnimationFrame)return;function $(i){return document.getElementById(i)}
+var COMMON=[24,30,48,50,60,72,75,90,100,120,144,165,170,175,180,200,240,280,300,360,480],t=[],run=false,lastT=0,n=0,x=0,xb=0,hzNow=0,last=0,
+go=!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function near(h){var b=COMMON[0];for(var i=0;i<COMMON.length;i++)if(Math.abs(COMMON[i]-h)<Math.abs(b-h))b=COMMON[i];return b}
+function say(h,m){$("rrt-h").textContent=h;$("rrt-msg").textContent=m}
+function finish(){run=false;var g=[];for(var i=11;i<t.length;i++)g.push(t[i]-t[i-1]);if(g.length<20){say("Couldn\u2019t measure it","Keep this window in view, then press Measure again.");return}
+var s=g.slice().sort(function(a,b){return a-b}),med=s[Math.floor(s.length/2)],hz=1000/med,ok=0;for(var j=0;j<g.length;j++)if(Math.abs(g[j]-med)<med*.15)ok++;
+var n2=near(hz),steady=ok/g.length>=.7;hzNow=Math.abs(n2-hz)<hz*.04?n2:Math.round(hz);$("rrt-hz").textContent=hzNow;$("rrt-ring").style.strokeDasharray=Math.min(100,hzNow/240*100)+" 200";$("rrt-slow").hidden=true;
+if(!steady)say("About "+hzNow+" Hz, but it wobbled","Something is keeping the computer busy. Close other tabs and programs, then measure again.");
+else if(hzNow<55){say("Slower than most screens","Your screen redraws "+hzNow+" times a second. Most run at 60 or more, so a setting or the cable is probably holding it back.");$("rrt-slow").hidden=false}
+else if(hzNow<=62){say("Your screen runs at "+hzNow+" Hz","That\u2019s normal for most office monitors, TVs and everyday laptops. If yours was sold as 90, 120, 144 Hz or more, it\u2019s running slower than it can.");$("rrt-slow").hidden=false}
+else if(hzNow<100)say("Your screen runs at "+hzNow+" Hz","A little smoother than the usual 60. If yours was sold as 120 Hz or more, check it\u2019s set to its full speed."),$("rrt-slow").hidden=false;
+else say("Nice and smooth: "+hzNow+" Hz","That\u2019s a fast screen. Scrolling and games should look noticeably smoother than on an ordinary 60 Hz one.");
+if(window.ttAskResult)window.ttAskResult("rrt-ask","Refresh rate test: the screen measured "+hzNow+" Hz and should be faster.","your screen measured "+hzNow+" Hz");window.ttToolDone&&window.ttToolDone("refresh-rate-test")}
+function frame(ts){if(run){t.push(ts);if(ts-last>300)$("rrt-hz").textContent=t.length>6?Math.round(1000*(t.length-1)/(ts-t[0])):"\u2013",last=ts;if(ts-t[0]>2500)finish()}
+if(go){var lane=R.querySelector(".rr__lane"),w=lane?lane.clientWidth+120:400,dt=lastT?Math.min(100,ts-lastT):16;x=(x+dt*.48)%Math.max(1,w);n++;if(n%2===0)xb=x;
+$("rrt-a").style.transform="translateX("+(x-120).toFixed(1)+"px)";$("rrt-b").style.transform="translateX("+(xb-120).toFixed(1)+"px)"}lastT=ts;requestAnimationFrame(frame)}
+function cars(){$("rrt-stop").textContent=go?"Stop the cars":"Start the cars"}
+function start(){t=[];last=0;run=true;$("rrt-ring").style.strokeDasharray="0 200";say("Measuring your screen\u2026","It takes about three seconds. Keep this window in view.")}
+$("rrt-go").addEventListener("click",start);$("rrt-stop").addEventListener("click",function(){go=!go;cars()});cars();
+$("rrt-slow").addEventListener("click",function(){$("rrt-under").hidden=false;$("rrt-ask").hidden=false;try{$("rrt-under").scrollIntoView({behavior:go?"smooth":"auto",block:"start"});$("rrt-res").focus({preventScroll:true})}catch(e){}});
+if(!go){$("rrt-a").style.transform=$("rrt-b").style.transform="translateX(40px)"}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&run)start()});setTimeout(start,600);requestAnimationFrame(frame)})();</script>
+        <div class="prose toolnote" data-reveal><p><strong>How it works:</strong> it starts by itself and takes about three seconds. Keep this window on the screen you want to test, and don&rsquo;t scroll while it measures. Two screens? Drag the window to the other one and press <strong>Measure again</strong>.</p></div>
       </div>
     </section>
-    <nav class="toc mono" aria-label="On this page" data-reveal><a href="#s1">01 &mdash; THE TEST</a><a href="#s2">02 &mdash; WHAT IT MEANS</a><a href="#s3">03 &mdash; STUCK AT 60 HZ?</a><a href="#s4">04 &mdash; THE QUICK WAY</a><a href="#s5">05 &mdash; WHEN TO CALL US</a></nav>
-    <section id="s1" class="section" aria-label="Test your screen&rsquo;s refresh rate">
-      <div class="wrap prose" data-reveal>
-        <p class="eyebrow mono">THE TEST</p>
-        <h2 class="section-title" data-title>Test your screen&rsquo;s refresh rate<span class="title-underline"></span></h2>
-<p>The test starts by itself and takes a few seconds. Keep this window on the screen you want to test, and don&rsquo;t scroll while it measures. Two screens? Drag the window to the other one and press <strong>Measure again</strong>.</p><div class="rrt" id="rrt"><div class="rrt__big" aria-live="polite"><b id="rrt-hz">&ndash;</b><span>Hz</span></div><p class="rrt__msg" id="rrt-msg">Measuring&hellip; keep this window on screen.</p><p class="rrt__go"><button type="button" class="button primary" id="rrt-go">Measure again</button></p><div class="rrt__lanes" aria-hidden="true"><p class="rrt__lab">Every frame (your screen&rsquo;s full speed)</p><div class="rrt__lane"><span class="rrt__blk" id="rrt-a"></span></div><p class="rrt__lab">Every other frame (half the speed)</p><div class="rrt__lane"><span class="rrt__blk" id="rrt-b"></span></div></div><p class="rrt__note">It measures the screen this window is on. Nothing is sent anywhere.</p></div><style>.rrt{margin:1rem 0 0;padding:1.2rem 1.25rem;border-radius:18px;border:1px solid rgba(29,151,227,.42);background:linear-gradient(135deg,rgba(29,151,227,.10),rgba(255,255,255,.02));text-align:center}/*LT*/:where(html[data-theme="light"]) .rrt{border:1px solid rgba(23,124,187,.42);background:linear-gradient(135deg,rgba(23,124,187,.10),rgba(10,16,31,.02))}/*TL*/.rrt__big{display:flex;justify-content:center;align-items:baseline;gap:.4rem}.rrt__big b{font:700 clamp(3.5rem,14vw,6rem)/1 var(--font-body);color:#4fd8c4;font-variant-numeric:tabular-nums}/*LT*/:where(html[data-theme="light"]) .rrt__big b{color:#1b796b}/*TL*/.rrt__big span{font-size:1.6rem;font-weight:700;color:var(--ink,#eaf4ff)}/*LT*/:where(html[data-theme="light"]) .rrt__big span{color:var(--ink,#0e1d2f)}/*TL*/.rrt__msg{margin:.6rem auto 0;max-width:40rem;font-size:1rem}.rrt__go{margin:1rem 0 0}.rrt__go .button{min-height:52px;font-size:1.05rem}.rrt__lanes{margin:1.4rem 0 0;text-align:left}.rrt__lab{margin:.8rem 0 .35rem;font-size:.85rem;color:var(--muted)}.rrt__lane{position:relative;height:44px;border-radius:10px;background:#0b1019;overflow:hidden;border:1px solid rgba(125,170,220,.25)}/*LT*/:where(html[data-theme="light"]) .rrt__lane{background:#f8fafd;border:1px solid rgba(35,80,130,.25)}/*TL*/.rrt__blk{position:absolute;top:6px;left:0;width:32px;height:32px;border-radius:7px;background:#4fd8c4;will-change:transform}/*LT*/:where(html[data-theme="light"]) .rrt__blk{background:#1b796b}/*TL*/.rrt__lane:nth-of-type(2) .rrt__blk{background:#ffb066}/*LT*/:where(html[data-theme="light"]) .rrt__lane:nth-of-type(2) .rrt__blk{background:#994a00}/*TL*/.rrt__note{margin:1rem 0 0;font-size:.8rem;color:var(--muted)}@media (max-width:520px){.rrt{padding:1rem .8rem}}</style><script>(function(){var R=document.getElementById("rrt");if(!R||!window.requestAnimationFrame)return;function $(i){return document.getElementById(i);}var COMMON=[24,30,48,50,60,72,75,90,100,120,144,165,170,175,180,200,240,280,300,360,480],t=[],run=false,lastT=0,n=0,x=0,xb=0,rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function near(h){var b=COMMON[0];for(var i=0;i<COMMON.length;i++)if(Math.abs(COMMON[i]-h)<Math.abs(b-h))b=COMMON[i];return b;}function finish(){run=false;var g=[];for(var i=11;i<t.length;i++)g.push(t[i]-t[i-1]);if(g.length<20){$("rrt-msg").textContent="Couldn\u2019t measure: keep this window on screen and press Measure again.";return;}var s=g.slice().sort(function(a,b){return a-b;}),med=s[Math.floor(s.length/2)],hz=1000/med,ok=0;for(var j=0;j<g.length;j++)if(Math.abs(g[j]-med)<med*.15)ok++;var n2=near(hz),steady=ok/g.length>=.7;$("rrt-hz").textContent=Math.abs(n2-hz)<hz*.04?n2:Math.round(hz);var m="Your screen is refreshing about "+Math.round(hz)+" times a second.";if(!steady)m+=" The measurement was a little unsteady: close other tabs and busy programs, then measure again.";else if(n2<=60)m+=" If your monitor or laptop is sold as 90, 120, 144 Hz or more, it\u2019s running slower than it can: see the steps below.";else m+=" That\u2019s a high refresh rate: motion should look smooth.";$("rrt-msg").textContent=m;}function frame(ts){if(run){t.push(ts);if(ts-t[0]>2500)finish();}if(!rm){var lane=R.querySelector(".rrt__lane"),w=lane?lane.clientWidth-32:300,dt=lastT?Math.min(100,ts-lastT):16;lastT=ts;x=(x+dt*.48)%Math.max(1,w);n++;if(n%2===0)xb=x;$("rrt-a").style.transform="translateX("+x.toFixed(1)+"px)";$("rrt-b").style.transform="translateX("+xb.toFixed(1)+"px)";}requestAnimationFrame(frame);}function start(){t=[];run=true;$("rrt-hz").textContent="\u2013";$("rrt-msg").textContent="Measuring\u2026 keep this window on screen.";}$("rrt-go").addEventListener("click",start);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&run)start();});setTimeout(start,600);requestAnimationFrame(frame);})();</script>
+    <nav class="toc mono" aria-label="On this page" data-reveal><a href="#s2">02 &mdash; WHAT IT MEANS</a><a href="#s3">03 &mdash; STUCK AT 60 HZ?</a><a href="#s4">04 &mdash; THE QUICK WAY</a><a href="#s5">05 &mdash; WHEN TO CALL US</a></nav>
+    <section class="dh dh-sec toolnext" aria-label="What next">
+      <div class="toolnext__in">
+        <nav class="hp-intents" aria-label="What next?">
+          <p class="hp-intents__q">What next?</p>
+          <div class="hp-intents__grid toolnext__grid toolnext__grid--4">
+            <a class="hp-intent hp-c-fix" href="#s3"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span class="hp-intent__t">Stuck at 60?</span><span class="hp-intent__d">How to switch it to its full speed</span><span class="hp-intent__p">STEP BY STEP</span></a>
+            <a class="hp-intent hp-c-care" href="/gaming-pc-tune-up/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/></svg></span><span class="hp-intent__t">Gaming PC tune-up</span><span class="hp-intent__d">Screen, drivers and power set up properly</span><span class="hp-intent__p">DONE FOR YOU</span></a>
+            <a class="hp-intent hp-c-biz" href="/graphics-card-benchmark/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3.5" width="20" height="13.5" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></span><span class="hp-intent__t">Test the graphics card</span><span class="hp-intent__d">Live 3D in your browser, with a score</span><span class="hp-intent__p">FREE TEST</span></a>
+            <a class="hp-intent hp-c-buy" href="/dead-pixel-test/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.7 18l-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="hp-intent__t">Any dead pixels?</span><span class="hp-intent__d">One colour at a time, to spot dots and lines</span><span class="hp-intent__p">FREE TEST</span></a>
+          </div>
+        </nav>
       </div>
+      <style>
+        .toolnext{padding-block:1.6rem 2.4rem}
+        .toolnext__in{max-width:1180px;margin:0 auto}
+        .toolnext .hp-intents__q{font-size:1.15rem;margin:0 0 .75rem}
+        @media (min-width:900px){.dh .toolnext__grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}.dh .toolnext__grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+        .toolnext__also{margin:.95rem 0 0;color:var(--hp-soft);font-size:.95rem;line-height:1.7}
+        .toolnext__also a{color:var(--cyan-soft)}
+        .toolfirst__head{margin-bottom:1.3rem}
+        .toolfirst__head .toolfirst__h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 .45rem}
+        .toolfirst__head .toolfirst__lede{font-size:1rem;margin-top:0}
+      </style>
     </section>
     <section class="section section--alt" aria-label="At a glance">
       <div class="wrap" data-reveal>
@@ -701,7 +785,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">WHAT IT MEANS</p>
         <h2 class="section-title" data-title>What the number means<span class="title-underline"></span></h2>
-<ul><li><strong>60 Hz</strong> is normal for most office monitors, TVs and everyday laptops.</li><li><strong>120 to 165 Hz</strong> is common on gaming monitors and gaming laptops: scrolling and games look noticeably smoother.</li><li><strong>240 Hz and above</strong> is for fast competitive games.</li><li><strong>The two moving blocks</strong> show the difference: the top one moves on every refresh, the bottom one on every other, which is what half your screen&rsquo;s speed looks like.</li></ul>
+<ul><li><strong>60 Hz</strong> is normal for most office monitors, TVs and everyday laptops.</li><li><strong>120 to 165 Hz</strong> is common on gaming monitors and gaming laptops: scrolling and games look noticeably smoother.</li><li><strong>240 Hz and above</strong> is for fast competitive games.</li><li><strong>The two moving cars</strong> show the difference: the top one moves on every refresh, the bottom one on every other, which is what half your screen&rsquo;s speed looks like.</li></ul>
       </div>
     </section>
     <section id="s3" class="section" aria-label="Get it running at its full speed">
@@ -722,7 +806,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">WHEN TO CALL US</p>
         <h2 class="section-title" data-title>When to call us<span class="title-underline"></span></h2>
-<p>Still not right? Ring <strong>01202 775566</strong> or text 07520 615332, Monday to Friday, 9 to 5. With your permission we connect to your Windows PC and sort software problems while you watch: usually the same day, remote help usually &pound;60, and no fix, no fee. Gaming PC? Our <a href="/gaming-pc-tune-up/">gaming PC tune-up</a> sets the screen, drivers and power settings up properly.</p>
+<p>Still not right? Ring <strong>01202&nbsp;775566</strong> or text 07520&nbsp;615332, Monday to Friday, 9 to 5. With your permission we connect to your Windows PC and sort software problems while you watch: usually the same day, remote help usually &pound;60, and no fix, no fee. Gaming PC? Our <a href="/gaming-pc-tune-up/">gaming PC tune-up</a> sets the screen, drivers and power settings up properly.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -733,7 +817,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -765,12 +849,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Screen still stuck at 60 Hz?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>With your permission we connect to your Windows PC and get the screen running at its full speed while you watch. Call 01202 775566 or text 07520 615332.</p>
+        <p class="lede lede--center" data-reveal>With your permission we connect to your Windows PC and get the screen running at its full speed while you watch. Call 01202&nbsp;775566 or text 07520&nbsp;615332.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="#s1" class="button primary button--lg">Test my screen</a>
           <a href="/gaming-pc-tune-up/" class="button secondary button--lg">Gaming PC tune-up</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1012,8 +1096,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1068,7 +1152,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

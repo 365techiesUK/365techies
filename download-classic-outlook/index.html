@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/download-classic-outlook/#webpage",
       "url": "https://365techies.co.uk/download-classic-outlook/",
       "name": "Download Classic Outlook",
-      "description": "New PC with only the new Outlook? Classic Outlook is a free download from Microsoft if you have Microsoft 365 or Office Home &amp; Business. The steps, the UK English link, and the Microsoft Store search that won&rsquo;t find it.",
+      "description": "New PC with only the new Outlook? Classic Outlook is a free download from Microsoft if you have Microsoft 365 or Office Home & Business. The steps, the UK English link, and the Microsoft Store search that won’t find it.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -300,12 +306,18 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/download-classic-outlook/#service",
       "name": "Classic Outlook Installation Help, Dorset",
-      "description": "New PC with only the new Outlook? Classic Outlook is a free download from Microsoft if you have Microsoft 365 or Office Home &amp; Business. The steps, the UK English link, and the Microsoft Store search that won&rsquo;t find it.",
+      "description": "New PC with only the new Outlook? Classic Outlook is a free download from Microsoft if you have Microsoft 365 or Office Home & Business. The steps, the UK English link, and the Microsoft Store search that won’t find it.",
       "serviceType": "Classic Outlook Installation Help, Dorset",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -319,14 +331,14 @@
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Check classic Outlook isn&rsquo;t already there",
-          "text": "Click Start and type Outlook. If you see Outlook (classic), it&rsquo;s installed: open it. If you only see Outlook or Outlook (new), carry on."
+          "name": "Check classic Outlook isn’t already there",
+          "text": "Click Start and type Outlook. If you see Outlook (classic), it’s installed: open it. If you only see Outlook or Outlook (new), carry on."
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Open Microsoft&rsquo;s download page",
-          "text": "In your web browser, search for install classic Outlook and open Microsoft&rsquo;s page Install or reinstall classic Outlook on a Windows PC, on support.microsoft.com. Don&rsquo;t search the Microsoft Store: it shows the new Outlook and other companies&rsquo; apps instead."
+          "name": "Open Microsoft’s download page",
+          "text": "In your web browser, search for install classic Outlook and open Microsoft’s page Install or reinstall classic Outlook on a Windows PC, on support.microsoft.com. Don’t search the Microsoft Store: it shows the new Outlook and other companies’ apps instead."
         },
         {
           "@type": "HowToStep",
@@ -338,7 +350,7 @@
           "@type": "HowToStep",
           "position": 4,
           "name": "Let it install",
-          "text": "It downloads and installs classic Outlook by itself: about four minutes on our test PC. It says Please stay online while Microsoft 365 and Office downloads, then You&rsquo;re all set! Choose Close."
+          "text": "It downloads and installs classic Outlook by itself: about four minutes on our test PC. It says Please stay online while Microsoft 365 and Office downloads, then You’re all set! Choose Close."
         },
         {
           "@type": "HowToStep",
@@ -357,23 +369,23 @@
           "name": "Is classic Outlook free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The download from Microsoft is free, but classic Outlook only works with a licence that includes it: Microsoft 365 Personal, Family, Business Standard, Business Premium or Apps for business, or Office Home &amp; Business 2021 or 2024. The new Outlook is the one that&rsquo;s free with Windows."
+            "text": "The download from Microsoft is free, but classic Outlook only works with a licence that includes it: Microsoft 365 Personal, Family, Business Standard, Business Premium or Apps for business, or Office Home & Business 2021 or 2024. The new Outlook is the one that’s free with Windows."
           }
         },
         {
           "@type": "Question",
-          "name": "Why doesn&rsquo;t my new PC have classic Outlook?",
+          "name": "Why doesn’t my new PC have classic Outlook?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Microsoft stopped putting it on new PCs in 2024: they come with the new Outlook only, and the Start menu just calls it &ldquo;Outlook&rdquo;. Fresh Microsoft 365 installs often leave classic Outlook out too. Microsoft&rsquo;s separate classic Outlook download puts it back."
+            "text": "Microsoft stopped putting it on new PCs in 2024: they come with the new Outlook only, and the Start menu just calls it “Outlook”. Fresh Microsoft 365 installs often leave classic Outlook out too. Microsoft’s separate classic Outlook download puts it back."
           }
         },
         {
           "@type": "Question",
-          "name": "I pay for Microsoft 365. Why didn&rsquo;t installing it give me classic Outlook?",
+          "name": "I pay for Microsoft 365. Why didn’t installing it give me classic Outlook?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Microsoft has been leaving classic Outlook out of new Microsoft 365 installs for home users (we saw it again on a customer&rsquo;s Microsoft 365 Family install in October 2026). Your subscription still includes it: run Microsoft&rsquo;s classic Outlook download and sign in with the same Microsoft account."
+            "text": "Microsoft has been leaving classic Outlook out of new Microsoft 365 installs for home users (we saw it again on a customer’s Microsoft 365 Family install in October 2026). Your subscription still includes it: run Microsoft’s classic Outlook download and sign in with the same Microsoft account."
           }
         },
         {
@@ -381,7 +393,7 @@
           "name": "How do I tell classic Outlook from the new Outlook?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Classic Outlook shows in the Start menu as &ldquo;Outlook (classic)&rdquo;. The new one is plain &ldquo;Outlook&rdquo; (on some PCs &ldquo;Outlook (new)&rdquo;), and that&rsquo;s the only one a new PC has. Classic Outlook has File, Home, Send / Receive and View tabs across the top; the new one has a toggle marked New Outlook at the top right."
+            "text": "Classic Outlook shows in the Start menu as “Outlook (classic)”. The new one is plain “Outlook” (on some PCs “Outlook (new)”), and that’s the only one a new PC has. Classic Outlook has File, Home, Send / Receive and View tabs across the top; the new one has a toggle marked New Outlook at the top right."
           }
         },
         {
@@ -389,15 +401,15 @@
           "name": "Can I get classic Outlook from the Microsoft Store?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not by searching: on our test PC (23 October 2026) a Store search for &ldquo;outlook classic&rdquo; showed the new Outlook and other companies&rsquo; email apps, not classic Outlook. Microsoft&rsquo;s listing, &ldquo;Outlook for Windows (classic)&rdquo;, only opens from a direct link. Microsoft&rsquo;s download page is the reliable way."
+            "text": "Not by searching: on our test PC (23 October 2026) a Store search for “outlook classic” showed the new Outlook and other companies’ email apps, not classic Outlook. Microsoft’s listing, “Outlook for Windows (classic)”, only opens from a direct link. Microsoft’s download page is the reliable way."
           }
         },
         {
           "@type": "Question",
-          "name": "What does &ldquo;We couldn&rsquo;t verify and install this because it is not available in the Microsoft Store&rdquo; mean?",
+          "name": "What does “We couldn’t verify and install this because it is not available in the Microsoft Store” mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Microsoft says it can appear on new PCs when there&rsquo;s a classic Outlook icon but not the app itself. Use Microsoft&rsquo;s download instead: search for &ldquo;install classic Outlook&rdquo;, open Microsoft&rsquo;s page, choose English (United Kingdom) and Download."
+            "text": "Microsoft says it can appear on new PCs when there’s a classic Outlook icon but not the app itself. Use Microsoft’s download instead: search for “install classic Outlook”, open Microsoft’s page, choose English (United Kingdom) and Download."
           }
         },
         {
@@ -410,10 +422,10 @@
         },
         {
           "@type": "Question",
-          "name": "Which language should I pick on Microsoft&rsquo;s page?",
+          "name": "Which language should I pick on Microsoft’s page?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "English (United Kingdom). The &ldquo;English&rdquo; at the top of the list is American English: it works, but menus and spelling are American and dates show month first."
+            "text": "English (United Kingdom). The “English” at the top of the list is American English: it works, but menus and spelling are American and dates show month first."
           }
         },
         {
@@ -421,7 +433,7 @@
           "name": "How long will classic Outlook be supported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Microsoft has committed to supporting classic Outlook until at least 2029 on Microsoft 365 and Office 2024. Outlook 2016 and 2019 support ended in October 2025, and Outlook 2021&rsquo;s ended on 13 October 2026."
+            "text": "Microsoft has committed to supporting classic Outlook until at least 2029 on Microsoft 365 and Office 2024. Outlook 2016 and 2019 support ended in October 2025, and Outlook 2021’s ended on 13 October 2026."
           }
         },
         {
@@ -429,7 +441,7 @@
           "name": "Microsoft keeps switching me to the new Outlook. How do I stop it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In classic Outlook go to File, Options, General, find New Outlook options and untick &ldquo;Automatically switch me to new Outlook&rdquo;. Leave the New Outlook toggle at the top right turned off."
+            "text": "In classic Outlook go to File, Options, General, find New Outlook options and untick “Automatically switch me to new Outlook”. Leave the New Outlook toggle at the top right turned off."
           }
         },
         {
@@ -437,14 +449,13 @@
           "name": "Can you install classic Outlook for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, it&rsquo;s a quick remote job. Usually &pound;60, quoted before we start, we&rsquo;ll install classic Outlook, sign it in and set up your email while you watch every click. We always call before we connect. Call 01202 775566 or text 07520 615332."
+            "text": "Yes, it’s a quick remote job. Usually £60, quoted before we start, we’ll install classic Outlook, sign it in and set up your email while you watch every click. We always call before we connect. Call 01202 775566 or text 07520 615332."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -482,8 +493,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -576,7 +587,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -712,7 +723,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -724,11 +735,11 @@
           <h1>Classic Outlook missing? How to <em class="grad grad--cyan">download it</em> from Microsoft</h1>
           <p class="lede">Since 2024 many new PCs come with only the <strong>new Outlook</strong>, and a fresh Microsoft 365 install no longer adds classic Outlook either. It hasn&rsquo;t gone: Microsoft still offers it as a separate download. Open Microsoft&rsquo;s page <strong>Install or reinstall classic Outlook on a Windows PC</strong>, choose <strong>English (United Kingdom)</strong>, then <strong>Download</strong>, open the file and say <strong>Yes</strong>. The download is free, but classic Outlook needs <strong>Microsoft 365</strong> (Personal, Family or a business plan with the desktop apps) or <strong>Office Home &amp; Business</strong> to run. We filmed every step on a new Windows 11 PC on 23 October 2026.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="#fixflow" class="button secondary button--lg">Fix it with me</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 13 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 13 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -839,14 +850,14 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Done{mins}. Classic Outlook is back.</h3><p>Pin Outlook (classic) to the taskbar, so you open the right one next time.</p><div class="ff-plan"><b>Rather have it done for you?</b> On a 365 support plan every computer gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time. Home &pound;18.25 per computer a month, business from &pound;24.38, rolling monthly.</div><div class="ff-cta"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Stuck at a step? That is a quick remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Stuck at a step? That is a quick remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">Classic Outlook missing? How to download it from Microsoft - the fix order (365techies.co.uk/download-classic-outlook/)
 1. Check classic Outlook isn’t already there: Click Start and type Outlook. If you see Outlook (classic), it’s installed: open it. If you only see Outlook or Outlook (new), carry on.
 2. Open Microsoft’s download page: In your web browser, search for install classic Outlook and open Microsoft’s page Install or reinstall classic Outlook on a Windows PC, on support.microsoft.com. Don’t search the Microsoft Store: it shows the new Outlook and other companies’ apps instead.
 3. Download the English (United Kingdom) version: Scroll down the languages to English (United Kingdom) and choose Download. When OfficeSetup.exe has downloaded, choose Open file, check Windows names Microsoft, and choose Yes.
 4. Let it install: It downloads and installs classic Outlook by itself: about four minutes on our test PC. It says Please stay online while Microsoft 365 and Office downloads, then You’re all set! Choose Close.
 5. Open Outlook (classic) and sign in: Click Start, type Outlook and open Outlook (classic). Type your email address and choose Connect; if Office asks you to sign in, use the Microsoft account that has your Microsoft 365. Right-click it in Start and choose Pin to taskbar.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -926,7 +937,25 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <p style="text-align:center;margin:.3rem 0 0"><style>.hvf a.ytw{color:inherit;text-decoration:none}</style><a class="ytw" href="https://www.youtube.com/shorts/v-rXygnZhak" target="_blank" rel="noopener" data-ytw="v-rXygnZhak" data-ytw-shape="tall" data-ytw-title="No Classic Outlook on Your New PC? Here&#x27;s Where to Get It (YouTube)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ff0033"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg><span>Or watch it in 25 seconds</span></a><style>.ytw{display:inline-flex;align-items:center;gap:.55rem;max-width:100%;box-sizing:border-box;margin:.65rem 0 0;padding:.45rem 1rem .45rem .5rem;border-radius:999px;border:1px solid rgba(29,151,227,.55);background:rgba(29,151,227,.12);color:inherit;font-weight:700;font-size:.9rem;line-height:1.3;text-decoration:none;transition:background .2s ease,border-color .2s ease}/*LT*/:where(html[data-theme="light"]) .ytw{border:1px solid rgba(23,124,187,.55);background:rgba(23,124,187,.12)}/*TL*/.ytw[hidden]{display:none!important}.ytw svg{width:1.6rem;height:1.6rem;flex:none}.ytw:hover,.ytw:focus-visible{background:rgba(29,151,227,.26);border-color:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw:hover,:where(html[data-theme="light"]) .ytw:focus-visible{background:rgba(23,124,187,.26);border-color:#177cbb}/*TL*/.ytw-dlg{padding:0;border:0;border-radius:16px;background:#060c1c;max-width:none;max-height:none;overflow:visible}/*LT*/:where(html[data-theme="light"]) .ytw-dlg{background:#f8fafd}/*TL*/.ytw-dlg::backdrop{background:rgba(2,6,16,.84)}/*LT*/:where(html[data-theme="light"]) .ytw-dlg::backdrop{background:rgba(251,252,254,.84)}/*TL*/.ytw-dlg__v{border-radius:16px;overflow:hidden;background:#060c1c}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__v{background:#f8fafd}/*TL*/.ytw-dlg__v--tall{width:min(92vw,calc(86vh * 9 / 16),506px);aspect-ratio:9/16}.ytw-dlg__v--wide{width:min(94vw,calc(84vh * 16 / 9),1100px);aspect-ratio:16/9}.ytw-dlg__v iframe{display:block;width:100%;height:100%;border:0}.ytw-dlg__x{position:absolute;top:-.7rem;right:-.7rem;z-index:1;width:2.75rem;height:2.75rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:#0b1430;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x{border:1.5px solid rgba(10,16,31,.4);background:#f3f7fb;color:#152242}/*TL*/.ytw-dlg__x:hover,.ytw-dlg__x:focus-visible{background:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x:hover,:where(html[data-theme="light"]) .ytw-dlg__x:focus-visible{background:#177cbb}/*TL*/</style><script>(function(){if(window.__ytw)return;window.__ytw=1;function go(){var now=Date.now();document.querySelectorAll("a[data-ytw]").forEach(function(a){var l=a.getAttribute("data-ytw-live");if(l&&now<Date.parse(l))return;a.hidden=false;a.addEventListener("click",function(e){var d=dlg();if(!d.showModal)return;e.preventDefault();play(d,a);});});}function dlg(){var d=document.getElementById("ytwdlg");if(d)return d;d=document.createElement("dialog");d.id="ytwdlg";d.className="ytw-dlg";d.setAttribute("aria-label","Video");d.innerHTML='<button type="button" class="ytw-dlg__x" aria-label="Close the video">&times;</button><div class="ytw-dlg__v"></div>';document.body.appendChild(d);if(!d.showModal)return d;d.querySelector(".ytw-dlg__x").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});d.addEventListener("close",function(){d.querySelector(".ytw-dlg__v").innerHTML="";});return d;}function play(d,a){var v=d.querySelector(".ytw-dlg__v"),id=a.getAttribute("data-ytw"),i=document.createElement("iframe");v.className="ytw-dlg__v ytw-dlg__v--"+(a.getAttribute("data-ytw-shape")||"wide");i.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";i.title=a.getAttribute("data-ytw-title");i.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture");i.setAttribute("allowfullscreen","");v.innerHTML="";v.appendChild(i);d.showModal();}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script></p>
         <details class="hvf-says"><summary>What the video says</summary><p>New PC, and no classic Outlook? Lots of new PCs now come with only the new Outlook. Here&rsquo;s how to get classic Outlook back, straight from Microsoft. First, check. Click Start, and type Outlook. This one, called just Outlook, is the new one. There&rsquo;s no classic Outlook here. And don&rsquo;t search the Microsoft Store for it. It shows the new Outlook, and email apps from other companies, but not classic Outlook. Instead, open your web browser, and search for install classic Outlook. Then open Microsoft&rsquo;s own page. Scroll down to English (United Kingdom), and choose Download. Open the file. When Windows asks, check it says Microsoft, and choose Yes. Now it downloads and installs by itself. You can carry on using your PC. When it says You&rsquo;re all set, choose Close. Click Start, and type Outlook again. Now there are two: Outlook (classic), and plain Outlook, which is the new one. Choose Pin to taskbar, so it&rsquo;s always to hand. Then open it, type your email address, and choose Connect. The download is free, but classic Outlook needs Microsoft 365, or Office Home and Business. So: Microsoft&rsquo;s page, English (United Kingdom), Download, and Yes. Need a hand? We&rsquo;ll set it up for you remotely. More free guides at 365techies.co.uk.</p></details>
         <script>(function(){var s=document.currentScript,w=s&&s.parentNode,f=w&&w.querySelector("[data-hvf]");if(!f)return;var b=f.querySelector(".hvf-play");b.addEventListener("click",function(){var i=document.createElement("iframe");i.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture");i.setAttribute("allowfullscreen","");i.setAttribute("title",f.getAttribute("data-title"));i.src="https://www.youtube-nocookie.com/embed/"+f.getAttribute("data-hvf")+"?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=en";f.innerHTML="";f.appendChild(i);i.focus();});})();</script>
-        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://365techies.co.uk/download-classic-outlook/#howto-film", "name": "How to Download Classic Outlook on Windows 11 (Missing on a New PC?)", "description": "A 2-minute guide from 365 Techies, filmed on a new Windows 11 PC that had only the new Outlook: why classic Outlook is missing, why the Microsoft Store search won't find it, and Microsoft's own download - English (United Kingdom), Download, Yes - then Outlook (classic) in the Start menu, pinned and set up.", "thumbnailUrl": ["https://365techies.co.uk/images/howto-classic-outlook-poster-v1.jpg", "https://i.ytimg.com/vi/YeceTYrnp0s/maxresdefault.jpg"], "uploadDate": "2026-10-23", "duration": "PT2M2S", "embedUrl": "https://www.youtube.com/embed/YeceTYrnp0s", "transcript": "New PC, and no classic Outlook? Lots of new PCs now come with only the new Outlook. Here's how to get classic Outlook back, straight from Microsoft. First, check. Click Start, and type Outlook. This one, called just Outlook, is the new one. There's no classic Outlook here. And don't search the Microsoft Store for it. It shows the new Outlook, and email apps from other companies, but not classic Outlook. Instead, open your web browser, and search for install classic Outlook. Then open Microsoft's own page. Scroll down to English (United Kingdom), and choose Download. Open the file. When Windows asks, check it says Microsoft, and choose Yes. Now it downloads and installs by itself. You can carry on using your PC. When it says You're all set, choose Close. Click Start, and type Outlook again. Now there are two: Outlook (classic), and plain Outlook, which is the new one. Choose Pin to taskbar, so it's always to hand. Then open it, type your email address, and choose Connect. The download is free, but classic Outlook needs Microsoft 365, or Office Home and Business. So: Microsoft's page, English (United Kingdom), Download, and Yes. Need a hand? We'll set it up for you remotely. More free guides at 365techies.co.uk.", "inLanguage": "en-GB", "publisher": {"@id": "https://365techies.co.uk/#business"}}</script>
+        <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://365techies.co.uk/download-classic-outlook/#howto-film",
+  "name": "How to Download Classic Outlook on Windows 11 (Missing on a New PC?)",
+  "description": "A 2-minute guide from 365 Techies, filmed on a new Windows 11 PC that had only the new Outlook: why classic Outlook is missing, why the Microsoft Store search won't find it, and Microsoft's own download - English (United Kingdom), Download, Yes - then Outlook (classic) in the Start menu, pinned and set up.",
+  "thumbnailUrl": [
+    "https://365techies.co.uk/images/howto-classic-outlook-poster-v1.jpg",
+    "https://i.ytimg.com/vi/YeceTYrnp0s/maxresdefault.jpg"
+  ],
+  "uploadDate": "2026-10-23",
+  "duration": "PT2M2S",
+  "embedUrl": "https://www.youtube.com/embed/YeceTYrnp0s",
+  "transcript": "New PC, and no classic Outlook? Lots of new PCs now come with only the new Outlook. Here's how to get classic Outlook back, straight from Microsoft. First, check. Click Start, and type Outlook. This one, called just Outlook, is the new one. There's no classic Outlook here. And don't search the Microsoft Store for it. It shows the new Outlook, and email apps from other companies, but not classic Outlook. Instead, open your web browser, and search for install classic Outlook. Then open Microsoft's own page. Scroll down to English (United Kingdom), and choose Download. Open the file. When Windows asks, check it says Microsoft, and choose Yes. Now it downloads and installs by itself. You can carry on using your PC. When it says You're all set, choose Close. Click Start, and type Outlook again. Now there are two: Outlook (classic), and plain Outlook, which is the new one. Choose Pin to taskbar, so it's always to hand. Then open it, type your email address, and choose Connect. The download is free, but classic Outlook needs Microsoft 365, or Office Home and Business. So: Microsoft's page, English (United Kingdom), Download, and Yes. Need a hand? We'll set it up for you remotely. More free guides at 365techies.co.uk.",
+  "inLanguage": "en-GB",
+  "publisher": {
+    "@id": "https://365techies.co.uk/#business"
+  }
+}</script>
       </div>
     </section>
 
@@ -1003,7 +1032,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
           <ul class="t1m__pts"><li>Free, from 365 Techies, the family IT firm that wrote this guide</li><li>Signed by 365 Techies Ltd, and it tells you when there&rsquo;s an update</li><li>Big, clear buttons, and warnings about scam emails</li><li>Your email goes straight between your PC and your provider: we never see it or your passwords</li></ul>
           <p class="t1m__note">It reads the email kept with your provider: it doesn&rsquo;t open Outlook&rsquo;s .pst files, so keep Outlook if you need add-ins, shared mailboxes or old archives. Gmail, Yahoo, AOL and Virgin Media need an app password. <a href="/techies-one-mail/">See what it does, with pictures</a>.</p>
           <p class="t1m__why"><a class="ytw" href="https://www.youtube.com/shorts/bOFdF5zFBVk" target="_blank" rel="noopener" data-ytw="bOFdF5zFBVk" data-ytw-shape="tall" data-ytw-title="Outlook Down? Your Gmail Was Fine. Keep a Plan B (YouTube)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ff0033"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg><span>Outlook down in November 2026? Why a plan B helps (28 seconds)</span></a><style>.ytw{display:inline-flex;align-items:center;gap:.55rem;max-width:100%;box-sizing:border-box;margin:.65rem 0 0;padding:.45rem 1rem .45rem .5rem;border-radius:999px;border:1px solid rgba(29,151,227,.55);background:rgba(29,151,227,.12);color:inherit;font-weight:700;font-size:.9rem;line-height:1.3;text-decoration:none;transition:background .2s ease,border-color .2s ease}/*LT*/:where(html[data-theme="light"]) .ytw{border:1px solid rgba(23,124,187,.55);background:rgba(23,124,187,.12)}/*TL*/.ytw[hidden]{display:none!important}.ytw svg{width:1.6rem;height:1.6rem;flex:none}.ytw:hover,.ytw:focus-visible{background:rgba(29,151,227,.26);border-color:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw:hover,:where(html[data-theme="light"]) .ytw:focus-visible{background:rgba(23,124,187,.26);border-color:#177cbb}/*TL*/.ytw-dlg{padding:0;border:0;border-radius:16px;background:#060c1c;max-width:none;max-height:none;overflow:visible}/*LT*/:where(html[data-theme="light"]) .ytw-dlg{background:#f8fafd}/*TL*/.ytw-dlg::backdrop{background:rgba(2,6,16,.84)}/*LT*/:where(html[data-theme="light"]) .ytw-dlg::backdrop{background:rgba(251,252,254,.84)}/*TL*/.ytw-dlg__v{border-radius:16px;overflow:hidden;background:#060c1c}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__v{background:#f8fafd}/*TL*/.ytw-dlg__v--tall{width:min(92vw,calc(86vh * 9 / 16),506px);aspect-ratio:9/16}.ytw-dlg__v--wide{width:min(94vw,calc(84vh * 16 / 9),1100px);aspect-ratio:16/9}.ytw-dlg__v iframe{display:block;width:100%;height:100%;border:0}.ytw-dlg__x{position:absolute;top:-.7rem;right:-.7rem;z-index:1;width:2.75rem;height:2.75rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:#0b1430;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x{border:1.5px solid rgba(10,16,31,.4);background:#f3f7fb;color:#152242}/*TL*/.ytw-dlg__x:hover,.ytw-dlg__x:focus-visible{background:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x:hover,:where(html[data-theme="light"]) .ytw-dlg__x:focus-visible{background:#177cbb}/*TL*/</style><script>(function(){if(window.__ytw)return;window.__ytw=1;function go(){var now=Date.now();document.querySelectorAll("a[data-ytw]").forEach(function(a){var l=a.getAttribute("data-ytw-live");if(l&&now<Date.parse(l))return;a.hidden=false;a.addEventListener("click",function(e){var d=dlg();if(!d.showModal)return;e.preventDefault();play(d,a);});});}function dlg(){var d=document.getElementById("ytwdlg");if(d)return d;d=document.createElement("dialog");d.id="ytwdlg";d.className="ytw-dlg";d.setAttribute("aria-label","Video");d.innerHTML='<button type="button" class="ytw-dlg__x" aria-label="Close the video">&times;</button><div class="ytw-dlg__v"></div>';document.body.appendChild(d);if(!d.showModal)return d;d.querySelector(".ytw-dlg__x").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});d.addEventListener("close",function(){d.querySelector(".ytw-dlg__v").innerHTML="";});return d;}function play(d,a){var v=d.querySelector(".ytw-dlg__v"),id=a.getAttribute("data-ytw"),i=document.createElement("iframe");v.className="ytw-dlg__v ytw-dlg__v--"+(a.getAttribute("data-ytw-shape")||"wide");i.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";i.title=a.getAttribute("data-ytw-title");i.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture");i.setAttribute("allowfullscreen","");v.innerHTML="";v.appendChild(i);d.showModal();}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script></p>
-          <p class="t1m__cta"><a class="button primary button--lg" href="/downloads/t1/TechiesOneMail-Setup-0.25.0.exe">Download Techies One, free</a><a class="ms-store-badge ms-store-badge--auto" href="https://apps.microsoft.com/detail/XP8BVNHVZVMW0D?mode=direct" aria-label="Download Techies One Mail from the Microsoft Store" style="display:inline-block;vertical-align:middle;align-self:center;margin:.5rem"><img src="/images/ms-store-badge-en-gb-dark.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="lazy" style="display:block;height:44px;width:auto"></a><a class="button secondary button--lg" href="tel:+441202775566">Rather we set it up? 01202 775566</a></p>
+          <p class="t1m__cta"><a class="button primary button--lg" href="/downloads/t1/TechiesOneMail-Setup-0.25.0.exe">Download Techies One, free</a><a class="ms-store-badge ms-store-badge--auto" href="https://apps.microsoft.com/detail/XP8BVNHVZVMW0D?mode=direct" aria-label="Download Techies One Mail from the Microsoft Store" style="display:inline-block;vertical-align:middle;align-self:center;margin:.5rem"><img src="/images/ms-store-badge-en-gb-dark.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="lazy" style="display:block;height:44px;width:auto"></a><a class="button secondary button--lg" href="tel:+441202775566">Rather we set it up? 01202&nbsp;775566</a></p>
           <p class="t1m__small mono">FOR WINDOWS 10 AND 11 PCs<span class="t1v"> &middot; VERSION 0.25.0 &middot; 27 MB</span> &middot; NOT FOR MAC, IPHONE OR ANDROID</p>
         </div>
       </div>
@@ -1015,7 +1044,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
 <ul><li><a href="/how-to-go-back-to-classic-outlook/">Go back to classic Outlook</a> &mdash; when classic Outlook is installed and the new one keeps taking over.</li><li><a href="/outlook-problems/">Outlook problems &amp; fixes</a> &mdash; the full triage hub for classic and new Outlook.</li><li><a href="/new-outlook-missing-features/">What the new Outlook is missing</a> &mdash; the reasons people want classic back.</li><li><a href="/which-microsoft-365-plan/">Which Microsoft 365 plan?</a> &mdash; Personal, Family or Business, in plain English.</li><li><a href="/microsoft-office-unlicensed-product-error/">&ldquo;Unlicensed product&rdquo; in Office</a> &mdash; when Office says it isn&rsquo;t activated.</li><li><a href="/btinternet-email-wont-add-to-new-outlook/">BT email and Outlook</a> &mdash; the settings that work.</li></ul>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -1063,7 +1092,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Can you install classic Outlook for me?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Yes, it&rsquo;s a quick remote job. Usually &pound;60, quoted before we start, we&rsquo;ll install classic Outlook, sign it in and set up your email while you watch every click. We always call before we connect. Call 01202 775566 or text 07520 615332.</p></div>
+          <div class="faq__ans"><p>Yes, it&rsquo;s a quick remote job. Usually &pound;60, quoted before we start, we&rsquo;ll install classic Outlook, sign it in and set up your email while you watch every click. We always call before we connect. Call 01202&nbsp;775566 or text 07520&nbsp;615332.</p></div>
         </details>
         </div>
       </div>
@@ -1073,7 +1102,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="dpan__card">
         <p class="dpan__kicker">Still stuck?</p>
         <h2 class="dpan__title">Rather we put classic Outlook back for you?</h2>
-        <p class="dpan__lede">We&rsquo;ll install classic Outlook, sign it in and set up your email in one remote session, usually &pound;60, quoted before we start &mdash; and you watch every click. We always call before we connect. Call 01202 775566 or text 07520 615332, Mon&ndash;Fri 9&ndash;5. Remote-first across Bournemouth, Christchurch, Poole &amp; Dorset.</p>
+        <p class="dpan__lede">We&rsquo;ll install classic Outlook, sign it in and set up your email in one remote session, usually &pound;60, quoted before we start &mdash; and you watch every click. We always call before we connect. Call 01202&nbsp;775566 or text 07520&nbsp;615332, Mon&ndash;Fri 9&ndash;5. Remote-first across Bournemouth, Christchurch, Poole &amp; Dorset.</p>
         <div class="dpan__grid">
           <div class="dpan__col hp-c-fix">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>We&rsquo;ll fix it with you</p>
@@ -1095,7 +1124,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
             <div class="dpan__cta"><a class="dpan__btn" href="/monthly-it-support/">See plans &amp; prices</a><a class="dpan__link" href="/free-pc-health-check/">Or get our free app</a></div>
           </div>
         </div>
-        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202 775566 &#8594;</a></p>
+        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202&nbsp;775566 &#8594;</a></p>
       </div>
       <script>
       /* plan_cta: which link people take out of the fix panel (same event as the keep bands and fix-flow endings) */
@@ -1343,8 +1372,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1399,7 +1428,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

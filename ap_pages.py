@@ -31,7 +31,8 @@ def _page(slug, title, desc, h1, eyebrow, lede, body, chips=None, cta1=None, cta
                              "Independent &mdash; we don&rsquo;t resell this kit"]),
         '    <section class="section"><div class="wrap wrap--narrow prose" data-reveal>'
         + C.disclaimer_block() + '</div></section>',
-        body,
+        # 24 Dec 2026: these questions were only in the hidden data; now the reader gets them too
+        body + ("" if not faq else "\n" + (bp.faq_html(faq) if len(faq) > 2 else bp.short_answers(faq))),
         C.survey_cta(),
         C.cluster_nav(slug),
         cta("Not sure what you're looking at?",

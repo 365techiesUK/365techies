@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/dell-latitude-7000-guide/#webpage",
       "url": "https://365techies.co.uk/dell-latitude-7000-guide/",
       "name": "Latitude 7000 Series Guide",
-      "description": "Plain-English owner&rsquo;s guide to the Dell Latitude 7320, 7330, 7420, 7430 &amp; 7440 &mdash; the soldered-RAM rule, SSD slot traps, ports, screens &amp; honest advice.",
+      "description": "Plain-English owner’s guide to the Dell Latitude 7320, 7330, 7420, 7430 & 7440 — the soldered-RAM rule, SSD slot traps, ports, screens & honest advice.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -300,7 +306,7 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/dell-latitude-7000-guide/#service",
       "name": "Dell Latitude 7000 Series Support & Sales",
-      "description": "Plain-English owner&rsquo;s guide to the Dell Latitude 7320, 7330, 7420, 7430 &amp; 7440 &mdash; the soldered-RAM rule, SSD slot traps, ports, screens &amp; honest advice.",
+      "description": "Plain-English owner’s guide to the Dell Latitude 7320, 7330, 7420, 7430 & 7440 — the soldered-RAM rule, SSD slot traps, ports, screens & honest advice.",
       "serviceType": "Dell Latitude 7000 Series Support & Sales",
       "areaServed": {
         "@type": "AdministrativeArea",
@@ -320,25 +326,25 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Pick your size",
-          "text": "Choose 13.3-inch (7320/7330) if you travel light, or 14-inch (7420/7430/7440) for more screen. The 7440&rsquo;s taller 16:10 display is the nicest of the lot."
+          "text": "Choose 13.3-inch (7320/7330) if you travel light, or 14-inch (7420/7430/7440) for more screen. The 7440’s taller 16:10 display is the nicest of the lot."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Pick your generation",
-          "text": "The 2022 12th-gen models (7330/7430) are the sweet spot &mdash; their 10-core i5 beats the older 11th-gen i7. The 13th-gen 7440 is the newest and quickest platform."
+          "text": "The 2022 12th-gen models (7330/7430) are the sweet spot — their 10-core i5 beats the older 11th-gen i7. The 13th-gen 7440 is the newest and quickest platform."
         },
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Choose RAM for the machine&rsquo;s whole life",
-          "text": "The memory is soldered on every model and can never be upgraded. Take 16&nbsp;GB as your minimum; choose 32&nbsp;GB if you run heavy workloads. Avoid 8&nbsp;GB units entirely."
+          "name": "Choose RAM for the machine’s whole life",
+          "text": "The memory is soldered on every model and can never be upgraded. Take 16 GB as your minimum; choose 32 GB if you run heavy workloads. Avoid 8 GB units entirely."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Sort the storage and call for a real price",
-          "text": "A new Samsung 990 PRO fits the 7320/7420 (at Gen3 speed) and runs full-speed in the 7330/7430; the 7440 needs a 2230 drive. Call 01202 775566 for today&rsquo;s stock, grades and prices."
+          "text": "A new Samsung 990 PRO fits the 7320/7420 (at Gen3 speed) and runs full-speed in the 7330/7430; the 7440 needs a 2230 drive. Call 01202 775566 for today’s stock, grades and prices."
         }
       ]
     },
@@ -351,7 +357,7 @@
           "name": "What do the Latitude 7000 model numbers actually mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The first two digits give the screen size &mdash; 73x0 is 13.3-inch, 74x0 is 14-inch. The middle digit gives the generation: x420 is 11th-gen Intel (2021), x430 is 12th-gen (2022), x440 is 13th-gen (2023). So a 7430 is a 14-inch 2022 machine, and a 7330 is its 13.3-inch sibling."
+            "text": "The first two digits give the screen size — 73x0 is 13.3-inch, 74x0 is 14-inch. The middle digit gives the generation: x420 is 11th-gen Intel (2021), x430 is 12th-gen (2022), x440 is 13th-gen (2023). So a 7430 is a 14-inch 2022 machine, and a 7330 is its 13.3-inch sibling."
           }
         },
         {
@@ -359,7 +365,7 @@
           "name": "Can I add more RAM to a Latitude 7320, 7330, 7420, 7430 or 7440?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; and this is the most important fact in the whole series. Every 7000-series model has its memory soldered to the board with no SODIMM slots, so the RAM it ships with is the RAM it keeps for life, up to a series maximum of 32&nbsp;GB. Buy 16&nbsp;GB as a minimum, or 32&nbsp;GB if you work it hard."
+            "text": "No — and this is the most important fact in the whole series. Every 7000-series model has its memory soldered to the board with no SODIMM slots, so the RAM it ships with is the RAM it keeps for life, up to a series maximum of 32 GB. Buy 16 GB as a minimum, or 32 GB if you work it hard."
           }
         },
         {
@@ -367,7 +373,7 @@
           "name": "Is an 11th-gen i7 faster than a 12th-gen i5?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually not. The 2021 models (7320/7420) use 4-core chips, while the 2022 models (7330/7430) use 10-core ones &mdash; so a 12th-gen i5 comfortably outruns an 11th-gen i7 in multi-core work. Don&rsquo;t pay a premium for the older i7 badge; the 12th-gen i5 is the sweet spot for most people."
+            "text": "Usually not. The 2021 models (7320/7420) use 4-core chips, while the 2022 models (7330/7430) use 10-core ones — so a 12th-gen i5 comfortably outruns an 11th-gen i7 in multi-core work. Don’t pay a premium for the older i7 badge; the 12th-gen i5 is the sweet spot for most people."
           }
         },
         {
@@ -375,7 +381,7 @@
           "name": "Will a Samsung 990 PRO fit in my Latitude 7440?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The 7440 takes short M.2 2230 drives only &mdash; a standard 2280 drive like the 990 PRO physically will not fit. The same applies to the 7330 Ultralight clamshell. Those machines need a quality Gen4 2230 drive instead; we fit and clone them, so <a href=\"/contact/\">get in touch</a> before buying a drive."
+            "text": "No. The 7440 takes short M.2 2230 drives only — a standard 2280 drive like the 990 PRO physically will not fit. The same applies to the 7330 Ultralight clamshell. Those machines need a quality Gen4 2230 drive instead; we fit and clone them, so get in touch before buying a drive."
           }
         },
         {
@@ -383,7 +389,7 @@
           "name": "Why does my 7420 not run its new SSD at full speed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The 7320 and 7420 have PCIe Gen3 storage slots, so any drive &mdash; including a Samsung 990 PRO &mdash; tops out around 3.5&nbsp;GB/s in them. That&rsquo;s still a huge real-world upgrade over a worn original drive, and the PRO&rsquo;s endurance and 5-year Samsung guarantee still make it worth fitting. The 7330 and 7430 run the same drive at full Gen4 speed."
+            "text": "The 7320 and 7420 have PCIe Gen3 storage slots, so any drive — including a Samsung 990 PRO — tops out around 3.5 GB/s in them. That’s still a huge real-world upgrade over a worn original drive, and the PRO’s endurance and 5-year Samsung guarantee still make it worth fitting. The 7330 and 7430 run the same drive at full Gen4 speed."
           }
         },
         {
@@ -391,7 +397,7 @@
           "name": "Do any Latitude 7000 models have an Ethernet port?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; none of them. Every model relies on Wi-Fi, with two Thunderbolt 4 / USB-C ports for everything else. If you need wired networking, a USB-C dock or adapter sorts it in seconds; we can supply one and set it up as part of delivery."
+            "text": "No — none of them. Every model relies on Wi-Fi, with two Thunderbolt 4 / USB-C ports for everything else. If you need wired networking, a USB-C dock or adapter sorts it in seconds; we can supply one and set it up as part of delivery."
           }
         },
         {
@@ -399,7 +405,7 @@
           "name": "How much does a refurbished Latitude 7000 cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the model, spec and cosmetic grade of the machines in stock that week, so we&rsquo;d rather quote you a real price than print a vague one. Every machine includes a new Samsung SSD (where the slot allows), Windows 11 Home or Pro, professionally set up, setup with your data moved across, and our 5-year guarantee (with a support plan). See <a href=\"/refurbished-dell-latitude-7000/\">our refurbished 7000-series page</a> or call 01202 775566 for today&rsquo;s prices."
+            "text": "It depends on the model, spec and cosmetic grade of the machines in stock that week, so we’d rather quote you a real price than print a vague one. Every machine includes a new Samsung SSD (where the slot allows), Windows 11 Home or Pro, professionally set up, setup with your data moved across, and our 5-year guarantee (with a support plan). See our refurbished 7000-series page or call 01202 775566 for today’s prices."
           }
         },
         {
@@ -407,14 +413,13 @@
           "name": "Do you repair Latitude 7000-series laptops?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; we&rsquo;ve worked on Dell since 2001 and we&rsquo;re deliberately independent rather than a Dell Authorised Service Provider, so our advice is ours alone. We work remote-first with no call-out fee, and we&rsquo;ll tell you honestly when a repair isn&rsquo;t worth it. Call 01202 775566 or text 07520 615332 (Mon&ndash;Fri 9&ndash;5) &mdash; hands-on repairs are by collection, and any home visit is priced before we come."
+            "text": "Yes — we’ve worked on Dell since 2001 and we’re deliberately independent rather than a Dell Authorised Service Provider, so our advice is ours alone. We work remote-first with no call-out fee, and we’ll tell you honestly when a repair isn’t worth it. Call 01202 775566 or text 07520 615332 (Mon–Fri 9–5) — hands-on repairs are by collection, and any home visit is priced before we come."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -452,8 +457,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -546,7 +551,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -682,7 +687,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -694,11 +699,11 @@
           <h1>Dell Latitude 7000 Series: <em class="grad grad--cyan">the owner&rsquo;s guide</em></h1>
           <p class="lede">The Latitude 7000 is Dell&rsquo;s premium business laptop line &mdash; light, quick and lovely to carry, but with one rule you must know before you buy: the memory is soldered on every single model. This guide decodes the 7320, 7330, 7420, 7430 and 7440 in plain English, from a family firm that has sold and serviced Dell since 2001.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -750,7 +755,7 @@
               <li><a href="/dell-remote-support/">Remote Dell support</a></li>
               <li><a href="/dell-support-plans/">Dell servicing plans</a></li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="/dell-it-support-dorset/">Get Dell help</a><a class="dpan__link" href="tel:+441202775566">Call 01202 775566</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="/dell-it-support-dorset/">Get Dell help</a><a class="dpan__link" href="tel:+441202775566">Call 01202&nbsp;775566</a></div>
           </div>
         </div>
         <p class="dpan__foot"><span>Guide prices; stock changes, so we confirm the exact machine before you buy. We bring it to you to see first.</span><a href="/dell-it-support-dorset/">All our Dell help in one place &#8594;</a></p>
@@ -787,7 +792,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">SERVICING</p>
         <h2 class="section-title" data-title>Common problems, and honest servicing advice<span class="title-underline"></span></h2>
-<p>These are well-made machines, but three things come up again and again on units of this age:</p><ul><li><strong>Batteries.</strong> The battery is a wear item on any refurb. The smaller base batteries (38&ndash;42&nbsp;Wh) give the shortest runtimes, especially paired with a faster processor or a bright panel. A tired battery is replaceable &mdash; unlike the RAM.</li><li><strong>Dim base screens.</strong> Two otherwise-identical 7420s can carry very different panels; if yours seems gloomy, that&rsquo;s probably the 250-nit version, not a fault.</li><li><strong>&lsquo;Slow&rsquo; 8&nbsp;GB units.</strong> Sadly there&rsquo;s no upgrade cure here &mdash; the honest fix is a new SSD and a clean Windows 11 install to get the best from what&rsquo;s there, or a better-specified machine.</li></ul><p>We service all of these <strong>remote-first with no call-out fee</strong> &mdash; most software, speed and Windows problems never need the laptop to leave your desk. We&rsquo;re <strong>deliberately independent</strong>, not a Dell Authorised Service Provider, which means we&rsquo;ll always tell you when a repair isn&rsquo;t worth the money. See <a href="/dell-it-support-dorset/">Dell support in Dorset</a>, or call us on <strong>01202 775566</strong>.</p>
+<p>These are well-made machines, but three things come up again and again on units of this age:</p><ul><li><strong>Batteries.</strong> The battery is a wear item on any refurb. The smaller base batteries (38&ndash;42&nbsp;Wh) give the shortest runtimes, especially paired with a faster processor or a bright panel. A tired battery is replaceable &mdash; unlike the RAM.</li><li><strong>Dim base screens.</strong> Two otherwise-identical 7420s can carry very different panels; if yours seems gloomy, that&rsquo;s probably the 250-nit version, not a fault.</li><li><strong>&lsquo;Slow&rsquo; 8&nbsp;GB units.</strong> Sadly there&rsquo;s no upgrade cure here &mdash; the honest fix is a new SSD and a clean Windows 11 install to get the best from what&rsquo;s there, or a better-specified machine.</li></ul><p>We service all of these <strong>remote-first with no call-out fee</strong> &mdash; most software, speed and Windows problems never need the laptop to leave your desk. We&rsquo;re <strong>deliberately independent</strong>, not a Dell Authorised Service Provider, which means we&rsquo;ll always tell you when a repair isn&rsquo;t worth the money. See <a href="/dell-it-support-dorset/">Dell support in Dorset</a>, or call us on <strong>01202&nbsp;775566</strong>.</p>
       </div>
     </section>
     <section id="s6" class="section section--alt" aria-label="Is a refurbished 7000-series right for you?">
@@ -805,7 +810,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="section" aria-label="Free PC health check" id="health-check-link">
       <div class="wrap" style="max-width:980px">
         <p class="eyebrow mono">BEFORE YOU BUY</p>
@@ -845,11 +850,11 @@
         </details>
         <details class="faq" data-reveal>
           <summary>How much does a refurbished Latitude 7000 cost?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>It depends on the model, spec and cosmetic grade of the machines in stock that week, so we&rsquo;d rather quote you a real price than print a vague one. Every machine includes a new Samsung SSD (where the slot allows), Windows 11 Home or Pro, professionally set up, setup with your data moved across, and our 5-year guarantee (with a support plan). See <a href="/refurbished-dell-latitude-7000/">our refurbished 7000-series page</a> or call 01202 775566 for today&rsquo;s prices.</p></div>
+          <div class="faq__ans"><p>It depends on the model, spec and cosmetic grade of the machines in stock that week, so we&rsquo;d rather quote you a real price than print a vague one. Every machine includes a new Samsung SSD (where the slot allows), Windows 11 Home or Pro, professionally set up, setup with your data moved across, and our 5-year guarantee (with a support plan). See <a href="/refurbished-dell-latitude-7000/">our refurbished 7000-series page</a> or call 01202&nbsp;775566 for today&rsquo;s prices.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Do you repair Latitude 7000-series laptops?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Yes &mdash; we&rsquo;ve worked on Dell since 2001 and we&rsquo;re deliberately independent rather than a Dell Authorised Service Provider, so our advice is ours alone. We work remote-first with no call-out fee, and we&rsquo;ll tell you honestly when a repair isn&rsquo;t worth it. Call 01202 775566 or text 07520 615332 (Mon&ndash;Fri 9&ndash;5) &mdash; hands-on repairs are by collection, and any home visit is priced before we come.</p></div>
+          <div class="faq__ans"><p>Yes &mdash; we&rsquo;ve worked on Dell since 2001 and we&rsquo;re deliberately independent rather than a Dell Authorised Service Provider, so our advice is ours alone. We work remote-first with no call-out fee, and we&rsquo;ll tell you honestly when a repair isn&rsquo;t worth it. Call 01202&nbsp;775566 or text 07520&nbsp;615332 (Mon&ndash;Fri 9&ndash;5) &mdash; hands-on repairs are by collection, and any home visit is priced before we come.</p></div>
         </details>
         </div>
       </div>
@@ -857,12 +862,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Want a 7000-series picked for you?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>Tell us what you do all day and we&rsquo;ll match you to the right model, grade and spec &mdash; setup and your data moved across included in the price. Call 01202 775566 or text 07520 615332.</p>
+        <p class="lede lede--center" data-reveal>Tell us what you do all day and we&rsquo;ll match you to the right model, grade and spec &mdash; setup and your data moved across included in the price. Call 01202&nbsp;775566 or text 07520&nbsp;615332.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="/refurbished-dell-latitude-7000/" class="button primary button--lg">Get a 7000-Series Quote</a>
-          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1104,8 +1109,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1160,7 +1165,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

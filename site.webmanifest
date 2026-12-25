@@ -1,7 +1,7 @@
 {
   "name": "365 Techies — Monthly IT Support",
   "short_name": "365 Techies",
-  "description": "Monthly IT support for homes and businesses across Bournemouth, Poole and Dorset.",
+  "description": "Computer help and monthly IT support, remotely anywhere in the UK and in person across Dorset.",
   "lang": "en-GB",
   "start_url": "/",
   "scope": "/",
@@ -11,6 +11,6 @@
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/logo.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+    { "src": "/images/logo-365-techies.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

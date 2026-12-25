@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -296,10 +302,16 @@
       "name": "Leaver Account & Password Recovery for Business",
       "description": "An employee left and you can't get into their locked Windows PC or 365 mailbox? What's really recoverable, when data's at risk, and how we sort it properly.",
       "serviceType": "Leaver Account & Password Recovery for Business",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -311,10 +323,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I tell if it&rsquo;s a local, Microsoft or work account?",
+          "name": "How do I tell if it’s a local, Microsoft or work account?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Look at the sign-in screen. If it shows only a name with no email, it&rsquo;s a <strong>local account</strong>. If it shows a masked email (like name@outlook.com), it&rsquo;s a <strong>personal Microsoft account</strong> you can reset online. If it&rsquo;s an email tied to your company domain, it&rsquo;s a <strong>work or Microsoft 365 account</strong> reset from your 365 admin centre. Not sure? Send us a photo and we&rsquo;ll tell you which it is.</p>"
+            "text": "Look at the sign-in screen. If it shows only a name with no email, it’s a local account. If it shows a masked email (like name@outlook.com), it’s a personal Microsoft account you can reset online. If it’s an email tied to your company domain, it’s a work or Microsoft 365 account reset from your 365 admin centre. Not sure? Send us a photo and we’ll tell you which it is."
           }
         },
         {
@@ -322,15 +334,15 @@
           "name": "Can you reset the password without losing the files?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Almost always, yes &mdash; a password reset and the data are two separate things. Resetting a local account from another admin, or a 365 account from your tenant, leaves every file untouched. The only real exception is an encrypted drive (BitLocker) where nobody has the recovery key &mdash; there, regaining the machine can mean losing the data, which is exactly why we check for encryption before we touch anything.</p>"
+            "text": "Almost always, yes — a password reset and the data are two separate things. Resetting a local account from another admin, or a 365 account from your tenant, leaves every file untouched. The only real exception is an encrypted drive (BitLocker) where nobody has the recovery key — there, regaining the machine can mean losing the data, which is exactly why we check for encryption before we touch anything."
           }
         },
         {
           "@type": "Question",
-          "name": "The screen is asking for a BitLocker recovery key &mdash; what now?",
+          "name": "The screen is asking for a BitLocker recovery key — what now?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Stop and find the key before you do anything else. It&rsquo;s a 48-digit number, usually stored in the leaver&rsquo;s Microsoft account, your Microsoft 365 admin area, on a USB stick, on paper, or in your directory. Without it, the encrypted data cannot be recovered by anyone &mdash; not us, not Microsoft. Don&rsquo;t re-install Windows hoping it clears; that wipes the drive. Call us and we&rsquo;ll help you hunt the key down first.</p>"
+            "text": "Stop and find the key before you do anything else. It’s a 48-digit number, usually stored in the leaver’s Microsoft account, your Microsoft 365 admin area, on a USB stick, on paper, or in your directory. Without it, the encrypted data cannot be recovered by anyone — not us, not Microsoft. Don’t re-install Windows hoping it clears; that wipes the drive. Call us and we’ll help you hunt the key down first."
           }
         },
         {
@@ -338,39 +350,39 @@
           "name": "Can you just do all of this for us?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes &mdash; that&rsquo;s exactly what most businesses ask for. Tell us what happened and confirm the kit is the company&rsquo;s, and we&rsquo;ll handle the whole thing remotely where we can: the login reset, the mailbox handover, the files, the mobile and the shared-password rotation. It&rsquo;s no fix, no fee, so if we can&rsquo;t get you back in, you don&rsquo;t pay for the attempt. Call <a href=\"tel:+441202775566\">01202 775566</a>.</p>"
+            "text": "Yes — that’s exactly what most businesses ask for. Tell us what happened and confirm the kit is the company’s, and we’ll handle the whole thing remotely where we can: the login reset, the mailbox handover, the files, the mobile and the shared-password rotation. It’s no fix, no fee, so if we can’t get you back in, you don’t pay for the attempt. Call 01202 775566."
           }
         },
         {
           "@type": "Question",
-          "name": "Do we need the ex-employee&rsquo;s help or permission?",
+          "name": "Do we need the ex-employee’s help or permission?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Usually not, if the computer runs through Microsoft 365 or has a second admin account &mdash; you control those resets yourself. You only tend to need the leaver&rsquo;s cooperation when everything hinged on a personal Microsoft account they still control, or when they hold the only BitLocker key. That&rsquo;s precisely the trap we help you avoid in future by centralising access.</p>"
+            "text": "Usually not, if the computer runs through Microsoft 365 or has a second admin account — you control those resets yourself. You only tend to need the leaver’s cooperation when everything hinged on a personal Microsoft account they still control, or when they hold the only BitLocker key. That’s precisely the trap we help you avoid in future by centralising access."
           }
         },
         {
           "@type": "Question",
-          "name": "How do we get into their email after they&rsquo;ve gone?",
+          "name": "How do we get into their email after they’ve gone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>In Microsoft 365 you don&rsquo;t need their password at all. You can <strong>convert their mailbox to a shared mailbox</strong> &mdash; all the email and calendar stays and colleagues can open it &mdash; or set up <strong>forwarding</strong> so new messages reach the right person. Keep the account in place while you do, as it anchors the shared mailbox. We can set either up in a few minutes.</p>"
+            "text": "In Microsoft 365 you don’t need their password at all. You can convert their mailbox to a shared mailbox — all the email and calendar stays and colleagues can open it — or set up forwarding so new messages reach the right person. Keep the account in place while you do, as it anchors the shared mailbox. We can set either up in a few minutes."
           }
         },
         {
           "@type": "Question",
-          "name": "We don&rsquo;t know the Microsoft 365 admin login either &mdash; can you still help?",
+          "name": "We don’t know the Microsoft 365 admin login either — can you still help?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Often, yes, but it&rsquo;s a bigger job. Recovering control of a tenant depends on what recovery details and verification you have. Start with our guide on being <a href=\"/locked-out-microsoft-365-admin-account/\">locked out of your Microsoft 365 admin account</a>, then call us &mdash; we&rsquo;ll walk through the ownership checks with you and take it from there. The sooner you act, the more options you have.</p>"
+            "text": "Often, yes, but it’s a bigger job. Recovering control of a tenant depends on what recovery details and verification you have. Start with our guide on being locked out of your Microsoft 365 admin account, then call us — we’ll walk through the ownership checks with you and take it from there. The sooner you act, the more options you have."
           }
         },
         {
           "@type": "Question",
-          "name": "What does it cost, and what if you can&rsquo;t get in?",
+          "name": "What does it cost, and what if you can’t get in?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>We work on a <strong>no fix, no fee</strong> basis &mdash; if we can&rsquo;t recover access, you don&rsquo;t pay for the attempt. A straightforward reset is a quick, low-cost job; a full leaver offboarding or a tricky encrypted-drive case takes longer, and we&rsquo;ll always tell you honestly upfront what&rsquo;s realistic before you commit to anything. No surprises.</p>"
+            "text": "We work on a no fix, no fee basis — if we can’t recover access, you don’t pay for the attempt. A straightforward reset is a quick, low-cost job; a full leaver offboarding or a tricky encrypted-drive case takes longer, and we’ll always tell you honestly upfront what’s realistic before you commit to anything. No surprises."
           }
         },
         {
@@ -378,14 +390,13 @@
           "name": "How do we stop this happening next time?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Run staff PCs through Microsoft 365 so you control every reset, keep a business-only admin account on each machine, store BitLocker keys in your tenant, and put shared logins in a password manager rather than in one person&rsquo;s head. A one-page leaver checklist ties it together. We can set all of this up as part of ongoing support so the next departure is a five-minute task.</p>"
+            "text": "Run staff PCs through Microsoft 365 so you control every reset, keep a business-only admin account on each machine, store BitLocker keys in your tenant, and put shared logins in a password manager rather than in one person’s head. A one-page leaver checklist ties it together. We can set all of this up as part of ongoing support so the next departure is a five-minute task."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -423,8 +434,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -517,7 +528,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -653,7 +664,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -665,11 +676,11 @@
           <h1>An employee left and you don&rsquo;t know their <em class="grad grad--cyan">computer password</em></h1>
           <p class="lede">An employee has left, their computer&rsquo;s locked, and the password walked out of the door with them. Here&rsquo;s what you can actually recover &mdash; the login, the mailbox and the files &mdash; when the data is genuinely at risk, and how a proper offboarding is done so it never bites you twice.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/small-business-it-support/" class="button secondary button--lg">Business IT support</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -687,17 +698,17 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">THE SHORT ANSWER</p>
         <h2 class="section-title" data-title>Can you get back into a leaver&rsquo;s locked computer?<span class="title-underline"></span></h2>
-<p>Whether you can get back in comes down almost entirely to <strong>what type of account the employee used</strong>. A local Windows account can usually be reset in seconds from a second administrator account on the same PC; a work or Microsoft 365 account is reset centrally by whoever runs your business&rsquo;s 365 sign-ins &mdash; not on the machine itself. In most cases where the business set the computers up properly, you don&rsquo;t need the leaver&rsquo;s cooperation at all.</p><p>The part that catches firms out is <strong>encryption</strong>. If the drive is protected with BitLocker and nobody has the recovery key or a working login, the data can be genuinely unreachable &mdash; resetting the password won&rsquo;t help, and wiping the machine loses everything on it. So before anyone starts guessing passwords or factory-resetting, work out which of these you&rsquo;re in:</p><ul><li><strong>Local account, a second admin exists</strong> &mdash; straightforward reset, every file intact.</li><li><strong>Microsoft 365 / work account</strong> &mdash; your admin resets it centrally and the PC follows next time it&rsquo;s online.</li><li><strong>No admin access and the drive is encrypted</strong> &mdash; stop, and find the BitLocker recovery key before doing anything drastic.</li></ul><p>It&rsquo;s a common call from Dorset businesses. Call us on <a href="tel:+441202775566">01202 775566</a> before you reset anything you can&rsquo;t undo.</p>
+<p>Whether you can get back in comes down almost entirely to <strong>what type of account the employee used</strong>. A local Windows account can usually be reset in seconds from a second administrator account on the same PC; a work or Microsoft 365 account is reset centrally by whoever runs your business&rsquo;s 365 sign-ins &mdash; not on the machine itself. In most cases where the business set the computers up properly, you don&rsquo;t need the leaver&rsquo;s cooperation at all.</p><p>The part that catches firms out is <strong>encryption</strong>. If the drive is protected with BitLocker and nobody has the recovery key or a working login, the data can be genuinely unreachable &mdash; resetting the password won&rsquo;t help, and wiping the machine loses everything on it. So before anyone starts guessing passwords or factory-resetting, work out which of these you&rsquo;re in:</p><ul><li><strong>Local account, a second admin exists</strong> &mdash; straightforward reset, every file intact.</li><li><strong>Microsoft 365 / work account</strong> &mdash; your admin resets it centrally and the PC follows next time it&rsquo;s online.</li><li><strong>No admin access and the drive is encrypted</strong> &mdash; stop, and find the BitLocker recovery key before doing anything drastic.</li></ul><p>It&rsquo;s a common call from Dorset businesses. Call us on <a href="tel:+441202775566">01202&nbsp;775566</a> before you reset anything you can&rsquo;t undo.</p>
       </div>
     </section>
     <section class="section" aria-label="Fix this now with remote support">
       <div class="wrap" style="max-width:860px;margin:0 auto">
         <div class="callout callout--good callout--center" data-reveal>
           <p class="eyebrow eyebrow--center mono" style="margin-bottom:0.5rem">NEED THIS FIXED RIGHT NOW?</p>
-          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202 775566</strong> and we can be looking at your screen within minutes. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
+          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202&nbsp;775566</strong> and we can be looking at your screen within minutes, wherever you are in the UK. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
           <p class="callout__row">
             <a class="button primary" href="/sos/">Start SOS Remote Support</a>
-            <a class="button secondary" href="tel:+441202775566">Call 01202 775566</a>
+            <a class="button secondary" href="tel:+441202775566">Call 01202&nbsp;775566</a>
           </p>
         </div>
       </div>
@@ -741,7 +752,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">NEVER AGAIN</p>
         <h2 class="section-title" data-title>Stop this catching you out next time<span class="title-underline"></span></h2>
-<p>A locked-out leaver is almost always a sign that access was never set up to survive someone walking away. A few simple habits fix that for good:</p><ul><li><strong>Run staff computers through Microsoft 365</strong> so you, not the employee, control every sign-in and can reset it centrally in seconds.</li><li><strong>Keep a separate administrator account</strong> on every PC that only the business holds &mdash; never rely on the staff member&rsquo;s own login being the only admin.</li><li><strong>Store BitLocker recovery keys</strong> in your 365 tenant so an encrypted drive is never a dead end.</li><li><strong>Use a password manager</strong> for shared logins, so the Wi-Fi and banking passwords aren&rsquo;t living only in one person&rsquo;s head.</li><li><strong>Write down a one-page leaver checklist</strong> and follow it every time.</li></ul><p>We can set all of this up for you and lock down your <a href="/how-to-secure-your-microsoft-365-account/">Microsoft 365 account security</a> at the same time. Ten minutes of setup now saves a very stressful afternoon later &mdash; give us a call on <a href="tel:+441202775566">01202 775566</a> and we&rsquo;ll get it sorted.</p>
+<p>A locked-out leaver is almost always a sign that access was never set up to survive someone walking away. A few simple habits fix that for good:</p><ul><li><strong>Run staff computers through Microsoft 365</strong> so you, not the employee, control every sign-in and can reset it centrally in seconds.</li><li><strong>Keep a separate administrator account</strong> on every PC that only the business holds &mdash; never rely on the staff member&rsquo;s own login being the only admin.</li><li><strong>Store BitLocker recovery keys</strong> in your 365 tenant so an encrypted drive is never a dead end.</li><li><strong>Use a password manager</strong> for shared logins, so the Wi-Fi and banking passwords aren&rsquo;t living only in one person&rsquo;s head.</li><li><strong>Write down a one-page leaver checklist</strong> and follow it every time.</li></ul><p>We can set all of this up for you and lock down your <a href="/how-to-secure-your-microsoft-365-account/">Microsoft 365 account security</a> at the same time. Ten minutes of setup now saves a very stressful afternoon later &mdash; give us a call on <a href="tel:+441202775566">01202&nbsp;775566</a> and we&rsquo;ll get it sorted.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -752,7 +763,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -772,7 +783,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>Can you just do all of this for us?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p><p>Yes &mdash; that&rsquo;s exactly what most businesses ask for. Tell us what happened and confirm the kit is the company&rsquo;s, and we&rsquo;ll handle the whole thing remotely where we can: the login reset, the mailbox handover, the files, the mobile and the shared-password rotation. It&rsquo;s no fix, no fee, so if we can&rsquo;t get you back in, you don&rsquo;t pay for the attempt. Call <a href="tel:+441202775566">01202 775566</a>.</p></p></div>
+          <div class="faq__ans"><p><p>Yes &mdash; that&rsquo;s exactly what most businesses ask for. Tell us what happened and confirm the kit is the company&rsquo;s, and we&rsquo;ll handle the whole thing remotely where we can: the login reset, the mailbox handover, the files, the mobile and the shared-password rotation. It&rsquo;s no fix, no fee, so if we can&rsquo;t get you back in, you don&rsquo;t pay for the attempt. Call <a href="tel:+441202775566">01202&nbsp;775566</a>.</p></p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Do we need the ex-employee&rsquo;s help or permission?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -811,7 +822,7 @@
               <li>Fixes usually &pound;60, agreed before we start</li>
               <li>We phone first, and you watch every step</li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202 775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
           </div>
           <div class="dpan__col hp-c-care">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span>Stop it happening again</p>
@@ -1072,8 +1083,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1128,7 +1139,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

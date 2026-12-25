@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -328,7 +334,7 @@
           "name": "How much is parking at Bournemouth beach?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends which car park. As published by BCP on 17 September 2026: the seafront band (Alum Chine, Durley Chine, Overstrand, Hengistbury Head and others) is &pound;3.20 for an hour and &pound;23.60 for 24 hours in summer; the pier-side car parks (Bath Road North and South, Pavilion) are dearer at &pound;3.80 an hour and &pound;28 for 24 hours. Winter prices are far lower &mdash; &pound;5.30 for 24 hours in the seafront band."
+            "text": "It depends which car park. As published by BCP on 17 September 2026: the seafront band (Alum Chine, Durley Chine, Overstrand, Hengistbury Head and others) is £3.20 for an hour and £23.60 for 24 hours in summer; the pier-side car parks (Bath Road North and South, Pavilion) are dearer at £3.80 an hour and £28 for 24 hours. Winter prices are far lower — £5.30 for 24 hours in the seafront band."
           }
         },
         {
@@ -336,7 +342,7 @@
           "name": "Where is the cheapest place to park for Bournemouth beach?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On a Saturday, Sunday or bank holiday, Bournemouth station car park at &pound;3.00 all day is the cheapest realistic option &mdash; about 1.6 miles from the beach. In town, Avenue Road is &pound;12.90 for 24 hours with 900 spaces. Alumhurst Road, five minutes from Alum Chine, is &pound;5.80 for its four-hour maximum."
+            "text": "On a Saturday, Sunday or bank holiday, Bournemouth station car park at £3.00 all day is the cheapest realistic option — about 1.6 miles from the beach. In town, Avenue Road is £12.90 for 24 hours with 900 spaces. Alumhurst Road, five minutes from Alum Chine, is £5.80 for its four-hour maximum."
           }
         },
         {
@@ -344,7 +350,7 @@
           "name": "Is there any free parking near Bournemouth beach?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There is no seafront-wide controlled zone, and the residents&rsquo; permit zones here are small and clearly signed &mdash; but we won&rsquo;t point you at particular streets, because the restrictions are set by the lines and the plates and getting it wrong is expensive. Outside a trial a ticket is &pound;70, or &pound;50 for overstaying a legal bay; during BCP&rsquo;s August 2026 trial on every road from Sandbanks to Southbourne it was &pound;160 or &pound;110. BCP&rsquo;s traffic-restriction map at bcp.traffweb.app shows the actual rules street by street."
+            "text": "There is no seafront-wide controlled zone, and the residents’ permit zones here are small and clearly signed — but we won’t point you at particular streets, because the restrictions are set by the lines and the plates and getting it wrong is expensive. Outside a trial a ticket is £70, or £50 for overstaying a legal bay; during BCP’s August 2026 trial on every road from Sandbanks to Southbourne it was £160 or £110. BCP’s traffic-restriction map at bcp.traffweb.app shows the actual rules street by street."
           }
         },
         {
@@ -352,7 +358,7 @@
           "name": "What time do Bournemouth beach car parks fill up?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On hot summer weekends, early. BCP reported that on the busiest weekend of July 2025 the Sandbanks and Boscombe car parks were full by 10am on both days. When Boscombe&rsquo;s car parks fill, Sea Road is closed at The Marina junction and the A338 signs show which car parks still have space."
+            "text": "On hot summer weekends, early. BCP reported that on the busiest weekend of July 2025 the Sandbanks and Boscombe car parks were full by 10am on both days. When Boscombe’s car parks fill, Sea Road is closed at The Marina junction and the A338 signs show which car parks still have space."
           }
         },
         {
@@ -360,7 +366,7 @@
           "name": "Do Blue Badge holders park free in Bournemouth car parks?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "BCP does not publish an answer, and we are not going to guess one. The council&rsquo;s own guidance says a Blue Badge covers on-street parking and that &ldquo;different rules apply to off-street car parks&rdquo;, which &ldquo;vary between councils&rdquo; &mdash; and tells you to check the signs on display. So read the sign at the machine before paying."
+            "text": "BCP does not publish an answer, and we are not going to guess one. The council’s own guidance says a Blue Badge covers on-street parking and that “different rules apply to off-street car parks”, which “vary between councils” — and tells you to check the signs on display. So read the sign at the machine before paying."
           }
         },
         {
@@ -368,7 +374,7 @@
           "name": "How do I pay for parking in Bournemouth?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Card at most machines, or the RingGo app &mdash; BCP switched to RingGo only in September 2025, so PayByPhone and JustPark no longer work. Boscombe Undercliff&rsquo;s page said it could not take card payments when we checked on 17 September 2026, so cash or RingGo there. And note BCP&rsquo;s warning: RingGo does not use QR codes, so do not scan a QR code on a parking sign."
+            "text": "Card at most machines, or the RingGo app — BCP switched to RingGo only in September 2025, so PayByPhone and JustPark no longer work. Boscombe Undercliff’s page said it could not take card payments when we checked on 17 September 2026, so cash or RingGo there. And note BCP’s warning: RingGo does not use QR codes, so do not scan a QR code on a parking sign."
           }
         },
         {
@@ -376,7 +382,7 @@
           "name": "Which Bournemouth beach car parks close at night?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Four of the seafront car parks do, as BCP&rsquo;s own pages said on 17 September 2026: Hengistbury Head is locked from 10pm to 5am, Solent Beach is open 5am to 10pm, Warren Edge&rsquo;s gate is closed from 11.59pm to 8am, and Boscombe Undercliff has no vehicle access from midnight to 8am. Alum Chine, Durley Chine, Overstrand and the car parks by the pier are open 24 hours."
+            "text": "Four of the seafront car parks do, as BCP’s own pages said on 17 September 2026: Hengistbury Head is locked from 10pm to 5am, Solent Beach is open 5am to 10pm, Warren Edge’s gate is closed from 11.59pm to 8am, and Boscombe Undercliff has no vehicle access from midnight to 8am. Alum Chine, Durley Chine, Overstrand and the car parks by the pier are open 24 hours."
           }
         },
         {
@@ -384,14 +390,13 @@
           "name": "How much is Bournemouth beach parking in winter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "From 1 November to 14 March most seafront car parks are &pound;2.70 for two hours or &pound;5.30 for 24 hours, and the car parks by the pier are &pound;2.40 for an hour or &pound;20.90 for 24 hours. Boscombe Undercliff switches earlier, on 29 October: &pound;2.70 up to two hours, &pound;5.30 over. As published by BCP on 17 September 2026."
+            "text": "From 1 November to 14 March most seafront car parks are £2.70 for two hours or £5.30 for 24 hours, and the car parks by the pier are £2.40 for an hour or £20.90 for 24 hours. Boscombe Undercliff switches earlier, on 29 October: £2.70 up to two hours, £5.30 over. As published by BCP on 17 September 2026."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -429,8 +434,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -523,7 +528,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -659,7 +664,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -674,7 +679,7 @@
           <a href="#carparks" class="button secondary button--lg">Every car park</a>
         </div>
         <ul class="page-hero__chips mono"><li>&#9679; Prices from BCP, dated</li><li>&#9679; No made-up free-parking tips</li><li>&#9679; Written by locals</li></ul>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 16 November 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 16 November 2026</span></p>
       </div>
     </section>
     <section class="section b365 b365--dusk" id="fines" aria-label="Parking penalty trial">
@@ -1053,8 +1058,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1109,7 +1114,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

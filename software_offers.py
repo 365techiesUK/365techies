@@ -6,6 +6,7 @@
 # CSP approved, Wirehive (Pax8 UK) authorised as indirect provider, Pax8 Microsoft partner shell 114871 submitted.)
 # price=None: no published price yet - the card says "Ask us for today's price".
 from urllib.parse import quote
+import plan_ui as _PU
 
 # pax8=(Pax8 product id, its 1-year commitment term id): what the portal's "Order in Pax8" button orders (api/m365-order.php,
 # 9 Oct 2026). Read from the Pax8 API that day (GET /products/{id} + /dependencies). The ids are not secret.
@@ -131,6 +132,7 @@ def _bundle_card(key):
             f'            <h3 class="swb-name">{b["name"]}</h3>\n'
             f'            <p class="swb-desc">{b["desc"]}</p>\n'
             f'            <p class="swb-price"><b>&pound;{b["price"]}</b><span>per person a month, one computer each &middot; no VAT to add</span></p>\n'
+            f'            <p class="swb-t" data-each="{b["price"]}" hidden><b></b><span></span></p>\n'
             f'            <ul class="swb-list">\n{items}\n            </ul>\n'
             f'            <a class="button primary" href="{href}" aria-label="Order online: {b["name"]}">Order online</a>\n'
             f'          </article>')
@@ -144,6 +146,7 @@ def bundles_section():
           <h2 class="section-title section-title--center" data-title>Business Care bundles<span class="title-underline title-underline--center"></span></h2>
           <p class="lede lede--center" data-reveal>Your IT support and your Microsoft 365 in one price per person, with remote fixes included. We&rsquo;re not VAT registered, so the price you see is the price you pay.</p>
         </div>
+        <div class="swb-n" hidden role="group" aria-label="How many people?"><span>How many people?</span><span class="swb-n__c"><button type="button" data-d="-1" aria-label="One person fewer">&minus;</button><b aria-live="polite">5</b><button type="button" data-d="1" aria-label="One more person">+</button></span></div>
         <div class="swb-grid">
 {cards}
         </div>
@@ -162,6 +165,8 @@ def bundles_section():
       .swb-save{{margin:.2rem 0 .3rem;font-size:.88rem;color:var(--green,#00ce1b)}}
       .swb-card .button{{align-self:flex-start;white-space:nowrap}}
       </style>
+      <style data-no-theme>{_PU._min(_PU.TEAM_CSS)}</style>
+      <script>{_PU.TEAM_JS}</script>
     </section>'''
 
 CONTACT = "/contact/?topic=software-we-supply&amp;product="
@@ -271,4 +276,6 @@ def insert(slug, content):
         return content
     i = content.find('<details class="faq"')
     s = content.rfind("<section", 0, i) if i >= 0 else -1
+    if s < 0:   # 24 Dec 2026: on a page with no FAQs, above "also on every plan" and the closing panel
+        s = min((k for k in (content.rfind('    <section class="pal"'), content.rfind('    <section class="cta-band"')) if k >= 0), default=-1)
     return content[:s] + html + "\n" + content[s:] if s >= 0 else content + "\n" + html

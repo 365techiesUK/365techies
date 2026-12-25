@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/refurbished-dell-latitude-7000/#webpage",
       "url": "https://365techies.co.uk/refurbished-dell-latitude-7000/",
       "name": "Refurbished Latitude 7000 Series",
-      "description": "Refurbished Dell Latitude 7000 ultralight laptops from &pound;520 &mdash; 16GB RAM, new 1TB Samsung 990 PRO, setup included, 5-year guarantee. Bournemouth &amp; UK-wide.",
+      "description": "Refurbished Dell Latitude 7000 ultralight laptops from £520 — 16GB RAM, new 1TB Samsung 990 PRO, setup included, 5-year guarantee. Bournemouth & UK-wide.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -300,12 +306,18 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/refurbished-dell-latitude-7000/#service",
       "name": "Refurbished Dell Latitude 7000 Series Laptops",
-      "description": "Refurbished Dell Latitude 7000 ultralight laptops from &pound;520 &mdash; 16GB RAM, new 1TB Samsung 990 PRO, setup included, 5-year guarantee. Bournemouth &amp; UK-wide.",
+      "description": "Refurbished Dell Latitude 7000 ultralight laptops from £520 — 16GB RAM, new 1TB Samsung 990 PRO, setup included, 5-year guarantee. Bournemouth & UK-wide.",
       "serviceType": "Refurbished Dell Latitude 7000 Series Laptops",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -320,25 +332,25 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Tell us what you do",
-          "text": "Call 01202 775566 or text 07520 615332 and describe a normal working day &mdash; travel, apps, screens. That tells us whether an 11th-gen bargain or a 12th-gen sweet spot suits you."
+          "text": "Call 01202 775566 or text 07520 615332 and describe a normal working day — travel, apps, screens. That tells us whether an 11th-gen bargain or a 12th-gen sweet spot suits you."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "We match a machine and grade",
-          "text": "We pick from current stock &mdash; model, cosmetic grade and spec &mdash; and give you today&rsquo;s honest price. Because 7000-series RAM can never be upgraded, we make sure it&rsquo;s 16GB from day one."
+          "text": "We pick from current stock — model, cosmetic grade and spec — and give you today’s honest price. Because 7000-series RAM can never be upgraded, we make sure it’s 16GB from day one."
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "We build and test it",
-          "text": "A new 1TB Samsung 990 PRO SSD goes in (2TB +&pound;185, 4TB +&pound;420), the old drive is securely wiped, Windows 11 Home or Pro, professionally set up is installed and the whole machine is fully tested."
+          "text": "A new 1TB Samsung 990 PRO SSD goes in (2TB +£185, 4TB +£420), the old drive is securely wiped, Windows 11 Home or Pro, professionally set up is installed and the whole machine is fully tested."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Setup and handover",
-          "text": "We set it up and move your data across &mdash; included in the price. We bring it to you locally, meet you at the Kinson Community Centre by appointment, or deliver it anywhere in the UK, backed by our 5-year guarantee (with a support plan)."
+          "text": "We set it up and move your data across — included in the price. We bring it to you locally, meet you at the Kinson Community Centre by appointment, or deliver it anywhere in the UK, backed by our 5-year guarantee (with a support plan)."
         }
       ]
     },
@@ -357,7 +369,7 @@
         {
           "@type": "PropertyValue",
           "name": "Memory",
-          "value": "16GB as standard (soldered &mdash; the series rule)"
+          "value": "16GB as standard (soldered — the series rule)"
         },
         {
           "@type": "PropertyValue",
@@ -403,7 +415,7 @@
           "name": "Why is a refurbished Latitude 7000 sometimes cheaper than a 5000?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Supply. The 7000 was the premium tier big companies bought in volume for senior staff, and when those fleet leases end the machines reach the used market in large numbers. An older premium compact is often more plentiful than a newer mid-range 5000 &mdash; so the lighter, nicer laptop can carry the smaller price tag. Our <a href=\"/dell-latitude-series-explained-3000-5000-7000/\">series explainer</a> covers the full picture."
+            "text": "Supply. The 7000 was the premium tier big companies bought in volume for senior staff, and when those fleet leases end the machines reach the used market in large numbers. An older premium compact is often more plentiful than a newer mid-range 5000 — so the lighter, nicer laptop can carry the smaller price tag. Our series explainer covers the full picture."
           }
         },
         {
@@ -411,7 +423,7 @@
           "name": "Can I add more RAM to a Latitude 7000 later?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; and this is the most important thing to know about the series. The RAM is soldered on every 7000 model, with no memory slots at all, so the RAM it has is the RAM it keeps for ever. That&rsquo;s why we stock 16GB as standard and won&rsquo;t recommend 8GB units. The series maximum is 32GB, factory-fitted only."
+            "text": "No — and this is the most important thing to know about the series. The RAM is soldered on every 7000 model, with no memory slots at all, so the RAM it has is the RAM it keeps for ever. That’s why we stock 16GB as standard and won’t recommend 8GB units. The series maximum is 32GB, factory-fitted only."
           }
         },
         {
@@ -419,7 +431,7 @@
           "name": "Is 16GB enough?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For almost everyone, yes &mdash; comfortable for Windows 11, Office, dozens of browser tabs and video calls, for years to come. Because it can never be upgraded, 16GB is the sensible minimum; if you run heavyweight multitasking all day, ask us about 32GB units when they&rsquo;re in stock."
+            "text": "For almost everyone, yes — comfortable for Windows 11, Office, dozens of browser tabs and video calls, for years to come. Because it can never be upgraded, 16GB is the sensible minimum; if you run heavyweight multitasking all day, ask us about 32GB units when they’re in stock."
           }
         },
         {
@@ -427,7 +439,7 @@
           "name": "Should I pay more for an i7?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not automatically. The 11th-gen models (7320/7420) are all four-core chips, and a 12th-gen i5 (7330/7430) with ten cores comfortably beats an 11th-gen i7 in multi-core work. Pay for the newer generation, not the badge &mdash; we&rsquo;ll tell you straight which chip in stock is actually the faster one."
+            "text": "Not automatically. The 11th-gen models (7320/7420) are all four-core chips, and a 12th-gen i5 (7330/7430) with ten cores comfortably beats an 11th-gen i7 in multi-core work. Pay for the newer generation, not the badge — we’ll tell you straight which chip in stock is actually the faster one."
           }
         },
         {
@@ -435,15 +447,15 @@
           "name": "Does the Samsung 990 PRO run at full speed in every model?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Honestly, no. In the 7330 and 7430 the slot is PCIe Gen4, so it runs flat out. In the 7320 and 7420 the slot is Gen3, so the drive caps at around 3.5 GB/s &mdash; still a huge real-world upgrade, and the PRO&rsquo;s endurance and Samsung 5-year guarantee are the reason we fit it regardless."
+            "text": "Honestly, no. In the 7330 and 7430 the slot is PCIe Gen4, so it runs flat out. In the 7320 and 7420 the slot is Gen3, so the drive caps at around 3.5 GB/s — still a huge real-world upgrade, and the PRO’s endurance and Samsung 5-year guarantee are the reason we fit it regardless."
           }
         },
         {
           "@type": "Question",
-          "name": "Why don&rsquo;t you publish a price for the Latitude 7440?",
+          "name": "Why don’t you publish a price for the Latitude 7440?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The 7440 takes only the small M.2 2230 drive size &mdash; Samsung&rsquo;s retail PRO drives are the longer 2280 shape and physically don&rsquo;t fit. We fit a quality NVMe drive of the equivalent class and quote each 7440 individually, so the price reflects the exact unit and drive. <a href=\"/contact/\">Get in touch</a> for a quote."
+            "text": "The 7440 takes only the small M.2 2230 drive size — Samsung’s retail PRO drives are the longer 2280 shape and physically don’t fit. We fit a quality NVMe drive of the equivalent class and quote each 7440 individually, so the price reflects the exact unit and drive. Get in touch for a quote."
           }
         },
         {
@@ -451,15 +463,15 @@
           "name": "What do grades A, B and C mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Looks only &mdash; nothing else. Grade A is close to pristine, B has light signs of use, C shows honest wear. Every grade is securely wiped, fully tested and working, gets the same new Samsung SSD and the same 365 Techies 5-year guarantee. The grade changes the price, never the reliability."
+            "text": "Looks only — nothing else. Grade A is close to pristine, B has light signs of use, C shows honest wear. Every grade is securely wiped, fully tested and working, gets the same new Samsung SSD and the same 365 Techies 5-year guarantee. The grade changes the price, never the reliability."
           }
         },
         {
           "@type": "Question",
-          "name": "What&rsquo;s included in the price, and do you deliver?",
+          "name": "What’s included in the price, and do you deliver?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "16GB RAM, a new 1TB Samsung 990 PRO, Windows 11 Home or Pro, professionally set up, full testing, setup and your data moved across &mdash; all included, no extras at checkout. We&rsquo;ll bring it to you locally and set it up, or deliver UK-wide. See the whole range at our <a href=\"/dell-hardware/\">refurbished Dell shop</a>."
+            "text": "16GB RAM, a new 1TB Samsung 990 PRO, Windows 11 Home or Pro, professionally set up, full testing, setup and your data moved across — all included, no extras at checkout. We’ll bring it to you locally and set it up, or deliver UK-wide. See the whole range at our refurbished Dell shop."
           }
         },
         {
@@ -467,14 +479,13 @@
           "name": "Why are refurbished laptops more expensive than they used to be?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because the memory chips inside every computer have risen sharply in price &mdash; AI data centres are buying storage and memory at unprecedented scale, which has pushed up the cost of the SSDs we fit. The brand-new 1TB Samsung 990 PRO in every machine now costs around &pound;230 on its own. Refurbished business-grade Dell remains the best-value response: the full story is on our <a href=\"/why-computer-prices-have-gone-up/\">why computer prices have gone up</a> page."
+            "text": "Because the memory chips inside every computer have risen sharply in price — AI data centres are buying storage and memory at unprecedented scale, which has pushed up the cost of the SSDs we fit. The brand-new 1TB Samsung 990 PRO in every machine now costs around £230 on its own. Refurbished business-grade Dell remains the best-value response: the full story is on our why computer prices have gone up page."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -512,8 +523,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -606,7 +617,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -742,7 +753,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -754,11 +765,11 @@
           <h1>Refurbished Dell Latitude <em class="grad grad--cyan">7000 Series</em></h1>
           <p class="lede">The Latitude 7000 is Dell&rsquo;s premium lightweight business tier &mdash; and because so many come off corporate fleets, a refurbished one can actually cost less than a newer mid-range 5000. Every machine we sell gets 16GB of RAM, a new 1TB Samsung 990 PRO SSD, Windows 11 Home or Pro, professionally set up and our 5-year guarantee, with setup and your data moved across included in the price.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -782,14 +793,14 @@
     <section class="section section--alt" aria-label="At a glance">
       <div class="wrap" data-reveal>
         <div class="section-head"><h2 class="section-title section-title--center">The 7000 line-up at a glance<span class="title-underline title-underline--center"></span></h2></div>
-        <div class="cmp-wrap"><table class="cmp-table cmp-table--vs"><thead><tr><th>Model</th><th>Screen</th><th>Intel generation</th><th>Typical spec</th><th>Guide price</th><th>Best for</th></tr></thead><tbody><tr><td><strong>Latitude 7320</strong></td><td>13.3-inch</td><td>11th-gen (4-core)</td><td>i5 &middot; 16GB &middot; new 1TB 990 PRO (runs at Gen3)</td><td>from &pound;520</td><td>Lightest way in on a budget</td></tr><tr><td><strong>Latitude 7420</strong></td><td>14-inch</td><td>11th-gen (4-core)</td><td>i5 &middot; 16GB &middot; new 1TB 990 PRO (runs at Gen3)</td><td>&pound;520</td><td>Bigger screen, everyday work</td></tr><tr><td><strong>Latitude 7330</strong></td><td>13.3-inch</td><td>12th-gen (10-core)</td><td>i5 &middot; 16GB &middot; new 1TB 990 PRO (full Gen4)</td><td>&pound;560</td><td>Maximum portability with modern pace</td></tr><tr><td><strong>Latitude 7430</strong></td><td>14-inch</td><td>12th-gen (10-core)</td><td>i5 &middot; 16GB &middot; new 1TB 990 PRO (full Gen4)</td><td class="hi">&pound;570</td><td>The all-round value pick</td></tr></tbody></table><p><em>The 13th-gen Latitude 7440 (and the featherweight 7330 Ultralight) take the small M.2 2230 drive size only, so we fit a quality NVMe equivalent and quote those individually &mdash; call 01202 775566. Exact prices depend on the machine in stock and its grade.</em></p></div>
+        <div class="cmp-wrap"><table class="cmp-table cmp-table--vs"><thead><tr><th>Model</th><th>Screen</th><th>Intel generation</th><th>Typical spec</th><th>Guide price</th><th>Best for</th></tr></thead><tbody><tr><td><strong>Latitude 7320</strong></td><td>13.3-inch</td><td>11th-gen (4-core)</td><td>i5 &middot; 16GB &middot; new 1TB 990 PRO (runs at Gen3)</td><td>from &pound;520</td><td>Lightest way in on a budget</td></tr><tr><td><strong>Latitude 7420</strong></td><td>14-inch</td><td>11th-gen (4-core)</td><td>i5 &middot; 16GB &middot; new 1TB 990 PRO (runs at Gen3)</td><td>&pound;520</td><td>Bigger screen, everyday work</td></tr><tr><td><strong>Latitude 7330</strong></td><td>13.3-inch</td><td>12th-gen (10-core)</td><td>i5 &middot; 16GB &middot; new 1TB 990 PRO (full Gen4)</td><td>&pound;560</td><td>Maximum portability with modern pace</td></tr><tr><td><strong>Latitude 7430</strong></td><td>14-inch</td><td>12th-gen (10-core)</td><td>i5 &middot; 16GB &middot; new 1TB 990 PRO (full Gen4)</td><td class="hi">&pound;570</td><td>The all-round value pick</td></tr></tbody></table><p><em>The 13th-gen Latitude 7440 (and the featherweight 7330 Ultralight) take the small M.2 2230 drive size only, so we fit a quality NVMe equivalent and quote those individually &mdash; call 01202&nbsp;775566. Exact prices depend on the machine in stock and its grade.</em></p></div>
       </div>
     </section>
     <section id="s2" class="section section--alt" aria-label="Four models we price, one we quote">
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">THE LINE-UP</p>
         <h2 class="section-title" data-title>Four models we price, one we quote<span class="title-underline"></span></h2>
-<p>Every typical price below includes <strong>16GB of RAM, a new 1TB Samsung 990 PRO SSD, Windows 11 Home or Pro, professionally set up, setup and your data moved across</strong> &mdash; nothing added at the till.</p><ul><li><strong>Latitude 7320 (13.3-inch, 11th-gen)</strong> &mdash; the smallest, lightest way in: typically from <strong>&pound;520</strong>.</li><li><strong>Latitude 7420 (14-inch, 11th-gen)</strong> &mdash; the same platform with a roomier screen: typically <strong>&pound;520</strong>.</li><li><strong>Latitude 7330 (13.3-inch, 12th-gen)</strong> &mdash; ten CPU cores in a genuinely tiny laptop: typically <strong>&pound;560</strong>.</li><li><strong>Latitude 7430 (14-inch, 12th-gen)</strong> &mdash; our value pick: modern 10-core pace, the bigger screen and full-speed storage: typically <strong>&pound;570</strong>.</li></ul><p>The newest model, the <strong>Latitude 7440 (14-inch, 13th-gen)</strong>, we quote individually. It takes only the small M.2 2230 drive size, so it gets a different (equally good) SSD, and its price moves with stock.</p><p>The exact price always depends on the machine in stock and its grade &mdash; we grade A, B or C by looks only, and every grade is fully tested and working. <strong>Call 01202 775566 for today&rsquo;s price.</strong></p>
+<p>Every typical price below includes <strong>16GB of RAM, a new 1TB Samsung 990 PRO SSD, Windows 11 Home or Pro, professionally set up, setup and your data moved across</strong> &mdash; nothing added at the till.</p><ul><li><strong>Latitude 7320 (13.3-inch, 11th-gen)</strong> &mdash; the smallest, lightest way in: typically from <strong>&pound;520</strong>.</li><li><strong>Latitude 7420 (14-inch, 11th-gen)</strong> &mdash; the same platform with a roomier screen: typically <strong>&pound;520</strong>.</li><li><strong>Latitude 7330 (13.3-inch, 12th-gen)</strong> &mdash; ten CPU cores in a genuinely tiny laptop: typically <strong>&pound;560</strong>.</li><li><strong>Latitude 7430 (14-inch, 12th-gen)</strong> &mdash; our value pick: modern 10-core pace, the bigger screen and full-speed storage: typically <strong>&pound;570</strong>.</li></ul><p>The newest model, the <strong>Latitude 7440 (14-inch, 13th-gen)</strong>, we quote individually. It takes only the small M.2 2230 drive size, so it gets a different (equally good) SSD, and its price moves with stock.</p><p>The exact price always depends on the machine in stock and its grade &mdash; we grade A, B or C by looks only, and every grade is fully tested and working. <strong>Call 01202&nbsp;775566 for today&rsquo;s price.</strong></p>
       </div>
     </section>
     <section id="s3" class="section" aria-label="The soldered-RAM rule &mdash; the one thing you must get right">
@@ -942,7 +953,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="section" aria-label="Free PC health check" id="health-check-link">
       <div class="wrap" style="max-width:980px">
         <p class="eyebrow mono">BEFORE YOU BUY</p>
@@ -998,12 +1009,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Want a premium laptop without the premium price?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>Call 01202 775566 or text 07520 615332 &mdash; tell us what you do all day and we&rsquo;ll match you to the right machine and grade in stock, with today&rsquo;s honest price.</p>
+        <p class="lede lede--center" data-reveal>Call 01202&nbsp;775566 or text 07520&nbsp;615332 &mdash; tell us what you do all day and we&rsquo;ll match you to the right machine and grade in stock, with today&rsquo;s honest price.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/contact/" class="button secondary button--lg">Talk to a Techie</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1245,8 +1256,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1301,7 +1312,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

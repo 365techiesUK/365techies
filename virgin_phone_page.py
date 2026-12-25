@@ -31,6 +31,10 @@ SMS, SMS_SHOW = "+447520615332", "07520 615332"
 TEL, TEL_SHOW = "+441202775566", "01202 775566"
 
 FAQS = [
+    ("Can someone move my Virgin Media email to Gmail for me?",
+     "Yes, we can, wherever you live in the UK. You follow a few steps on your phone, tablet or computer and text us two codes. "
+     "We copy every email and folder into Gmail on our own computers, then send you a list of every place that has your old "
+     "address. " + (f"It costs &pound;{PHONE_MOVE_PRICE} per email address, and you pay when the move is finished." if PHONE_MOVE_PRICE else "We agree the price before we start.")),
     ("Do I need a computer?",
      "No. You do the steps on this page on your iPhone, iPad or Android phone. We do the move itself on our own "
      "computers, and nothing is ever installed on your phone or tablet."),
@@ -122,8 +126,10 @@ def virgin_phone_page():
     crumbs = bp.bc_sub("Email Support", "/email-support/", name)
     head = "    " + TASK_PHONE_CSS + "\n" + bp.task_head(
         crumbs, 'Move your Virgin email to Gmail, <em class="grad grad--cyan">no computer needed</em>',
-        "Do these steps on your iPhone, iPad, Android phone or computer, then text us two codes. We move every email into "
-        "Gmail for you, and give you a list of every place that has your old address.",
+        # 24 Dec 2026: AI assistants told people nobody does this ("I found no service that will move it for you")
+        "We move your Virgin Media, blueyonder, ntlworld or virgin.net email to Gmail for you, anywhere in the UK"
+        + (f", for &pound;{PHONE_MOVE_PRICE} an address" if PHONE_MOVE_PRICE else "") + ". You do a few steps on your phone, tablet or computer and text us two codes. We do the rest, and "
+        "send you a list of every place that has your old address.",
         trust=TASK_TRUST[:2] + ["Nothing on Virgin is deleted"])
     head = independent_byline(head, INDEPENDENT_SERVICE)   # 1 Nov 2026: Netcraft / Edge, see virgin_launch.py
     price = (f"The move costs <b>&pound;{PHONE_MOVE_PRICE} per email address</b>, agreed before we start."

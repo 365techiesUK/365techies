@@ -41,12 +41,12 @@ _SRC = 'style="font-size:.9rem;color:var(--muted)"'
 SEO_WAVE14_PAGES = [
  {'slug': 'eircom-email-price-increase',
   'title': 'Eircom Email Price Rise to &euro;18.99: Save Your Emails First',
-  'metaDesc': 'eir webmail goes up to €18.99 a month on 1 November 2026, and cancelling deletes your eircom.net emails. How to copy them out safely before you decide.',
+  'metaDesc': 'eir webmail is €18.99 a month from 1 November 2026, and cancelling deletes your eircom.net emails. How to copy them out safely before you decide.',
   'ogTitle': 'eircom.net Email Price Rise to &euro;18.99: Save Your Emails Before You Cancel',
   'crumbName': 'eircom email price rise',
   'eyebrow': '// EMAIL &middot; IRELAND',
-  'h1': 'eircom.net email goes up to &euro;18.99 a month on 1 November 2026. How to keep your emails if you leave',
-  'lede': 'eir is raising the price of its webmail again. If you cancel, eir deletes the address and everything in it, and nothing is forwarded. Here are your choices, and the order to do things in so you lose nothing.',
+  'h1': 'eircom.net email is &euro;18.99 a month from 1 November 2026. How to keep your emails if you leave',
+  'lede': 'eir has put up the price of its webmail again. If you cancel, eir deletes the address and everything in it, and nothing is forwarded. Here are your choices, and the order to do things in so you lose nothing.',
   'ctaHead': 'Rather someone did the move with you?',
   'ctaSub': 'We are 365 Techies, an independent IT support company in Bournemouth, England, and we move email for people remotely on Windows PCs. Call +44 1202 775566 or send us a message, and we will tell you honestly whether we can help and what it would cost before anything starts. We also make two free Windows apps: <a href="/techies-one-mail/">Techies One Mail</a> and <a href="/free-pc-health-check/">365 PC Manager</a>.',
   'sections': [
@@ -61,7 +61,7 @@ SEO_WAVE14_PAGES = [
     'html': '<p><strong>Keep paying.</strong> If dozens of people, your bank and your clubs all know your eircom.net address, &euro;18.99 a month may be worth it for now &mdash; but it is the price of staying, not a fix.</p>'
             '<p><strong>Move to a free address</strong> such as Gmail or Outlook.com. Your address changes, because an @eircom.net address belongs to eir and cannot be taken to another provider. Your old emails can come with you if you copy them before you cancel.</p>'
             '<p><strong>Get an address of your own.</strong> For a business, or anyone tired of moving, an address on your own domain (yourname.ie, for example) with a mailbox you pay for stays yours whoever provides it. It costs a little, but this never happens to you again.</p>'
-            '<p><strong>Our view:</strong> for most people a free Gmail or Outlook.com address, with the old emails copied in, is the sensible move. Give yourself a few weeks: there is no rush to cancel on 1 November itself if a month&rsquo;s fee buys you a calm move.</p>'},
+            '<p><strong>Our view:</strong> for most people a free Gmail or Outlook.com address, with the old emails copied in, is the sensible move. Give yourself a few weeks: there is no rush to cancel today if a month&rsquo;s fee buys you a calm move.</p>'},
    {'eyebrow': '// THE ORDER THAT LOSES NOTHING',
     'h2': 'Before you cancel: do these in order',
     'html': '<ol>'

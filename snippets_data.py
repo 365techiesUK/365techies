@@ -219,6 +219,10 @@ SNIPPETS = {
     # ---- Microsoft 365 / Office / OneDrive
     "microsoft-office-unlicensed-product-error": {
         "title": "Fix the Office Unlicensed Product Error in Word &amp; Excel",
+        "desc": "Word or Excel says Unlicensed Product? Open File, then Account, and check you're signed in with the account that pays for it. Then try these fixes.",
+    },
+    "laptop-turns-off-when-unplugged": {
+        "desc": "Laptop dies the moment you unplug it? The battery is usually worn out. Run Windows' own battery report to check, then see what else it could be.",
     },
     "microsoft-365-vs-google-workspace": {
         "desc": "An even-handed comparison for business: desktop apps, offline working, email, video, storage, security and price. Which one actually suits your team.",
@@ -657,7 +661,7 @@ SNIPPETS = {
     # the number to ring. The price is the page's own plan-card figure.
     "business-it-support-plans": {
         "title": "Business IT Support Plans | From £24.38, No Lock-In",
-        "desc": "Monthly IT support plans for Dorset small businesses from £24.38 per person, per computer, no lock-in. Microsoft 365 looked after, no call-out fee. Call 01202 775566.",
+        "desc": "Small business IT support from £24.38 a month per computer, no lock-in. Remote help anywhere in the UK, visits across Dorset. Call 01202 775566.",
     },
     "business-wifi-installation": {
         "desc": "What business WiFi installation actually costs in Dorset, and what a proper job includes: VLANs, fast roaming, captive portals, licence traps and PoE.",
@@ -684,7 +688,7 @@ SNIPPETS = {
         # links - Google associated it with nothing. Not a CTR play (head-term title fixes
         # were falsified the same day); a RELEVANCE title naming what the page covers.
         "title": "Email Support: Outlook, BT, Sky, TalkTalk &amp; Virgin Media",
-        "desc": "Outlook, Microsoft 365 and business email help. Fix email that will not send or receive, sort passwords, set up new accounts and stop the spam.",
+        "desc": "Email won't send or arrive? We fix Outlook, BT, Sky, TalkTalk, Virgin Media and Microsoft 365 email remotely, anywhere in the UK, usually for £60.",
     },
     "event-wifi-dorset": {
         "desc": "Internet for events, live streams and content production anywhere in Dorset, delivered from a solar-powered off-grid van that needs no mains power.",
@@ -738,7 +742,7 @@ SNIPPETS = {
         "desc": "Ransomware recovery for homes and small businesses across Bournemouth, Poole and Dorset. Do not pay the ransom. We contain it, then restore from backup.",
     },
     "remote-it-support": {
-        "desc": "Fast, secure remote IT support for homes and businesses anywhere in the UK. Most computer problems fixed online in minutes, with no waiting for a visit.",
+        "desc": "Remote computer help anywhere in the UK, usually £60, agreed before we start. We connect securely, you watch on screen, and most jobs start in minutes.",
     },
     "rural-and-farm-wifi-dorset": {
         "desc": "Wi-Fi and internet for farms, glamping sites, holiday lets and rural businesses across Dorset. Site surveys, long-range outdoor Wi-Fi, Starlink and 4G/5G.",
@@ -763,7 +767,7 @@ SNIPPETS = {
         "desc": "Slow computer repair in Bournemouth, Poole and Dorset. We diagnose why your PC or laptop is slow and fix it: SSD upgrades, malware, startup bloat.",
     },
     "small-business-it-support": {
-        "desc": "Monthly IT support for small businesses that need professional help without employing anyone in-house. Microsoft 365, security, backups and staff support.",
+        "desc": "Your small business IT looked after from £24.38 a month per computer: Microsoft 365, security, backups and staff support, anywhere in the UK. No lock-in.",
     },
     "static-site-vs-wordpress-small-business": {
         "title": "Static Site vs WordPress for Small Business",
@@ -790,7 +794,7 @@ SNIPPETS = {
         "desc": "Symptom-by-symptom WiFi troubleshooting for UK homes and small offices: slow WiFi, drop-outs at the same time daily, and WiFi calling that fails.",
     },
     "windows-11-support": {
-        "desc": "Help with Windows 11 upgrades, compatibility checks, updates, slow performance and new PC setup, for homes and businesses across Bournemouth and Poole.",
+        "desc": "Help with Windows 11 upgrades, compatibility checks, updates, slow performance and new PC setup. Remotely anywhere in the UK, or in person in Dorset.",
     },
     "windows-11-upgrade-service": {
         "title": "Windows 11 Upgrade Service, &pound;60: Done Remotely, UK-Wide",
@@ -1042,7 +1046,7 @@ SNIPPETS = {
         "desc": "OneDrive files or documents vanished on Windows 11? Do not panic, they are usually recoverable. Real, safe recovery steps plus same-day remote help.",
     },
     "it-support-for-retired-users": {
-        "desc": "Friendly, patient computer help for retired users. Unhurried support with laptops, email, printers, online accounts, photos, video calls and scam checks.",
+        "desc": "Friendly, patient computer help for retired people, anywhere in the UK: laptops, email, printers, online accounts, photos, video calls and scam checks.",
     },
     "cisco-aironet-end-of-life": {
         "desc": "End-of-sale, end-of-software-maintenance and last-date-of-support dates for Cisco Aironet access points, from Cisco's own bulletins, and what each means.",

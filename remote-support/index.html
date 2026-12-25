@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -288,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-12-19"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "FAQPage",
@@ -299,23 +305,23 @@
           "name": "How much does a remote fix cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most remote fixes are <strong>&pound;60</strong>, which covers up to an hour. We connect first to confirm exactly what&rsquo;s needed, then agree the cost with you before any chargeable work &mdash; so you always know the price before we fix anything. On a monthly plan? Remote support is included &mdash; just call."
+            "text": "Most remote fixes are £60, which covers up to an hour. We connect first to confirm exactly what’s needed, then agree the cost with you before any chargeable work — so you always know the price before we fix anything. On a monthly plan? Remote support is included — just call."
           }
         },
         {
           "@type": "Question",
-          "name": "Do I have to commit before you know what&rsquo;s wrong?",
+          "name": "Do I have to commit before you know what’s wrong?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. A senior techie connects securely first simply to confirm what needs doing, then confirms the quote with you. Nothing chargeable happens until you&rsquo;ve agreed the price."
+            "text": "No. A senior techie connects securely first simply to confirm what needs doing, then confirms the quote with you. Nothing chargeable happens until you’ve agreed the price."
           }
         },
         {
           "@type": "Question",
-          "name": "What if I&rsquo;m already on your monthly support?",
+          "name": "What if I’m already on your monthly support?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Just call us to arrange help &mdash; and if we don&rsquo;t answer, leave a message and we&rsquo;ll call you back. Plan members get priority support, and your regular computer servicing appointments are fully managed &mdash; you can check or change dates and times whenever you need."
+            "text": "Just call us to arrange help — and if we don’t answer, leave a message and we’ll call you back. Plan members get priority support, and your regular computer servicing appointments are fully managed — you can check or change dates and times whenever you need."
           }
         },
         {
@@ -323,7 +329,7 @@
           "name": "Who actually connects to my computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A senior 365 techie &mdash; the same small, local, family-run team every time, never an outsourced call centre. Sessions are encrypted, you watch everything on screen, and access ends the moment the session does."
+            "text": "A senior 365 techie — the same small, local, family-run team every time, never an outsourced call centre. Sessions are encrypted, you watch everything on screen, and access ends the moment the session does."
           }
         },
         {
@@ -331,7 +337,7 @@
           "name": "What does a bigger job like a Windows reinstall cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A full <strong>Windows reinstall</strong>, or an upgrade to Windows 11, with all your data backed up is a <strong>fixed &pound;60</strong>, whether it takes a couple of hours or most of a day. Other bigger jobs are priced on how long they take. You&rsquo;ll always get the price agreed before we start."
+            "text": "A full Windows reinstall, or an upgrade to Windows 11, with all your data backed up is a fixed £60, whether it takes a couple of hours or most of a day. Other bigger jobs are priced on how long they take. You’ll always get the price agreed before we start."
           }
         },
         {
@@ -339,7 +345,7 @@
           "name": "Do I get any follow-up after a one-off remote fix?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; every pay-as-you-go remote job includes <strong>30 days of follow-up remote support</strong> to help sort any further issues on the same problem, plus a <strong>free system health check at 30 days</strong> to make sure everything&rsquo;s still running well."
+            "text": "Yes — every pay-as-you-go remote job includes 30 days of follow-up remote support to help sort any further issues on the same problem, plus a free system health check at 30 days to make sure everything’s still running well."
           }
         },
         {
@@ -347,30 +353,29 @@
           "name": "When can I book remote servicing on a plan?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Remote servicing for support customers runs <strong>Mondays, Tuesdays and Thursdays, 10am&ndash;1pm</strong>. Business customers can also book <strong>evening slots, 5pm&ndash;7pm</strong> &mdash; we recommend after-hours servicing so there&rsquo;s no disruption during the working day. You can view or change your appointment any time."
+            "text": "Remote servicing for support customers runs Mondays, Tuesdays and Thursdays, 10am–1pm. Business customers can also book evening slots, 5pm–7pm — we recommend after-hours servicing so there’s no disruption during the working day. You can view or change your appointment any time."
           }
         },
         {
           "@type": "Question",
-          "name": "Is everything free once I&rsquo;m on a plan?",
+          "name": "Is everything free once I’m on a plan?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your plan keeps your computer maintained and running smoothly &mdash; a full health check and service are <strong>included</strong>, plus a full service every 6 weeks, priority support and fully-managed servicing. It&rsquo;s about keeping a working machine hassle-free, a bit like servicing a car. And if a genuine fault ever does crop up, any work you need is <strong>discounted</strong> because you&rsquo;re on support &mdash; that&rsquo;s our customer loyalty promise. On a <a href=\"/business-it-support-plans/\">business plan</a>, remote fixes are <strong>included</strong>; on-site visits, parts and new set-ups are quoted first, with the same discount."
+            "text": "Your plan keeps your computer maintained and running smoothly — a full health check and service are included, plus a full service every 6 weeks, priority support and fully-managed servicing. It’s about keeping a working machine hassle-free, a bit like servicing a car. And if a genuine fault ever does crop up, any work you need is discounted because you’re on support — that’s our customer loyalty promise. On a business plan, remote fixes are included; on-site visits, parts and new set-ups are quoted first, with the same discount."
           }
         },
         {
           "@type": "Question",
-          "name": "What if it can&rsquo;t be fixed remotely?",
+          "name": "What if it can’t be fixed remotely?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Some jobs need hands-on work. If so, we&rsquo;ll either <a href=\"/book-a-collection/\">collect your computer or laptop</a> or come to you on-site &mdash; and <strong>either way you&rsquo;re quoted for the work before we start</strong>. For an on-site call-out we arrange the day and time with you first and phone ahead with an ETA; we never just turn up. Collections and visits cover Bournemouth, Christchurch, Poole and across Dorset."
+            "text": "Some jobs need hands-on work. If so, we’ll either collect your computer or laptop or come to you on-site — and either way you’re quoted for the work before we start. For an on-site call-out we arrange the day and time with you first and phone ahead with an ETA; we never just turn up. Collections and visits cover Bournemouth, Christchurch, Poole and across Dorset."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -408,8 +413,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -502,7 +507,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -638,7 +643,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -651,16 +656,16 @@
           <p class="lede">Email not working? Printer won&rsquo;t connect? Locked out of an account? A senior techie connects to your Windows computer and fixes it while you watch. Checking the problem is free. Most fixes are &pound;60, which covers up to an hour. If yours needs longer, we tell you the price before we carry on. Every fix includes 30 days of support.</p>
           <div class="page-hero__cta">
             <a href="/sos/" class="button primary button--lg">Download Splashtop SOS</a>
-            <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; real people, no call centre</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 19 December 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; remote help anywhere in the UK</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
           <div class="hp-intents__grid">
             <a class="hp-intent hp-c-fix" href="/sos/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3.5" width="20" height="13.5" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></span><span class="hp-intent__t">Get help on my screen now</span><span class="hp-intent__d">Download the SOS tool, then read us the code</span><span class="hp-intent__p">3 SIMPLE STEPS</span></a>
-            <a class="hp-intent hp-c-care" href="#faq"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg></span><span class="hp-intent__t">How much will a fix cost?</span><span class="hp-intent__d">Checked free, then, usually &pound;60 before we start</span><span class="hp-intent__p">PRICE AGREED FIRST</span></a>
+            <a class="hp-intent hp-c-care" href="#faq"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg></span><span class="hp-intent__t">How much will a fix cost?</span><span class="hp-intent__d">Checked free first, then usually &pound;60</span><span class="hp-intent__p">PRICE AGREED FIRST</span></a>
             <a class="hp-intent hp-c-biz" href="/book-a-collection/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.3 2.6a1 1 0 0 1-.9 1.4H3.6a1 1 0 0 1-.9-1.4L4 16"/></svg></span><span class="hp-intent__t">Can&rsquo;t be fixed remotely?</span><span class="hp-intent__d">We collect it or come to you, with a quote first</span><span class="hp-intent__p">COLLECTION OR VISIT</span></a>
             <a class="hp-intent hp-c-buy" href="/monthly-it-support/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span><span class="hp-intent__t">Stop it happening again</span><span class="hp-intent__d">A plan from &pound;18.25 a month, serviced every 6 weeks</span><span class="hp-intent__p">PRIORITY SUPPORT</span></a>
           </div>
@@ -680,7 +685,7 @@
         <li data-reveal>
           <p class="how__num mono">02</p>
           <h3>Call us</h3>
-          <p>Ring 01202 775566 and read us the 9-digit code the tool shows you. We can&rsquo;t connect without it &mdash; that code is your permission.</p>
+          <p>Ring 01202&nbsp;775566 and read us the 9-digit code the tool shows you. We can&rsquo;t connect without it &mdash; that code is your permission.</p>
         </li>
         <li data-reveal>
           <p class="how__num mono">03</p>
@@ -726,35 +731,33 @@
           <p class="lede lede--center" data-reveal>Every remote job is quoted up front on difficulty and time. Here&rsquo;s how a one-off fix compares with being on our monthly support.</p>
         </div>
         <div class="plan-grid">
-          <article class="plan-card">
-            <p class="plan-card__tag mono">ONE-OFF REMOTE FIX</p>
-            <h3>Pay as you go</h3>
+          <article class="plan-card" data-reveal>
+            <div class="plan-card__top"><h3>Pay as you go</h3></div>
             <p class="plan-card__desc">No plan needed. A senior techie connects and checks the problem <strong>free</strong>, gives you a realistic quote, and agrees it with you before any chargeable work.</p>
-            <p class="plan-card__price"><span class="from mono">USUALLY</span> &pound;60<span class="per">per remote job</span></p>
+            <p class="plan-card__price"><span class="from">usually</span> <b>&pound;60</b> <span class="mo">a job</span> <span class="per">agreed with you before we start</span></p>
+            <a href="/sos/" class="button primary plan-card__cta">Start a remote fix</a>
+            <p class="plan-card__note">A Windows reinstall or an upgrade to Windows 11, with your data backed up, is a fixed &pound;60 however long it takes.</p>
             <ul class="plan-card__features">
-              <li>Covers up to an hour &mdash; a longer job is quoted before we carry on</li>
-              <li>You watch every step; access ends the moment we&rsquo;re done</li>
+              <li>Covers up to an hour. A longer job is quoted before we carry on</li>
+              <li>You watch every step, and access ends the moment we&rsquo;re done</li>
               <li><strong>30 days&rsquo; follow-up remote support</strong> on the same issue, included</li>
               <li>A <strong>free system health check at 30 days</strong> to make sure all is well</li>
             </ul>
-            <p class="mono" style="margin:1rem 0 0;padding:.75rem .9rem;border:1px dashed rgba(125,170,220,.32);border-radius:11px;font-size:.76rem;line-height:1.55;color:var(--muted)">Fixed price &mdash; a full <strong style="color:var(--ink)">Windows reinstall or upgrade to Windows 11</strong>, with all your data backed up, however long it takes: <strong style="color:var(--cyan)">&pound;60</strong></p>
-            <a href="/sos/" class="button secondary plan-card__cta" target="_blank" rel="noopener">Start a Remote Fix</a>
           </article>
-          <article class="plan-card plan-card--business">
-            <p class="plan-card__badge mono">&#9733; BEST VALUE</p>
-            <p class="plan-card__tag mono">ON MONTHLY SUPPORT</p>
-            <h3>On a plan</h3>
-            <p class="plan-card__desc">Once everything&rsquo;s working, your plan keeps it that way &mdash; proactively maintained, problem- and hassle-free. A bit like servicing a car.</p>
-            <p class="plan-card__price"><span class="from mono">FROM</span> &pound;18.25<span class="per">/mo per person, per computer</span></p>
+          <article class="plan-card is-top" data-reveal>
+            <div class="plan-card__top"><h3>On a plan</h3><p class="plan-card__badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg>Best value</p></div>
+            <p class="plan-card__desc">Once everything&rsquo;s working, your plan keeps it that way, with problems headed off before they start. A bit like servicing a car.</p>
+            <p class="plan-card__price"><span class="from">from</span> <b>&pound;18.25</b> <span class="mo">a month</span> <span class="per">per person, per computer</span></p>
+            <a href="/monthly-it-support/" class="button primary plan-card__cta">See plans &amp; prices</a>
+            <p class="plan-card__note">No contract. Cancel any time.</p>
             <ul class="plan-card__features">
-              <li><strong>Full computer health check &amp; service included</strong></li>
+              <li>Full computer health check &amp; service included</li>
               <li>A full service <strong>every 6 weeks</strong> to keep it running sweet</li>
-              <li><strong>Priority</strong> support &mdash; just call and jump the queue</li>
-              <li>Fully-managed servicing on set days &mdash; change it any time</li>
-              <li><strong>Loyalty promise:</strong> if something does go wrong, any work you need is <strong>discounted</strong></li>
+              <li><strong>Priority</strong> support: just call and jump the queue</li>
+              <li>Servicing on set days, which you can change any time</li>
+              <li>If something does go wrong, any work you need is <strong>discounted</strong></li>
               <li><strong>Business plans:</strong> remote fixes included</li>
             </ul>
-            <a href="/monthly-it-support/" class="button primary plan-card__cta">See Plans &amp; Prices</a>
           </article>
         </div>
       </div>
@@ -846,9 +849,9 @@
         <p class="lede lede--center" data-reveal>Not an emergency? Book a convenient time and we&rsquo;ll call you.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="/book-service/" class="button primary button--lg">Book a Service</a>
-          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1090,8 +1093,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1146,7 +1149,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

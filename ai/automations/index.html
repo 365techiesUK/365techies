@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -302,10 +308,16 @@
       "name": "AI Automations",
       "description": "Workflow and business-process automation connecting the systems a business already uses, with AI steps only where they help and human approval on consequential actions.",
       "serviceType": "AI Automations",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -320,7 +332,7 @@
           "name": "Do we have to replace our existing software?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No &mdash; workflow automation is about connecting what you already have, not replacing it. We build around your current email, forms, calendar, accounts package and job systems. If a system is genuinely holding you back we will say so, but that is a separate conversation and never a condition of the work.</p>"
+            "text": "No — workflow automation is about connecting what you already have, not replacing it. We build around your current email, forms, calendar, accounts package and job systems. If a system is genuinely holding you back we will say so, but that is a separate conversation and never a condition of the work."
           }
         },
         {
@@ -328,7 +340,7 @@
           "name": "What happens when the automation gets something wrong?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>It depends where. Steps built on fixed rules behave the same way every time, so errors there are rare and show up in the logs. Steps that involve AI &mdash; reading a message, drafting a reply &mdash; can be routed through human approval, so a person checks before anything consequential leaves the building. And when a workflow meets something it does not recognise, it is built to stop and ask rather than guess. If something does go wrong, you call the same local team that built it.</p>"
+            "text": "It depends where. Steps built on fixed rules behave the same way every time, so errors there are rare and show up in the logs. Steps that involve AI — reading a message, drafting a reply — can be routed through human approval, so a person checks before anything consequential leaves the building. And when a workflow meets something it does not recognise, it is built to stop and ask rather than guess. If something does go wrong, you call the same local team that built it."
           }
         },
         {
@@ -336,7 +348,7 @@
           "name": "Is this AI? We are wary of it.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Mostly it is not, and that is deliberate. The bulk of every workflow is ordinary rule-based automation &mdash; plain rules and code that behave the same way every time. AI is used only at steps where reading or writing ordinary language genuinely helps, and we are happy to build workflows with no AI in them at all. You can see how we use AI openly in our <a href=\"/365-ai-os/\">365 AI OS demo</a>, which is a scripted demonstration and labelled as one.</p>"
+            "text": "Mostly it is not, and that is deliberate. The bulk of every workflow is ordinary rule-based automation — plain rules and code that behave the same way every time. AI is used only at steps where reading or writing ordinary language genuinely helps, and we are happy to build workflows with no AI in them at all. You can see how we use AI openly in our 365 AI OS demo, which is a scripted demonstration and labelled as one."
           }
         },
         {
@@ -344,7 +356,7 @@
           "name": "What does workflow automation cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Two parts: a monthly service subscription that covers hosting, monitoring and support, and a one-off design and build quoted by complexity. Both are confirmed in writing with your quote before anything is built. The honest answer to &ldquo;how much?&rdquo; is that it depends on the number of systems, the volume and the exception handling &mdash; which is why we quote from your actual workflow rather than publishing a number that would be wrong in both directions.</p>"
+            "text": "Two parts: a monthly service subscription that covers hosting, monitoring and support, and a one-off design and build quoted by complexity. Both are confirmed in writing with your quote before anything is built. The honest answer to “how much?” is that it depends on the number of systems, the volume and the exception handling — which is why we quote from your actual workflow rather than publishing a number that would be wrong in both directions."
           }
         },
         {
@@ -352,7 +364,7 @@
           "name": "How long does a build take?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>It depends on scope and, honestly, on how quickly we can get access to the systems involved. A simple two-system workflow is a far smaller job than a multi-step orchestration with approvals and reporting. Timescales are confirmed alongside your quote, and we build in stages, so you see the first working step early rather than waiting for a big reveal.</p>"
+            "text": "It depends on scope and, honestly, on how quickly we can get access to the systems involved. A simple two-system workflow is a far smaller job than a multi-step orchestration with approvals and reporting. Timescales are confirmed alongside your quote, and we build in stages, so you see the first working step early rather than waiting for a big reveal."
           }
         },
         {
@@ -360,14 +372,13 @@
           "name": "Where does our data go?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Through the systems in the workflow and nowhere else. We design each workflow to touch only the data it needs, we tell you exactly which systems see what &mdash; including any AI steps &mdash; and data protection is part of the design conversation from the start, not a bolt-on. We are a family-run Dorset business, not an anonymous platform, so you always know who is accountable.</p>"
+            "text": "Through the systems in the workflow and nowhere else. We design each workflow to touch only the data it needs, we tell you exactly which systems see what — including any AI steps — and data protection is part of the design conversation from the start, not a bolt-on. We are a family-run Dorset business, not an anonymous platform, so you always know who is accountable."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -405,8 +416,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -499,7 +510,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -635,7 +646,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -762,7 +773,7 @@
           <a href="/365-ai-os/" class="button secondary button--lg">Try the demo</a>
         </div>
         <ul class="page-hero__chips mono"><li>&#9679; Trading since 1995</li><li>&#9679; 4.9-star Google rating</li><li>&#9679; Run in our own business daily</li></ul>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 31 August 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 31 August 2026</span></p>
       </div>
     </section>
     <div class="wrap wrap--narrow"><div class="ai-scene" data-reveal aria-hidden="true"><svg class="ai-scene__svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><text class="ai-tx" x="24" y="26">BEFORE &#183; MANUAL</text><g class="" style="--d:0s"><rect x="30" y="36" width="62" height="40" rx="7" fill="#0a1a35" stroke="#3f6ea3" stroke-width="1.6"/><rect x="40" y="52" width="42" height="4" rx="2" fill="#24456f"/><rect x="40" y="63" width="28" height="4" rx="2" fill="#24456f"/></g><g class="ai-rise" style="--d:0.0s"><circle cx="61" cy="91.8" r="3.5" fill="none" stroke="#9fb5d3" stroke-width="1.8"/><path d="M55.4 101.6 a5.6 5.6 0 0 1 11.2 0" fill="none" stroke="#9fb5d3" stroke-width="1.8" stroke-linecap="round"/></g><g class="" style="--d:0s"><rect x="110" y="36" width="62" height="40" rx="7" fill="#0a1a35" stroke="#3f6ea3" stroke-width="1.6"/><rect x="120" y="52" width="42" height="4" rx="2" fill="#24456f"/><rect x="120" y="63" width="28" height="4" rx="2" fill="#24456f"/></g><g class="ai-rise" style="--d:0.4s"><circle cx="141" cy="91.8" r="3.5" fill="none" stroke="#9fb5d3" stroke-width="1.8"/><path d="M135.4 101.6 a5.6 5.6 0 0 1 11.2 0" fill="none" stroke="#9fb5d3" stroke-width="1.8" stroke-linecap="round"/></g><g class="" style="--d:0s"><rect x="190" y="36" width="62" height="40" rx="7" fill="#0a1a35" stroke="#3f6ea3" stroke-width="1.6"/><rect x="200" y="52" width="42" height="4" rx="2" fill="#24456f"/><rect x="200" y="63" width="28" height="4" rx="2" fill="#24456f"/></g><g class="ai-rise" style="--d:0.8s"><circle cx="221" cy="91.8" r="3.5" fill="none" stroke="#9fb5d3" stroke-width="1.8"/><path d="M215.4 101.6 a5.6 5.6 0 0 1 11.2 0" fill="none" stroke="#9fb5d3" stroke-width="1.8" stroke-linecap="round"/></g><text class="ai-tx ai-tx--hi" x="24" y="128">AFTER &#183; CONNECTED</text><path class="ai-ln ai-dash" style="--d:0s" d="M60 176 H150"/><path class="ai-ln ai-dash" style="--d:0.5s" d="M210 176 H300"/><g class="ai-beat" style="--d:0s"><circle class="ai-nd ai-glow" cx="60" cy="176" r="17"/><text class="ai-tx ai-tx--hi" x="60" y="180" text-anchor="middle">@</text></g><g class="ai-beat" style="--d:0.3s"><circle class="ai-nd ai-glow" cx="180" cy="176" r="21"/><text class="ai-tx ai-tx--hi" x="180" y="180" text-anchor="middle">flow</text></g><g class="ai-beat" style="--d:0.6s"><circle class="ai-nd ai-glow" cx="320" cy="176" r="17"/><text class="ai-tx ai-tx--hi" x="320" y="180" text-anchor="middle">CRM</text></g><path class="ai-ln" style="--d:0s" d="M180 155 V138"/><g class="ai-fade" style="--d:1.5s"><circle cx="180" cy="126" r="11" fill="rgba(0,206,27,.14)" stroke="#5fe07a" stroke-width="1.8"/><path d="M175 126 l3.4 3.6 L186 121.4" fill="none" stroke="#5fe07a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><text class="ai-tx" x="246" y="60">no re-typing,</text><text class="ai-tx" x="246" y="74">no chasing,</text><text class="ai-tx ai-tx--hi" x="246" y="88">same every time</text></svg></div></div>
@@ -942,7 +953,7 @@
           <a href="/ai/start/" class="button primary button--lg">Tell us what's wasting your time</a>
           <a href="/365-ai-os/" class="button secondary button--lg">Try the demo</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1184,8 +1195,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1240,7 +1251,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/dell-docking-station-not-working/#webpage",
       "url": "https://365techies.co.uk/dell-docking-station-not-working/",
       "name": "Dock Not Working",
-      "description": "Dell WD19 or WD22 dock not working? Step-by-step fixes for no power, a laptop that won&rsquo;t charge and monitors not detected &mdash; most dock faults are software, and a remote session, usually &pound;60, sorts the majority. Honest Dorset help.",
+      "description": "Dell WD19 or WD22 dock not working? Step-by-step fixes for no power, a laptop that won’t charge and monitors not detected — most dock faults are software, and a remote session, usually £60, sorts the majority. Honest Dorset help.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -300,7 +306,7 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/dell-docking-station-not-working/#service",
       "name": "Dell Docking Station Support, Dorset",
-      "description": "Dell WD19 or WD22 dock not working? Step-by-step fixes for no power, a laptop that won&rsquo;t charge and monitors not detected &mdash; most dock faults are software, and a remote session, usually &pound;60, sorts the majority. Honest Dorset help.",
+      "description": "Dell WD19 or WD22 dock not working? Step-by-step fixes for no power, a laptop that won’t charge and monitors not detected — most dock faults are software, and a remote session, usually £60, sorts the majority. Honest Dorset help.",
       "serviceType": "Dell Docking Station Support, Dorset",
       "areaServed": {
         "@type": "AdministrativeArea",
@@ -314,31 +320,31 @@
     {
       "@type": "HowTo",
       "@id": "https://365techies.co.uk/dell-docking-station-not-working/#howto",
-      "name": "How to fix a Dell docking station that isn&rsquo;t working",
+      "name": "How to fix a Dell docking station that isn’t working",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
           "name": "Try the full reset and power checks",
-          "text": "Disconnect the dock from the laptop and the mains, hold its power button 15&ndash;30 seconds, then reconnect power first and laptop second. If the dock is completely dead, prove the wall socket and try a known-good Dell adapter of the right wattage, noting the LED pattern (three blinks then off indicates a fault)."
+          "text": "Disconnect the dock from the laptop and the mains, hold its power button 15–30 seconds, then reconnect power first and laptop second. If the dock is completely dead, prove the wall socket and try a known-good Dell adapter of the right wattage, noting the LED pattern (three blinks then off indicates a fault)."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Match the symptom to the cause",
-          "text": "Not charging is usually power-delivery arithmetic &mdash; a WD19 on the 130W adapter passes up to 90W to the laptop, so high-wattage machines need the 180W version. Monitors missing is usually cables, firmware or bandwidth limits. Random flakiness usually means dock firmware is out of step with Windows and BIOS."
+          "text": "Not charging is usually power-delivery arithmetic — a WD19 on the 130W adapter passes up to 90W to the laptop, so high-wattage machines need the 180W version. Monitors missing is usually cables, firmware or bandwidth limits. Random flakiness usually means dock firmware is out of step with Windows and BIOS."
         },
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Book a remote session, usually &pound;60",
-          "text": "If the free checks don&rsquo;t fix it, most remaining faults are software &mdash; we sort firmware (safely, avoiding the documented WD19 update failure that can brick a dock), BIOS dock settings and drivers in a single remote session, usually &pound;60. We call before we connect, and you watch everything on your own screen."
+          "name": "Book a remote session, usually £60",
+          "text": "If the free checks don’t fix it, most remaining faults are software — we sort firmware (safely, avoiding the documented WD19 update failure that can brick a dock), BIOS dock settings and drivers in a single remote session, usually £60. We call before we connect, and you watch everything on your own screen."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Get an honest hardware verdict",
-          "text": "If the dock is genuinely dead &mdash; the minority case &mdash; we say so plainly before you spend more, and advise on the right replacement for your laptop&rsquo;s wattage and monitors. Free local collection across Bournemouth, Christchurch, Poole and Dorset covers cases that need hands-on work."
+          "text": "If the dock is genuinely dead — the minority case — we say so plainly before you spend more, and advise on the right replacement for your laptop’s wattage and monitors. Free local collection across Bournemouth, Christchurch, Poole and Dorset covers cases that need hands-on work."
         }
       ]
     },
@@ -351,31 +357,31 @@
           "name": "Why has my Dell docking station suddenly stopped working?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The most common trigger is an update &mdash; Windows, graphics drivers, laptop BIOS or dock firmware getting out of step with each other. Genuine hardware failure is the minority case. Start with a full dock reset (power and laptop cable disconnected, hold the dock&rsquo;s power button 15&ndash;30 seconds), then work through cables, power and firmware. The majority of dock faults are resolved without buying anything."
+            "text": "The most common trigger is an update — Windows, graphics drivers, laptop BIOS or dock firmware getting out of step with each other. Genuine hardware failure is the minority case. Start with a full dock reset (power and laptop cable disconnected, hold the dock’s power button 15–30 seconds), then work through cables, power and firmware. The majority of dock faults are resolved without buying anything."
           }
         },
         {
           "@type": "Question",
-          "name": "My Dell dock has no lights at all &mdash; is it dead?",
+          "name": "My Dell dock has no lights at all — is it dead?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not necessarily. Prove the wall socket, then try a known-good Dell adapter of the right wattage &mdash; adapters fail more often than docks. Watch the LED pattern when power connects: three blinks then off is a specific fault indication in Dell&rsquo;s no-power guide. Also test the dock with the laptop disconnected. If it stays completely dead on a known-good adapter, it may genuinely be hardware &mdash; but try the full reset before ordering a replacement."
+            "text": "Not necessarily. Prove the wall socket, then try a known-good Dell adapter of the right wattage — adapters fail more often than docks. Watch the LED pattern when power connects: three blinks then off is a specific fault indication in Dell’s no-power guide. Also test the dock with the laptop disconnected. If it stays completely dead on a known-good adapter, it may genuinely be hardware — but try the full reset before ordering a replacement."
           }
         },
         {
           "@type": "Question",
-          "name": "Why won&rsquo;t my Dell WD19 dock charge my laptop?",
+          "name": "Why won’t my Dell WD19 dock charge my laptop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually arithmetic rather than a fault. The dock keeps some of its adapter&rsquo;s power for itself: per Dell&rsquo;s WD19 documentation, a WD19 on the 130W adapter delivers up to 90W to the laptop, and on the 180W adapter up to 130W to Dell laptops (90W to non-Dell). A high-wattage Latitude, Precision or XPS on the smaller adapter will charge slowly or complain &mdash; the fix is the right adapter, not a new dock. BIOS dock settings and a damaged Type-C cable are the other two suspects."
+            "text": "Usually arithmetic rather than a fault. The dock keeps some of its adapter’s power for itself: per Dell’s WD19 documentation, a WD19 on the 130W adapter delivers up to 90W to the laptop, and on the 180W adapter up to 130W to Dell laptops (90W to non-Dell). A high-wattage Latitude, Precision or XPS on the smaller adapter will charge slowly or complain — the fix is the right adapter, not a new dock. BIOS dock settings and a damaged Type-C cable are the other two suspects."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does Windows say &ldquo;slow charger&rdquo; when I&rsquo;m on the dock?",
+          "name": "Why does Windows say “slow charger” when I’m on the dock?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The dock is delivering less wattage than the laptop wants &mdash; typically because the dock&rsquo;s adapter is under-specced for your machine, or a damaged Type-C cable is negotiating reduced power. Check which adapter your dock has (130W and 180W versions look similar) against what your laptop shipped with. It&rsquo;s annoying but usually harmless: the laptop still charges, just slowly and sometimes not under full load."
+            "text": "The dock is delivering less wattage than the laptop wants — typically because the dock’s adapter is under-specced for your machine, or a damaged Type-C cable is negotiating reduced power. Check which adapter your dock has (130W and 180W versions look similar) against what your laptop shipped with. It’s annoying but usually harmless: the laptop still charges, just slowly and sometimes not under full load."
           }
         },
         {
@@ -383,7 +389,7 @@
           "name": "Why are my monitors not detected through the Dell dock?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Three suspects, per Dell&rsquo;s dock-recognition guidance: cables and ports (test the monitor directly on the laptop to rule the dock in or out), firmware and drivers (dock firmware, BIOS, Thunderbolt and graphics drivers must all be current together), and bandwidth ceilings (every dock has a limit on screens, resolution and refresh rate that varies by laptop). If all monitors vanished after an update, it&rsquo;s almost always firmware or drivers."
+            "text": "Three suspects, per Dell’s dock-recognition guidance: cables and ports (test the monitor directly on the laptop to rule the dock in or out), firmware and drivers (dock firmware, BIOS, Thunderbolt and graphics drivers must all be current together), and bandwidth ceilings (every dock has a limit on screens, resolution and refresh rate that varies by laptop). If all monitors vanished after an update, it’s almost always firmware or drivers."
           }
         },
         {
@@ -391,15 +397,15 @@
           "name": "How do I reset a Dell WD19 or WD22 docking station?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Unplug the dock&rsquo;s Type-C cable from the laptop, disconnect the power adapter, then press and hold the dock&rsquo;s power button for around 15&ndash;30 seconds to fully drain it. Reconnect the power adapter first, then the laptop. This clears a surprising number of mystery faults and is completely safe to try at home."
+            "text": "Unplug the dock’s Type-C cable from the laptop, disconnect the power adapter, then press and hold the dock’s power button for around 15–30 seconds to fully drain it. Reconnect the power adapter first, then the laptop. This clears a surprising number of mystery faults and is completely safe to try at home."
           }
         },
         {
           "@type": "Question",
-          "name": "Should I update my Dell dock&rsquo;s firmware myself?",
+          "name": "Should I update my Dell dock’s firmware myself?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can &mdash; Dell publishes a Dock Firmware Update Utility for each model, run as administrator with the laptop on mains power. But be aware of the documented failure mode: Dell&rsquo;s own WD19-series recovery article exists because an EC firmware update that fails partway can leave the dock unusable. If the update matters (or the dock already misbehaves), having a professional run it in a remote session, usually &pound;60, is cheap insurance against turning a software fault into a dead dock."
+            "text": "You can — Dell publishes a Dock Firmware Update Utility for each model, run as administrator with the laptop on mains power. But be aware of the documented failure mode: Dell’s own WD19-series recovery article exists because an EC firmware update that fails partway can leave the dock unusable. If the update matters (or the dock already misbehaves), having a professional run it in a remote session, usually £60, is cheap insurance against turning a software fault into a dead dock."
           }
         },
         {
@@ -407,15 +413,15 @@
           "name": "Can you really fix a docking station remotely?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The majority of the time, yes &mdash; because most dock faults are firmware, drivers or settings rather than hardware. A remote session, usually &pound;60, covers firmware updates done safely, BIOS dock settings and driver sorting, and we always call before we connect. Where it genuinely is hardware &mdash; a failed dock or damaged cable &mdash; we&rsquo;ll say so plainly before you spend anything more, and free local collection covers the hands-on cases."
+            "text": "The majority of the time, yes — because most dock faults are firmware, drivers or settings rather than hardware. A remote session, usually £60, covers firmware updates done safely, BIOS dock settings and driver sorting, and we always call before we connect. Where it genuinely is hardware — a failed dock or damaged cable — we’ll say so plainly before you spend anything more, and free local collection covers the hands-on cases."
           }
         },
         {
           "@type": "Question",
-          "name": "We&rsquo;re a business with a whole office of Dell docks &mdash; can you help?",
+          "name": "We’re a business with a whole office of Dell docks — can you help?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; that&rsquo;s our bread and butter. Dorset offices running Latitude, Precision or XPS laptops usually have an estate of WD19-family docks on mixed firmware, and one Windows update can upset several at once. Our business support plans from &pound;24.38 per computer per month keep drivers and dock firmware in step across the fleet, with a written Service Report after every visit so you can see exactly what was checked and changed."
+            "text": "Yes — that’s our bread and butter. Dorset offices running Latitude, Precision or XPS laptops usually have an estate of WD19-family docks on mixed firmware, and one Windows update can upset several at once. Our business support plans from £24.38 per computer per month keep drivers and dock firmware in step across the fleet, with a written Service Report after every visit so you can see exactly what was checked and changed."
           }
         },
         {
@@ -423,14 +429,13 @@
           "name": "Can I bring my dock into your shop? And are you Dell-authorised?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We don&rsquo;t have a walk-in shop &mdash; we work remotely (most dock faults suit this perfectly), come to homes and businesses across Bournemouth, Christchurch, Poole and Dorset (priced before we come), and hands-on repairs are by free local collection only. And we&rsquo;re independent Dell specialists &mdash; selling and supporting Dell since 2001, but not authorised or endorsed by Dell. That independence is why the advice stays honest."
+            "text": "We don’t have a walk-in shop — we work remotely (most dock faults suit this perfectly), come to homes and businesses across Bournemouth, Christchurch, Poole and Dorset (priced before we come), and hands-on repairs are by free local collection only. And we’re independent Dell specialists — selling and supporting Dell since 2001, but not authorised or endorsed by Dell. That independence is why the advice stays honest."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -468,8 +473,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -562,7 +567,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -698,7 +703,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -710,11 +715,11 @@
           <h1>Dell docking station not working? Work through this before you buy a new one</h1>
           <p class="lede">When a Dell dock plays up, the whole desk goes down with it &mdash; monitors dark, laptop not charging, network gone. Here&rsquo;s the honest bit most troubleshooting pages bury: <strong>the majority of dock faults are firmware, drivers or settings, not dead hardware</strong>. Dell&rsquo;s own support articles say as much, they&rsquo;re just scattered across half a dozen separate guides. This page pulls them into one plain-English decision tree for the WD19 family and WD22TB4 &mdash; pick your symptom, try the free checks, and if it still misbehaves, a remote session, usually <strong>&pound;60</strong>, sorts most of the rest. And if your dock genuinely is bricked, we&rsquo;ll tell you that <em>before</em> you spend money on a new one.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -739,10 +744,10 @@
       <div class="wrap" style="max-width:860px;margin:0 auto">
         <div class="callout callout--good callout--center" data-reveal>
           <p class="eyebrow eyebrow--center mono" style="margin-bottom:0.5rem">NEED THIS FIXED RIGHT NOW?</p>
-          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202 775566</strong> and we can be looking at your screen within minutes. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
+          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202&nbsp;775566</strong> and we can be looking at your screen within minutes, wherever you are in the UK. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
           <p class="callout__row">
             <a class="button primary" href="/sos/">Start SOS Remote Support</a>
-            <a class="button secondary" href="tel:+441202775566">Call 01202 775566</a>
+            <a class="button secondary" href="tel:+441202775566">Call 01202&nbsp;775566</a>
           </p>
         </div>
       </div>
@@ -779,7 +784,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">When to call us</p>
         <h2 class="section-title" data-title>Remote-first, honest verdict &mdash; and we&rsquo;ll say if the dock really is dead<span class="title-underline"></span></h2>
-<p>If you&rsquo;ve worked through the tree and the dock still isn&rsquo;t behaving, here&rsquo;s how we handle it. Most dock faults being software means most dock faults can be fixed without anyone travelling anywhere: a <strong>remote support session, usually &pound;60</strong>, covers driver and firmware sorting, BIOS dock settings, and the detective work above done properly. We always <strong>call before we connect</strong>, and you see everything we do.</p><p>Two honest caveats, because they matter:</p><ul><li>We say the <em>majority</em> of dock faults are fixable remotely &mdash; not all. Genuinely failed hardware exists, and a damaged captive cable needs hands, not software.</li><li>When a dock is truly bricked or broken, we&rsquo;ll tell you plainly &mdash; <strong>before</strong> you&rsquo;ve paid for hours of wheel-spinning and before you buy a replacement. A &pound;60 session that ends with &ldquo;it&rsquo;s dead, here&rsquo;s what to buy instead&rdquo; is money well spent compared with guessing.</li></ul><p>For businesses, docks are rarely a one-off: a Dorset office running Latitude, Precision or XPS laptops usually has a whole estate of WD19s of mixed ages and firmware versions, and one Windows update can upset several at once. We support exactly these fleets &mdash; see our <a href="/dell-business-support-dorset/">Dell business support</a> page, and our business plans from <strong>&pound;24.38 per computer per month</strong> keep dock firmware in step across the fleet, with a <strong>written Service Report</strong> after every visit so you can see what was checked and changed.</p><p>One thing to know about us: we&rsquo;re <strong>independent Dell specialists</strong> &mdash; a family-run firm that&rsquo;s sold and supported Dell since 2001, not authorised or endorsed by Dell. That independence is why you get a straight answer about whether your dock is worth saving. There&rsquo;s no walk-in shop; we work remotely, come to you across Bournemouth, Christchurch, Poole and Dorset with free local collection where hands-on work is needed, or meet at the Kinson Community Centre by appointment. <strong>Call 01202 775566</strong> or <strong>text 07520 615332</strong>, Mon&ndash;Fri 9&ndash;5.</p>
+<p>If you&rsquo;ve worked through the tree and the dock still isn&rsquo;t behaving, here&rsquo;s how we handle it. Most dock faults being software means most dock faults can be fixed without anyone travelling anywhere: a <strong>remote support session, usually &pound;60</strong>, covers driver and firmware sorting, BIOS dock settings, and the detective work above done properly. We always <strong>call before we connect</strong>, and you see everything we do.</p><p>Two honest caveats, because they matter:</p><ul><li>We say the <em>majority</em> of dock faults are fixable remotely &mdash; not all. Genuinely failed hardware exists, and a damaged captive cable needs hands, not software.</li><li>When a dock is truly bricked or broken, we&rsquo;ll tell you plainly &mdash; <strong>before</strong> you&rsquo;ve paid for hours of wheel-spinning and before you buy a replacement. A &pound;60 session that ends with &ldquo;it&rsquo;s dead, here&rsquo;s what to buy instead&rdquo; is money well spent compared with guessing.</li></ul><p>For businesses, docks are rarely a one-off: a Dorset office running Latitude, Precision or XPS laptops usually has a whole estate of WD19s of mixed ages and firmware versions, and one Windows update can upset several at once. We support exactly these fleets &mdash; see our <a href="/dell-business-support-dorset/">Dell business support</a> page, and our business plans from <strong>&pound;24.38 per computer per month</strong> keep dock firmware in step across the fleet, with a <strong>written Service Report</strong> after every visit so you can see what was checked and changed.</p><p>One thing to know about us: we&rsquo;re <strong>independent Dell specialists</strong> &mdash; a family-run firm that&rsquo;s sold and supported Dell since 2001, not authorised or endorsed by Dell. That independence is why you get a straight answer about whether your dock is worth saving. There&rsquo;s no walk-in shop; we work remotely, come to you across Bournemouth, Christchurch, Poole and Dorset with free local collection where hands-on work is needed, or meet at the Kinson Community Centre by appointment. <strong>Call 01202&nbsp;775566</strong> or <strong>text 07520&nbsp;615332</strong>, Mon&ndash;Fri 9&ndash;5.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -788,7 +793,7 @@
 <ul><li><a href="/dell-monitor-dock-support-dorset/">Dell monitor &amp; dock support in Dorset</a> &mdash; the wider service: multi-screen setups, monitors and docks done properly.</li><li><a href="/dell-remote-support/">Dell remote support, usually &pound;60</a> &mdash; how the remote session works, and why we call before we connect.</li><li><a href="/dell-business-support-dorset/">Dell business support in Dorset</a> &mdash; fleets of Latitudes, Precisions and docks kept in step, with a written Service Report after every visit.</li><li><a href="/dell-laptop-repair-bournemouth/">Dell laptop repair in Bournemouth</a> &mdash; if the fault turns out to be the laptop&rsquo;s port rather than the dock.</li><li><a href="/dell-it-support-dorset/">All Dell support services</a> &mdash; the full range from a family-run independent Dell specialist.</li></ul>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -842,7 +847,7 @@
       <div class="dpan__card">
         <p class="dpan__kicker">Still stuck?</p>
         <h2 class="dpan__title">Dock still misbehaving after the checks?</h2>
-        <p class="dpan__lede">Call 01202 775566 or text 07520 615332, Mon&ndash;Fri 9&ndash;5. Most dock faults are fixed in a single remote session, usually &pound;60 &mdash; and we always call before we connect. For hands-on work we offer free local collection, or can come to homes and businesses across Bournemouth, Christchurch, Poole &amp; Dorset (priced before we come).</p>
+        <p class="dpan__lede">Call 01202&nbsp;775566 or text 07520&nbsp;615332, Mon&ndash;Fri 9&ndash;5. Most dock faults are fixed in a single remote session, usually &pound;60 &mdash; and we always call before we connect. For hands-on work we offer free local collection, or can come to homes and businesses across Bournemouth, Christchurch, Poole &amp; Dorset (priced before we come).</p>
         <div class="dpan__grid">
           <div class="dpan__col hp-c-fix">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>We&rsquo;ll fix it with you</p>
@@ -864,7 +869,7 @@
             <div class="dpan__cta"><a class="dpan__btn" href="/monthly-it-support/">See plans &amp; prices</a><a class="dpan__link" href="/free-pc-health-check/">Or get our free app</a></div>
           </div>
         </div>
-        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202 775566 &#8594;</a></p>
+        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202&nbsp;775566 &#8594;</a></p>
       </div>
       <script>
       /* plan_cta: which link people take out of the fix panel (same event as the keep bands and fix-flow endings) */
@@ -1112,8 +1117,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1168,7 +1173,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

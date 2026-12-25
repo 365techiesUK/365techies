@@ -28,7 +28,7 @@ _KEYS = [
     ('power', 'aria-label="Power, solar and smart home"'), ('free', 'aria-label="Free and honest"'),
     ('checks', 'aria-label="What it checks"'), ('cleaner', 'aria-label="Not another PC cleaner"'),
     ('microsoft', 'aria-label="365 PC Manager vs Microsoft tools"'), ('workshop', 'aria-label="Built by us, growing with you"'),
-    ('broadband', 'id="broadband"'), ('bench', 'id="benchtool"'), ('faq', 'id="faq"'), ('cta', 'class="cta-band"'),
+    ('newlook', 'aria-label="The new look"'), ('broadband', 'id="broadband"'), ('bench', 'id="benchtool"'), ('faq', 'id="faq"'), ('cta', 'class="cta-band"'),
 ]
 
 # one plain line under each fold-out title: what is inside, so nobody has to open a row to find out
@@ -52,7 +52,7 @@ _GROUPS = {
     'plan': ('On a 365 support plan', 'The app is free. A plan is for when you would rather we looked after it.', ['service', 'visits']),
     'before': ('Good to know before you install', '', ['free', 'cleaner', 'microsoft', 'workshop']),
 }
-ORDER = ['hero', 'intents', 'proof', 'abroad', 'download', 'looks', 'reel', 'trust', 'does', '@more', 'whatsnew',
+ORDER = ['hero', 'intents', 'proof', 'newlook', 'abroad', 'download', 'looks', 'reel', 'trust', 'does', '@more', 'whatsnew',
          'musthave', '@plan', '@before', '*', 'faq', 'cta']
 NEW_SHOWN = 4   # "what's new" cards left open (the wide one + a row of three)
 

@@ -557,6 +557,7 @@ _ST_PANEL ='''    <section class="section b365" id="now" aria-label="Live sea co
           <div class="tile" id="st-tile-overflow"><span class="chip-f" id="st-overflow-chip"><!--ssr:overflowchip-->WESSEX WATER MONITORS<!--/ssr:overflowchip--></span><h3 id="st-overflow"><!--ssr:overflow-->Storm overflows<!--/ssr:overflow--></h3><p id="st-overflow-sub"><!--ssr:overflowsub-->Waiting for the monitor feed&hellip;<!--/ssr:overflowsub--></p></div>
           <div class="tile"><span class="chip-f" id="st-sun-chip">COMPUTED &middot; ASTRONOMY</span><h3 id="st-sun">Sun</h3><p id="st-sun-sub">Today&rsquo;s sunrise and sunset, computed for the seafront.</p></div>
         </div>
+        <style>@media (max-width:640px){.b365-months{grid-template-columns:repeat(auto-fit,minmax(max(2.6em,15%),1fr))}}</style>
         <div class="b365-months" id="st-months" role="group" data-reveal aria-label="Long-term monthly sea temperature averages">
           <span data-mo="0">Jan<b>7.4&deg;</b></span>
           <span data-mo="1">Feb<b>6.8&deg;</b></span>

@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -273,7 +279,7 @@
       "@id": "https://365techies.co.uk/wifi-uk-buildings-heat/#webpage",
       "url": "https://365techies.co.uk/wifi-uk-buildings-heat/",
       "name": "UK Buildings & Hot Weather",
-      "description": "Measured signal loss through brick, concrete and low-E glass, what foil-backed insulation really does to WiFi, how many nodes UK housing needs &mdash; and why routers fail every July. Practical guidance for British housing stock from a Dorset IT firm.",
+      "description": "Measured signal loss through brick, concrete and low-E glass, what foil-backed insulation really does to WiFi, how many nodes UK housing needs — and why routers fail every July. Practical guidance for British housing stock from a Dorset IT firm.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -294,12 +300,18 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/wifi-uk-buildings-heat/#service",
       "name": "WiFi survey and design for difficult buildings",
-      "description": "Measured signal loss through brick, concrete and low-E glass, what foil-backed insulation really does to WiFi, how many nodes UK housing needs &mdash; and why routers fail every July. Practical guidance for British housing stock from a Dorset IT firm.",
+      "description": "Measured signal loss through brick, concrete and low-E glass, what foil-backed insulation really does to WiFi, how many nodes UK housing needs — and why routers fail every July. Practical guidance for British housing stock from a Dorset IT firm.",
       "serviceType": "WiFi survey and design for difficult buildings",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -314,15 +326,15 @@
           "name": "Does mesh WiFi work through thick brick walls and foil insulation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mesh doesn&rsquo;t punch through solid brick or foil-backed board &mdash; nothing consumer does. What it changes is the route: several modest radios placed so the signal hops through doorways and along hallways rather than through masonry. That&rsquo;s why node placement beats node power in British housing, and why the honest answer for foil-heavy or 450&nbsp;mm-stone properties is wired backhaul between nodes, or one access point per floor on a cable."
+            "text": "Mesh doesn’t punch through solid brick or foil-backed board — nothing consumer does. What it changes is the route: several modest radios placed so the signal hops through doorways and along hallways rather than through masonry. That’s why node placement beats node power in British housing, and why the honest answer for foil-heavy or 450 mm-stone properties is wired backhaul between nodes, or one access point per floor on a cable."
           }
         },
         {
           "@type": "Question",
-          "name": "Why won&rsquo;t my WiFi go through my walls?",
+          "name": "Why won’t my WiFi go through my walls?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because British walls are mostly masonry. A 215&nbsp;mm Victorian solid brick wall can cost roughly 30&ndash;40&nbsp;dB at 5&nbsp;GHz, and since every 6&nbsp;dB is equivalent to doubling the distance from the router, one wall can be like moving thirty times further away. Party walls and chimney breasts should be treated as opaque. The fix is another access point on the far side, ideally on a cable &mdash; not a more powerful router, because transmit power is capped by law."
+            "text": "Because British walls are mostly masonry. A 215 mm Victorian solid brick wall can cost roughly 30–40 dB at 5 GHz, and since every 6 dB is equivalent to doubling the distance from the router, one wall can be like moving thirty times further away. Party walls and chimney breasts should be treated as opaque. The fix is another access point on the far side, ideally on a cable — not a more powerful router, because transmit power is capped by law."
           }
         },
         {
@@ -330,7 +342,7 @@
           "name": "Does foil-backed insulation block WiFi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, substantially. Foil-backed plasterboard, foil-faced insulation board, foil loft membranes and the foil layer under underfloor heating all present a continuous metal layer, and radio does not pass through metal sheets. This is why some modern or recently-upgraded homes have far worse coverage than older ones. Never cut or pierce it to improve signal &mdash; move the access point instead."
+            "text": "Yes, substantially. Foil-backed plasterboard, foil-faced insulation board, foil loft membranes and the foil layer under underfloor heating all present a continuous metal layer, and radio does not pass through metal sheets. This is why some modern or recently-upgraded homes have far worse coverage than older ones. Never cut or pierce it to improve signal — move the access point instead."
           }
         },
         {
@@ -338,7 +350,7 @@
           "name": "Why is my WiFi bad in my conservatory or garden office?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Low-emissivity coated glass, standard on replacement windows since the mid-2000s, has been measured at over 30&nbsp;dB of loss against about 1&nbsp;dB for plain glass. Combined with a masonry wall, the path to a garden office can easily cost 50&ndash;70&nbsp;dB. No mesh system solves this. The reliable answer is external-grade Cat6 in ducting, or a point-to-point link with genuine outdoor line of sight &mdash; pointing one through a coated window throws most of the signal away."
+            "text": "Low-emissivity coated glass, standard on replacement windows since the mid-2000s, has been measured at over 30 dB of loss against about 1 dB for plain glass. Combined with a masonry wall, the path to a garden office can easily cost 50–70 dB. No mesh system solves this. The reliable answer is external-grade Cat6 in ducting, or a point-to-point link with genuine outdoor line of sight — pointing one through a coated window throws most of the signal away."
           }
         },
         {
@@ -346,7 +358,7 @@
           "name": "Can hot weather affect my WiFi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, but not the way people assume. Heat does not weaken the radio signal over household distances &mdash; it degrades the equipment. Consumer mesh is typically rated to 40&nbsp;&deg;C, and equipment throttles, becomes unstable or reboots above that. The classic pattern is fine in the morning, worse through the afternoon, fine again overnight, with the router hot to the touch. A genuine line fault does not follow the sun."
+            "text": "Yes, but not the way people assume. Heat does not weaken the radio signal over household distances — it degrades the equipment. Consumer mesh is typically rated to 40 °C, and equipment throttles, becomes unstable or reboots above that. The classic pattern is fine in the morning, worse through the afternoon, fine again overnight, with the router hot to the touch. A genuine line fault does not follow the sun."
           }
         },
         {
@@ -354,7 +366,7 @@
           "name": "Is it safe to put a router in the loft?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is a poor idea in the UK. Trade sources put loft air at 40&ndash;50&nbsp;&deg;C routinely in summer, with roof undersides at 70&ndash;80&nbsp;&deg;C &mdash; well beyond the 0&ndash;40&nbsp;&deg;C rating typical of consumer equipment. Heat also shortens the life of the power supply dramatically: running 15&nbsp;&deg;C hotter than necessary can roughly halve how long it lasts. If equipment must live in a loft, it should be rated for it and ventilated."
+            "text": "It is a poor idea in the UK. Trade sources put loft air at 40–50 °C routinely in summer, with roof undersides at 70–80 °C — well beyond the 0–40 °C rating typical of consumer equipment. Heat also shortens the life of the power supply dramatically: running 15 °C hotter than necessary can roughly halve how long it lasts. If equipment must live in a loft, it should be rated for it and ventilated."
           }
         },
         {
@@ -362,14 +374,13 @@
           "name": "How many WiFi access points does a Victorian house need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "As a rule of thumb, one per floor in a three-storey solid-brick terrace, wired together, because the staircase is effectively the only path signal can take. A stone cottage with 450&nbsp;mm walls needs roughly one per one or two rooms. Floor area matters far less than construction &mdash; which is exactly what the coverage figure on the box ignores."
+            "text": "As a rule of thumb, one per floor in a three-storey solid-brick terrace, wired together, because the staircase is effectively the only path signal can take. A stone cottage with 450 mm walls needs roughly one per one or two rooms. Floor area matters far less than construction — which is exactly what the coverage figure on the box ignores."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -407,8 +418,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -501,7 +512,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -637,7 +648,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -649,11 +660,11 @@
           <h1>Why <em class="grad grad--cyan">British houses</em> are so hard on WiFi</h1>
           <p class="lede">Coverage claims are generated in open-plan, timber-framed, plasterboard buildings. British housing is solid brick, stone, party walls, concrete floors and &mdash; increasingly &mdash; foil-backed insulation and coated glass that behave like metal. This page explains what your walls actually cost you, and why a surprising number of &ldquo;broadband faults&rdquo; are simply a hot router in July.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/wifi-signal-test/" class="button secondary button--lg">Measure your signal free</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 6 October 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 6 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -724,7 +735,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -769,7 +780,7 @@
           <a href="/contact/" class="button primary button--lg">Ask us about your property</a>
           <a href="/wifi-signal-test/" class="button secondary button--lg">Measure your signal free</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1011,8 +1022,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1067,7 +1078,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

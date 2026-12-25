@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -288,11 +294,10 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-12-22"
+      "dateModified": "2026-12-24"
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -330,8 +335,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -424,7 +429,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -560,7 +565,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -568,51 +573,71 @@
       <div class="wrap"><div class="prhead__in">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Pricing</span></nav>
         <h1 class="prhead__h">Simple, honest <em class="grad grad--green">pricing</em></h1>
-        <p class="prhead__lede">We publish our prices, so there&rsquo;s no &ldquo;request a quote&rdquo; and no sales call. Rolling monthly plans with no long contracts and no hidden fees, plus one-off help when you need it.</p>
+        <p class="prhead__lede">Our prices are here for you to see, with no sales call. Monthly plans with no contract and no hidden fees, plus one-off help when you need it.</p>
         <p class="prhead__trust mono"><a href="/reviews/">&#9733; Rated 4.9 on Google</a><span>Family-run since 1995</span><span>Cancel anytime</span></p>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 22 December 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
       </div></div>
     </section>
     <section class="section prmain" aria-label="Prices">
       <div class="wrap">
-        <div class="prcards">
-          <article class="prcard">
-            <h2 class="prcard__name">Home Support</h2>
-            <p class="prcard__for">For homes and families</p>
-            <p class="prcard__price"><b>&pound;18.25</b></p>
-            <p class="prcard__per">a month per person, per computer</p>
-            <ul><li>Friendly remote support</li><li>A full service every 6 weeks</li><li>Security &amp; backup checks</li><li>Wi-Fi, printer &amp; email help</li></ul>
-            <a class="button secondary" href="/home-it-support-plans/">See home plans</a>
+        <div class="plan-grid plan-grid--4">
+          <article class="plan-card" data-reveal>
+            <div class="plan-card__top"><h2>Home Support</h2></div>
+            <p class="plan-card__desc">For homes and families.</p>
+            <p class="plan-card__price"><b>&pound;18.25</b> <span class="mo">a month</span> <span class="per">per person, per computer</span></p>
+            <a href="/home-it-support-plans/" class="button primary plan-card__cta">See home plans</a>
+            <p class="plan-card__note">No contract. Cancel any time.</p>
+            <ul class="plan-card__features">
+              <li>Friendly remote support</li>
+              <li>A full service every 6 weeks</li>
+              <li>A written report each time</li>
+              <li>Security &amp; backup checks</li>
+              <li>Wi-Fi, printer &amp; email help</li>
+            </ul>
           </article>
           <!-- MOST POPULAR: Home + Microsoft 365 (owner, 28 Sep 2026). Home outsells business; within home, this one. -->
-          <article class="prcard prcard--pop">
-            <span class="prcard__tag">MOST POPULAR</span>
-            <h2 class="prcard__name">Home + Microsoft 365</h2>
-            <p class="prcard__for">Home Support with Microsoft 365 at &pound;4.85 a user</p>
-            <p class="prcard__price"><b>&pound;23.10</b></p>
-            <p class="prcard__per">a month per person, per computer</p>
-            <ul><li>Everything in Home Support</li><li>Microsoft 365: Outlook and the Office apps</li></ul>
-            <a class="button primary" href="/home-it-support-plans/">See home plans</a>
+          <article class="plan-card is-top" data-reveal>
+            <div class="plan-card__top"><h2>Home + Microsoft 365</h2><p class="plan-card__badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg>Most popular</p></div>
+            <p class="plan-card__desc">Home Support with Outlook, Word and Excel.</p>
+            <p class="plan-card__price"><b>&pound;23.10</b> <span class="mo">a month</span> <span class="per">per person, per computer</span></p>
+            <a href="/home-it-support-plans/" class="button primary plan-card__cta">See home plans</a>
+            <p class="plan-card__note">Extra licences are &pound;4.85 a month each.</p>
+            <ul class="plan-card__features">
+              <li><strong>Everything in Home Support</strong></li>
+              <li>One Microsoft 365 licence</li>
+              <li>Outlook email &amp; Office apps</li>
+              <li>Microsoft 365 set up &amp; supported</li>
+            </ul>
           </article>
-          <article class="prcard">
-            <h2 class="prcard__name">Business</h2>
-            <p class="prcard__for">For sole traders and small businesses</p>
-            <p class="prcard__price"><small>from</small><b>&pound;24.38</b></p>
-            <p class="prcard__per">a month per person, per computer</p>
-            <ul><li>Remote fixes included</li><li>Ongoing maintenance</li><li>Cybersecurity &amp; backups managed</li><li>On-site help in Dorset</li><li>With Microsoft 365: <a href="/business-it-support-plans/#bundles">Business Care from &pound;37</a></li></ul>
-            <a class="button secondary" href="/business-it-support-plans/">See business plans</a>
+          <article class="plan-card" data-reveal>
+            <div class="plan-card__top"><h2>Business</h2></div>
+            <p class="plan-card__desc">For sole traders and small businesses.</p>
+            <p class="plan-card__price"><span class="from">from</span> <b>&pound;24.38</b> <span class="mo">a month</span> <span class="per">per person, per computer</span></p>
+            <a href="/business-it-support-plans/" class="button primary plan-card__cta">See business plans</a>
+            <p class="plan-card__note">We confirm your price before you start.</p>
+            <ul class="plan-card__features">
+              <li>Remote fixes included</li>
+              <li>A full service every 6 weeks</li>
+              <li>Cybersecurity &amp; backups managed</li>
+              <li>On-site help in Dorset</li>
+              <li>With Microsoft 365: <a href="/business-it-support-plans/#bundles">Business Care from &pound;37</a></li>
+            </ul>
           </article>
-          <article class="prcard">
-            <h2 class="prcard__name">One-off help</h2>
-            <p class="prcard__for">A repair or a project, with no subscription</p>
-            <p class="prcard__price prcard__price--word"><b>Quoted first</b></p>
-            <p class="prcard__per">priced and agreed before any work starts</p>
-            <ul><li>Remote fixes usually &pound;60, agreed first</li><li>No-fix-no-fee repairs</li><li>12-month repair warranty</li><li>Never a surprise bill</li></ul>
-            <a class="button secondary" href="/contact/">Ask for a quote</a>
-            <p class="prcard__alt"><a href="/book-service/">or book a repair online</a></p>
+          <article class="plan-card" data-reveal>
+            <div class="plan-card__top"><h2>One-off help</h2></div>
+            <p class="plan-card__desc">A repair or a project, with no subscription.</p>
+            <p class="plan-card__price"><b class="w">Quoted first</b> <span class="per">agreed before any work starts</span></p>
+            <a href="/contact/" class="button primary plan-card__cta">Ask for a quote</a>
+            <p class="plan-card__note">Or <a href="/book-service/">book a repair online</a></p>
+            <ul class="plan-card__features">
+              <li>Remote fixes usually &pound;60</li>
+              <li>No-fix-no-fee repairs</li>
+              <li>12-month repair warranty</li>
+              <li>Free collection across Dorset</li>
+            </ul>
           </article>
         </div>
-        <p class="prnote">Not sure which fits? Try the 30-second <a href="/plan-finder/">Plan Finder</a>, see <a href="/monthly-it-support/">how monthly support works</a>, or call <a href="tel:+441202775566">01202 775566</a>.</p>
+        <p class="prnote">Not sure which fits? Try the 30-second <a href="/plan-finder/">Plan Finder</a>, add it up with the <a href="/cost-calculator/">cost calculator</a>, read <a href="/it-support-cost-guide/">what IT support costs and why</a>, see <a href="/monthly-it-support/">how monthly support works</a>, or call <a href="tel:+441202775566">01202&nbsp;775566</a>.</p>
       </div>
       <style>
         .prhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
@@ -654,15 +679,15 @@
         <p class="eyebrow eyebrow--center mono" data-reveal>COMPARE PLANS</p>
         <h2 class="section-title section-title--center" data-title>What&rsquo;s included, at a glance<span class="title-underline title-underline--center"></span></h2>
         <div class="cmp-wrap" tabindex="0" role="group" aria-label="Comparison table (scrolls sideways on a small screen)" data-reveal>
-          <table class="cmp-table">
+          <table class="cmp-table cmp-table--fit">
             <thead><tr><th>Feature</th><th>Home Support</th><th>Home + Microsoft 365</th><th>Business</th></tr></thead>
             <tbody>
               <tr><th>Friendly remote support</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
-              <tr><th>Full service every 6 weeks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td>Ongoing</td></tr>
-              <tr><th>Security &amp; backup checks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+              <tr><th>Full service every 6 weeks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+              <tr><th>Written report after each service</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+             <tr><th>Security &amp; backup checks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
               <tr><th>Wi-Fi, printer &amp; email help</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
               <tr><th>Microsoft 365 (Outlook &amp; Office apps)</th><td class="no">&ndash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
-              <tr><th>Priced per computer</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
               <tr><th>Cybersecurity &amp; backups managed</th><td>Advice</td><td>Advice</td><td class="yes">&#10003;</td></tr>
               <tr><th>On-site help (Dorset)</th><td>On request</td><td>On request</td><td class="yes">&#10003;</td></tr>
               <tr class="cmp-price"><th>From</th><td>&pound;18.25<span>/mo per computer</span></td><td>&pound;23.10<span>/mo per computer</span></td><td>from &pound;24.38<span>/mo per computer</span></td></tr>
@@ -707,6 +732,18 @@
     </section>
 
     <p class="prmore">More: <a href="/why-choose-365-techies/">why choose us</a> &middot; <a href="/switching-it-provider/">switching is easy</a> &middot; <a href="/service-level-agreement/">our Service Level Agreement</a></p>
+    <section class="cta-band" aria-label="Get started">
+      <div class="cta-band__inner">
+        <h2 data-title>Still weighing it up? Ring us<span class="title-underline title-underline--center"></span></h2>
+        <p class="lede lede--center" data-reveal>Tell us what you&rsquo;ve got and what bothers you about it. We&rsquo;ll tell you what we&rsquo;d do, what it would cost, and whether you need us at all.</p>
+        <div class="hero-buttons hero-buttons--center" data-reveal>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
+          <a href="/contact/" class="button secondary button--lg">Send us a message</a>
+        </div>
+        <p class="next-strip mono" data-reveal>NO OBLIGATION &middot; A REAL PERSON REPLIES SAME WORKING DAY &middot; NO CALL-OUT FEE</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="footer-areas">
@@ -946,8 +983,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1002,7 +1039,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

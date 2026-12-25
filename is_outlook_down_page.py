@@ -189,4 +189,6 @@ def add(info_page):
         desc="Is Outlook or Microsoft 365 down right now? A live check of Microsoft's status feed and of Outlook from your own connection, and what to do in an outage.",
         chips=["Live check", "Microsoft&rsquo;s own feed", "Free, no sign-up"],
         hero_cta1=("See the live check", "#iod-live"), hero_cta2=("Call 01202 775566", "tel:+441202775566"),
-        pre=LIVE + VIDEO, inner=INNER, faqs=FAQS)
+        pre=LIVE + VIDEO, inner=INNER, faqs=FAQS,
+        cta_args=("Everyone else&rsquo;s works? Ring us", "If Microsoft says all is well and yours still won&rsquo;t open, we&rsquo;ll connect while you watch and look for free. You hear the price before we fix anything.",
+                  ("Call 01202 775566", "tel:+441202775566"), ("Send us a message", "/contact/")))

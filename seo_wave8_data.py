@@ -49,13 +49,7 @@ SEO_WAVE8_PAGES = [
   'crumbName': 'NAS Not Showing',
   'eyebrow': '// NETWORK &amp; FILE SHARING',
   'h1': 'NAS drive not showing on the network after a Windows 11 update',
-  'lede': 'Yesterday the NAS sat in the Network view like it always has. Today, after Windows '
-          'updated overnight, it is gone &mdash; or it is there but refuses to open. Nobody touched '
-          'the box, the lights on it look normal, and the files on it are almost certainly fine. '
-          'What has changed is the PC: Windows 11 has become steadily fussier about how it finds '
-          'and talks to network storage, and each big update tightens something else. Here are '
-          'the three causes that account for nearly every case, a one-minute test that tells you '
-          'which one you have, and the fix that will not fall over at the next update.',
+  'lede': 'Windows updated overnight, and now the NAS has gone from the Network view, or it&rsquo;s there but won&rsquo;t open. Your files are almost certainly fine: Windows 11 has become fussier about how it finds network storage. Here&rsquo;s a one-minute test that tells you which of three causes you have, and a fix that survives the next update.',
   'ctaHead': 'NAS still missing after all that?',
   'ctaSub': 'We sort network storage for homes and businesses across Bournemouth, Poole and Dorset '
             '&mdash; usually remotely, in one short session. Call 01202 775566.',
@@ -246,13 +240,7 @@ SEO_WAVE8_PAGES = [
   'crumbName': 'Old Program on Windows 11',
   'eyebrow': '// WINDOWS 11 SUPPORT',
   'h1': 'Old program won&rsquo;t open on a new Windows 11 computer',
-  'lede': 'The new PC is lovely and everything on it works &mdash; except the one program you '
-          'actually needed. The accounts package from 2011, the label-printer software, the '
-          'stock program the business has run on since forever. It installs and then does '
-          'nothing, or opens and closes, or the installer itself refuses with a message about '
-          'this version of Windows. Most of these can be made to run, and often in five minutes. '
-          'A few genuinely cannot, and it is better to know which you have before spending an '
-          'evening on it. Here is how to tell.',
+  'lede': 'Everything on the new PC works except the one program you needed: the old accounts package, the label-printer software, the stock system. Most of these can be made to run, often in five minutes. A few genuinely can&rsquo;t, and it&rsquo;s better to know which you have before you spend an evening on it.',
   'ctaHead': 'Program still refusing to open?',
   'ctaSub': 'We get older software running on new PCs for homes and businesses across Bournemouth, '
             'Poole and Dorset &mdash; usually remotely. Call 01202 775566.',
@@ -442,13 +430,7 @@ SEO_WAVE8_PAGES = [
   'crumbName': 'SharePoint Not Syncing',
   'eyebrow': '// MICROSOFT 365 SUPPORT',
   'h1': 'SharePoint files not syncing to File Explorer',
-  'lede': 'The team&rsquo;s document library has always lived in File Explorer under the company '
-          'name, and now it is missing, or stuck on &ldquo;sync pending&rdquo;, or wearing a red '
-          'cross. Open the same library in a web browser and everything is there. That last '
-          'detail is the reassuring one: the files are safe in Microsoft 365, and what has '
-          'stopped is the copy on this PC. There are two quite different ways a SharePoint '
-          'library gets into File Explorer, and the fix depends on which one you used, so that '
-          'is where to start.',
+  'lede': 'The team&rsquo;s document library has gone from File Explorer, or it&rsquo;s stuck on &ldquo;sync pending&rdquo; or a red cross, yet everything opens in a web browser. That&rsquo;s the reassuring part: the files are safe in Microsoft 365, and only the copy on this PC has stopped. The fix depends on how the library was added, so start there.',
   'ctaHead': 'Library still not syncing?',
   'ctaSub': 'We support Microsoft 365, SharePoint and OneDrive for businesses across Bournemouth, '
             'Poole and Dorset &mdash; usually remotely, in one short session. Call 01202 775566.',

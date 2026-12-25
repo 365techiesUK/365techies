@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -269,7 +275,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Virgin Media &amp; New Outlook",
+          "name": "Virgin Media & New Outlook",
           "item": "https://365techies.co.uk/virgin-media-email-wont-add-to-new-outlook/"
         }
       ]
@@ -278,7 +284,7 @@
       "@type": "WebPage",
       "@id": "https://365techies.co.uk/virgin-media-email-wont-add-to-new-outlook/#webpage",
       "url": "https://365techies.co.uk/virgin-media-email-wont-add-to-new-outlook/",
-      "name": "Virgin Media &amp; New Outlook",
+      "name": "Virgin Media & New Outlook",
       "description": "The new Outlook will not add your Virgin Media, ntlworld or blueyonder email. Why it struggles, the settings Virgin publishes, and the fallback.",
       "inLanguage": "en-GB",
       "isPartOf": {
@@ -302,10 +308,16 @@
       "name": "Email Setup and Support",
       "description": "The new Outlook will not add your Virgin Media, ntlworld or blueyonder email. Why it struggles, the settings Virgin publishes, and the fallback.",
       "serviceType": "Email Setup and Support",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -320,12 +332,12 @@
           "name": "What are the Virgin Media email settings for Outlook?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Virgin&rsquo;s own help page gives: incoming (IMAP) imap.virginmedia.com on port 993 with SSL; outgoing (SMTP) smtp.virginmedia.com on port 465 with SSL, with authentication. The username is your full email address, and the password for both is your <strong>Virgin Media Mail app password</strong>, not your normal password. Choose IMAP, not POP. If Outlook still refuses, check them against Virgin&rsquo;s email settings page, which is the final word."
+            "text": "Virgin’s own help page gives: incoming (IMAP) imap.virginmedia.com on port 993 with SSL; outgoing (SMTP) smtp.virginmedia.com on port 465 with SSL, with authentication. The username is your full email address, and the password for both is your Virgin Media Mail app password, not your normal password. Choose IMAP, not POP. If Outlook still refuses, check them against Virgin’s email settings page, which is the final word."
           }
         },
         {
           "@type": "Question",
-          "name": "Why can&rsquo;t I get a Virgin Media app password?",
+          "name": "Why can’t I get a Virgin Media app password?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "The usual reasons: you are looking in webmail, which does not have it, rather than the My Virgin Media app, which is where Virgin describes making it (Account settings, Account details, Virgin Media Mail); or it is a second address on the account, which has to be signed in to the app as itself, with its own password. Since Virgin moved logins to the Virgin Media O2 ID, many people report the option missing altogether. Your normal password will not work in Outlook instead. Webmail still opens with the normal password, so your mail is safe; call us on 01202 775566 and we will look at it with you. Moving to Gmail anyway? We built our own tool, the 365 Mail Mover, that moves a mailbox into Gmail without an app password."
@@ -336,7 +348,7 @@
           "name": "Do ntlworld and blueyonder addresses use the same settings?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They are older Virgin brands whose email now runs through Virgin Media&rsquo;s service, so they use the same servers, the same manual IMAP setup and the same app password as a virginmedia.com address. If in doubt, Virgin&rsquo;s own settings page is the reference."
+            "text": "They are older Virgin brands whose email now runs through Virgin Media’s service, so they use the same servers, the same manual IMAP setup and the same app password as a virginmedia.com address. If in doubt, Virgin’s own settings page is the reference."
           }
         },
         {
@@ -349,10 +361,10 @@
         },
         {
           "@type": "Question",
-          "name": "I have left Virgin Media &mdash; is my email gone?",
+          "name": "I have left Virgin Media — is my email gone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not necessarily. Virgin is handing its email service to Junara, and existing addresses can be kept by signing up with Junara and paying for them before the date in the email Virgin sends you. Miss that date and the mailbox is suspended, then deleted 120 days later, and deleted mail cannot be recovered. If you would rather not pay, move what you need out first: we can move it all to Gmail for &pound;60 per address."
+            "text": "Not necessarily. Virgin is handing its email service to Junara, and existing addresses can be kept by signing up with Junara and paying for them before the date in the email Virgin sends you. Miss that date and the mailbox is suspended, then deleted 120 days later, and deleted mail cannot be recovered. If you would rather not pay, move what you need out first: we can move it all to Gmail for £60 per address."
           }
         },
         {
@@ -360,14 +372,13 @@
           "name": "Should I move to Gmail or Outlook.com instead?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If you would rather not pay Junara every year, or might ever change broadband supplier, yes: an address from your provider lives only as long as the account. The move can be gradual &mdash; the new address in place, the Virgin one forwarding into it &mdash; and we have written up the steps and do it for people remotely."
+            "text": "If you would rather not pay Junara every year, or might ever change broadband supplier, yes: an address from your provider lives only as long as the account. The move can be gradual — the new address in place, the Virgin one forwarding into it — and we have written up the steps and do it for people remotely."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -405,8 +416,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -499,7 +510,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -635,7 +646,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -647,11 +658,11 @@
           <h1>Virgin Media email won&rsquo;t add to the new Outlook</h1>
           <p class="lede">The new Outlook &mdash; the one with the toggle in the corner &mdash; either spins for a minute and gives up on your Virgin Media address, adds it and then never fetches a single message, or announces that something went wrong without saying what. Classic Outlook had the account for years without complaint. The address still works in a web browser. This page covers virginmedia.com, ntlworld.com and blueyonder.co.uk addresses alike, because they are all Virgin Media email now: why the new Outlook struggles with them, the app password it needs, the settings Virgin itself publishes, and what to do when Virgin won&rsquo;t give you an app password.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="#fixflow" class="button secondary button--lg">Fix it with me</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 6 December 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 6 December 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -757,13 +768,13 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Sorted{mins}. Nice work.</h3><p>Send yourself a test email to be sure it both sends and receives.</p><div class="ff-plan"><b>Rather have it looked after?</b> On a 365 support plan every computer gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time. Home &pound;18.25 per computer a month, business from &pound;24.38, rolling monthly.</div><div class="ff-cta"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Still refusing after all four steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Still refusing after all four steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">Virgin Media email won’t add to the new Outlook - the fix order (365techies.co.uk/virgin-media-email-wont-add-to-new-outlook/)
 1. Two minutes that tell you whether the account itself works: Before touching Outlook, sign in to Virgin Media’s webmail with the full address and your normal My Virgin Media password. Webmail is the one place that still takes the normal password, so it tells you whether the account itself is healthy.
 2. Get the Virgin app password first: Outlook signs in to your Virgin mailbox with a separate Virgin Media Mail app password, not the password you use for My Virgin Media or webmail. Virgin’s help page describes making one in the My Virgin Media app on your phone: go to Account settings, then Account details; under Virgin Media…
 3. Enter the settings Virgin publishes, manually: Remove the failed account from the new Outlook if it half-added, then add it again, and this time do not let Outlook guess. In its settings, under Accounts, choose to add an account, enter the address, and when it fails or offers the choice, take the manual or advanced route and pick IMAP, not POP.
 4. Or use classic Outlook, which still adds it: If the new Outlook will not take the account however carefully the settings are entered — it happens, and it is not you — switch back. The toggle at the top-right of the new Outlook returns you to classic Outlook, which adds provider accounts the way it always has and is still supported.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -817,10 +828,10 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap" style="max-width:860px;margin:0 auto">
         <div class="callout callout--good callout--center" data-reveal>
           <p class="eyebrow eyebrow--center mono" style="margin-bottom:0.5rem">NEED THIS FIXED RIGHT NOW?</p>
-          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202 775566</strong> and we can be looking at your screen within minutes. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
+          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202&nbsp;775566</strong> and we can be looking at your screen within minutes, wherever you are in the UK. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
           <p class="callout__row">
             <a class="button primary" href="/sos/">Start SOS Remote Support</a>
-            <a class="button secondary" href="tel:+441202775566">Call 01202 775566</a>
+            <a class="button secondary" href="tel:+441202775566">Call 01202&nbsp;775566</a>
           </p>
         </div>
       </div>
@@ -836,7 +847,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">THE APP PASSWORD</p>
         <h2 class="section-title" data-title>Get the Virgin app password first<span class="title-underline"></span></h2>
-<p>Outlook signs in to your Virgin mailbox with a separate <strong>Virgin Media Mail app password</strong>, not the password you use for My Virgin Media or webmail. Virgin&rsquo;s help page describes making one in the <strong>My Virgin Media app</strong> on your phone: go to <strong>Account settings</strong>, then <strong>Account details</strong>; under <strong>Virgin Media Mail</strong>, tap <strong>Manage</strong> next to &lsquo;Manage your Virgin Media Mail app password&rsquo;, then <strong>Generate new App password</strong>. Write it down exactly as shown.</p><p>Two things catch people out:</p><ul><li><strong>A new app password stops the old one.</strong> Any phone, tablet or other computer already reading the mailbox stops until you give it the new password too. Note everything that checks this address before you make one.</li><li><strong>A second address on the account has to be signed in as itself.</strong> Signed in as the main account holder, you only see the app password for the main address. For a partner&rsquo;s or a second mailbox, sign out of the app and sign back in with <em>that</em> address and its own password &mdash; Virgin&rsquo;s help says additional accounts are managed that way.</li></ul><p><strong>If the option is simply not there,</strong> you are not alone. Since Virgin moved its logins to the Virgin Media O2 ID, Virgin&rsquo;s own community forum has filled with people who cannot find it, especially for second mailboxes. Using your normal password in Outlook will not get round it, however many times Outlook is reinstalled: Virgin&rsquo;s settings page is clear that email programs need the app password. Your mail is safe meanwhile, because webmail still opens with the normal password &mdash; and if you are moving to Gmail anyway, we built our own tool, the <a href="/move-virgin-media-email-to-gmail/#s8">365 Mail Mover</a>, that moves it into Gmail without an app password. Call us on <strong>01202 775566</strong> and we will look at it with you before any charge.</p><p class="ms-store-badge-row" style="margin:.25rem 0 1rem"><a class="ms-store-badge ms-store-badge--auto" href="https://apps.microsoft.com/detail/XP99J1CFV8W876?mode=direct" aria-label="Download 365 PC Manager from the Microsoft Store" style="display:inline-block;vertical-align:middle;align-self:center;margin:.5rem"><img src="/images/ms-store-badge-en-gb-dark.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="lazy" style="display:block;height:44px;width:auto"></a></p>
+<p>Outlook signs in to your Virgin mailbox with a separate <strong>Virgin Media Mail app password</strong>, not the password you use for My Virgin Media or webmail. Virgin&rsquo;s help page describes making one in the <strong>My Virgin Media app</strong> on your phone: go to <strong>Account settings</strong>, then <strong>Account details</strong>; under <strong>Virgin Media Mail</strong>, tap <strong>Manage</strong> next to &lsquo;Manage your Virgin Media Mail app password&rsquo;, then <strong>Generate new App password</strong>. Write it down exactly as shown.</p><p>Two things catch people out:</p><ul><li><strong>A new app password stops the old one.</strong> Any phone, tablet or other computer already reading the mailbox stops until you give it the new password too. Note everything that checks this address before you make one.</li><li><strong>A second address on the account has to be signed in as itself.</strong> Signed in as the main account holder, you only see the app password for the main address. For a partner&rsquo;s or a second mailbox, sign out of the app and sign back in with <em>that</em> address and its own password &mdash; Virgin&rsquo;s help says additional accounts are managed that way.</li></ul><p><strong>If the option is simply not there,</strong> you are not alone. Since Virgin moved its logins to the Virgin Media O2 ID, Virgin&rsquo;s own community forum has filled with people who cannot find it, especially for second mailboxes. Using your normal password in Outlook will not get round it, however many times Outlook is reinstalled: Virgin&rsquo;s settings page is clear that email programs need the app password. Your mail is safe meanwhile, because webmail still opens with the normal password &mdash; and if you are moving to Gmail anyway, we built our own tool, the <a href="/move-virgin-media-email-to-gmail/#s8">365 Mail Mover</a>, that moves it into Gmail without an app password. Call us on <strong>01202&nbsp;775566</strong> and we will look at it with you before any charge.</p><p class="ms-store-badge-row" style="margin:.25rem 0 1rem"><a class="ms-store-badge ms-store-badge--auto" href="https://apps.microsoft.com/detail/XP99J1CFV8W876?mode=direct" aria-label="Download 365 PC Manager from the Microsoft Store" style="display:inline-block;vertical-align:middle;align-self:center;margin:.5rem"><img src="/images/ms-store-badge-en-gb-dark.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="lazy" style="display:block;height:44px;width:auto"></a></p>
       </div>
     </section>
     <section id="s4" class="section section--alt" aria-label="The settings Virgin publishes, entered manually">
@@ -868,7 +879,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -880,7 +891,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Why can&rsquo;t I get a Virgin Media app password?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>The usual reasons: you are looking in webmail, which does not have it, rather than the My Virgin Media app, which is where Virgin describes making it (Account settings, Account details, Virgin Media Mail); or it is a second address on the account, which has to be signed in to the app as itself, with its own password. Since Virgin moved logins to the Virgin Media O2 ID, many people report the option missing altogether. Your normal password will not work in Outlook instead. Webmail still opens with the normal password, so your mail is safe; call us on 01202 775566 and we will look at it with you. Moving to Gmail anyway? We built our own tool, the 365 Mail Mover, that moves a mailbox into Gmail without an app password.</p></div>
+          <div class="faq__ans"><p>The usual reasons: you are looking in webmail, which does not have it, rather than the My Virgin Media app, which is where Virgin describes making it (Account settings, Account details, Virgin Media Mail); or it is a second address on the account, which has to be signed in to the app as itself, with its own password. Since Virgin moved logins to the Virgin Media O2 ID, many people report the option missing altogether. Your normal password will not work in Outlook instead. Webmail still opens with the normal password, so your mail is safe; call us on 01202&nbsp;775566 and we will look at it with you. Moving to Gmail anyway? We built our own tool, the 365 Mail Mover, that moves a mailbox into Gmail without an app password.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Do ntlworld and blueyonder addresses use the same settings?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -906,7 +917,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="dpan__card">
         <p class="dpan__kicker">Still stuck?</p>
         <h2 class="dpan__title">Still won&rsquo;t add?</h2>
-        <p class="dpan__lede">We set up email in Outlook and on phones for people across Bournemouth, Poole and Dorset &mdash; usually remotely, while you watch. Call 01202 775566.</p>
+        <p class="dpan__lede">We set up email in Outlook and on phones for people across Bournemouth, Poole and Dorset &mdash; usually remotely, while you watch. Call 01202&nbsp;775566.</p>
         <div class="dpan__grid">
           <div class="dpan__col hp-c-fix">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>We&rsquo;ll fix it with you</p>
@@ -915,7 +926,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
               <li>Fixes usually &pound;60, agreed before we start</li>
               <li>We phone first, and you watch every step</li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="/contact/">Get it looked at</a><a class="dpan__link" href="tel:+441202775566">Call 01202 775566</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="/contact/">Get it looked at</a><a class="dpan__link" href="tel:+441202775566">Call 01202&nbsp;775566</a></div>
           </div>
           <div class="dpan__col hp-c-care">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span>Stop it happening again</p>
@@ -1176,8 +1187,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1232,7 +1243,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

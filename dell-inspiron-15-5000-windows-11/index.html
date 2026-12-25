@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -269,7 +275,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Inspiron 15 5000 &amp; Windows 11",
+          "name": "Inspiron 15 5000 & Windows 11",
           "item": "https://365techies.co.uk/dell-inspiron-15-5000-windows-11/"
         }
       ]
@@ -278,8 +284,8 @@
       "@type": "WebPage",
       "@id": "https://365techies.co.uk/dell-inspiron-15-5000-windows-11/#webpage",
       "url": "https://365techies.co.uk/dell-inspiron-15-5000-windows-11/",
-      "name": "Inspiron 15 5000 &amp; Windows 11",
-      "description": "Two identical-looking Inspiron 5570s can get opposite Windows 11 answers &mdash; here&rsquo;s why. The 30-second CPU check, a model-by-model table from 5547 to 5515, and honest upgrade-or-replace advice from a family-run Dorset Dell specialist.",
+      "name": "Inspiron 15 5000 & Windows 11",
+      "description": "Two identical-looking Inspiron 5570s can get opposite Windows 11 answers — here’s why. The 30-second CPU check, a model-by-model table from 5547 to 5515, and honest upgrade-or-replace advice from a family-run Dorset Dell specialist.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -300,12 +306,18 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/dell-inspiron-15-5000-windows-11/#service",
       "name": "Inspiron 15 5000 Windows 11 Upgrade Service, Dorset",
-      "description": "Two identical-looking Inspiron 5570s can get opposite Windows 11 answers &mdash; here&rsquo;s why. The 30-second CPU check, a model-by-model table from 5547 to 5515, and honest upgrade-or-replace advice from a family-run Dorset Dell specialist.",
+      "description": "Two identical-looking Inspiron 5570s can get opposite Windows 11 answers — here’s why. The 30-second CPU check, a model-by-model table from 5547 to 5515, and honest upgrade-or-replace advice from a family-run Dorset Dell specialist.",
       "serviceType": "Inspiron 15 5000 Windows 11 Upgrade Service, Dorset",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -320,25 +332,25 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Read the processor line",
-          "text": "Press Windows+R, type msinfo32 and press Enter (or open Settings > System > About). On Intel Core chips, digits of 8xxx or higher after the dash pass Microsoft&rsquo;s floor; 7xxx or lower fail. This matters most on the Inspiron 5570, which was sold with both 7th- and 8th-generation processors."
+          "text": "Press Windows+R, type msinfo32 and press Enter (or open Settings > System > About). On Intel Core chips, digits of 8xxx or higher after the dash pass Microsoft’s floor; 7xxx or lower fail. This matters most on the Inspiron 5570, which was sold with both 7th- and 8th-generation processors."
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Check TPM &mdash; and enable PTT if needed",
-          "text": "Press Windows+R, type tpm.msc. Specification Version 2.0 means ready. If no compatible TPM is found, restart, tap F2 into the BIOS and enable PTT Security under the Security menu &mdash; on Dells of this era the TPM is usually just switched off, not missing."
+          "name": "Check TPM — and enable PTT if needed",
+          "text": "Press Windows+R, type tpm.msc. Specification Version 2.0 means ready. If no compatible TPM is found, restart, tap F2 into the BIOS and enable PTT Security under the Security menu — on Dells of this era the TPM is usually just switched off, not missing."
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Run PC Health Check and confirm with Dell",
-          "text": "Microsoft&rsquo;s free PC Health Check app gives the official verdict for your exact unit. Cross-check your Service Tag at dell.com/support and Dell&rsquo;s Windows-11-tested list (KB 000187485) to confirm which configuration you own."
+          "text": "Microsoft’s free PC Health Check app gives the official verdict for your exact unit. Cross-check your Service Tag at dell.com/support and Dell’s Windows-11-tested list (KB 000187485) to confirm which configuration you own."
         },
         {
           "@type": "HowToStep",
           "position": 4,
-          "name": "Pick your path &mdash; and ask us if unsure",
-          "text": "Eligible: upgrade, ideally with an SSD and memory top-up so it runs well. Ineligible: enrol in free Windows 10 consumer ESU (coverage to October 2027) or replace with a refurbished Dell Latitude from &pound;510 with your data moved across. We&rsquo;ll do the check with you remotely, usually &pound;60 &mdash; call 01202 775566."
+          "name": "Pick your path — and ask us if unsure",
+          "text": "Eligible: upgrade, ideally with an SSD and memory top-up so it runs well. Ineligible: enrol in free Windows 10 consumer ESU (coverage to October 2027) or replace with a refurbished Dell Latitude from £510 with your data moved across. We’ll do the check with you remotely, usually £60 — call 01202 775566."
         }
       ]
     },
@@ -351,15 +363,15 @@
           "name": "Can the Dell Inspiron 5570 run Windows 11?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on which 5570 you own. Dell sold it with both 7th-generation and 8th-generation Intel processors, and Microsoft&rsquo;s floor is 8th-gen. So an i5-8250U unit upgrades happily while an identical-looking 7th-gen unit never will. Press Windows+R, type msinfo32, and read the processor line &mdash; digits of 8xxx or higher after the dash pass; 7xxx or lower fail."
+            "text": "It depends on which 5570 you own. Dell sold it with both 7th-generation and 8th-generation Intel processors, and Microsoft’s floor is 8th-gen. So an i5-8250U unit upgrades happily while an identical-looking 7th-gen unit never will. Press Windows+R, type msinfo32, and read the processor line — digits of 8xxx or higher after the dash pass; 7xxx or lower fail."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does PC Health Check say no when the 5570 is on Dell&rsquo;s tested list?",
+          "name": "Why does PC Health Check say no when the 5570 is on Dell’s tested list?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because Dell&rsquo;s list confirms the model was tested, not that every configuration qualifies. The tested 5570s are the 8th-generation ones; the 7th-generation configurations fail Microsoft&rsquo;s processor check regardless. PC Health Check judges your exact unit, so its verdict is the one that counts."
+            "text": "Because Dell’s list confirms the model was tested, not that every configuration qualifies. The tested 5570s are the 8th-generation ones; the 7th-generation configurations fail Microsoft’s processor check regardless. PC Health Check judges your exact unit, so its verdict is the one that counts."
           }
         },
         {
@@ -367,23 +379,23 @@
           "name": "Can the Dell Inspiron 5567 upgrade to Windows 11?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; not officially. The 5567&rsquo;s i5-7200U is a 7th-generation chip, one generation short of Microsoft&rsquo;s floor, and no setting changes that. It isn&rsquo;t on Dell&rsquo;s tested list. The honest good news: free consumer ESU coverage keeps Windows 10 security updates flowing to October 2027, so an enrolled 5567 isn&rsquo;t suddenly unsafe."
+            "text": "No — not officially. The 5567’s i5-7200U is a 7th-generation chip, one generation short of Microsoft’s floor, and no setting changes that. It isn’t on Dell’s tested list. The honest good news: free consumer ESU coverage keeps Windows 10 security updates flowing to October 2027, so an enrolled 5567 isn’t suddenly unsafe."
           }
         },
         {
           "@type": "Question",
-          "name": "My Inspiron says a compatible TPM cannot be found &mdash; is it missing one?",
+          "name": "My Inspiron says a compatible TPM cannot be found — is it missing one?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Almost certainly not. Dells of this era use Intel PTT, a firmware TPM that&rsquo;s sometimes switched off. Restart, tap F2 to enter the BIOS, and look under Security for a &ldquo;PTT Security&rdquo; option to enable &mdash; Dell&rsquo;s KB 000189676 covers it. PTT machines show no separate &ldquo;TPM&rdquo; menu in the BIOS, which is normal. Then re-run tpm.msc and you should see Specification Version 2.0."
+            "text": "Almost certainly not. Dells of this era use Intel PTT, a firmware TPM that’s sometimes switched off. Restart, tap F2 to enter the BIOS, and look under Security for a “PTT Security” option to enable — Dell’s KB 000189676 covers it. PTT machines show no separate “TPM” menu in the BIOS, which is normal. Then re-run tpm.msc and you should see Specification Version 2.0."
           }
         },
         {
           "@type": "Question",
-          "name": "Which Inspiron 15 5000 models are on Dell&rsquo;s Windows-11-tested list?",
+          "name": "Which Inspiron 15 5000 models are on Dell’s Windows-11-tested list?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "From Dell&rsquo;s tested list (KB 000187485): the 5570, 5580, 5590, 5591, 5593, 5594, 5501, 5508, 5502, 5509, 5505 and 5515, among newer models. The 2014&ndash;17 models &mdash; 5547, 5548, 5551, 5555, 5558, 5559, 5566 and 5567 &mdash; are absent and have no official path. Remember the 5570 caveat: only its 8th-generation configurations actually pass."
+            "text": "From Dell’s tested list (KB 000187485): the 5570, 5580, 5590, 5591, 5593, 5594, 5501, 5508, 5502, 5509, 5505 and 5515, among newer models. The 2014–17 models — 5547, 5548, 5551, 5555, 5558, 5559, 5566 and 5567 — are absent and have no official path. Remember the 5570 caveat: only its 8th-generation configurations actually pass."
           }
         },
         {
@@ -391,23 +403,23 @@
           "name": "Is the AMD Inspiron 5575 eligible for Windows 11?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Probably, but confirm your unit. Its Ryzen 2500U-era processors are on Microsoft&rsquo;s approved AMD list (Ryzen 2000 and newer), so run PC Health Check for the definitive answer on your specific machine &mdash; that verdict is what Microsoft&rsquo;s upgrade path follows."
+            "text": "Probably, but confirm your unit. Its Ryzen 2500U-era processors are on Microsoft’s approved AMD list (Ryzen 2000 and newer), so run PC Health Check for the definitive answer on your specific machine — that verdict is what Microsoft’s upgrade path follows."
           }
         },
         {
           "@type": "Question",
-          "name": "My eligible Inspiron 5570 is really slow &mdash; will Windows 11 make it worse?",
+          "name": "My eligible Inspiron 5570 is really slow — will Windows 11 make it worse?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The slowness is almost always the mechanical hard drive many 55xx units shipped with, not the machine itself. The 5570 has both an M.2 slot and a 2.5-inch bay plus two DDR4 memory slots, so an SSD and a memory top-up transform it &mdash; and an eligible unit then runs Windows 11 genuinely well. We do this as a quote-based upgrade with free local collection."
+            "text": "The slowness is almost always the mechanical hard drive many 55xx units shipped with, not the machine itself. The 5570 has both an M.2 slot and a 2.5-inch bay plus two DDR4 memory slots, so an SSD and a memory top-up transform it — and an eligible unit then runs Windows 11 genuinely well. We do this as a quote-based upgrade with free local collection."
           }
         },
         {
           "@type": "Question",
-          "name": "What happens if my Inspiron can&rsquo;t upgrade &mdash; is Windows 10 unsafe now?",
+          "name": "What happens if my Inspiron can’t upgrade — is Windows 10 unsafe now?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not immediately. Windows 10&rsquo;s formal support ended on 14 October 2025, but Microsoft extended free consumer ESU coverage to October 2027, so enrolled machines still receive security updates today. That buys time to plan calmly. Our Windows 10 ESU guide explains enrolment; when you&rsquo;re ready, refurbished Latitude laptops start from &pound;510 with your data moved across."
+            "text": "Not immediately. Windows 10’s formal support ended on 14 October 2025, but Microsoft extended free consumer ESU coverage to October 2027, so enrolled machines still receive security updates today. That buys time to plan calmly. Our Windows 10 ESU guide explains enrolment; when you’re ready, refurbished Latitude laptops start from £510 with your data moved across."
           }
         },
         {
@@ -415,7 +427,7 @@
           "name": "Can you just do the check and the upgrade for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We do the eligibility check in a remote session, usually &pound;60 &mdash; we call before we connect &mdash; and we handle Windows 11 upgrades, SSD and memory fitting on request, all quote-based with diagnosis first. Free collection across Bournemouth, Christchurch, Poole and Dorset for anything hands-on. Call 01202 775566 or text 07520 615332, Mon&ndash;Fri 9&ndash;5."
+            "text": "Yes. We do the eligibility check in a remote session, usually £60 — we call before we connect — and we handle Windows 11 upgrades, SSD and memory fitting on request, all quote-based with diagnosis first. Free collection across Bournemouth, Christchurch, Poole and Dorset for anything hands-on. Call 01202 775566 or text 07520 615332, Mon–Fri 9–5."
           }
         },
         {
@@ -423,14 +435,13 @@
           "name": "Do you have a shop I can bring my Inspiron to?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No walk-in shop &mdash; we come to you, with any visit priced before we come. We work remotely, offer free local collection across Bournemouth, Christchurch, Poole and Dorset, and can meet at the Kinson Community Centre by appointment. Most eligibility checks need nothing more than a phone call or a short remote session. We&rsquo;re independent Dell specialists &mdash; not authorised by Dell &mdash; family-run since 1995."
+            "text": "No walk-in shop — we come to you, with any visit priced before we come. We work remotely, offer free local collection across Bournemouth, Christchurch, Poole and Dorset, and can meet at the Kinson Community Centre by appointment. Most eligibility checks need nothing more than a phone call or a short remote session. We’re independent Dell specialists — not authorised by Dell — family-run since 1995."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -468,8 +479,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -562,7 +573,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -698,7 +709,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -710,11 +721,11 @@
           <h1>Dell Inspiron 15 5000 &amp; Windows 11: which models qualify &mdash; and why the 5570 confuses everyone</h1>
           <p class="lede">Here&rsquo;s the oddity that brings most Inspiron 15 5000 owners to this page: the <strong>Inspiron 5570</strong> is on Dell&rsquo;s official Windows-11-tested list, yet plenty of 5570 owners run Microsoft&rsquo;s checker and get told no. Both results are correct &mdash; because Dell sold the 5570 with <strong>both 7th-generation and 8th-generation Intel processors</strong>, and Windows 11&rsquo;s cut-off falls exactly between them. Two identical-looking laptops, opposite answers. The model number on the lid can&rsquo;t tell you; the processor inside can, in about 30 seconds. Here&rsquo;s how to check yours, what every model from the 5547 to the 5515 can and can&rsquo;t do, and the honest options either way &mdash; from a family-run Dorset firm that&rsquo;s sold and supported Dell since 2001.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="#fixflow" class="button secondary button--lg">Fix it with me</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -812,12 +823,12 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Checked{mins}. Now you know where this Dell stands.</h3><p>If it passes, the upgrade is free; if it fails, the last section of the guide lays out the honest options.</p><div class="ff-plan"><b>Rather we checked and did it for you?</b> On a 365 support plan every computer gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time. Home &pound;18.25 per computer a month, business from &pound;24.38, rolling monthly.</div><div class="ff-cta"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Not sure what you are seeing? That is a quick call.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Not sure what you are seeing? That is a quick call.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">Dell Inspiron 15 5000 &amp; Windows 11: which models qualify — and why the 5570 confuses everyone - the fix order (365techies.co.uk/dell-inspiron-15-5000-windows-11/)
 1. Read the processor line: Press Windows+R, type msinfo32 and press Enter (or open Settings > System > About). On Intel Core chips, digits of 8xxx or higher after the dash pass Microsoft’s floor; 7xxx or lower fail. This matters most on the Inspiron 5570, which was sold with both 7th- and 8th-generation processors.
 2. Check TPM — and enable PTT if needed: Press Windows+R, type tpm.msc. Specification Version 2.0 means ready. If no compatible TPM is found, restart, tap F2 into the BIOS and enable PTT Security under the Security menu — on Dells of this era the TPM is usually just switched off, not missing.
 3. Run PC Health Check and confirm with Dell: Microsoft’s free PC Health Check app gives the official verdict for your exact unit. Cross-check your Service Tag at dell.com/support and Dell’s Windows-11-tested list (KB 000187485) to confirm which configuration you own.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -899,7 +910,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">How we help</p>
         <h2 class="section-title" data-title>The check, the upgrade or the swap &mdash; done for you, honestly<span class="title-underline"></span></h2>
-<p>We&rsquo;re 365 Techies: a family-run Dorset IT firm since 1995, independent Dell specialists &mdash; <strong>not authorised or endorsed by Dell</strong>; our only Dell relationship is having resold and supported their machines since 2001. Rated 4.9 on Google, Mon&ndash;Fri 9&ndash;5.</p><ul><li><strong>The eligibility check, remotely, usually &pound;60.</strong> We&rsquo;ll read the processor, sort the PTT/TPM setting if that&rsquo;s all that&rsquo;s blocking you, run PC Health Check and give you a straight verdict in one session. We always call before we connect.</li><li><strong>The Windows 11 upgrade itself, on request.</strong> Quote-based and diagnosis-first &mdash; backup checked, BIOS and drivers updated, upgrade run and verified.</li><li><strong>SSD and memory upgrades</strong> with free collection across Bournemouth, Christchurch, Poole and Dorset &mdash; the machine comes back genuinely quicker or we&rsquo;ll have told you beforehand why it wouldn&rsquo;t.</li><li><strong>Replacement done without upheaval</strong> &mdash; data moved, printer connected, old drive securely wiped.</li><li><strong>Ongoing cover if you want it</strong> &mdash; support plans from &pound;18.25/month per computer at home (from &pound;24.38 business), and every visit ends with a written Service Report so you can see exactly what was done and what we recommend next.</li></ul><p>No walk-in shop &mdash; we work remotely, collect locally for free, come to you (priced before we come), or meet at the Kinson Community Centre by appointment. <strong>Call 01202 775566</strong> or <strong>text 07520 615332</strong>.</p>
+<p>We&rsquo;re 365 Techies: a family-run Dorset IT firm since 1995, independent Dell specialists &mdash; <strong>not authorised or endorsed by Dell</strong>; our only Dell relationship is having resold and supported their machines since 2001. Rated 4.9 on Google, Mon&ndash;Fri 9&ndash;5.</p><ul><li><strong>The eligibility check, remotely, usually &pound;60.</strong> We&rsquo;ll read the processor, sort the PTT/TPM setting if that&rsquo;s all that&rsquo;s blocking you, run PC Health Check and give you a straight verdict in one session. We always call before we connect.</li><li><strong>The Windows 11 upgrade itself, on request.</strong> Quote-based and diagnosis-first &mdash; backup checked, BIOS and drivers updated, upgrade run and verified.</li><li><strong>SSD and memory upgrades</strong> with free collection across Bournemouth, Christchurch, Poole and Dorset &mdash; the machine comes back genuinely quicker or we&rsquo;ll have told you beforehand why it wouldn&rsquo;t.</li><li><strong>Replacement done without upheaval</strong> &mdash; data moved, printer connected, old drive securely wiped.</li><li><strong>Ongoing cover if you want it</strong> &mdash; support plans from &pound;18.25/month per computer at home (from &pound;24.38 business), and every visit ends with a written Service Report so you can see exactly what was done and what we recommend next.</li></ul><p>No walk-in shop &mdash; we work remotely, collect locally for free, come to you (priced before we come), or meet at the Kinson Community Centre by appointment. <strong>Call 01202&nbsp;775566</strong> or <strong>text 07520&nbsp;615332</strong>.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -908,7 +919,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
 <ul><li><a href="/dell-inspiron-15-3000-windows-11/">Inspiron 15 3000 &amp; Windows 11</a> &mdash; the budget sibling family, including the two very different machines both called &ldquo;3520&rdquo;.</li><li><a href="/dell-inspiron-desktop-windows-11/">Inspiron desktops &amp; Windows 11</a> &mdash; the 3650, 3668, 3880 and friends, checked the same way.</li><li><a href="/dell-this-pc-cant-run-windows-11/">&ldquo;This PC can&rsquo;t run Windows 11&rdquo; on a Dell</a> &mdash; what the message actually means and the settings that commonly cause it.</li><li><a href="/windows-10-esu-or-upgrade-your-dell/">Windows 10 ESU or upgrade your Dell?</a> &mdash; enrolment, the current dates, and when staying put makes sense.</li><li><a href="/laptop-ssd-upgrade-bournemouth/">Laptop SSD upgrades</a> &mdash; the single biggest speed fix for a hard-drive-era Inspiron, with free local collection.</li><li><a href="/refurbished-dell-laptops-bournemouth/">Refurbished Dell Latitude laptops</a> &mdash; business-grade replacements from &pound;510, data moved across.</li><li><a href="/dell-inspiron-repair-bournemouth/">Dell Inspiron repair</a> &mdash; hinges, batteries, screens and everything else on this family.</li><li><a href="/computer-spec-checker/">Free PC hardware checker</a> &mdash; see your processor model in the browser, no downloads.</li></ul>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -948,7 +959,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Can you just do the check and the upgrade for me?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Yes. We do the eligibility check in a remote session, usually &pound;60 &mdash; we call before we connect &mdash; and we handle Windows 11 upgrades, SSD and memory fitting on request, all quote-based with diagnosis first. Free collection across Bournemouth, Christchurch, Poole and Dorset for anything hands-on. Call 01202 775566 or text 07520 615332, Mon&ndash;Fri 9&ndash;5.</p></div>
+          <div class="faq__ans"><p>Yes. We do the eligibility check in a remote session, usually &pound;60 &mdash; we call before we connect &mdash; and we handle Windows 11 upgrades, SSD and memory fitting on request, all quote-based with diagnosis first. Free collection across Bournemouth, Christchurch, Poole and Dorset for anything hands-on. Call 01202&nbsp;775566 or text 07520&nbsp;615332, Mon&ndash;Fri 9&ndash;5.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Do you have a shop I can bring my Inspiron to?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -962,7 +973,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="dpan__card">
         <p class="dpan__kicker">Still stuck?</p>
         <h2 class="dpan__title">Not sure what your Inspiron&rsquo;s processor says &mdash; or what to do about it?</h2>
-        <p class="dpan__lede">Call 01202 775566 or text 07520 615332, Mon&ndash;Fri 9&ndash;5. We&rsquo;ll happily do the check with you over the phone or in a remote session, usually &pound;60 &mdash; and we always call before we connect. Free local collection across Bournemouth, Christchurch, Poole &amp; Dorset for hands-on work, or meet us at the Kinson Community Centre by appointment. No walk-in shop, no pressure either way.</p>
+        <p class="dpan__lede">Call 01202&nbsp;775566 or text 07520&nbsp;615332, Mon&ndash;Fri 9&ndash;5. We&rsquo;ll happily do the check with you over the phone or in a remote session, usually &pound;60 &mdash; and we always call before we connect. Free local collection across Bournemouth, Christchurch, Poole &amp; Dorset for hands-on work, or meet us at the Kinson Community Centre by appointment. No walk-in shop, no pressure either way.</p>
         <div class="dpan__grid">
           <div class="dpan__col hp-c-fix">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>We&rsquo;ll fix it with you</p>
@@ -984,7 +995,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
             <div class="dpan__cta"><a class="dpan__btn" href="/monthly-it-support/">See plans &amp; prices</a><a class="dpan__link" href="/free-pc-health-check/">Or get our free app</a></div>
           </div>
         </div>
-        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202 775566 &#8594;</a></p>
+        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202&nbsp;775566 &#8594;</a></p>
       </div>
       <script>
       /* plan_cta: which link people take out of the fix panel (same event as the keep bands and fix-flow endings) */
@@ -1232,8 +1243,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1288,7 +1299,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

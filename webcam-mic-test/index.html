@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -288,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-11-13"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "WebApplication",
@@ -314,15 +320,15 @@
           "name": "Is this safe? Can you see my camera?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; and that&rsquo;s the point. The video and audio never leave your device: the test runs entirely in your browser with no recording and no uploading. When you leave the page (or click stop), everything stops."
+            "text": "No — and that’s the point. The video and audio never leave your device: the test runs entirely in your browser with no recording and no uploading. When you leave the page (or click stop), everything stops."
           }
         },
         {
           "@type": "Question",
-          "name": "It works here but not in Teams or Zoom &mdash; why?",
+          "name": "It works here but not in Teams or Zoom — why?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Then your hardware is fine and it&rsquo;s a settings problem: usually the meeting app has permission blocked, or it&rsquo;s pointing at the wrong device (very common with laptops + webcams). Check the app&rsquo;s device settings &mdash; or we&rsquo;ll fix it remotely in minutes."
+            "text": "Then your hardware is fine and it’s a settings problem: usually the meeting app has permission blocked, or it’s pointing at the wrong device (very common with laptops + webcams). Check the app’s device settings — or we’ll fix it remotely in minutes."
           }
         },
         {
@@ -330,15 +336,15 @@
           "name": "My camera shows a black screen",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Close every other app that might be using it (Teams, Zoom, Skype run in the background), check the physical privacy shutter some webcams have, then try again. Still black? The Windows privacy settings may be blocking it &mdash; Settings &#8594; Privacy &amp; security &#8594; Camera. Step by step: <a href=\"/camera-or-microphone-not-working/\">camera or microphone not working</a>."
+            "text": "Close every other app that might be using it (Teams, Zoom, Skype run in the background), check the physical privacy shutter some webcams have, then try again. Still black? The Windows privacy settings may be blocking it — Settings → Privacy & security → Camera. Step by step: camera or microphone not working."
           }
         },
         {
           "@type": "Question",
-          "name": "The mic meter barely moves",
+          "name": "The mic bars barely move",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Get closer and speak normally &mdash; if it still barely registers, check Windows Settings &#8594; System &#8594; Sound &#8594; Input: right device selected and input volume up. Headset mics often have a physical mute switch too."
+            "text": "Get closer and speak normally — if it still barely registers, check Windows Settings → System → Sound → Input: right device selected and input volume up. Headset mics often have a physical mute switch too."
           }
         },
         {
@@ -346,7 +352,7 @@
           "name": "Can you set up my video calling properly?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; cameras, mics, lighting, Teams and Zoom, all working reliably. It&rsquo;s bread and butter for our <a href=\"/it-support-for-home-workers/\">home worker support</a>."
+            "text": "Yes — cameras, mics, lighting, Teams and Zoom, all working reliably. It’s bread and butter for our home worker support."
           }
         },
         {
@@ -384,19 +390,19 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Test your camera",
-          "text": "Click Test my camera and allow access — you'll see a live preview of exactly what your camera sees."
+          "text": "Click Test my camera and mic, and say yes when your browser asks. You'll see exactly what your camera sees."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Test your microphone",
-          "text": "Click Test my microphone, allow access and speak normally — the on-screen meter moves to show your mic is picking up sound."
+          "text": "Speak normally. The green bars beside You move, and Microphone says it can hear you."
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Test your speakers",
-          "text": "Play the tone through Left, Right and Both to confirm both sides of your speakers or headset work."
+          "text": "Click Play a sound, then say whether you heard it."
         },
         {
           "@type": "HowToStep",
@@ -413,8 +419,7 @@
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -452,8 +457,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -546,7 +551,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -682,150 +687,147 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
-    <section class="page-hero" aria-label="Introduction">
-      <div class="page-hero__inner">
+    <section class="taskhead" aria-label="Introduction">
+      <div class="wrap"><div class="taskhead__in">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Webcam &amp; Mic Test</span></nav>
-        <p class="eyebrow mono">FREE CAMERA &amp; MIC TEST</p>
-        <h1>Test your <em class="grad grad--cyan">webcam &amp; mic</em> before the call</h1>
-        <p class="lede">Video call in ten minutes? Check your camera, microphone and speakers right now &mdash; privately. Nothing is recorded and nothing leaves your device.</p>
-        <div class="page-hero__cta">
-          <a href="#avtool" class="button primary button--lg">Run the Tests</a>
-          <a href="/it-support-for-home-workers/" class="button secondary button--lg">Home Worker Support</a>
-        </div>
-        <ul class="page-hero__chips mono"><li>&#9679; 100% on your device</li><li>&#9679; Nothing recorded</li><li>&#9679; Camera &middot; mic &middot; speakers</li></ul>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 13 November 2026</p>
-      </div>
+        <h1 class="taskhead__h">Test your <em class="grad grad--cyan">webcam &amp; mic</em> before the call</h1>
+        <p class="taskhead__lede">Video call in ten minutes? Check your camera, microphone and speakers right now &mdash; privately. Nothing is recorded and nothing leaves your device.</p>
+        <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; Rated 4.9 on Google</a></span><span>Family-run since 1995</span><span>No fix, no fee</span></p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
+      </div></div>
+      <style>
+        .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
+        .taskhead__in{max-width:1180px;margin:0 auto}
+        .taskhead .breadcrumb{margin:0 0 .9rem}
+        .taskhead__h{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.4vw,3rem);line-height:1.06;margin:0 0 .6rem}
+        .taskhead__lede{color:var(--muted);font-size:1.06rem;line-height:1.55;margin:0 0 .75rem;max-width:48rem}
+        .taskhead__lede a{color:var(--cyan-soft)}
+        .taskhead__trust{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;margin:0;font-size:.8rem;letter-spacing:.03em;color:#9fb5d3}/*LT*/:where(html[data-theme="light"]) .taskhead__trust{color:#355074}/*TL*/
+        .taskhead__trust a{color:#9fb5d3;text-decoration:none}/*LT*/:where(html[data-theme="light"]) .taskhead__trust a{color:#355074}/*TL*/
+        .taskhead .page-hero__byline{margin-top:.55rem}
+        .taskhead + .section{padding-top:2rem}
+        .taskmore{text-align:center;margin:0 auto;padding:0 var(--pad-x) 2.6rem;color:var(--muted);font-size:.95rem;line-height:1.7;max-width:62rem}
+        .taskmore a{color:var(--cyan-soft)}
+      </style>
     </section>
     <section class="section" aria-label="Webcam and microphone test" id="avtool">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>FREE CAMERA &amp; MIC TEST</p>
-          <h2 class="section-title section-title--center" data-title>Test your webcam, mic &amp; speakers<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Video call in ten minutes and nothing works? Test everything here first. <strong>Everything stays on your device</strong> &mdash; nothing is recorded, streamed or sent anywhere.</p>
-        </div>
-        <div id="av" data-reveal>
-          <div class="av-grid">
-            <div class="av-card">
-              <h3>&#127909; Camera</h3>
-              <video id="av-video" autoplay muted playsinline hidden></video>
-              <p class="av-status" id="av-cam-status">Click to see what your camera sees.</p>
-              <button type="button" class="button primary" id="av-cam-btn">Test my camera</button>
-            </div>
-            <div class="av-card">
-              <h3>&#127908; Microphone</h3>
-              <canvas id="av-meter" width="280" height="56" hidden></canvas>
-              <p class="av-status" id="av-mic-status">Click, then speak normally.</p>
-              <button type="button" class="button primary" id="av-mic-btn">Test my microphone</button>
-            </div>
-            <div class="av-card">
-              <h3>&#128266; Speakers</h3>
-              <p class="av-status" id="av-spk-status">Play a tone through each side.</p>
-              <div class="av-spk-btns">
-                <button type="button" class="button av-ghost" data-pan="-1">&#9664; Left</button>
-                <button type="button" class="button av-ghost" data-pan="0">Both</button>
-                <button type="button" class="button av-ghost" data-pan="1">Right &#9654;</button>
-              </div>
-            </div>
+      <div class="wrap"><div class="tp-wrap">
+<div class="tp mt vc" id="av">
+  <div class="vc__win">
+    <div class="vc__bar"><i></i><i></i><i></i><b>Practice call</b><span id="av-clock" aria-hidden="true">00:00</span></div>
+    <div class="vc__view" id="av-view"><video id="av-video" autoplay muted playsinline></video>
+      <svg class="vc__who" viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="vcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7fb1"/><stop offset="1" stop-color="#24416f"/></linearGradient></defs><circle cx="100" cy="56" r="27" fill="url(#vcg)"/><path d="M44 150c2-36 26-56 56-56s54 20 56 56z" fill="url(#vcg)"/></svg>
+      <button type="button" class="tp__btn tp__btn--w vc__go" id="av-go">Test my camera and mic</button>
+      <span class="vc__me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11v1a6 6 0 0 0 12 0v-1M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You<span class="vc__lv" id="av-lv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></div>
+    <div class="vc__ctl"><button type="button" class="vc__end" id="av-stop" disabled>Stop the test</button></div>
+  </div>
+  <div class="vc__side"><h2 class="mt__h" id="av-h">Test your webcam, mic and speakers</h2>
+    <p class="mt__p" id="av-p" aria-live="polite">Your browser will ask if it can use them. Say yes: nothing is recorded, and nothing leaves your device.</p>
+    <ul class="vc__l">
+      <li id="av-cam"><i></i><div><b>Camera</b><span class="vc__s" id="av-cam-status">Not tested yet</span><select id="av-cam-pick" aria-label="Choose the camera" hidden></select></div></li>
+      <li id="av-mic"><i></i><div><b>Microphone</b><span class="vc__s" id="av-mic-status">Not tested yet</span><select id="av-mic-pick" aria-label="Choose the microphone" hidden></select></div></li>
+      <li id="av-spk"><i></i><div><b>Speakers</b><span class="vc__s" id="av-spk-status">Turn the volume to a comfortable level first</span><span class="vc__yn" id="av-spk-btns"><button type="button" data-s="play">Play a sound</button></span></div></li>
+    </ul></div>
+</div>
+<div class="tp-under" id="av-under" hidden><div class="tp-card" id="av-res"></div><style data-no-theme>.ask{container-type:inline-size;scroll-margin-top:calc(var(--header-h) + var(--ticker-h) + 1rem);border:1px solid var(--line);border-radius:26px;background:var(--glass);box-shadow:var(--shadow-1);padding:clamp(1.3rem,3.2vw,2.2rem);text-align:left}.ask h3{margin:0 0 .45rem;font:600 clamp(1.35rem,2.4vw,1.75rem)/1.18 var(--font-display);color:var(--ink);letter-spacing:-.01em}.ask__l{margin:0 0 1.2rem;color:var(--muted);font-size:1.05rem;line-height:1.55;max-width:38em}.ask .ask__f{margin:0;padding:0;border:0;background:none;box-shadow:none;display:grid;gap:.9rem 1rem;grid-template-columns:minmax(0,1fr)}.ask__f .field{margin:0}.ask__f .field>span{color:var(--ink);font-weight:600;font-size:1rem}.ask__f .field input,.ask__f .field textarea{min-height:52px;font-size:1.05rem}.ask__f .field textarea{min-height:84px}:root[data-theme="light"] .ask__f .field input,:root[data-theme="light"] .ask__f .field textarea{background:#fff;border-color:#9fb1ca}.ask__got{margin:0;padding:.7rem 1rem;border-radius:14px;background:color-mix(in srgb,var(--cyan) 10%,transparent);color:var(--ink);font-size:1rem;line-height:1.45}.ask__got b{font-weight:700}.ask__got:empty{display:none}.ask__go{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem}.ask__go .button{min-height:54px;padding-inline:1.7rem;font-size:1.05rem}.ask__or{margin:0;color:var(--muted);font-size:1rem;line-height:1.5}.ask__or a{color:var(--cyan-soft);font-weight:600;white-space:nowrap;display:inline-block;padding:.35rem 0}.ask__txt{display:none}@media (hover:none) and (pointer:coarse){.ask__txt{display:inline}}.ask__fine{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}.ask .form-status{margin:0;min-height:0;font-size:1.02rem;font-weight:600}.ask .form-status:empty{display:none}.ask__next{display:none;list-style:none;margin:1.5rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);counter-reset:n;gap:.7rem 1.2rem;grid-template-columns:repeat(3,minmax(0,1fr));color:var(--muted);font-size:.98rem;line-height:1.45}.ask__next li{margin:0;counter-increment:n}.ask__next li::before{content:counter(n);display:grid;place-items:center;width:1.9rem;height:1.9rem;margin-bottom:.45rem;border-radius:50%;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan-soft);font-weight:700}.ask__next b{color:var(--ink)}@container (min-width:480px){.ask__next{display:grid}.ask .ask__f{grid-template-columns:1fr 1fr}.ask__wide{grid-column:1/-1}}</style><script>(function(){if(window.ttAskResult)return;window.ttAskResult=function(id,t,sees){var a=document.getElementById(id);if(!a)return;var h=a.querySelector("[name=result]"),g=a.querySelector(".ask__got"),s=a.querySelector(".ask__txt a");if(h)h.value=t;if(g){g.textContent="";var b=document.createElement("b");b.textContent="We\u2019ll see: ";g.appendChild(b);g.appendChild(document.createTextNode(sees||t))}if(s)s.href=s.href.split("?")[0]+"?&body="+encodeURIComponent("Hello, can you tell me about this? "+t)};document.addEventListener("input",function(e){var x=e.target;if(!x.hasAttribute||!x.hasAttribute("data-either"))return;var f=x.form,v=x.value.trim(),m=/@/.test(v);f.querySelector("[name=email]").value=m?v:"";f.querySelector("[name=phone]").value=m?"":v})})();</script><div class="ask" id="av-ask"><h3>Call coming up? Send us the result</h3><p class="ask__l">We connect while you watch and get your camera, sound and Teams or Zoom working. We&rsquo;ll tell you what it costs before you decide.</p><form class="contact-form ask__f" method="post" action="/api/form-relay.php" data-ga-event="tool_ask" data-success="&#10003; Sent. A techie will look at it and get back to you within one working day."><input type="hidden" name="topic" value="Camera and mic test"><input type="hidden" name="result" value=""><input type="text" name="company_website" tabindex="-1" autocomplete="one-time-code" style="position:absolute;left:-5000px" aria-hidden="true"><label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label><label class="field"><span>Phone number or email</span><input type="text" data-either required autocapitalize="none" spellcheck="false"><input type="hidden" name="email" value=""><input type="hidden" name="phone" value=""></label><label class="field ask__wide"><span>When is your call, and which app is it on? (optional)</span><textarea name="message" rows="2"></textarea></label><p class="ask__got ask__wide"></p><div class="ask__go ask__wide"><button type="submit" class="button primary">Send it to a techie</button><p class="ask__or">Rather talk? <a href="tel:+441202775566">01202&nbsp;775566</a>, Monday to Friday, 9 to 5.<span class="ask__txt"> Or <a href="sms:+447520615332">text it to us</a>.</span></p></div><p class="form-status ask__wide" role="status"></p><p class="ask__fine ask__wide">It&rsquo;s free to ask, and we&rsquo;ll tell you if nothing needs doing. We only use your details to answer you.</p></form><ol class="ask__next" aria-label="What happens next"><li><b>We read it.</b> A person, not a robot.</li><li><b>We get back to you</b> within one working day.</li><li><b>You decide.</b> There&rsquo;s no pressure either way.</li></ol></div></div>
+<div class="prose toolnote" data-reveal><p><strong>Works here, but not in Teams or Zoom?</strong> Then your camera and mic are fine, and it&rsquo;s a setting: the meeting app is blocked, or it&rsquo;s using the wrong one. See <a href="/camera-or-microphone-not-working/">camera or microphone not working</a>, or we can sort it while you watch: that&rsquo;s everyday work for our <a href="/it-support-for-home-workers/">home worker support</a>.</p></div>
+</div></div>
+      <style data-no-theme>
+.vc{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:1.4rem clamp(1.4rem,3.6cqw,3rem);align-items:center}
+.vc__win{border-radius:22px;overflow:hidden;background:#0c1320;box-shadow:0 0 0 1px rgba(170,205,255,.28),0 34px 50px -18px rgba(0,0,0,.75)}
+.vc__bar{display:flex;align-items:center;gap:.45rem;padding:.7rem 1rem;background:linear-gradient(180deg,#26324a,#1a2336);color:#e8f1ff;font-size:.98rem}.vc__bar i{width:12px;height:12px;border-radius:50%;background:#ff6b5e}.vc__bar i:nth-child(2){background:#ffc14d}.vc__bar i:nth-child(3){background:#43d17a}.vc__bar b{margin-left:.6rem;font-weight:600}.vc__bar span{margin-left:auto;color:#b7c8e4;font-variant-numeric:tabular-nums}
+.vc__view{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 90% at 50% 30%,#223a63,#0d1628 78%)}
+.vc__view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:0;transition:opacity .5s}.vc__view.live video{opacity:1}
+.vc__who{position:absolute;inset:auto 0 0;width:100%;height:92%;opacity:.55}.vc__view.live .vc__who,.vc__view.live .vc__go{visibility:hidden}
+.vc__go{position:relative;z-index:1;min-height:60px;font-size:1.14rem;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.vc__me{position:absolute;left:.8rem;bottom:.8rem;display:flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border-radius:10px;background:rgba(6,14,28,.78);color:#fff;font-weight:600;font-size:.98rem}.vc__me svg{width:18px;height:18px}
+.vc__lv{display:flex;align-items:center;gap:2px;height:18px;margin-left:.2rem}.vc__lv i{width:4px;height:5px;border-radius:2px;background:#5a6f92}.vc__lv i.on{height:16px;background:#46e08a}
+.vc__ctl{display:flex;justify-content:center;padding:.75rem;background:linear-gradient(180deg,#161f31,#10182a)}.vc__end{min-height:46px;padding:.4rem 1.5rem;border-radius:99px;border:0;background:#d8362e;color:#fff;font:700 1rem var(--font-body);cursor:pointer}.vc__end:disabled{background:#2b3850;color:#9fb0cc;cursor:default}.vc__end:focus-visible,.vc__yn button:focus-visible,.vc__l select:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+.vc__l{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.7rem}.vc__l li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:.9rem;align-items:start;margin:0;padding:.95rem 1.05rem;border-radius:18px;border:1px solid var(--hl);background:rgba(160,205,255,.07)}
+.vc__l li>i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid #6d86ad;font:800 1.05rem/1 var(--font-body);font-style:normal}.vc__l li.ok{border-color:rgba(70,224,138,.6)}.vc__l li.ok>i{background:var(--g);border-color:var(--g);color:#04230f}.vc__l li.ok>i::before{content:"\2713"}
+.vc__l li.warn{border-color:rgba(255,197,77,.6)}.vc__l li.warn>i{background:var(--a);border-color:var(--a);color:#3a2500}.vc__l li.bad{border-color:rgba(255,131,114,.7)}.vc__l li.bad>i{background:var(--p);border-color:var(--p);color:#3a0b03}.vc__l li:is(.warn,.bad)>i::before{content:"!"}
+.vc__l li.wait>i{border-top-color:#fff;animation:vcs .9s linear infinite}@keyframes vcs{to{transform:rotate(360deg)}}
+.vc__l b{display:block;color:#fff;font-size:1.08rem;line-height:1.3}.vc__s{display:block;margin-top:.1rem;color:var(--s);font-size:1rem;line-height:1.45}.vc__l select{width:100%;min-height:46px;margin-top:.6rem;padding:.4rem .7rem;border-radius:12px;border:1px solid rgba(160,205,255,.45);background:#0c1c3a;color:#fff;font:500 1rem var(--font-body)}.vc__l select[hidden]{display:none}
+.vc__yn{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.vc__yn button{min-height:46px;padding:.35rem 1.15rem;border-radius:99px;border:1.5px solid rgba(190,220,255,.6);background:transparent;color:#fff;font:700 1rem var(--font-body);cursor:pointer}.vc__yn button:hover{background:rgba(190,220,255,.16)}
+.tp-wrap>.toolnote{margin:1.6rem 0 0;max-width:62rem;padding:0}
+@container (max-width:860px){.vc{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.vc__view video{transition:none}.vc__l li.wait>i{animation:none}}
+      </style>
+      <script>(function(){var R=document.getElementById("av");if(!R)return;function $(i){return document.getElementById(i)}
+var cam=null,mic=null,ac=null,an=null,buf,raf=0,t0=0,tick=0,maxv=0,loud=0,micAt=0,dark=0,spk="",S={cam:"",mic:""},FX={},V=$("av-video"),bars=$("av-lv").children,cv=document.createElement("canvas");cv.width=48;cv.height=30;
+var md=navigator.mediaDevices,FIX={
+blocked:"<b>Your browser is blocking it.</b> Click the small icon at the left of the web address, switch Camera and Microphone on, then test again.",
+win:"<b>Windows can block it too.</b> Settings, Privacy &amp; security, then Camera or Microphone: switch it on for desktop apps.",
+nocam:"<b>No camera found.</b> Unplug it and try another USB socket. On a laptop, look for a camera switch on the side, or a camera key on the top row.",
+nomic:"<b>No microphone found.</b> Plug the headset in again, or try another socket. A desktop PC often has no microphone at all until you add one.",
+busy:"<b>Something else is using it.</b> Close Teams, Zoom, Skype and other browser tabs, then test again.",
+black:"<b>The picture is black.</b> Slide the cover off the lens, or press the camera key on the keyboard. Some laptops have both.",
+silent:"<b>We can\u2019t hear you.</b> Check the mute switch or key, then Settings, System, Sound, Input: choose the right microphone and turn it up.",
+quiet:"<b>You\u2019re very quiet.</b> Move closer, or turn the input volume up: Settings, System, Sound, then Input.",
+nosound:"<b>No sound?</b> Press Windows and A together and check the slider, then follow <a href=\"/no-sound-on-computer/\">no sound on your computer</a>.",
+other:"<b>It wouldn\u2019t start.</b> Restart the computer, or try the page in Chrome or Edge."};
+function set(k,c,t,f){var l=$("av-"+k);l.className=c;$("av-"+k+"-status").textContent=t;S[k]=c;FX[k]=f||[];sum()}
+function err(k,e){var n=e&&e.name||"",c=k==="cam";if(n==="NotAllowedError"||n==="PermissionDeniedError"||n==="SecurityError")set(k,"bad","Blocked: not allowed to use it",["blocked","win"]);
+else if(n==="NotFoundError"||n==="DevicesNotFoundError"||n==="OverconstrainedError")set(k,"bad",c?"No camera found":"No microphone found",[c?"nocam":"nomic","win"]);
+else if(n==="NotReadableError"||n==="TrackStartError"||n==="AbortError")set(k,"bad","Busy: something else is using it",["busy","win"]);else set(k,"bad","It wouldn\u2019t start",["other"])}
+function sum(){var bad=[],known=/ok|warn|bad/;["cam","mic","spk"].forEach(function(k){(FX[k]||[]).forEach(function(f){if(bad.indexOf(f)<0)bad.push(f)})});
+if(known.test(S.cam)&&known.test(S.mic)){if(!bad.length){$("av-h").textContent=spk==="yes"?"You\u2019re ready for your call":"Your camera and mic work";$("av-p").textContent=spk==="yes"?"Camera, microphone and speakers all work. Close this page before you join, so the call can use them.":"Now play a sound to check the speakers, and you\u2019re ready."}
+else{$("av-h").textContent=bad.length>1?"Let\u2019s sort that out":"One thing to sort out";$("av-p").textContent="What to do is just below. Then press Stop and test again."}}
+var u=$("av-under");u.hidden=!bad.length;if(bad.length){$("av-res").innerHTML="<h3>What to do</h3><ul>"+bad.map(function(b){return"<li>"+FIX[b]+"</li>"}).join("")+"</ul><p>Every step in detail: <a href=\"/camera-or-microphone-not-working/\">camera or microphone not working</a>.</p>";
+var tx=function(k){return $("av-"+k+"-status").textContent};window.ttAskResult&&window.ttAskResult("av-ask","Camera and mic test. Camera: "+tx("cam")+". Microphone: "+tx("mic")+". Speakers: "+(spk==="yes"?"heard":spk==="no"?"not heard":"not tested")+".",[S.cam!=="ok"?"camera: "+tx("cam").toLowerCase():"",S.mic!=="ok"?"microphone: "+tx("mic").toLowerCase():"",spk==="no"?"no sound from the speakers":""].filter(Boolean).join("; "))}}
+function fill(k,kind,id){if(!md.enumerateDevices)return;md.enumerateDevices().then(function(l){var s=$("av-"+k+"-pick");l=l.filter(function(d){return d.kind===kind&&d.label&&d.deviceId!=="default"&&d.deviceId!=="communications"});s.innerHTML="";l.forEach(function(d){var o=document.createElement("option");o.value=d.deviceId;o.textContent=d.label.replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)$/i,"");o.selected=d.deviceId===id;s.appendChild(o)});s.hidden=l.length<2},function(){})}
+function stopS(s){if(s)s.getTracks().forEach(function(t){t.stop()})}
+function useCam(s){stopS(cam);cam=new MediaStream(s.getVideoTracks());dark=0;V.srcObject=cam;$("av-view").classList.add("live");var t=cam.getVideoTracks()[0],g=t.getSettings?t.getSettings():{};cam.sz=g.height?(g.height>=1080?"Full HD":g.height>=720?"HD":g.width+" by "+g.height):"";set("cam","ok","Working"+(cam.sz?", "+cam.sz+" picture":""));fill("cam","videoinput",g.deviceId);t.onended=function(){set("cam","bad","It stopped: unplugged, or taken by another program",["busy","nocam"])}}
+function useMic(s){stopS(mic);mic=new MediaStream(s.getAudioTracks());var C=window.AudioContext||window.webkitAudioContext;ac=ac||new C();if(ac.state==="suspended")ac.resume();an=ac.createAnalyser();an.fftSize=1024;buf=new Uint8Array(an.fftSize);ac.createMediaStreamSource(mic).connect(an);maxv=loud=0;micAt=Date.now();set("mic","wait","Say something: \u201cHello, can you hear me?\u201d");var t=mic.getAudioTracks()[0],g=t.getSettings?t.getSettings():{};fill("mic","audioinput",g.deviceId)}
+function loop(){raf=requestAnimationFrame(loop);var now=Date.now(),s=Math.floor((now-t0)/1000);$("av-clock").textContent=(s<600?"0":"")+Math.floor(s/60)+":"+(s%60<10?"0":"")+s%60;
+if(mic&&an){an.getByteTimeDomainData(buf);var q=0;for(var i=0;i<buf.length;i++){var v=(buf[i]-128)/128;q+=v*v}var r=Math.sqrt(q/buf.length),n=Math.min(16,Math.round(Math.sqrt(r)*34));maxv=Math.max(maxv,r);if(r>.025)loud++;for(i=0;i<16;i++)bars[i].className=i<n?"on":"";
+if(S.mic!=="ok"&&loud>12)set("mic","ok","We can hear you");else if(S.mic==="wait"&&now-micAt>9000)maxv<.004?set("mic","bad","Nothing coming through",["silent","win"]):set("mic","warn","Very quiet",["quiet"])}
+if(cam&&now-tick>700&&V.videoWidth){tick=now;try{var x=cv.getContext("2d",{willReadFrequently:true});x.drawImage(V,0,0,48,30);var d=x.getImageData(0,0,48,30).data,y=0;for(var j=0;j<d.length;j+=4)y+=.3*d[j]+.59*d[j+1]+.11*d[j+2];y/=1440;dark=y<9?dark+1:0;var base="Working"+(cam.sz?", "+cam.sz+" picture":"");
+if(dark>3&&S.cam==="ok")set("cam","bad","On, but the picture is black",["black"]);else if(y>=12&&S.cam==="bad"&&FX.cam[0]==="black")set("cam","ok",base);else if(S.cam==="ok"){var l=$("av-cam-status"),m=base+(y<46?". A bit dark: face a window or a lamp":"");if(l.textContent!==m)l.textContent=m}}catch(e){}}}
+function go(){if(!(md&&md.getUserMedia)){set("cam","bad","This browser can\u2019t test it",["other"]);set("mic","bad","This browser can\u2019t test it",["other"]);return}
+$("av-h").textContent="Say yes to your browser";$("av-p").textContent="It\u2019s asking whether this page may use your camera and microphone.";set("cam","wait","Waiting for you to allow it");set("mic","wait","Waiting for you to allow it");$("av-stop").disabled=false;$("av-go").disabled=true;t0=Date.now();
+var vq={width:{ideal:1280},height:{ideal:720}};function on(){cancelAnimationFrame(raf);t0=Date.now();loop();window.ttToolDone&&window.ttToolDone("webcam-mic-test")}
+function say(){if(cam||mic){$("av-h").textContent="Say hello";$("av-p").textContent="The bars beside \u201cYou\u201d should jump when you speak."}sum()}
+md.getUserMedia({video:vq,audio:true}).then(function(s){useCam(s);useMic(s);on();say()},function(){   // one of the two failed: find out which
+md.getUserMedia({video:vq}).then(function(s){useCam(s);on()},function(e){err("cam",e)}).then(function(){return md.getUserMedia({audio:true}).then(function(s){useMic(s);on()},function(e){err("mic",e)})}).then(function(){if(!cam&&!mic){$("av-go").disabled=false;$("av-go").textContent="Test again";$("av-stop").disabled=true}else say()})})}
+function stop(){cancelAnimationFrame(raf);stopS(cam);stopS(mic);cam=mic=an=null;V.srcObject=null;$("av-view").classList.remove("live");for(var i=0;i<16;i++)bars[i].className="";$("av-stop").disabled=true;$("av-go").disabled=false;$("av-go").textContent="Test again";$("av-clock").textContent="00:00"}
+$("av-go").addEventListener("click",go);$("av-stop").addEventListener("click",stop);window.addEventListener("pagehide",stop);
+$("av-cam-pick").addEventListener("change",function(){var id=this.value;stopS(cam);md.getUserMedia({video:{deviceId:{exact:id}}}).then(useCam,function(e){err("cam",e)})});
+$("av-mic-pick").addEventListener("change",function(){var id=this.value;stopS(mic);md.getUserMedia({audio:{deviceId:{exact:id}}}).then(useMic,function(e){err("mic",e)})});
+$("av-spk-btns").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.getAttribute("data-s"),B=$("av-spk-btns");
+if(a==="play"){try{var C=window.AudioContext||window.webkitAudioContext;ac=ac||new C();if(ac.state==="suspended")ac.resume();[523.25,659.25,783.99].forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.05+i*.3;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.03);g.gain.linearRampToValueAtTime(0,t+.28);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.3)});
+$("av-spk-status").textContent="Three notes. Did you hear them?";B.innerHTML="<button type=\"button\" data-s=\"yes\">Yes</button><button type=\"button\" data-s=\"no\">No</button><button type=\"button\" data-s=\"play\">Play again</button>"}catch(x){set("spk","warn","This browser can\u2019t play a test sound",["nosound"])}return}
+spk=a;set("spk",a==="yes"?"ok":"bad",a==="yes"?"Working":"You couldn\u2019t hear it",a==="yes"?[]:["nosound"]);B.innerHTML="<button type=\"button\" data-s=\"play\">Play again</button>"});
+})();</script>
+    </section>
+    <section class="dh dh-sec toolnext" aria-label="What next">
+      <div class="toolnext__in">
+        <nav class="hp-intents" aria-label="What next?">
+          <p class="hp-intents__q">What next?</p>
+          <div class="hp-intents__grid toolnext__grid toolnext__grid--4">
+            <a class="hp-intent hp-c-fix" href="/camera-or-microphone-not-working/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span class="hp-intent__t">Works here, not on calls?</span><span class="hp-intent__d">The settings that block it, one at a time</span><span class="hp-intent__p">STEP BY STEP</span></a>
+            <a class="hp-intent hp-c-care" href="/remote-support/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span class="hp-intent__t">Want it sorted for you?</span><span class="hp-intent__d">We connect and set it up while you watch</span><span class="hp-intent__p">USUALLY SAME DAY</span></a>
+            <a class="hp-intent hp-c-biz" href="/wifi-signal-test/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01"/></svg></span><span class="hp-intent__t">Is your WiFi up to it?</span><span class="hp-intent__d">Test the room you take your calls in</span><span class="hp-intent__p">FREE TEST</span></a>
+            <a class="hp-intent hp-c-buy" href="/speaker-and-headphone-test/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="hp-intent__t">Check your headphones</span><span class="hp-intent__d">Left, right and bass, in half a minute</span><span class="hp-intent__p">FREE TEST</span></a>
           </div>
-          <p class="av-note">&#128274; 100% private: the video and audio never leave your computer &mdash; this page has no recording and no uploading. When you leave the page, everything stops.</p>
-          <div class="av-fix">
-            <h3>Still not working in Teams or Zoom?</h3>
-            <p>If it works here but not in your meeting app, it&rsquo;s usually permissions or the wrong device selected &mdash; a five-minute fix. We sort cameras, mics, Teams and Zoom for home workers and businesses every week, remotely.</p>
-            <div class="av-fix-cta"><a class="button primary" href="/contact/">Fix my video calls &#8594;</a><a class="button av-ghost" href="/it-support-for-home-workers/">Home worker IT support</a></div>
-          </div>
-        </div>
+        </nav>
+        <p class="toolnext__also">Also: <a href="/it-support-for-home-workers/">Home Worker Support</a></p>
       </div>
       <style>
-      #av{max-width:920px;margin:0 auto}
-      #av .av-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-      #av .av-card{padding:1.2rem;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);text-align:center;display:flex;flex-direction:column;gap:.8rem;align-items:center}/*LT*/:where(html[data-theme="light"]) #av .av-card{background:rgba(10,16,31,.03);border:1px solid rgba(10,16,31,.1)}/*TL*/
-      #av .av-card h3{margin:0;font-size:1.05rem}
-      #av #av-video{width:100%;border-radius:10px;background:#000;aspect-ratio:4/3;object-fit:cover}/*LT*/:where(html[data-theme="light"]) #av #av-video{background:#000000}/*TL*/
-      #av #av-meter{width:100%;max-width:280px;border-radius:8px;background:rgba(0,0,0,.3)}/*LT*/:where(html[data-theme="light"]) #av #av-meter{background:rgba(24,48,92,0.09)}/*TL*/
-      #av .av-status{margin:0;font-size:.82rem;color:var(--muted,#9aa6c2);line-height:1.5;min-height:2.4em}/*LT*/:where(html[data-theme="light"]) #av .av-status{color:var(--muted,#475676)}/*TL*/
-      #av .av-status.ok{color:#2ecc71}/*LT*/:where(html[data-theme="light"]) #av .av-status.ok{color:#1b7943}/*TL*/
-      #av .av-status.bad{color:#e74c3c}/*LT*/:where(html[data-theme="light"]) #av .av-status.bad{color:#a42114}/*TL*/
-      #av .av-spk-btns{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
-      #av .av-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}/*LT*/:where(html[data-theme="light"]) #av .av-ghost{border:1px solid rgba(10,16,31,.25)}/*TL*/
-      #av .av-note{margin:1.4rem auto 0;max-width:64ch;text-align:center;font-size:.76rem;color:var(--muted,#9aa6c2);line-height:1.6}/*LT*/:where(html[data-theme="light"]) #av .av-note{color:var(--muted,#475676)}/*TL*/
-      #avtool .av-fix{max-width:920px;margin:2rem auto 0;padding:1.6rem;border-radius:16px;border:1px solid rgba(55,194,194,.35);background:rgba(55,194,194,.07);text-align:center}/*LT*/:where(html[data-theme="light"]) #avtool .av-fix{border:1px solid rgba(33,115,115,.35);background:rgba(33,115,115,.07)}/*TL*/
-      #avtool .av-fix h3{margin:0 0 .5rem;font-size:1.2rem}
-      #avtool .av-fix p{margin:0 auto 1.1rem;max-width:56ch;color:var(--muted,#9aa6c2);font-size:.95rem;line-height:1.6}/*LT*/:where(html[data-theme="light"]) #avtool .av-fix p{color:var(--muted,#475676)}/*TL*/
-      #avtool .av-fix-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+        .toolnext{padding-block:1.6rem 2.4rem}
+        .toolnext__in{max-width:1180px;margin:0 auto}
+        .toolnext .hp-intents__q{font-size:1.15rem;margin:0 0 .75rem}
+        @media (min-width:900px){.dh .toolnext__grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}.dh .toolnext__grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+        .toolnext__also{margin:.95rem 0 0;color:var(--hp-soft);font-size:.95rem;line-height:1.7}
+        .toolnext__also a{color:var(--cyan-soft)}
+        .toolfirst__head{margin-bottom:1.3rem}
+        .toolfirst__head .toolfirst__h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 .45rem}
+        .toolfirst__head .toolfirst__lede{font-size:1rem;margin-top:0}
       </style>
-      <script>
-      (function(){
-        var root=document.getElementById('av'); if(!root) return;
-        var camStream=null, micStream=null, ac=null, raf=null;
-        function errMsg(e){
-          if(e&&(e.name==='NotAllowedError'||e.name==='PermissionDeniedError')) return 'Permission blocked. Click the camera icon in the address bar (or the padlock) and allow access, then try again.';
-          if(e&&(e.name==='NotFoundError'||e.name==='DevicesNotFoundError')) return 'No device found. Check it&rsquo;s plugged in and not disabled in Windows Settings &#8594; Privacy.';
-          if(e&&e.name==='NotReadableError') return 'The device is busy &mdash; another app (Teams? Zoom?) is using it. Close that app and try again.';
-          return 'Couldn’t start the device — try a different browser, or ask us.';
-        }
-        var camBtn=root.querySelector('#av-cam-btn'), vid=root.querySelector('#av-video'), camSt=root.querySelector('#av-cam-status');
-        camBtn.addEventListener('click',function(){
-          if(camStream){ camStream.getTracks().forEach(function(t){t.stop();}); camStream=null; vid.hidden=true; camBtn.textContent='Test my camera'; camSt.textContent='Stopped.'; camSt.className='av-status'; return; }
-          if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){ camSt.innerHTML='Your browser can&rsquo;t do this test &mdash; try Chrome or Edge.'; camSt.className='av-status bad'; return; }
-          camSt.textContent='Asking for permission…';
-          navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280}}}).then(function(s){
-            camStream=s; vid.srcObject=s; vid.hidden=false; camBtn.textContent='Stop camera';
-            var t=s.getVideoTracks()[0], set=t&&t.getSettings?t.getSettings():{};
-            camSt.innerHTML='&#10003; Camera working'+(set.width?(' &mdash; '+set.width+'&times;'+set.height):'')+'. If you can see yourself, you&rsquo;re meeting-ready.';
-            camSt.className='av-status ok';
-          }).catch(function(e){ camSt.innerHTML=errMsg(e); camSt.className='av-status bad'; });
-        });
-        var micBtn=root.querySelector('#av-mic-btn'), meter=root.querySelector('#av-meter'), micSt=root.querySelector('#av-mic-status');
-        var heard=false;
-        micBtn.addEventListener('click',function(){
-          if(micStream){ micStream.getTracks().forEach(function(t){t.stop();}); micStream=null; if(raf)cancelAnimationFrame(raf); meter.hidden=true; micBtn.textContent='Test my microphone'; micSt.textContent='Stopped.'; micSt.className='av-status'; return; }
-          if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){ micSt.innerHTML='Your browser can&rsquo;t do this test &mdash; try Chrome or Edge.'; micSt.className='av-status bad'; return; }
-          micSt.textContent='Asking for permission…'; heard=false;
-          navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
-            micStream=s; meter.hidden=false; micBtn.textContent='Stop microphone';
-            micSt.textContent='Speak normally…';
-            if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
-            var src=ac.createMediaStreamSource(s), an=ac.createAnalyser(); an.fftSize=512; src.connect(an);
-            var data=new Uint8Array(an.frequencyBinCount), ctx=meter.getContext('2d');
-            (function draw(){
-              raf=requestAnimationFrame(draw);
-              an.getByteFrequencyData(data);
-              var sum=0; for(var i=0;i<data.length;i++) sum+=data[i];
-              var lvl=sum/data.length/255;
-              ctx.clearRect(0,0,meter.width,meter.height);
-              var bars=24;
-              for(var b=0;b<bars;b++){
-                var on=(b/bars)<lvl*2.2;
-                ctx.fillStyle=on?(b>bars*0.75?'#e74c3c':(b>bars*0.5?'#f1c40f':'#2ecc71')):'rgba(255,255,255,0.12)';
-                ctx.fillRect(b*(meter.width/bars)+2,10,(meter.width/bars)-4,meter.height-20);
-              }
-              if(lvl>0.09&&!heard){ heard=true; micSt.innerHTML='&#10003; We can hear you &mdash; your microphone works.'; micSt.className='av-status ok'; }
-            })();
-          }).catch(function(e){ micSt.innerHTML=errMsg(e); micSt.className='av-status bad'; });
-        });
-        var spkSt=root.querySelector('#av-spk-status');
-        root.querySelectorAll('[data-pan]').forEach(function(b){
-          b.addEventListener('click',function(){
-            try{
-              if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
-              if(ac.state==='suspended') ac.resume();
-              var o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=440; g.gain.value=0.15;
-              var pan=parseFloat(b.getAttribute('data-pan')), node=o;
-              if(ac.createStereoPanner){ var p=ac.createStereoPanner(); p.pan.value=pan; o.connect(p); node=p; }
-              node.connect(g); g.connect(ac.destination);
-              o.start(); setTimeout(function(){ o.stop(); },900);
-              spkSt.innerHTML='Playing '+(pan<0?'LEFT':(pan>0?'RIGHT':'BOTH'))+'&hellip; heard it? &#10003;';
-              spkSt.className='av-status ok';
-            }catch(e){ spkSt.textContent='Couldn’t play a tone in this browser.'; spkSt.className='av-status bad'; }
-          });
-        });
-        window.addEventListener('pagehide',function(){ try{ if(camStream)camStream.getTracks().forEach(function(t){t.stop();}); if(micStream)micStream.getTracks().forEach(function(t){t.stop();}); }catch(e){} });
-      })();
-      </script>
     </section>
     <section class="section" aria-label="In our free app" id="in-the-app">
       <div class="wrap">
@@ -852,7 +854,7 @@
           <div class="faq__ans"><p>Close every other app that might be using it (Teams, Zoom, Skype run in the background), check the physical privacy shutter some webcams have, then try again. Still black? The Windows privacy settings may be blocking it &mdash; Settings &#8594; Privacy &amp; security &#8594; Camera. Step by step: <a href="/camera-or-microphone-not-working/">camera or microphone not working</a>.</p></div>
         </details>
         <details class="faq" data-reveal>
-          <summary>The mic meter barely moves<span class="faq__icon" aria-hidden="true"></span></summary>
+          <summary>The mic bars barely move<span class="faq__icon" aria-hidden="true"></span></summary>
           <div class="faq__ans"><p>Get closer and speak normally &mdash; if it still barely registers, check Windows Settings &#8594; System &#8594; Sound &#8594; Input: right device selected and input volume up. Headset mics often have a physical mute switch too.</p></div>
         </details>
         <details class="faq" data-reveal>
@@ -884,7 +886,7 @@
           <a href="/contact/" class="button primary button--lg">Fix My Setup</a>
           <a href="/remote-it-support/" class="button secondary button--lg">Remote IT Support</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
     <section class="section section--alt" aria-label="How this tool works">
@@ -894,9 +896,9 @@
         <p class="lede"><strong>To test your webcam and mic for a Teams meeting, use this free on-device checker: click Test my camera to see a live preview, Test my microphone to watch the level meter move as you speak, and play the left/right/both tone to check your speakers — everything runs in your browser with nothing recorded, streamed or uploaded.</strong></p>
         <h3>Step by step</h3>
         <ol data-stagger>
-          <li><strong>Test your camera</strong> &mdash; Click Test my camera and allow access — you'll see a live preview of exactly what your camera sees.</li>
-          <li><strong>Test your microphone</strong> &mdash; Click Test my microphone, allow access and speak normally — the on-screen meter moves to show your mic is picking up sound.</li>
-          <li><strong>Test your speakers</strong> &mdash; Play the tone through Left, Right and Both to confirm both sides of your speakers or headset work.</li>
+          <li><strong>Test your camera</strong> &mdash; Click Test my camera and mic, and say yes when your browser asks. You'll see exactly what your camera sees.</li>
+          <li><strong>Test your microphone</strong> &mdash; Speak normally. The green bars beside You move, and Microphone says it can hear you.</li>
+          <li><strong>Test your speakers</strong> &mdash; Click Play a sound, then say whether you heard it.</li>
           <li><strong>Fix a black screen</strong> &mdash; If the camera shows black, close Teams, Zoom or Skype running in the background, check any physical privacy shutter, and check Windows Settings, Privacy & security, Camera.</li>
           <li><strong>Get it working in Teams</strong> &mdash; If it works here but not in Teams, the meeting app usually has permission blocked or the wrong device selected — check the app's device settings.</li>
         </ol>
@@ -1148,8 +1150,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1204,7 +1206,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

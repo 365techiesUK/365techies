@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/dell-optiplex-9020-upgrade/#webpage",
       "url": "https://365techies.co.uk/dell-optiplex-9020-upgrade/",
       "name": "OptiPlex 9020 Upgrade",
-      "description": "Is the OptiPlex 9020 still good? Honest answers on OptiPlex 9020 Windows 11 upgrades, when an SSD makes sense, and what to replace it with &mdash; from Bournemouth&rsquo;s family-run Dell specialists.",
+      "description": "Is the OptiPlex 9020 still good? Honest answers on OptiPlex 9020 Windows 11 upgrades, when an SSD makes sense, and what to replace it with — from Bournemouth’s family-run Dell specialists.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -300,7 +306,7 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/dell-optiplex-9020-upgrade/#service",
       "name": "OptiPlex 9020 Upgrade Service, Dorset",
-      "description": "Is the OptiPlex 9020 still good? Honest answers on OptiPlex 9020 Windows 11 upgrades, when an SSD makes sense, and what to replace it with &mdash; from Bournemouth&rsquo;s family-run Dell specialists.",
+      "description": "Is the OptiPlex 9020 still good? Honest answers on OptiPlex 9020 Windows 11 upgrades, when an SSD makes sense, and what to replace it with — from Bournemouth’s family-run Dell specialists.",
       "serviceType": "OptiPlex 9020 Upgrade Service, Dorset",
       "areaServed": {
         "@type": "AdministrativeArea",
@@ -320,7 +326,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Get an honest triage",
-          "text": "Call 01202 775566 or text 07520 615332. We&rsquo;ll ask how the 9020 is used &mdash; if an SSD makes sense for an offline or light-use machine, we&rsquo;ll say so before anything else."
+          "text": "Call 01202 775566 or text 07520 615332. We’ll ask how the 9020 is used — if an SSD makes sense for an offline or light-use machine, we’ll say so before anything else."
         },
         {
           "@type": "HowToStep",
@@ -338,7 +344,7 @@
           "@type": "HowToStep",
           "position": 4,
           "name": "The old 9020 is retired properly",
-          "text": "Data securely wiped and the machine responsibly recycled. Your new Dell carries a 12-month return-to-base guarantee &mdash; 5 years on a 365 support plan &mdash; with an optional &pound;49 Setup Pack including 30 days of remote support."
+          "text": "Data securely wiped and the machine responsibly recycled. Your new Dell carries a 12-month return-to-base guarantee — 5 years on a 365 support plan — with an optional £49 Setup Pack including 30 days of remote support."
         }
       ]
     },
@@ -351,7 +357,7 @@
           "name": "Can the Dell OptiPlex 9020 run Windows 11?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; not officially. Windows 11 requires an 8th-generation Intel processor or newer plus TPM 2.0, and the 9020&rsquo;s 4th-generation chips fall well short. Workarounds exist, but Microsoft doesn&rsquo;t guarantee updates on unsupported installs, so we advise against them."
+            "text": "No — not officially. Windows 11 requires an 8th-generation Intel processor or newer plus TPM 2.0, and the 9020’s 4th-generation chips fall well short. Workarounds exist, but Microsoft doesn’t guarantee updates on unsupported installs, so we advise against them."
           }
         },
         {
@@ -359,7 +365,7 @@
           "name": "Is the OptiPlex 9020 still good in 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "As a testament to Dell&rsquo;s business-grade build quality, absolutely &mdash; many are still running. As a safe everyday online computer, no: Windows 10 support ended on 14 October 2025, so it gets security updates only if enrolled in Extended Security Updates (to 12 October 2027), and its drive and RAM are past their best."
+            "text": "As a testament to Dell’s business-grade build quality, absolutely — many are still running. As a safe everyday online computer, no: Windows 10 support ended on 14 October 2025, so it gets security updates only if enrolled in Extended Security Updates (to 12 October 2027), and its drive and RAM are past their best."
           }
         },
         {
@@ -367,7 +373,7 @@
           "name": "Is it safe to keep using Windows 10 on my OptiPlex 9020?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Offline, yes. Online, the risk grows every month &mdash; unless the PC is enrolled in Extended Security Updates (to 12 October 2027), newly discovered flaws stay open. For a machine used for email, banking or browsing, we&rsquo;d honestly recommend moving on."
+            "text": "Offline, yes. Online, the risk grows every month — unless the PC is enrolled in Extended Security Updates (to 12 October 2027), newly discovered flaws stay open. For a machine used for email, banking or browsing, we’d honestly recommend moving on."
           }
         },
         {
@@ -375,7 +381,7 @@
           "name": "Can I bypass the Windows 11 requirements on a 9020?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Registry tricks that disable the TPM and processor checks do exist. We recommend against them: updates aren&rsquo;t guaranteed on unsupported installs, and the 9020&rsquo;s hardware isn&rsquo;t powerful enough for today&rsquo;s demands anyway &mdash; you&rsquo;d be propping up the wrong end of the problem."
+            "text": "Registry tricks that disable the TPM and processor checks do exist. We recommend against them: updates aren’t guaranteed on unsupported installs, and the 9020’s hardware isn’t powerful enough for today’s demands anyway — you’d be propping up the wrong end of the problem."
           }
         },
         {
@@ -383,7 +389,7 @@
           "name": "Is it worth putting an SSD in an OptiPlex 9020?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sometimes. If the machine lives offline or does one light job &mdash; a till, a workshop PC, a hobby setup &mdash; an SSD can be money well spent, and we&rsquo;ll fit one on request. If it&rsquo;s your main online computer, an SSD can&rsquo;t fix the Windows 11 problem, so we&rsquo;d say so before you spend."
+            "text": "Sometimes. If the machine lives offline or does one light job — a till, a workshop PC, a hobby setup — an SSD can be money well spent, and we’ll fit one on request. If it’s your main online computer, an SSD can’t fix the Windows 11 problem, so we’d say so before you spend."
           }
         },
         {
@@ -391,7 +397,7 @@
           "name": "What should I replace an OptiPlex 9020 with?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A refurbished OptiPlex 3090 (guide &pound;550) or 5090 (guide &pound;620). Both include 16GB RAM, a brand-new 1TB Samsung 990 PRO, Windows 11 professionally set up, your data transferred and a 12-month return-to-base guarantee. You can pick one and get a quote online."
+            "text": "A refurbished OptiPlex 3090 (guide £550) or 5090 (guide £620). Both include 16GB RAM, a brand-new 1TB Samsung 990 PRO, Windows 11 professionally set up, your data transferred and a 12-month return-to-base guarantee. You can pick one and get a quote online."
           }
         },
         {
@@ -399,7 +405,7 @@
           "name": "Will you move my files and settings to the new computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; data transfer is included in the guide price. Documents, photos, email and favourites come across, and the optional &pound;49 Setup Pack adds home or business setup, 30 days of remote support and a full service at 30 days."
+            "text": "Yes — data transfer is included in the guide price. Documents, photos, email and favourites come across, and the optional £49 Setup Pack adds home or business setup, 30 days of remote support and a full service at 30 days."
           }
         },
         {
@@ -407,14 +413,13 @@
           "name": "What happens to my old OptiPlex 9020?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We securely wipe the data and responsibly recycle the machine &mdash; see our secure IT disposal service. Nothing personal leaves your hands unprotected, and nothing goes to landfill that doesn&rsquo;t have to."
+            "text": "We securely wipe the data and responsibly recycle the machine — see our secure IT disposal service. Nothing personal leaves your hands unprotected, and nothing goes to landfill that doesn’t have to."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -452,8 +457,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -546,7 +551,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -682,7 +687,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -694,11 +699,11 @@
           <h1>Your OptiPlex 9020 Has Earned Its Retirement</h1>
           <p class="lede">A 2013-era desktop still working in 2026 is genuinely impressive &mdash; and it&rsquo;s exactly why we&rsquo;ve sold business-grade Dell since 2001. But with Windows 10 support now ended and Windows 11 off the table for its processor, it&rsquo;s time for some honest advice about what comes next.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -737,7 +742,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">Honest triage</p>
         <h2 class="section-title" data-title>What We&rsquo;d Actually Do With Your 9020<span class="title-underline"></span></h2>
-<p>Not every 9020 needs replacing, and we&rsquo;ll tell you which is which before you spend a penny. Our upgrade services are available on request, and the first step is always honest triage:</p><ul><li><strong>Offline or light-use machine?</strong> If your 9020 runs a till, a workshop tool or a hobby setup that never touches the internet, a new SSD (and sometimes a little more RAM) can genuinely make sense. We&rsquo;ll say so, fit it, and send you on your way.</li><li><strong>Your everyday, online computer?</strong> Then the kindest thing we can tell you is that no upgrade fixes the Windows 11 problem. The processor is the ceiling, and money spent on parts is money not spent on the replacement.</li></ul><p>We come to you across Bournemouth, Christchurch, Poole and Dorset (any visit is priced before we come), offer <strong>free local collection</strong> for hands-on work, and can meet at the Kinson Community Centre by appointment &mdash; there&rsquo;s no walk-in shop. We&rsquo;re independent for repairs (not a Dell Authorised Service Provider), which means our advice answers to you, not to a sales target.</p><p>Call <strong>01202 775566</strong> or text <strong>07520 615332</strong> and we&rsquo;ll talk it through.</p>
+<p>Not every 9020 needs replacing, and we&rsquo;ll tell you which is which before you spend a penny. Our upgrade services are available on request, and the first step is always honest triage:</p><ul><li><strong>Offline or light-use machine?</strong> If your 9020 runs a till, a workshop tool or a hobby setup that never touches the internet, a new SSD (and sometimes a little more RAM) can genuinely make sense. We&rsquo;ll say so, fit it, and send you on your way.</li><li><strong>Your everyday, online computer?</strong> Then the kindest thing we can tell you is that no upgrade fixes the Windows 11 problem. The processor is the ceiling, and money spent on parts is money not spent on the replacement.</li></ul><p>We come to you across Bournemouth, Christchurch, Poole and Dorset (any visit is priced before we come), offer <strong>free local collection</strong> for hands-on work, and can meet at the Kinson Community Centre by appointment &mdash; there&rsquo;s no walk-in shop. We&rsquo;re independent for repairs (not a Dell Authorised Service Provider), which means our advice answers to you, not to a sales target.</p><p>Call <strong>01202&nbsp;775566</strong> or text <strong>07520&nbsp;615332</strong> and we&rsquo;ll talk it through.</p>
       </div>
     </section>
     <section id="s5" class="section" aria-label="OptiPlex 3090 or 5090: The Same Desk, a Decade&rsquo;s Leap">
@@ -762,7 +767,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="section" aria-label="Free PC health check" id="health-check-link">
       <div class="wrap" style="max-width:980px">
         <p class="eyebrow mono">CHECK YOUR OWN PC</p>
@@ -814,12 +819,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Ready to plan your OptiPlex 9020 upgrade?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>Pick a refurbished successor and get an instant quote online, or call us for a no-pressure chat first. Family-run in Bournemouth since 1995 &mdash; 01202 775566, Mon&ndash;Fri 9&ndash;5.</p>
+        <p class="lede lede--center" data-reveal>Pick a refurbished successor and get an instant quote online, or call us for a no-pressure chat first. Family-run in Bournemouth since 1995 &mdash; 01202&nbsp;775566, Mon&ndash;Fri 9&ndash;5.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="/dell-hardware/#pick" class="button primary button--lg">Plan My Upgrade</a>
-          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1061,8 +1066,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1117,7 +1122,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

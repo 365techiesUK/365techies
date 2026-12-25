@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -348,39 +354,39 @@
           "name": "Why does Sage 50 use its own PDF printer instead of Microsoft Print to PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Sage builds every emailed or saved invoice, statement and report through its own virtual printer &mdash; the Sage PDF driver, based on the Amyuni Document Converter &mdash; because it needs precise control over the layout. That&rsquo;s handy, but it means PDF creation depends on that one driver staying healthy. When it&rsquo;s damaged, having Microsoft Print to PDF installed doesn&rsquo;t help, because Sage simply isn&rsquo;t using it.</p>"
+            "text": "Sage builds every emailed or saved invoice, statement and report through its own virtual printer — the Sage PDF driver, based on the Amyuni Document Converter — because it needs precise control over the layout. That’s handy, but it means PDF creation depends on that one driver staying healthy. When it’s damaged, having Microsoft Print to PDF installed doesn’t help, because Sage simply isn’t using it."
           }
         },
         {
           "@type": "Question",
-          "name": "What does &lsquo;Printer not activated &mdash; error code 20&rsquo; (or -30) mean?",
+          "name": "What does ‘Printer not activated — error code 20’ (or -30) mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>It&rsquo;s the Sage PDF driver telling you it can&rsquo;t run &mdash; usually because a Windows or Office update changed the permissions it needs, the wrong converter is selected, or Sage isn&rsquo;t running with enough rights. Codes -20, -30, -40 and -41 all point at the same driver. Your accounts data is fine; it&rsquo;s purely the printing component that needs repairing or reinstalling.</p>"
+            "text": "It’s the Sage PDF driver telling you it can’t run — usually because a Windows or Office update changed the permissions it needs, the wrong converter is selected, or Sage isn’t running with enough rights. Codes -20, -30, -40 and -41 all point at the same driver. Your accounts data is fine; it’s purely the printing component that needs repairing or reinstalling."
           }
         },
         {
           "@type": "Question",
-          "name": "It worked yesterday and I changed nothing &mdash; why did it stop?",
+          "name": "It worked yesterday and I changed nothing — why did it stop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Almost always an overnight Windows or Microsoft 365 update. Updates can remove the Sage printer, reset the permissions on its registry keys, or change how Windows 11 trusts drivers &mdash; and none of that shows up as an obvious warning. Restarting fully and reinstalling the Sage PDF driver is the standard fix; if it keeps recurring, your update history is worth a look.</p>"
+            "text": "Almost always an overnight Windows or Microsoft 365 update. Updates can remove the Sage printer, reset the permissions on its registry keys, or change how Windows 11 trusts drivers — and none of that shows up as an obvious warning. Restarting fully and reinstalling the Sage PDF driver is the standard fix; if it keeps recurring, your update history is worth a look."
           }
         },
         {
           "@type": "Question",
-          "name": "Sage prints to paper fine but won&rsquo;t create a PDF. Is that different?",
+          "name": "Sage prints to paper fine but won’t create a PDF. Is that different?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes. Printing to paper uses your normal printer driver; making a PDF uses the separate Sage PDF driver, so one can work perfectly while the other fails. If paper printing is fine but PDFs won&rsquo;t generate, focus entirely on reinstalling and repairing the Sage PDF driver rather than touching your office printer &mdash; that&rsquo;s the part that&rsquo;s actually broken.</p>"
+            "text": "Yes. Printing to paper uses your normal printer driver; making a PDF uses the separate Sage PDF driver, so one can work perfectly while the other fails. If paper printing is fine but PDFs won’t generate, focus entirely on reinstalling and repairing the Sage PDF driver rather than touching your office printer — that’s the part that’s actually broken."
           }
         },
         {
           "@type": "Question",
-          "name": "It makes the PDF but the email never leaves &mdash; same problem?",
+          "name": "It makes the PDF but the email never leaves — same problem?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No &mdash; if the PDF is created but the email doesn&rsquo;t send, the driver is working and the issue is with Outlook or your mail setup instead. That&rsquo;s a different fix, which we walk through on <a href=\"/sage-50-wont-email-invoices-outlook/\">Sage 50 won&rsquo;t email invoices through Outlook</a>. Checking whether the PDF actually appears is the quickest way to tell the two problems apart.</p>"
+            "text": "No — if the PDF is created but the email doesn’t send, the driver is working and the issue is with Outlook or your mail setup instead. That’s a different fix, which we walk through on Sage 50 won’t email invoices through Outlook. Checking whether the PDF actually appears is the quickest way to tell the two problems apart."
           }
         },
         {
@@ -388,15 +394,15 @@
           "name": "Can you just fix this for me remotely?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes &mdash; that&rsquo;s the usual way we handle it. We connect securely to your PC, reinstall or repair the Sage PDF driver, reset the permissions it needs and print a test invoice with you before we finish, usually the same working day. Call <a href=\"tel:+441202775566\">01202 775566</a> or text 07520 615332. It&rsquo;s <strong>no fix, no fee</strong> &mdash; if we can&rsquo;t sort it, you don&rsquo;t pay.</p>"
+            "text": "Yes — that’s the usual way we handle it. We connect securely to your PC, reinstall or repair the Sage PDF driver, reset the permissions it needs and print a test invoice with you before we finish, usually the same working day. Call 01202 775566 or text 07520 615332. It’s no fix, no fee — if we can’t sort it, you don’t pay."
           }
         },
         {
           "@type": "Question",
-          "name": "Is my Sage data at risk, and is there anything you can&rsquo;t fix?",
+          "name": "Is my Sage data at risk, and is there anything you can’t fix?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Your accounts figures aren&rsquo;t affected by a PDF driver fault, and we never change them &mdash; we only work on the printing side. What we can&rsquo;t do is bypass a genuine Sage licensing or account-status issue; if your problem turns out to be a subscription or a version Sage no longer supports, we&rsquo;ll tell you honestly and point you to Sage rather than charge for something we can&rsquo;t resolve.</p>"
+            "text": "Your accounts figures aren’t affected by a PDF driver fault, and we never change them — we only work on the printing side. What we can’t do is bypass a genuine Sage licensing or account-status issue; if your problem turns out to be a subscription or a version Sage no longer supports, we’ll tell you honestly and point you to Sage rather than charge for something we can’t resolve."
           }
         },
         {
@@ -404,14 +410,13 @@
           "name": "Do you support Sage on a Mac?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Sage 50 Accounts is Windows software &mdash; it isn&rsquo;t made for Mac &mdash; and we&rsquo;re Windows and Android specialists, so Windows PCs are exactly our territory. If you&rsquo;re running Sage on Windows 11 and it won&rsquo;t print to PDF, that&rsquo;s squarely something we fix. Give us a call and we&rsquo;ll get you sorted.</p>"
+            "text": "Sage 50 Accounts is Windows software — it isn’t made for Mac — and we’re Windows and Android specialists, so Windows PCs are exactly our territory. If you’re running Sage on Windows 11 and it won’t print to PDF, that’s squarely something we fix. Give us a call and we’ll get you sorted."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -449,8 +454,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -543,7 +548,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -679,7 +684,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -691,11 +696,11 @@
           <h1>Sage 50 <em class="grad grad--cyan">won&rsquo;t print to PDF</em> on Windows 11</h1>
           <p class="lede">Sage 50 won&rsquo;t print to PDF on Windows 11? Usually it&rsquo;s Sage&rsquo;s own built-in PDF driver, knocked out by a recent Windows or Office update &mdash; not your printer. Here&rsquo;s the fix in the right order, and friendly Dorset help if you&rsquo;re up against a deadline.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="#fixflow" class="button secondary button--lg">Fix it with me</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -813,7 +818,7 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Sorted{mins}. Nice work.</h3><p>Print one more invoice to PDF after a restart to be sure.</p><div class="ff-plan"><b>Rather have it looked after?</b> On a 365 business plan every computer in the office gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time, with remote support for the day-to-day. From &pound;24.38 per computer a month, no lock-in.</div><div class="ff-cta"><a class="button primary" href="/business-it-support-plans/">See Business Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Still not working after all seven steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Still not working after all seven steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">Sage 50 won’t print to PDF on Windows 11 - the fix order (365techies.co.uk/sage-50-wont-print-to-pdf-windows-11/)
 1. Restart Windows fully and retry: Save your work and do a full restart of the PC (not just sign out) so any half-finished Windows or Office update settles. Reopen Sage 50 and try printing to PDF again before you change anything else.
 2. Open Sage 50 as an administrator: Close Sage, right-click the Sage 50 desktop icon and choose Run as administrator, then try creating a PDF again. Missing administrator rights is one of the most common causes of the failure.
@@ -822,7 +827,7 @@
 5. Restart the Print Spooler service: Press Windows and R together, type services.msc and press Enter, find Print Spooler in the list, right-click it and choose Restart, then try Sage again.
 6. Repair your Sage 50 installation: If it still fails, open Windows Settings, go to Apps, select Sage 50, choose Modify and then Repair to rebuild the PDF components.
 7. Shrink the invoice logo if you see out of memory: If only one invoice or report fails with an out of memory message, replace the embedded company logo with a smaller, lower-resolution image a few hundred pixels wide and try again.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -876,10 +881,10 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap" style="max-width:860px;margin:0 auto">
         <div class="callout callout--good callout--center" data-reveal>
           <p class="eyebrow eyebrow--center mono" style="margin-bottom:0.5rem">NEED THIS FIXED RIGHT NOW?</p>
-          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202 775566</strong> and we can be looking at your screen within minutes. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
+          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202&nbsp;775566</strong> and we can be looking at your screen within minutes, wherever you are in the UK. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
           <p class="callout__row">
             <a class="button primary" href="/sos/">Start SOS Remote Support</a>
-            <a class="button secondary" href="tel:+441202775566">Call 01202 775566</a>
+            <a class="button secondary" href="tel:+441202775566">Call 01202&nbsp;775566</a>
           </p>
         </div>
       </div>
@@ -927,7 +932,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -955,7 +960,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Can you just fix this for me remotely?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p><p>Yes &mdash; that&rsquo;s the usual way we handle it. We connect securely to your PC, reinstall or repair the Sage PDF driver, reset the permissions it needs and print a test invoice with you before we finish, usually the same working day. Call <a href="tel:+441202775566">01202 775566</a> or text 07520 615332. It&rsquo;s <strong>no fix, no fee</strong> &mdash; if we can&rsquo;t sort it, you don&rsquo;t pay.</p></p></div>
+          <div class="faq__ans"><p><p>Yes &mdash; that&rsquo;s the usual way we handle it. We connect securely to your PC, reinstall or repair the Sage PDF driver, reset the permissions it needs and print a test invoice with you before we finish, usually the same working day. Call <a href="tel:+441202775566">01202&nbsp;775566</a> or text 07520&nbsp;615332. It&rsquo;s <strong>no fix, no fee</strong> &mdash; if we can&rsquo;t sort it, you don&rsquo;t pay.</p></p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Is my Sage data at risk, and is there anything you can&rsquo;t fix?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -973,7 +978,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="dpan__card">
         <p class="dpan__kicker">Still stuck?</p>
         <h2 class="dpan__title">Invoices stuck and a deadline looming?</h2>
-        <p class="dpan__lede">We&rsquo;ll reconnect Sage&rsquo;s PDF driver remotely &mdash; usually the same working day, no fix no fee. Call, text 07520 615332, or drop us a line.</p>
+        <p class="dpan__lede">We&rsquo;ll reconnect Sage&rsquo;s PDF driver remotely &mdash; usually the same working day, no fix no fee. Call, text 07520&nbsp;615332, or drop us a line.</p>
         <div class="dpan__grid">
           <div class="dpan__col hp-c-fix">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>We&rsquo;ll fix it with you</p>
@@ -982,7 +987,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
               <li>Fixes usually &pound;60, agreed before we start</li>
               <li>We phone first, and you watch every step</li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202 775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
           </div>
           <div class="dpan__col hp-c-care">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span>Stop it happening again</p>
@@ -1243,8 +1248,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1299,7 +1304,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

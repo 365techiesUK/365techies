@@ -435,42 +435,8 @@ _EX_ROWS = "".join(
     f'<tr><th scope="row">{w}</th><td>{n}&nbsp;W, {h} hours a day</td><td>{_money(_p(n, 1))}</td><td>{_money(_p(n, h))}</td><td>{_year(_p(n, h))}</td></tr>'
     for w, n, h in _EX)
 
-_CALC = ('<div class="pcc" id="pcc">'
-         '<div class="pcc__in">'
-         '<label class="pcc__f"><span>What kind of computer?</span><select id="pcc-kind">'
-         '<option value="30">Laptop, email and browsing (about 30 W)</option>'
-         '<option value="60">Laptop working hard (about 60 W)</option>'
-         '<option value="80" selected>Office desktop and screen (about 80 W)</option>'
-         '<option value="120">Gaming PC, browsing (about 120 W)</option>'
-         '<option value="380">Gaming PC and screen, gaming (about 380 W)</option>'
-         '<option value="550">High-end gaming PC, gaming (about 550 W)</option>'
-         '<option value="custom">I know the watts</option></select></label>'
-         '<label class="pcc__f"><span>Watts</span><input id="pcc-w" type="number" min="1" max="3000" step="1" value="80" inputmode="numeric"></label>'
-         '<label class="pcc__f"><span>Hours a day</span><input id="pcc-h" type="number" min="0.5" max="24" step="0.5" value="8" inputmode="decimal"></label>'
-         f'<label class="pcc__f"><span>Price a unit (p per kWh)</span><input id="pcc-p" type="number" min="1" max="100" step="0.01" value="{PRICE_P}" inputmode="decimal"></label>'
-         '</div>'
-         '<div class="pcc__out" aria-live="polite">'
-         '<div><b id="pcc-hr">&ndash;</b><span>an hour</span></div><div><b id="pcc-day">&ndash;</b><span>a day</span></div>'
-         '<div><b id="pcc-mo">&ndash;</b><span>a month</span></div><div><b id="pcc-yr">&ndash;</b><span>a year</span></div></div>'
-         f'<p class="pcc__note">At your price a unit, from the watts and hours above. Standing charge not included: you pay that whether the PC is on or not. '
-         f'The price filled in is the price cap for {PRICE_FROM} ({PRICE_SRC}, Direct Debit, average across Great Britain); your bill shows your own. Nothing you type leaves this page.</p>'
-         '</div>'
-         '<style>.pcc{margin:1rem 0 0;padding:1.2rem 1.25rem;border-radius:18px;border:1px solid rgba(29,151,227,.42);background:linear-gradient(135deg,rgba(29,151,227,.10),rgba(255,255,255,.02))}'
-         '.pcc__in{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:.8rem}.pcc__f{display:flex;flex-direction:column;gap:.35rem;font-size:.86rem;color:var(--muted)}'
-         '.pcc__f select,.pcc__f input{min-height:46px;padding:.55rem .7rem;border-radius:10px;border:1px solid rgba(125,170,220,.35);background:rgba(0,0,0,.3);color:var(--ink,#eaf4ff);font:inherit;font-size:1rem}'
-         '.pcc__out{margin:1.1rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}'
-         '.pcc__out div{padding:.9rem .8rem;border-radius:14px;border:1px solid rgba(125,170,220,.22);background:rgba(255,255,255,.03);text-align:center}'
-         '.pcc__out b{display:block;font-size:1.6rem;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink,#eaf4ff)}'
-         '.pcc__out span{display:block;margin-top:.2rem;font-size:.8rem;color:var(--muted)}'
-         '.pcc__note{margin:.9rem 0 0;font-size:.8rem;line-height:1.5;color:var(--muted)}.pcc__note a{color:var(--cyan-soft)}'
-         '@media (max-width:760px){.pcc__in{grid-template-columns:1fr 1fr}.pcc__in .pcc__f:first-child{grid-column:1/-1}.pcc__out{grid-template-columns:1fr 1fr}}</style>'
-         '<script>(function(){var k=document.getElementById("pcc-kind"),w=document.getElementById("pcc-w"),h=document.getElementById("pcc-h"),p=document.getElementById("pcc-p");if(!k)return;'
-         'function m(pence){if(!isFinite(pence)||pence<0)return "\\u2013";if(pence<100)return pence.toFixed(1)+"p";var l=pence/100;return "\\u00a3"+(l<10?l.toFixed(2):Math.round(l).toLocaleString("en-GB"));}'   # as the table: 0.1p, pennies under GBP 10, whole pounds above
-         'function go(){var W=+w.value,H=Math.min(24,+h.value),P=+p.value,hr=W/1000*P,day=hr*H;'
-         'document.getElementById("pcc-hr").textContent=m(hr);document.getElementById("pcc-day").textContent=m(day);'
-         'document.getElementById("pcc-mo").textContent=m(day*365/12);document.getElementById("pcc-yr").textContent=m(day*365);}'
-         'k.addEventListener("change",function(){if(k.value!=="custom")w.value=k.value;go();});'
-         '[w,h,p].forEach(function(x){x.addEventListener("input",function(){if(x===w)k.value="custom";go();});});go();})();</script>')
+# The calculator: mini_tools.pc_cost() (24 Dec 2026: the answer on a home energy display).
+import mini_tools as _mini
 
 PC = {
     'slug': 'how-much-does-it-cost-to-run-a-pc-uk',
@@ -494,8 +460,8 @@ PC = {
         ('Biggest saving', 'Let it sleep, and switch it off overnight. A sleeping PC uses a watt or two.'),
     ],
     'sections': [
-        {'eyebrow': '/01 &mdash; THE CALCULATOR', 'h2': 'Work out what your PC costs to run',
-         'html': '<p>Choose the kind of computer, or type its watts if you know them, then how many hours a day it&rsquo;s on. The figures are typical; yours will differ with what you do on it, and the app below measures the real thing.</p>' + _CALC},
+        {'eyebrow': '/01 &mdash; THE CALCULATOR', 'h2': 'Work out what your PC costs to run', 'kind': 'tool', 'tool': _mini.pc_cost(PRICE_P, PRICE_FROM, PRICE_SRC),
+         'html': '<p><strong>How it works:</strong> choose the kind of computer, or type its watts if you know them, then slide to how many hours a day it&rsquo;s on. The figures are typical; yours will differ with what you do on it, and <a href="#s5">you can measure the real thing</a>.</p>'},
         {'eyebrow': '/02 &mdash; WORKED EXAMPLES', 'h2': f'What typical PCs cost at {PRICE_P}p a unit',
          'html': '<div class="price-table-wrap" tabindex="0" role="group" aria-label="Running costs (scrolls sideways on a small screen)"><table class="price-table price-table--facts"><thead><tr><th scope="col">Computer</th><th scope="col">Power and use</th><th scope="col">An hour</th><th scope="col">A day</th><th scope="col">A year</th></tr></thead><tbody>'
                  + _EX_ROWS + '</tbody></table></div>'
@@ -1383,9 +1349,10 @@ CR = {
 # /dementia-clock/#clock opens it straight away (a bookmark or home-screen link for the relative's tablet or laptop).
 _DCK_FACE = ('<div class="dck__face"><span class="dck__day" data-w="2.3"></span><span class="dck__part" data-w="1.45"></span>'
              '<span class="dck__date" data-w="1.05"></span><span class="dck__time" data-w="1.05"></span></div>')
-_DCLOCK = ('<div class="dck" id="clock">'
-           '<div class="dck__screen dck--dark" id="dck-prev" role="img" aria-label="The clock">' + _DCK_FACE + '</div>'
-           '<p class="dck__go"><button type="button" class="button primary" id="dck-open">Open the clock full screen</button></p>'
+_DCLOCK = ('<div class="tp-wrap"><div class="tp mt dck" id="clock">'
+           '<div class="dck__tab"><div class="dck__screen dck--dark" id="dck-prev" role="img" aria-label="The clock">' + _DCK_FACE + '</div></div>'
+           '<div class="dck__side"><h2 class="mt__h">What day is it?</h2><p class="mt__p">This is the clock, showing the right day now. Choose how it looks, then fill the screen with it.</p>'
+           '<div class="tp__acts"><button type="button" class="tp__btn tp__btn--w" id="dck-open">Open the clock full screen</button></div>'
            '<fieldset class="dck__opts"><legend>What it shows</legend>'
            '<label><input type="checkbox" id="dck-date" checked> The date</label>'
            '<label><input type="checkbox" id="dck-year"> The year</label>'
@@ -1397,14 +1364,23 @@ _DCLOCK = ('<div class="dck" id="clock">'
            '<label><input type="radio" name="dck-col" value="auto"> Cream by day, black at night</label></fieldset>'
            '<fieldset class="dck__opts" id="dck-talk"><legend>Talking clock</legend>'
            '<button type="button" class="dck__say" id="dck-say1">&#128264; Say the time</button>'
-           '<label><input type="checkbox" id="dck-say"> Say the time every hour</label></fieldset>'
-           '<p class="dck__note">Works in any up-to-date web browser on a computer, laptop or tablet. To open the clock straight away next time, bookmark this link or add it to the home screen: '
+           '<label><input type="checkbox" id="dck-say"> Say the time every hour</label></fieldset></div>'
+           '<p class="mt__fine dck__note">Works in any up-to-date web browser on a computer, laptop or tablet. To open the clock straight away next time, bookmark this link or add it to the home screen: '
            '<a href="#clock">365techies.co.uk/dementia-clock/#clock</a>. Nothing is sent anywhere: your choices are remembered on this device only. '
            'For a screen in a care home, hospice or reception, see <a href="#screens">setting it up on a wall screen or signage display</a>.</p>'
-           '</div>'
+           '</div></div>'
            '<div class="dck-full dck--dark" id="dck-full" role="dialog" aria-modal="true" aria-label="Day and date clock" tabindex="-1" hidden>' + _DCK_FACE +
            '<div class="dck-bar"><span id="dck-hint"></span><span id="dck-wl"></span><button type="button" id="dck-say2">Say the time</button><button type="button" id="dck-fs">Full screen</button><button type="button" id="dck-x">Close</button></div></div>'
-           '<style>.dck{margin:1rem 0 0;padding:1.2rem 1.25rem;border-radius:18px;border:1px solid rgba(29,151,227,.42);background:linear-gradient(135deg,rgba(29,151,227,.10),rgba(255,255,255,.02))}'
+           '<style data-no-theme>.tp.dck{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.6rem clamp(1.5rem,4cqw,3.4rem);align-items:start}'
+           # a tablet on its stand; the rules below need :root body so they beat the shared pill styles and their light twins
+           '.dck__tab{position:relative;padding:clamp(12px,2.2cqw,22px);border-radius:clamp(22px,3cqw,34px);background:linear-gradient(155deg,#4b5668,#161c27 32%,#0b0f16);box-shadow:inset 0 0 0 1.5px #74839a,inset 0 0 0 4px #0a0e15,0 40px 46px -18px rgba(0,0,0,.8)}'
+           '.dck__tab::before{content:"";position:absolute;left:50%;top:clamp(4px,.8cqw,8px);width:7px;height:7px;border-radius:50%;translate:-50% 0;background:#2c3c56;box-shadow:inset 0 0 0 1.5px #0a0e15}'
+           '.dck__tab::after{content:"";position:absolute;left:22%;right:22%;bottom:-20px;height:22px;z-index:-1;border-radius:0 0 16px 16px;background:linear-gradient(180deg,#6d7a8f,#39455a)}'
+           ':root body .tp.dck .dck__screen{border:0;border-radius:clamp(10px,1.4cqw,16px);box-shadow:none}'
+           ':root body .tp.dck .dck__opts legend{color:#fff;font-size:1rem;font-weight:600}:root body .tp.dck .dck__opts label,:root body .tp.dck .dck__say{min-height:48px;border:1.5px solid rgba(160,205,255,.28);background:rgba(160,205,255,.08);color:#fff;font-size:1rem;font-weight:600}'
+           ':root body .tp.dck .dck__opts label:has(:checked){background:#fff;border-color:#fff;color:#0b2a55}:root body .tp.dck .dck__opts input{width:22px;height:22px;accent-color:#0b7a43}:root body .tp.dck :is(label:has(:focus-visible),.dck__say:focus-visible){outline:3px solid #ffd36b;outline-offset:2px}'
+           ':root body .tp.dck .dck__say:hover{background:rgba(160,205,255,.22)}:root body .tp.dck .dck__note{grid-column:1/-1;margin:.4rem 0 0;color:#9fb6d8;font-size:.95rem}:root body .tp.dck .dck__note a{color:#8fd0ff}'
+           '.dck__screen{cursor:pointer}@container (max-width:860px){.tp.dck{grid-template-columns:minmax(0,1fr);gap:1rem}.dck__side{display:contents}.dck__tab{order:-2;width:min(100%,520px);margin:0 auto 14px}.tp.dck .tp__acts{order:-1;margin:0;display:grid}}@container (max-width:560px){.tp.dck{gap:.8rem}.dck__tab{width:76%;margin-bottom:10px}}</style><style>'
            '.dck__screen{position:relative;height:0;padding-top:56%;border-radius:14px;overflow:hidden;border:8px solid #0b1019;box-shadow:0 22px 50px -26px rgba(0,0,0,.8)}'
            '.dck__face{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-body);transition:transform 30s linear}'
            '.dck__face span{display:inline-block;white-space:nowrap;line-height:1.12}.dck__day,.dck__part{font-weight:700}.dck__date{font-weight:600}.dck__time{font-weight:500}'
@@ -1424,7 +1400,7 @@ _DCLOCK = ('<div class="dck" id="clock">'
            '.dck-bar button{min-height:52px;padding:.5rem 1.2rem;border-radius:12px;border:1px solid rgba(128,128,128,.55);background:rgba(128,128,128,.18);color:inherit;font:600 1.05rem var(--font-body);cursor:pointer}'
            '.dck-bar span{font-size:.92rem;opacity:.85;text-align:center}.dck-bar span:empty{display:none}'
            '@media (prefers-reduced-motion:reduce){.dck__face,.dck-bar{transition:none}}'
-           '@media (max-width:520px){.dck{padding:1rem .8rem}.dck__screen{padding-top:75%;border-width:6px}.dck__opts label{font-size:.9rem}}</style>'
+           '@media (max-width:520px){.dck__screen{padding-top:62%}.dck__opts label{font-size:.9rem}}</style>'
            '<script>(function(){var P=document.getElementById("dck-prev"),F=document.getElementById("dck-full");if(!P||!F||!document.body)return;'
            'document.body.appendChild(F);'   # out of any transformed section, so position:fixed means the whole window
            'function $(i){return document.getElementById(i);}'
@@ -1492,7 +1468,7 @@ _DCLOCK = ('<div class="dck" id="clock">'
            'F.addEventListener("click",function(e){if(kiosk)return;if(e.target.tagName!=="BUTTON")goFs();bar();});'
            '$("dck-fs").addEventListener("click",function(e){e.stopPropagation();goFs();bar();});'
            '$("dck-x").addEventListener("click",function(e){e.stopPropagation();hide();});'
-           '$("dck-open").addEventListener("click",function(){show(true);});'
+           '$("dck-open").addEventListener("click",function(){show(true);});P.addEventListener("click",function(){show(true);});'
            'if(!canSay){$("dck-talk").style.display="none";$("dck-say2").style.display="none";}'
            '$("dck-say1").addEventListener("click",function(){speak(txt(new Date()));});'
            '$("dck-say2").addEventListener("click",function(e){e.stopPropagation();speak(txt(new Date()));bar();});'
@@ -1601,7 +1577,7 @@ DC = {
     'crumbName': 'Dementia Clock',
     'eyebrow': '// A FREE DAY AND DATE CLOCK',
     'h1': 'A free online <em class="grad grad--cyan">dementia clock</em> for any screen',
-    'lede': 'The day, whether it&rsquo;s morning, afternoon, evening or night, the date and the time, in big, clear words. Open it full screen on a spare laptop or tablet and it becomes a day clock for someone living with dementia. Free, no sign-up, and nothing is sent anywhere. Care home, hospice or reception screen? <a href="#screens" style="color:var(--cyan-soft);text-decoration:underline;text-underline-offset:2px">Here&rsquo;s how to set it up</a>.',
+    'lede': 'The day, morning or night, the date and the time, in big, clear words. Open it on a spare laptop or tablet: a day clock for someone living with dementia. Free, with no sign-up.',
     'chips': ['Free, no sign-up', 'Big, clear words', 'Laptop, tablet or wall screen'],
     'webApp': '365 Techies Dementia Clock',
     'primaryCta': ['Open the clock', '#clock'], 'secondaryCta': ['Call 01202 775566', 'tel:+441202775566'],
@@ -1618,8 +1594,8 @@ DC = {
         ('On a Windows PC', 'Our free 365 PC Manager app adds a Day and date screensaver that appears by itself.'),
     ],
     'sections': [
-        {'eyebrow': '/01 &mdash; THE CLOCK', 'h2': 'A free day and date clock, right here',
-         'html': '<p>It shows the day, whether it&rsquo;s morning, afternoon, evening or night, the date and the time, in words big enough to read across a room. Press the button and it fills the screen. It can say the time out loud too, like a talking clock. Choose what it shows underneath; it remembers your choices on this device.</p>' + _DCLOCK},
+        {'eyebrow': '/01 &mdash; THE CLOCK', 'h2': 'A free day and date clock, right here', 'kind': 'tool', 'tool': _DCLOCK,
+         'html': '<p><strong>How it works:</strong> press the button and the clock fills the screen, in words big enough to read across a room. It can say the time out loud too, like a talking clock. It remembers what you chose on this device.</p>'},
         {'eyebrow': '/02 &mdash; WHY IT HELPS', 'h2': 'Why a day clock helps someone with dementia',
          'html': f'<p>We use the time to plan our day: meals, going out, going to bed. {_UHS}&rsquo;s dementia team explains that losing track of it can leave someone disorientated, anxious and confused, and that many people with dementia lose the meaning of an ordinary clock face. A day clock spells it out in words instead.</p>'
                  '<p>That&rsquo;s why the day and the part of the day are the biggest words here, and the time is smaller. '

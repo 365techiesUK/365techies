@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -319,7 +325,7 @@
         "Setting up, gently",
         "The golden rules your bank lives by",
         "Paying someone: the name check",
-        "The bank that isn&rsquo;t your bank",
+        "The bank that isn’t your bank",
         "The five-minute habit that keeps you safe"
       ],
       "offers": {
@@ -343,7 +349,7 @@
           "name": "Is online banking really safe for someone my age?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes &mdash; genuinely. UK banks are strictly regulated, an official compensation scheme stands behind the money in your account (up to a set limit), and payments you never authorised would normally have to be refunded. The real risk isn&rsquo;t the technology; it&rsquo;s scammers on the phone pretending to be your bank &mdash; and spotting them is exactly what this course teaches.</p>"
+            "text": "Yes — genuinely. UK banks are strictly regulated, an official compensation scheme stands behind the money in your account (up to a set limit), and payments you never authorised would normally have to be refunded. The real risk isn’t the technology; it’s scammers on the phone pretending to be your bank — and spotting them is exactly what this course teaches."
           }
         },
         {
@@ -351,7 +357,7 @@
           "name": "Do I need a computer, or will my phone do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>A smartphone or tablet is all you need &mdash; for most people, the bank&rsquo;s own app is the easiest and safest way in. Everything in this course works on Android phones and Windows computers; Apple devices have their own equivalents.</p>"
+            "text": "A smartphone or tablet is all you need — for most people, the bank’s own app is the easiest and safest way in. Everything in this course works on Android phones and Windows computers; Apple devices have their own equivalents."
           }
         },
         {
@@ -359,15 +365,15 @@
           "name": "What happens if I press the wrong button?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Nothing dramatic, we promise. Simply looking around your account can&rsquo;t move any money &mdash; a payment always needs several deliberate steps and a final confirmation. You can explore to your heart&rsquo;s content.</p>"
+            "text": "Nothing dramatic, we promise. Simply looking around your account can’t move any money — a payment always needs several deliberate steps and a final confirmation. You can explore to your heart’s content."
           }
         },
         {
           "@type": "Question",
-          "name": "Is this course really free? What&rsquo;s the catch?",
+          "name": "Is this course really free? What’s the catch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Completely free &mdash; no card details, no trial, no catch. We&rsquo;re a family IT firm in Bournemouth, going since 1995, and we&rsquo;d simply rather local people were safe and confident. If you ever want hands-on help, we hope you&rsquo;ll think of us.</p>"
+            "text": "Completely free — no card details, no trial, no catch. We’re a family IT firm in Bournemouth, going since 1995, and we’d simply rather local people were safe and confident. If you ever want hands-on help, we hope you’ll think of us."
           }
         },
         {
@@ -375,7 +381,7 @@
           "name": "Do I get a certificate, and is it a qualification?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>When you finish, you can type in your first name and print a 365 Techies certificate of completion. It&rsquo;s a lovely thing to keep on the fridge, though not a formal qualification &mdash; the real prize is the confidence.</p>"
+            "text": "When you finish, you can type in your first name and print a 365 Techies certificate of completion. It’s a lovely thing to keep on the fridge, though not a formal qualification — the real prize is the confidence."
           }
         },
         {
@@ -383,14 +389,13 @@
           "name": "What if I get stuck partway through?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Help is one phone call away &mdash; ring us on 01202 775566 and a friendly human will talk it through with you.</p>"
+            "text": "Help is one phone call away — ring us on 01202 775566 and a friendly human will talk it through with you."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -428,8 +433,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -522,7 +527,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -658,7 +663,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -668,7 +673,7 @@
         <h1 class="taskhead__h">Online banking, <em class="grad grad--green">without the worry</em></h1>
         <p class="taskhead__lede">Many people avoid online banking because of scare stories &mdash; this free course gives you the honest picture, and the few golden rules that genuinely keep your money safe. Work through seven short lessons at your own pace, then print your certificate with your name on it. No jargon, no rush, no catch.</p>
         <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; Rated 4.9 on Google</a></span><span>100% free</span><span>7 short lessons</span><span>Certificate &amp; checklist</span></p>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 19 December 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 19 December 2026</span></p>
       </div></div>
       <style>
         .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
@@ -941,13 +946,13 @@
           <li>Forward scam texts free to 7726, then delete them</li>
           <li>Paying someone new? Check the name matches and triple-check the details</li>
           <li>Glance through your payments each week and ring the bank about anything odd</li>
-          <li>Stuck or worried? Call 365 Techies on 01202 775566</li>
+          <li>Stuck or worried? Call 365 Techies on 01202&nbsp;775566</li>
         </ol>
         <p style="text-align:center;margin-top:1.6rem" data-reveal>
           <button type="button" class="button primary" id="crs-print">&#128424;&#65039; Print my checklist</button>
         </p>
       </div>
-      <script>(function(){var b=document.getElementById("crs-print");if(!b)return;b.onclick=function(){var w=window.open("","_blank");if(!w)return;var items=["Get your banking app only from the Google Play Store on Android", "Never log in through a link sent by text or email", "Your bank will NEVER ask you to move money to a safe account", "One-time codes are for typing into screens, never for reading aloud", "Never give anyone your full PIN or full password", "Suspicious call from the bank? Hang up, wait, then dial 159", "Forward scam texts free to 7726, then delete them", "Paying someone new? Check the name matches and triple-check the details", "Glance through your payments each week and ring the bank about anything odd", "Stuck or worried? Call 365 Techies on 01202 775566"];var t="Online Banking, Safely";w.document.write("<html><head><title>"+t+" - checklist</title><style data-no-theme>body{font-family:Georgia,serif;color:#111;max-width:640px;margin:2rem auto;padding:0 1rem}h1{font-size:1.5rem}li{margin:.65rem 0;font-size:1.1rem;line-height:1.5}p.f{margin-top:2rem;color:#555;font-size:.9rem}</style></head><body><h1>"+t+" &mdash; my one-page checklist</h1><ol>"+items.map(function(i){return "<li>"+i+"</li>";}).join("")+"</ol><p class=f>From the free course at 365techies.co.uk &middot; 365 Techies, family-run IT support, Dorset &middot; 01202 775566</p></body></html>");w.document.close();setTimeout(function(){try{w.print();}catch(e){}},400);};})();</script>
+      <script>(function(){var b=document.getElementById("crs-print");if(!b)return;b.onclick=function(){var w=window.open("","_blank");if(!w)return;var items=["Get your banking app only from the Google Play Store on Android", "Never log in through a link sent by text or email", "Your bank will NEVER ask you to move money to a safe account", "One-time codes are for typing into screens, never for reading aloud", "Never give anyone your full PIN or full password", "Suspicious call from the bank? Hang up, wait, then dial 159", "Forward scam texts free to 7726, then delete them", "Paying someone new? Check the name matches and triple-check the details", "Glance through your payments each week and ring the bank about anything odd", "Stuck or worried? Call 365 Techies on 01202 775566"];var t="Online Banking, Safely";w.document.write("<html><head><title>"+t+" - checklist</title><style data-no-theme>body{font-family:Georgia,serif;color:#111;max-width:640px;margin:2rem auto;padding:0 1rem}h1{font-size:1.5rem}li{margin:.65rem 0;font-size:1.1rem;line-height:1.5}p.f{margin-top:2rem;color:#555;font-size:.9rem}</style></head><body><h1>"+t+" &mdash; my one-page checklist</h1><ol>"+items.map(function(i){return "<li>"+i+"</li>";}).join("")+"</ol><p class=f>From the free course at 365techies.co.uk &middot; 365 Techies, family-run IT support, Dorset &middot; 01202&nbsp;775566</p></body></html>");w.document.close();setTimeout(function(){try{w.print();}catch(e){}},400);};})();</script>
     </section>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
@@ -976,7 +981,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>What if I get stuck partway through?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p><p>Help is one phone call away &mdash; ring us on 01202 775566 and a friendly human will talk it through with you.</p></p></div>
+          <div class="faq__ans"><p><p>Help is one phone call away &mdash; ring us on 01202&nbsp;775566 and a friendly human will talk it through with you.</p></p></div>
         </details>
         </div>
       </div>
@@ -987,9 +992,9 @@
         <p class="lede lede--center" data-reveal>We can connect to it remotely and sort the problem out with you, in plain English. We&rsquo;re on the phone Mon&ndash;Fri, 9&ndash;5. No silly questions, ever.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="/remote-support/" class="button primary button--lg">Get Remote Help</a>
-          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
     <section class="blog-section" aria-label="More free courses">
@@ -1312,8 +1317,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1368,7 +1373,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

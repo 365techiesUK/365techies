@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -288,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-12-19"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "WebApplication",
@@ -314,7 +320,7 @@
           "name": "Is any of this information sent to you?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; none of it. Everything on this page is read by <em>your own browser</em>, shown only to you, and vanishes when you close the tab. The only way we ever see your specs is if you download the sheet and choose to send it to us."
+            "text": "No — none of it. Everything on this page is read by your own browser, shown only to you, and vanishes when you close the tab. The only way we ever see your specs is if you download the sheet and choose to send it to us."
           }
         },
         {
@@ -322,7 +328,7 @@
           "name": "How much RAM do I actually have?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "This page shows the rounded figure your browser is allowed to share, and browsers stop at 32&nbsp;GB (older ones at 8&nbsp;GB), so a well-equipped machine can show less than is fitted. For the exact amount on Windows, press <strong>Ctrl+Shift+Esc</strong> for Task Manager, choose <strong>Performance</strong>, then <strong>Memory</strong>. Or install the free <a href=\"/free-pc-health-check/\">365 PC Manager</a>, which shows the amount fitted and how much is in use."
+            "text": "This page shows the rounded figure your browser is allowed to share, and browsers stop at 32 GB (older ones at 8 GB), so a well-equipped machine can show less than is fitted. For the exact amount on Windows, press Ctrl+Shift+Esc for Task Manager, choose Performance, then Memory. Or install the free 365 PC Manager, which shows the amount fitted and how much is in use."
           }
         },
         {
@@ -330,7 +336,7 @@
           "name": "What graphics card do I have?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Look at the <strong>Graphics card</strong> line in your results above. Most browsers share the card&rsquo;s name, such as an NVIDIA GeForce, AMD Radeon or Intel graphics chip; some hide it for privacy and say so instead. To see it from Windows itself, right-click the Start button, choose <strong>Device Manager</strong> and open <strong>Display adapters</strong>, or press <strong>Ctrl+Shift+Esc</strong>, choose <strong>Performance</strong> and look for <strong>GPU</strong>. Many laptops have two: a built-in chip plus a separate graphics card. The browser names the one it is drawing with, which on a laptop is often the built-in one. To see how fast yours is, try our <a href=\"/graphics-card-benchmark/\">graphics card benchmark</a>."
+            "text": "Look at the Graphics card line in your results above. Most browsers share the card’s name, such as an NVIDIA GeForce, AMD Radeon or Intel graphics chip; some hide it for privacy and say so instead. To see it from Windows itself, right-click the Start button, choose Device Manager and open Display adapters, or press Ctrl+Shift+Esc, choose Performance and look for GPU. Many laptops have two: a built-in chip plus a separate graphics card. The browser names the one it is drawing with, which on a laptop is often the built-in one. To see how fast yours is, try our graphics card benchmark."
           }
         },
         {
@@ -338,7 +344,7 @@
           "name": "Can this page tell me whether my PC can run Windows 11?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not on its own &mdash; a browser cannot read the two things that decide it, <strong>TPM 2.0</strong> and <strong>Secure Boot</strong>. Windows can: open Settings &rarr; Update &amp; Security (Privacy &amp; security on Windows 11) &rarr; Windows Security &rarr; Device security, where they appear as Security processor and Secure boot. Or install the free <a href=\"/free-pc-health-check/\">365 PC Manager</a>: its This PC page reads the security chip, Secure Boot and the processor and gives you a straight answer. Our <a href=\"/windows-11-upgrade-service/\">Windows 11 upgrade service</a> checks it for free and does the upgrade properly if it passes; if it falls short, a <a href=\"/dell-hardware/\">refurbished business Dell</a> from &pound;510 with your data moved across is the sensible replacement, and <a href=\"/windows-10-esu-free-enrolment-help/\">Windows 10 ESU</a> keeps it patched until October 2027 while you decide."
+            "text": "Not on its own — a browser cannot read the two things that decide it, TPM 2.0 and Secure Boot. Windows can: open Settings → Update & Security (Privacy & security on Windows 11) → Windows Security → Device security, where they appear as Security processor and Secure boot. Or install the free 365 PC Manager: its This PC page reads the security chip, Secure Boot and the processor and gives you a straight answer. Our Windows 11 upgrade service checks it for free and does the upgrade properly if it passes; if it falls short, a refurbished business Dell from £510 with your data moved across is the sensible replacement, and Windows 10 ESU keeps it patched until October 2027 while you decide."
           }
         },
         {
@@ -351,10 +357,10 @@
         },
         {
           "@type": "Question",
-          "name": "Why can&rsquo;t it show my exact RAM, CPU model or temperatures?",
+          "name": "Why can’t it show my exact RAM, CPU model or temperatures?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because browsers deliberately hide them &mdash; and that&rsquo;s good privacy design, since the same details could be used to track you. Most browsers share a rounded memory figure, a core count and usually the graphics card name &mdash; some hide even those &mdash; but never serial numbers, temperatures, fan speeds or your exact CPU model. For the engineer-grade readout we check all of that on a <a href=\"/computer-tune-up/\">service</a>."
+            "text": "Because browsers deliberately hide them — and that’s good privacy design, since the same details could be used to track you. Most browsers share a rounded memory figure, a core count and usually the graphics card name — some hide even those — but never serial numbers, temperatures, fan speeds or your exact CPU model. For the engineer-grade readout we check all of that on a service."
           }
         },
         {
@@ -362,23 +368,23 @@
           "name": "How do I find the full detail myself on Windows?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Press Start and type <strong>About your PC</strong> for the basics (Windows edition, processor, RAM), or type <strong>dxdiag</strong> and press Enter for the fuller system report including your graphics card. Stuck reading it? Send us the spec sheet from this page and we&rsquo;ll translate."
+            "text": "Press Start and type About your PC for the basics (Windows edition, processor, RAM), or type dxdiag and press Enter for the fuller system report including your graphics card. Stuck reading it? Send us the spec sheet from this page and we’ll translate."
           }
         },
         {
           "@type": "Question",
-          "name": "It says I&rsquo;m on Windows 10 &mdash; is that bad?",
+          "name": "It says I’m on Windows 10 — is that bad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It needs attention. Free security updates for Windows 10 ended on 14 October 2025, so a machine that is not enrolled in <a href=\"/windows-10-esu-free-enrolment-help/\">Extended Security Updates</a> gets riskier to use online every month; ESU keeps it patched until 12 October 2027. Many machines can move to Windows 11 free &mdash; see <a href=\"/windows-10-end-of-life/\">your options</a> or call us and we&rsquo;ll check yours in minutes remotely."
+            "text": "It needs attention. Free security updates for Windows 10 ended on 14 October 2025, so a machine that is not enrolled in Extended Security Updates gets riskier to use online every month; ESU keeps it patched until 12 October 2027. Many machines can move to Windows 11 free — see your options or call us and we’ll check yours in minutes remotely."
           }
         },
         {
           "@type": "Question",
-          "name": "What does &lsquo;graphics running in software&rsquo; mean?",
+          "name": "What does ‘graphics running in software’ mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It means your real graphics card isn&rsquo;t being used, so the processor is drawing everything the hard way &mdash; video calls stutter, video playback eats the battery and everything feels sluggish. It&rsquo;s usually a driver or settings problem and is very fixable, often remotely."
+            "text": "It means your real graphics card isn’t being used, so the processor is drawing everything the hard way — video calls stutter, video playback eats the battery and everything feels sluggish. It’s usually a driver or settings problem and is very fixable, often remotely."
           }
         },
         {
@@ -386,23 +392,23 @@
           "name": "How accurate is the refresh-rate reading?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It&rsquo;s measured live by timing how fast your screen actually draws frames, so it reflects your <em>current</em> setting &mdash; laptops sometimes drop to 60&nbsp;Hz on battery even when the screen can do more. If it reads lower than your screen&rsquo;s rating, check your power mode and display settings."
+            "text": "It’s measured live by timing how fast your screen actually draws frames, so it reflects your current setting — laptops sometimes drop to 60 Hz on battery even when the screen can do more. If it reads lower than your screen’s rating, check your power mode and display settings."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I check my computer&rsquo;s specs online?",
+          "name": "How do I check my computer’s specs online?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open this checker and it instantly shows what your browser can detect &mdash; operating system, graphics card, screen resolution, an estimate of memory and your processor&rsquo;s core count &mdash; with nothing installed and nothing sent to us."
+            "text": "Open this checker and it instantly shows what your browser can detect — operating system, graphics card, screen resolution, an estimate of memory and your processor’s core count — with nothing installed and nothing sent to us."
           }
         },
         {
           "@type": "Question",
-          "name": "Why can&rsquo;t the checker see my exact CPU or RAM?",
+          "name": "Why can’t the checker see my exact CPU or RAM?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Browsers deliberately limit what a website can read about your hardware for privacy, so some details (like the precise processor model or total RAM) aren&rsquo;t available. What it does show comes straight from your browser, with memory rounded; for the full picture, Windows&rsquo; own System Information or our team can help."
+            "text": "Browsers deliberately limit what a website can read about your hardware for privacy, so some details (like the precise processor model or total RAM) aren’t available. What it does show comes straight from your browser, with memory rounded; for the full picture, Windows’ own System Information or our team can help."
           }
         }
       ]
@@ -410,13 +416,13 @@
     {
       "@type": "HowTo",
       "@id": "https://365techies.co.uk/computer-spec-checker/#howto",
-      "name": "How to check your computer&rsquo;s specs online",
+      "name": "How to check your computer’s specs online",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
           "name": "Open the checker",
-          "text": "It reads what your browser exposes about your device automatically &mdash; no permissions or install needed."
+          "text": "It reads what your browser exposes about your device automatically — no permissions or install needed."
         },
         {
           "@type": "HowToStep",
@@ -428,19 +434,18 @@
           "@type": "HowToStep",
           "position": 3,
           "name": "Save the spec sheet",
-          "text": "Download or copy the summary &mdash; handy when buying software, asking for support or selling a device."
+          "text": "Download or copy the summary — handy when buying software, asking for support or selling a device."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Need the full detail?",
-          "text": "For the exact CPU, RAM and drive models a browser can&rsquo;t see, our PC Hardware Checker guidance and our team can help."
+          "text": "For the exact CPU, RAM and drive models a browser can’t see, our PC Hardware Checker guidance and our team can help."
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -478,8 +483,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -572,7 +577,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -708,7 +713,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -718,7 +723,7 @@
         <h1 class="taskhead__h">What&rsquo;s inside <em class="grad grad--cyan">this machine?</em></h1>
         <p class="taskhead__lede">One click, zero downloads: your operating system, graphics card, cores, screen, memory, battery and network &mdash; read live in your browser, never sent to us, with a plain-English verdict on what needs attention and a spec sheet you can save.</p>
         <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; Rated 4.9 on Google</a></span><span>Family-run since 1995</span><span>No fix, no fee</span></p>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 19 December 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
       </div></div>
       <style>
         .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
@@ -735,107 +740,112 @@
         .taskmore a{color:var(--cyan-soft)}
       </style>
     </section>
-    <section class="section" aria-label="PC spec checker" id="spectool">
+    <section class="section" aria-label="PC hardware checker" id="spectool">
       <div class="wrap">
-        <div class="section-head toolfirst__head"><h2 class="section-title section-title--center toolfirst__h2">Scanning your computer&hellip; live</h2></div>
-        <div id="spc" data-reveal>
-          <ol class="spc-steps" id="spc-steps" aria-label="Scan, benchmark, share">
-            <li class="spc-step is-on" data-step="scan"><span class="spc-step__n">01</span><span class="spc-step__t">Scan</span><span class="spc-step__s">what is inside</span></li>
-            <li class="spc-step" data-step="bench"><span class="spc-step__n">02</span><span class="spc-step__t">Benchmark</span><span class="spc-step__s">how fast it really is</span></li>
-            <li class="spc-step" data-step="share"><span class="spc-step__n">03</span><span class="spc-step__t">Share</span><span class="spc-step__s">score card &amp; spec sheet</span></li>
-          </ol>
-          <div class="spc-hero" id="spc-hero">
-            <p class="spc-scanline mono" id="spc-scanline">Warming up the scanner&hellip;</p>
-            <p class="spc-verdict" id="spc-verdict" hidden></p>
-            <p class="sr-only" id="spc-live" aria-live="polite"></p>
-            <div class="spc-rep" id="spc-report" data-setup="/downloads/pcm/365-pc-manager-setup-v54.exe" hidden></div>
-            <div class="spc-actions" id="spc-actions" hidden>
-              <button type="button" class="button secondary" id="spc-bench">Benchmark this machine &#9889;</button>
-              <button type="button" class="button secondary" id="spc-dl">Download my spec sheet</button>
-              <button type="button" class="button spc-ghost" id="spc-copy">Copy as text</button>
-              <button type="button" class="button spc-ghost" id="spc-again">Scan again</button>
-              <button type="button" class="button spc-ghost" data-ttshare data-share-title="Free PC Hardware Checker" data-share-text="See your computer's full spec in one click - free, in your browser:">Share this free tool</button>
+        <div id="spc" class="tp-wrap">
+          <div class="tp spx" id="spc-panel" data-state="scan">
+            <div class="spx__pic" id="spc-pic" data-lcd="37.471,2.193,97.809,6.331,91.25,67.935,31.261,56.433">
+              <picture><source srcset="/images/stage/laptop-live-900.avif" type="image/avif"><img src="/images/stage/laptop-live-900.webp" width="900" height="645" alt="" decoding="async"></picture>
+              <div class="spx__lcd" id="spc-lcd" aria-hidden="true"><div class="spx__win"><p class="spx__wt"><i></i>This computer</p><ul id="spc-lcdlist"><li>Windows</li><li>Memory</li><li>Processor</li><li>Graphics</li></ul><p class="spx__wf" id="spc-lcdfoot">Reading&hellip;</p></div><i class="spx__sweep"></i></div>
+            </div>
+            <div class="spx__say">
+              <h2 class="spx__eye" id="spc-eye">Your computer, read live in this browser</h2>
+              <p class="spx__big" id="spc-verdict">Reading it now&hellip;</p>
+              <p class="spx__sum" id="spc-scanline">It takes a couple of seconds. Nothing is sent to us, and it all disappears when you leave.</p>
+              <p class="sr-only" id="spc-live" aria-live="polite"></p>
+              <div class="tp__acts" id="spc-actions" hidden>
+                <button type="button" class="tp__btn tp__btn--w" id="spc-send" data-cta="send" data-ttshare data-share-title="Free PC Hardware Checker" data-share-text="Open this on the computer you want to check:" hidden>Send it to my computer</button>
+                <a class="tp__btn" href="#spc-ask" id="spc-asklink" data-cta="ask" hidden>Ask a techie</a>
+                <button type="button" class="tp__btn" id="spc-bench" data-cta="bench">How fast is it?</button>
+                <button type="button" class="tp__btn" id="spc-dl" data-cta="sheet">Save my specs</button>
+              </div>
+            </div>
+            <ul class="spx__tiles" id="spc-tiles" aria-label="What this page found"><li class="spx__t" data-t="os"><span class="spx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.6 11 4.5v7H3.5zM12.6 4.3 20.5 3v8.5h-7.9zM3.5 12.9H11v7l-7.5-1.1zM12.6 12.9h7.9v8.4l-7.9-1.3z"/></svg></span><span class="spx__l">Windows</span><span class="spx__tag"></span><b class="spx__v">Reading&hellip;</b><p class="spx__p"></p></li><li class="spx__t" data-t="ram"><span class="spx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="9" rx="1.6"/><path d="M6.5 10v3M10.2 10v3M13.8 10v3M17.5 10v3M5 16v2.4M9.7 16v2.4M14.3 16v2.4M19 16v2.4"/></svg></span><span class="spx__l">Memory</span><span class="spx__tag"></span><b class="spx__v">Reading&hellip;</b><p class="spx__p"></p></li><li class="spx__t" data-t="cpu"><span class="spx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></span><span class="spx__l">Processor</span><span class="spx__tag"></span><b class="spx__v">Reading&hellip;</b><p class="spx__p"></p></li><li class="spx__t" data-t="gpu"><span class="spx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="11" rx="2"/><circle cx="9" cy="11.5" r="2.7"/><path d="M15 9.4h3.4M15 13.6h3.4M5.5 17v3M9.5 17v3"/></svg></span><span class="spx__l">Graphics</span><span class="spx__tag"></span><b class="spx__v">Reading&hellip;</b><p class="spx__p"></p></li><li class="spx__t" data-t="disp"><span class="spx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 21h7M12 17v4"/></svg></span><span class="spx__l">Screen</span><span class="spx__tag"></span><b class="spx__v">Reading&hellip;</b><p class="spx__p"></p></li><li class="spx__t" data-t="hid"><span class="spx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 14.4v2.4"/></svg></span><span class="spx__l">Hidden from websites</span><span class="spx__tag"></span><b class="spx__v">Reading&hellip;</b><p class="spx__p"></p></li></ul>
+            <p class="spx__foot">Read on your own device, shown only to you, and gone when you close the page.</p>
+          </div>
+          <div class="tp-under" id="spc-report" hidden>
+            <div class="tp-card spx-app" id="spc-app" hidden>
+              <h3>See all of this PC, free</h3>
+              <p>A website is only allowed to see part of a computer. Our free Windows app, <b>365 PC Manager</b>, reads the rest straight from Windows:</p>
+              <ul><li>The exact processor and memory, and how many slots are free</li><li>Every drive, and whether it&rsquo;s healthy</li><li>Whether it can run Windows 11: the security chip, Secure Boot and the processor</li><li>Antivirus, missed updates, backup and battery wear</li></ul>
+              <p class="spx-fine">Free for Windows 10 and 11, no sign-up. Made by us, a family IT firm in Bournemouth since 1995, and digitally signed by 365 Techies Ltd. No fake errors, no scare tactics.</p>
+              <div class="spx-cta"><a class="button primary" href="/downloads/pcm/365-pc-manager-setup-v54.exe" download data-cta="app" data-dl="spec_result">Download it free &#8595;</a><a class="ms-store-badge ms-store-badge--auto" href="https://apps.microsoft.com/detail/XP99J1CFV8W876?mode=direct" aria-label="Download 365 PC Manager from the Microsoft Store" style="display:inline-block;vertical-align:middle;align-self:center;margin:.5rem"><img src="/images/ms-store-badge-en-gb-dark.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="lazy" style="display:block;height:44px;width:auto"></a><a class="button tp-ghost" href="#beyond-browser" data-cta="app-more">What it shows</a></div>
+              <a class="spx-shot" href="#beyond-browser" data-cta="app-more" tabindex="-1" aria-hidden="true"><picture><source srcset="/images/stage/app-now-760.avif" type="image/avif"><img src="/images/stage/app-now-760.webp" width="760" height="540" alt="" loading="lazy" decoding="async"></picture></a>
+            </div>
+            <style data-no-theme>.ask{container-type:inline-size;scroll-margin-top:calc(var(--header-h) + var(--ticker-h) + 1rem);border:1px solid var(--line);border-radius:26px;background:var(--glass);box-shadow:var(--shadow-1);padding:clamp(1.3rem,3.2vw,2.2rem);text-align:left}.ask h3{margin:0 0 .45rem;font:600 clamp(1.35rem,2.4vw,1.75rem)/1.18 var(--font-display);color:var(--ink);letter-spacing:-.01em}.ask__l{margin:0 0 1.2rem;color:var(--muted);font-size:1.05rem;line-height:1.55;max-width:38em}.ask .ask__f{margin:0;padding:0;border:0;background:none;box-shadow:none;display:grid;gap:.9rem 1rem;grid-template-columns:minmax(0,1fr)}.ask__f .field{margin:0}.ask__f .field>span{color:var(--ink);font-weight:600;font-size:1rem}.ask__f .field input,.ask__f .field textarea{min-height:52px;font-size:1.05rem}.ask__f .field textarea{min-height:84px}:root[data-theme="light"] .ask__f .field input,:root[data-theme="light"] .ask__f .field textarea{background:#fff;border-color:#9fb1ca}.ask__got{margin:0;padding:.7rem 1rem;border-radius:14px;background:color-mix(in srgb,var(--cyan) 10%,transparent);color:var(--ink);font-size:1rem;line-height:1.45}.ask__got b{font-weight:700}.ask__got:empty{display:none}.ask__go{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem}.ask__go .button{min-height:54px;padding-inline:1.7rem;font-size:1.05rem}.ask__or{margin:0;color:var(--muted);font-size:1rem;line-height:1.5}.ask__or a{color:var(--cyan-soft);font-weight:600;white-space:nowrap;display:inline-block;padding:.35rem 0}.ask__txt{display:none}@media (hover:none) and (pointer:coarse){.ask__txt{display:inline}}.ask__fine{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}.ask .form-status{margin:0;min-height:0;font-size:1.02rem;font-weight:600}.ask .form-status:empty{display:none}.ask__next{display:none;list-style:none;margin:1.5rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);counter-reset:n;gap:.7rem 1.2rem;grid-template-columns:repeat(3,minmax(0,1fr));color:var(--muted);font-size:.98rem;line-height:1.45}.ask__next li{margin:0;counter-increment:n}.ask__next li::before{content:counter(n);display:grid;place-items:center;width:1.9rem;height:1.9rem;margin-bottom:.45rem;border-radius:50%;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan-soft);font-weight:700}.ask__next b{color:var(--ink)}@container (min-width:480px){.ask__next{display:grid}.ask .ask__f{grid-template-columns:1fr 1fr}.ask__wide{grid-column:1/-1}}</style><script>(function(){if(window.ttAskResult)return;window.ttAskResult=function(id,t,sees){var a=document.getElementById(id);if(!a)return;var h=a.querySelector("[name=result]"),g=a.querySelector(".ask__got"),s=a.querySelector(".ask__txt a");if(h)h.value=t;if(g){g.textContent="";var b=document.createElement("b");b.textContent="We\u2019ll see: ";g.appendChild(b);g.appendChild(document.createTextNode(sees||t))}if(s)s.href=s.href.split("?")[0]+"?&body="+encodeURIComponent("Hello, can you tell me about this? "+t)};document.addEventListener("input",function(e){var x=e.target;if(!x.hasAttribute||!x.hasAttribute("data-either"))return;var f=x.form,v=x.value.trim(),m=/@/.test(v);f.querySelector("[name=email]").value=m?v:"";f.querySelector("[name=phone]").value=m?"":v})})();</script><div class="ask" id="spc-ask" hidden><h3>Not sure what that means? Ask a techie</h3><p class="ask__l">Send us what this page found. We&rsquo;ll tell you, in plain English, whether it&rsquo;s worth keeping, upgrading or replacing. We help people anywhere in the UK.</p><form class="contact-form ask__f" method="post" action="/api/form-relay.php" data-ga-event="tool_ask" data-success="&#10003; Sent. A techie will look at it and get back to you within one working day."><input type="hidden" name="topic" value="PC Hardware Checker result"><input type="hidden" name="result" value=""><input type="text" name="company_website" tabindex="-1" autocomplete="one-time-code" style="position:absolute;left:-5000px" aria-hidden="true"><label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label><label class="field"><span>Phone number or email</span><input type="text" data-either required autocapitalize="none" spellcheck="false"><input type="hidden" name="email" value=""><input type="hidden" name="phone" value=""></label><label class="field ask__wide"><span>What would you like to know? (optional)</span><textarea name="message" rows="2"></textarea></label><p class="ask__got ask__wide"></p><div class="ask__go ask__wide"><button type="submit" class="button primary">Send it to a techie</button><p class="ask__or">Rather talk? <a href="tel:+441202775566">01202&nbsp;775566</a>, Monday to Friday, 9 to 5.<span class="ask__txt"> Or <a href="sms:+447520615332">text it to us</a>.</span></p></div><p class="form-status ask__wide" role="status"></p><p class="ask__fine ask__wide">It&rsquo;s free to ask, and we&rsquo;ll tell you if nothing needs doing. We only use your details to answer you.</p></form><ol class="ask__next" aria-label="What happens next"><li><b>We read it.</b> A person, not a robot.</li><li><b>We get back to you</b> within one working day.</li><li><b>You decide.</b> There&rsquo;s no pressure either way.</li></ol></div>
+            <div class="tp-card tp-wide spx-plan" id="spc-plan" hidden><p><b>Keep it that way.</b> On a support plan we update every program every six weeks and check the backup. Home &pound;18.25 a month per computer, <a href="/business-it-support-plans/" data-cta="plan-biz">business from &pound;24.38</a>.</p><a class="button tp-ghost" href="/home-it-support-plans/" data-cta="plan">See home plans</a></div>
+            <div class="tp-card tp-wide spx-all" id="spc-all">
+              <h3>Every reading</h3>
+              <div class="spx-all__g" id="spc-grid"></div>
+              <div class="spx-cta"><button type="button" class="button tp-ghost" id="spc-dl2" data-cta="sheet">Save my spec sheet &#8595;</button><button type="button" class="button tp-ghost" id="spc-copy">Copy as text</button><button type="button" class="button tp-ghost" id="spc-again">Read it again</button><button type="button" class="button tp-ghost" data-ttshare data-share-title="Free PC Hardware Checker" data-share-text="See your computer's full spec in one click - free, in your browser:">Share this free tool</button></div>
+              <p class="spc-caveat">Browsers hide some detail on purpose: exact memory sticks, serial numbers, temperatures and fan speeds are invisible to websites, <b>and that&rsquo;s good privacy design</b>. Where a reading is rounded we say so. For an engineer&rsquo;s inspection, that&rsquo;s what happens on a <a href="/computer-tune-up/">service</a> or <a href="/it-health-check-tool/">health check</a>.</p>
             </div>
           </div>
-          <div class="spc-grid" id="spc-grid"></div>
-          <p class="spc-caveat">Browsers deliberately hide some detail &mdash; exact RAM sticks, serial numbers, temperatures and fan speeds are invisible to websites, <strong>and that&rsquo;s good privacy design</strong>. Where a reading is rounded or approximate we say so. For an engineer-grade inspection (the full HWiNFO-style readout), that&rsquo;s exactly what happens on a <a href="/computer-tune-up/">service</a> or <a href="/it-health-check-tool/">health check</a>.</p>
+          <noscript><p>The checker runs in your browser and needs JavaScript switched on. Everything below works without it.</p></noscript>
         </div>
       </div>
-      <style>
-      #spc{max-width:1080px;margin:0 auto;scroll-margin-top:calc(var(--header-h,72px) + var(--ticker-h,0px) + 2.5rem)}
-      #spc .spc-steps{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
-      #spc .spc-step{display:flex;flex-direction:column;gap:.15rem;padding:.7rem .9rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);opacity:.72;transition:opacity .3s,border-color .3s}/*LT*/:where(html[data-theme="light"]) #spc .spc-step{border:1px solid rgba(10,16,31,.1);background:rgba(10,16,31,.02)}/*TL*/
-      #spc .spc-step.is-on{opacity:1;border-color:rgba(108,196,245,.55);background:rgba(29,151,227,.08)}/*LT*/:where(html[data-theme="light"]) #spc .spc-step.is-on{border-color:rgba(10,98,147,.55);background:rgba(23,124,187,.08)}/*TL*/
-      #spc .spc-step.is-done{opacity:.9;border-color:rgba(46,204,113,.45)}/*LT*/:where(html[data-theme="light"]) #spc .spc-step.is-done{border-color:rgba(27,121,67,.45)}/*TL*/
-      #spc .spc-step.is-done .spc-step__n{color:#2ecc71}/*LT*/:where(html[data-theme="light"]) #spc .spc-step.is-done .spc-step__n{color:#1b7943}/*TL*/
-      #spc .spc-step.is-done .spc-step__n::after{content:" ✓"}
-      #spc .spc-step__n{font-family:var(--font-mono,monospace);font-size:.7rem;letter-spacing:.08em;color:var(--cyan-soft,#6cc4f5)}/*LT*/:where(html[data-theme="light"]) #spc .spc-step__n{color:var(--cyan-soft,#0a6293)}/*TL*/
-      #spc .spc-step__t{font-weight:700;font-size:.95rem}
-      #spc .spc-step__s{font-size:.72rem;color:var(--muted,#9fb5d3)}/*LT*/:where(html[data-theme="light"]) #spc .spc-step__s{color:var(--muted,#355074)}/*TL*/
-      @media(max-width:560px){#spc .spc-step__s{display:none}#spc .spc-step{padding:.55rem .6rem}}
-      #spc .spc-hero{padding:1.4rem 1.5rem;border-radius:16px;border:1px solid rgba(55,194,194,.35);background:rgba(55,194,194,.06);margin-bottom:1.1rem}/*LT*/:where(html[data-theme="light"]) #spc .spc-hero{border:1px solid rgba(33,115,115,.35);background:rgba(33,115,115,.06)}/*TL*/
-      #spc .spc-scanline{font-size:.72rem;color:var(--cyan,#37c2c2);margin:0;min-height:1.2em}/*LT*/:where(html[data-theme="light"]) #spc .spc-scanline{color:var(--cyan,#217373)}/*TL*/
-      #spc .spc-scanline::after{content:"";display:inline-block;width:.55em;height:1em;background:var(--cyan,#37c2c2);margin-left:.3em;vertical-align:text-bottom;animation:spc-blink 1s steps(1) infinite}/*LT*/:where(html[data-theme="light"]) #spc .spc-scanline::after{background:var(--cyan,#217373)}/*TL*/
-      @keyframes spc-blink{50%{opacity:0}}
-      #spc .spc-verdict{margin:.5rem 0 0;font-size:1.25rem;font-weight:800;line-height:1.5}
-      #spc .spc-verdict em{font-style:normal;color:var(--cyan,#37c2c2)}/*LT*/:where(html[data-theme="light"]) #spc .spc-verdict em{color:var(--cyan,#217373)}/*TL*/
-      /* what the scan means: grades on the left, one next step on the right (stacked on phones) */
-      #spc .spc-rep{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;margin-top:1rem;align-items:start}
-      #spc .spc-rep[hidden]{display:none}
-      #spc .spc-rep__eye{margin:0 0 .35rem;font-size:.68rem;letter-spacing:.08em;color:var(--cyan-soft,#6cc4f5)}/*LT*/:where(html[data-theme="light"]) #spc .spc-rep__eye{color:var(--cyan-soft,#0a6293)}/*TL*/
-      #spc .spc-rep__sum{margin:0 0 .7rem;font-size:1.02rem;font-weight:700;line-height:1.4}
-      #spc .spc-rep__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
-      #spc .spc-g{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.8rem;align-items:start;padding:.65rem .8rem;border-radius:11px;background:rgba(7,13,34,.45);border:1px solid rgba(255,255,255,.07)}/*LT*/:where(html[data-theme="light"]) #spc .spc-g{background:rgba(247,249,252,.45);border:1px solid rgba(10,16,31,.07)}/*TL*/
-      #spc .spc-g__tag{justify-self:start;font-family:var(--font-mono,monospace);font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.28rem .5rem;border-radius:999px;border:1px solid;white-space:nowrap;margin-top:.08rem}
-      #spc .spc-g__body b{display:block;font-size:.92rem;line-height:1.35}
-      #spc .spc-g__body span{display:block;margin-top:.15rem;font-size:.84rem;line-height:1.55;color:var(--ink-2,#dfe9f7)}/*LT*/:where(html[data-theme="light"]) #spc .spc-g__body span{color:var(--ink-2,#11233c)}/*TL*/
-      #spc .spc-g__body a,#spc .spc-nx a:not(.button){color:var(--cyan,#37c2c2)}/*LT*/:where(html[data-theme="light"]) #spc .spc-g__body a,:where(html[data-theme="light"]) #spc .spc-nx a:not(.button){color:var(--cyan,#217373)}/*TL*/
-      #spc .spc-g--bad{border-color:rgba(231,76,60,.45);background:rgba(231,76,60,.08)}/*LT*/:where(html[data-theme="light"]) #spc .spc-g--bad{border-color:rgba(191,39,23,.45);background:rgba(191,39,23,.08)}/*TL*/
-      #spc .spc-g--bad .spc-g__tag{color:#ff8b7c;border-color:rgba(231,76,60,.6);background:rgba(231,76,60,.14)}/*LT*/:where(html[data-theme="light"]) #spc .spc-g--bad .spc-g__tag{color:#8f1000;border-color:rgba(191,39,23,.6);background:rgba(191,39,23,.14)}/*TL*/
-      #spc .spc-g--warn .spc-g__tag{color:#f5d45e;border-color:rgba(241,196,15,.5);background:rgba(241,196,15,.1)}/*LT*/:where(html[data-theme="light"]) #spc .spc-g--warn .spc-g__tag{color:#7d6308;border-color:rgba(173,141,10,.5);background:rgba(173,141,10,.1)}/*TL*/
-      #spc .spc-g--good .spc-g__tag,#spc .spc-g--ok .spc-g__tag{color:#5fe39a;border-color:rgba(46,204,113,.45);background:rgba(46,204,113,.09)}/*LT*/:where(html[data-theme="light"]) #spc .spc-g--good .spc-g__tag,:where(html[data-theme="light"]) #spc .spc-g--ok .spc-g__tag{color:#167e44;border-color:rgba(27,121,67,.45);background:rgba(27,121,67,.09)}/*TL*/
-      #spc .spc-g--info .spc-g__tag,#spc .spc-g--hid .spc-g__tag{color:var(--cyan-soft,#6cc4f5);border-color:rgba(108,196,245,.45);background:rgba(29,151,227,.1)}/*LT*/:where(html[data-theme="light"]) #spc .spc-g--info .spc-g__tag,:where(html[data-theme="light"]) #spc .spc-g--hid .spc-g__tag{color:var(--cyan-soft,#0a6293);border-color:rgba(10,98,147,.45);background:rgba(23,124,187,.1)}/*TL*/
-      #spc .spc-g--hid{border-style:dashed}
-      #spc .spc-rep__next{display:flex;flex-direction:column;gap:.7rem}
-      #spc .spc-nx{padding:1rem 1.05rem;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:rgba(7,13,34,.55)}/*LT*/:where(html[data-theme="light"]) #spc .spc-nx{border:1px solid rgba(10,16,31,.12);background:rgba(247,249,252,.55)}/*TL*/
-      #spc .spc-nx--app{border-color:rgba(108,196,245,.45);background:linear-gradient(160deg,rgba(29,151,227,.16),rgba(7,13,34,.55) 70%)}/*LT*/:where(html[data-theme="light"]) #spc .spc-nx--app{border-color:rgba(10,98,147,.45);background:linear-gradient(160deg,rgba(23,124,187,.16),rgba(247,249,252,.55) 70%)}/*TL*/
-      #spc .spc-nx b{display:block;font-size:1.02rem;line-height:1.3}
-      #spc .spc-nx p{margin:.35rem 0 0;font-size:.85rem;line-height:1.55;color:var(--ink-2,#dfe9f7)}/*LT*/:where(html[data-theme="light"]) #spc .spc-nx p{color:var(--ink-2,#11233c)}/*TL*/
-      #spc .spc-nx__row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin-top:.75rem}
-      #spc .spc-nx__row .button{margin:0}
-      #spc .spc-nx__link{font-weight:700;font-variant-numeric:tabular-nums}
-      #spc .spc-nx__hint{font-size:.76rem;color:var(--muted,#9fb5d3);display:inline-flex;align-items:center;gap:.4rem}/*LT*/:where(html[data-theme="light"]) #spc .spc-nx__hint{color:var(--muted,#355074)}/*TL*/
-      #spc .spc-dot{width:.5rem;height:.5rem;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.2)}/*LT*/:where(html[data-theme="light"]) #spc .spc-dot{background:#1b7943;box-shadow:0 0 0 3px rgba(27,121,67,.2)}/*TL*/
-      #spc .spc-nx__plan{margin:0;font-size:.8rem;line-height:1.55;color:var(--muted,#9fb5d3)}/*LT*/:where(html[data-theme="light"]) #spc .spc-nx__plan{color:var(--muted,#355074)}/*TL*/
-      #spc .spc-nx__list{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.25rem;font-size:.85rem;line-height:1.5;color:var(--ink-2,#dfe9f7)}/*LT*/:where(html[data-theme="light"]) #spc .spc-nx__list{color:var(--ink-2,#11233c)}/*TL*/
-      #spc .spc-nx__list li{position:relative;padding-left:1.3rem}
-      #spc .spc-nx__list li::before{content:"\2713";position:absolute;left:0;top:0;font-weight:700;color:var(--cyan-soft,#6cc4f5)}/*LT*/:where(html[data-theme="light"]) #spc .spc-nx__list li::before{color:var(--cyan-soft,#0a6293)}/*TL*/
-      #spc .spc-nx__shot{display:block;margin-top:.85rem;border-radius:10px;overflow:hidden}
-      #spc .spc-nx__shot img{display:block;width:100%;height:auto}
-      #spc .spc-nx p.spc-nx__cap{margin:.3rem 0 0;font-size:.66rem;letter-spacing:.05em;color:var(--muted,#9fb5d3)}/*LT*/:where(html[data-theme="light"]) #spc .spc-nx p.spc-nx__cap{color:var(--muted,#355074)}/*TL*/
-      @media(max-width:860px){#spc .spc-rep{grid-template-columns:1fr}}
-      @media(max-width:560px){#spc .spc-g{grid-template-columns:1fr;gap:.4rem}#spc .spc-nx__row .button{width:100%;text-align:center}}
-      #spc .spc-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
-      #spc .spc-actions[hidden]{display:none}
-      #spc .spc-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}/*LT*/:where(html[data-theme="light"]) #spc .spc-ghost{border:1px solid rgba(10,16,31,.25)}/*TL*/
-      #spc .spc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem}
-      #spc .spc-card{padding:1.05rem 1.15rem;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}/*LT*/:where(html[data-theme="light"]) #spc .spc-card{border:1px solid rgba(10,16,31,.1);background:rgba(10,16,31,.03)}/*TL*/
-      #spc .spc-card.in{opacity:1;transform:none}
-      #spc .spc-card h3{margin:0 0 .6rem;font-size:.95rem;display:flex;align-items:center;gap:.5rem}
-      #spc .spc-card h3 .spc-ico{font-size:1.1rem}
-      #spc .spc-rows{display:flex;flex-direction:column;gap:.4rem}
-      #spc .spc-row{display:flex;justify-content:space-between;gap:.8rem;font-size:.82rem;line-height:1.45;padding:.35rem 0;border-bottom:1px dashed rgba(255,255,255,.07)}/*LT*/:where(html[data-theme="light"]) #spc .spc-row{border-bottom:1px dashed rgba(10,16,31,.07)}/*TL*/
-      #spc .spc-row:last-child{border-bottom:0}
-      #spc .spc-row b{color:var(--muted,#9aa6c2);font-weight:500;flex:none}/*LT*/:where(html[data-theme="light"]) #spc .spc-row b{color:var(--muted,#475676)}/*TL*/
-      #spc .spc-row span{text-align:right;word-break:break-word;font-weight:600}
-      #spc .spc-row .spc-approx{display:block;font-weight:400;font-size:.75rem;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #spc .spc-row .spc-approx{color:var(--muted,#475676)}/*TL*/
-      #spc .spc-batt{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:.45rem 0 .2rem}/*LT*/:where(html[data-theme="light"]) #spc .spc-batt{background:rgba(10,16,31,.08)}/*TL*/
-      #spc .spc-battfill{height:100%;width:0;border-radius:999px;background:#2ecc71;transition:width 1.2s cubic-bezier(.2,.7,.3,1)}/*LT*/:where(html[data-theme="light"]) #spc .spc-battfill{background:#1b7943}/*TL*/
-      #spc .spc-caveat{margin:1.2rem auto 0;max-width:76ch;font-size:.76rem;line-height:1.6;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #spc .spc-caveat{color:var(--muted,#475676)}/*TL*/
-      @media(max-width:560px){#spc .spc-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}#spc .spc-actions .button{width:100%;margin:0;padding-left:.5rem;padding-right:.5rem;font-size:.88rem}#spc .spc-actions .button:first-child,#spc .spc-actions .button:last-child{grid-column:1/-1}}
-      @media(prefers-reduced-motion:reduce){#spc *,#spc *::after{animation:none!important;transition:none!important}#spc .spc-card{opacity:1;transform:none}}
-      </style>
-      <script src="/js/spec-checker.min.js?v=7cac7729" defer></script>
+      <style data-no-theme>
+.spx{display:grid;gap:1.4rem clamp(1.4rem,3.4vw,3rem);grid-template-columns:minmax(0,1fr)}
+.spx__pic{position:relative;width:min(100%,520px);margin:0 auto;aspect-ratio:900/645}
+.spx__pic img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 26px 26px rgba(2,8,24,.6))}
+.spx__lcd{position:absolute;left:0;top:0;width:640px;height:400px;transform-origin:0 0;overflow:hidden;border-radius:7px;background:#0d2c56 center/cover no-repeat;background-image:image-set(url(/images/stage/beach-560.avif) type("image/avif"),url(/images/stage/beach-560.webp) type("image/webp"));opacity:0;transition:opacity .7s;backface-visibility:hidden}
+.spx__lcd.on{opacity:1}
+.spx__lcd::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.05) 27%,rgba(255,255,255,0) 28%)}
+.spx__win{position:absolute;left:36px;top:24px;width:568px;height:352px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 44px rgba(3,14,36,.5);color:#0b1b36;font-family:var(--font-body)}
+.spx__wt{margin:0;height:54px;padding:0 24px;display:flex;align-items:center;gap:13px;background:#e6eef8;font-weight:700;font-size:28px;color:#0b2a55}
+.spx__wt i{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#1d97e3,#0a8a2a)}
+.spx__win ul{list-style:none;margin:0;padding:7px 24px 0;display:grid;gap:0}
+.spx__win li{display:flex;align-items:center;gap:16px;height:56px;margin:0;font-size:35px;font-weight:600;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.16;transition:opacity .35s}
+.spx__win li::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:#cfdcec;transition:background .35s}
+.spx__win li.on{opacity:1}.spx__win li.on::before{background:#0a7a22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.6 4 4 8-9'/%3E%3C/svg%3E") center/19px no-repeat}
+.spx__win li.on:is([data-s=hid],[data-s=info])::before{background:#8ea2bd}
+.spx__win li.on[data-s=warn]::before{background:#c77700 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M12 6v8M12 18h.01'/%3E%3C/svg%3E") center/19px no-repeat}
+.spx__win li.on[data-s=bad]::before{background:#c42b1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M12 6v8M12 18h.01'/%3E%3C/svg%3E") center/19px no-repeat}
+.spx__wf{position:absolute;left:0;right:0;bottom:0;margin:0;height:58px;padding:0 24px;display:flex;align-items:center;font-size:29px;font-weight:700;background:#eef4fb;color:#0a5fa3}
+.spx__wf[data-s=good]{background:#e3f5e7;color:#0a6b1f}.spx__wf[data-s=warn]{background:#fdf1dc;color:#7a4a00}.spx__wf[data-s=bad]{background:#fde7e4;color:#9d2015}
+.spx__sweep{position:absolute;left:0;right:0;top:0;height:40%;transform:translateY(-100%);background:linear-gradient(180deg,rgba(108,200,255,0),rgba(108,200,255,.5));border-bottom:3px solid #9fdcff;display:none}
+.spx__say{min-width:0;align-self:center}
+.spx .spx__eye{margin:0 0 .5rem;font:600 1rem/1.35 var(--font-body);letter-spacing:0;color:#a9d5ff}
+.spx__big{margin:0 0 .55rem;font:600 clamp(1.95rem,5.6cqw,3.15rem)/1.06 var(--font-display);letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.spx__sum{margin:0;color:#dce8f9;font-size:1.16rem;line-height:1.5;max-width:32em}
+.spx__sum b{color:#fff}.spx[data-worst=good] .spx__sum b{color:var(--g)}.spx[data-worst=warn] .spx__sum b{color:var(--a)}.spx[data-worst=bad] .spx__sum b{color:var(--p)}
+.spx__tiles{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;min-width:0}
+.spx__t{--c:var(--i);position:relative;display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:.1rem .85rem;align-items:center;align-content:start;margin:0;padding:.95rem 1.1rem 1.05rem;border-radius:20px;border:1px solid var(--hl);background:rgba(10,27,60,.55);min-height:8.4rem;transition:opacity .4s,transform .4s}
+.spx__t[data-s=good],.spx__t[data-s=ok]{--c:var(--g)}.spx__t[data-s=warn]{--c:var(--a)}.spx__t[data-s=bad]{--c:var(--p);border-color:rgba(255,131,114,.6);background:rgba(96,24,30,.42)}
+.spx__t[data-t=hid]{border-style:dashed;border-color:rgba(150,205,255,.5)}
+.spx__ico{width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:13px;background:rgba(130,185,255,.14);color:#a9d5ff}.spx__ico svg{width:1.45rem;height:1.45rem}
+.spx__l{color:var(--s);font-size:1rem;line-height:1.3}
+.spx__tag{font-size:.95rem;font-weight:700;color:var(--c);white-space:nowrap;display:inline-flex;align-items:center;gap:.4rem}
+.spx__tag:not(:empty)::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--c)}
+.spx__v{grid-column:1/-1;margin:.55rem 0 0;color:#fff;font-weight:600;font-size:1.24rem;line-height:1.28;overflow-wrap:anywhere}
+.spx__p{grid-column:1/-1;margin:.3rem 0 0;color:#d3e1f5;font-size:1rem;line-height:1.48}
+.spx__p a{color:#a9d9ff;font-weight:600;text-underline-offset:3px}.spx__p a:hover{color:#fff}
+.spx__foot{margin:0;color:var(--s);font-size:1rem;line-height:1.55;max-width:70em}
+.spx[data-state=scan] .spx__t{opacity:.55}
+.spx-app h3{margin-bottom:.4rem}.spx-app{display:flex;flex-direction:column}
+.spx-shot{display:grid;place-items:end center;flex:1 1 auto;margin:1.2rem 0 0}.spx-shot picture{display:contents}.spx-shot img{display:block;width:min(100%,360px);height:auto}
+.spx-cta{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}.spx-cta .button{min-height:52px;padding-inline:1.35rem}
+.spx-fine{font-size:.94rem!important;line-height:1.5}
+.spx-plan{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center;justify-content:space-between;padding-block:1.2rem!important}.spx-plan p{margin:0;flex:1 1 30rem}
+.spx-all__g{columns:3 270px;column-gap:2.2rem;margin:.2rem 0 1.3rem}
+.spx-all__g section{break-inside:avoid;margin:0 0 1.35rem;padding:0}
+.spx-all__g h4{margin:0 0 .15rem;font:600 1.06rem/1.3 var(--font-body);color:var(--ink)}
+.spc-row{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.4}
+.spc-row b{font-weight:400!important;color:var(--muted)!important;flex:none;max-width:48%}.spc-row>span{text-align:right;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.spc-approx{display:block;font-weight:400;font-size:.92rem;color:var(--muted);line-height:1.35}
+.spc-batt{height:8px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;margin:.55rem 0}.spc-battfill{height:100%;width:0;border-radius:9px;transition:width 1.2s cubic-bezier(.2,.7,.3,1)}
+.spc-caveat{margin:1.2rem 0 0!important;font-size:.95rem;line-height:1.55}
+@media (prefers-reduced-motion:no-preference){.spx[data-state=scan] .spx__sweep{display:block;animation:spxs 1.15s ease-in-out infinite alternate}@keyframes spxs{to{transform:translateY(250%)}}
+.spx[data-state=done] .spx__t{animation:spxt .55s cubic-bezier(.2,.8,.3,1) backwards}.spx__t:nth-child(2){animation-delay:.07s!important}.spx__t:nth-child(3){animation-delay:.14s!important}.spx__t:nth-child(4){animation-delay:.21s!important}.spx__t:nth-child(5){animation-delay:.28s!important}.spx__t:nth-child(6){animation-delay:.35s!important}
+@keyframes spxt{from{opacity:0;transform:translateY(14px)}}}
+@media (min-width:1000px) and (max-height:820px){.spx{padding-block:1.6rem}.spx__pic{width:min(100%,430px)}}
+@container (min-width:600px){.spx__tiles{grid-template-columns:1fr 1fr}}
+@container (min-width:900px){.spx{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"p s" "t t" "f f"}.spx__pic{grid-area:p}.spx__say{grid-area:s}.spx__tiles{grid-area:t;grid-template-columns:repeat(3,minmax(0,1fr))}.spx__foot{grid-area:f}}
+@container (max-width:560px){.spx-cta .button{width:100%;justify-content:center;text-align:center}.spx__t{min-height:0}.spx__pic{width:92%}.tp__acts.spx-one{grid-template-columns:1fr}}
+.tp-under[data-first=ask]>.ask{order:-1}
+@container (min-width:900px){#spc-report{grid-template-columns:repeat(2,minmax(0,1fr))}#spc-report>.ask{grid-row:auto}#spc-report>.ask.tp-wide,#spc-report>.spx-app.tp-wide{grid-column:1/-1}}
+</style>
+      <script src="/js/spec-panel.min.js?v=e5ca72a7" defer></script>
     </section>
     <section class="dh dh-sec toolnext" aria-label="What next">
       <div class="toolnext__in">
@@ -865,6 +875,147 @@
         <p style="margin:0;color:var(--muted);font-size:.95rem">Watch the checker and its benchmark on a real PC:</p>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .8rem"><a class="ytw" href="https://www.youtube.com/shorts/_GVi_FQNeAM" target="_blank" rel="noopener" data-ytw="_GVi_FQNeAM" data-ytw-shape="tall" data-ytw-title="Check Your PC Free and Score It Out of 100 (YouTube)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ff0033"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg><span>Watch it in 31 seconds</span></a><style>.ytw{display:inline-flex;align-items:center;gap:.55rem;max-width:100%;box-sizing:border-box;margin:.65rem 0 0;padding:.45rem 1rem .45rem .5rem;border-radius:999px;border:1px solid rgba(29,151,227,.55);background:rgba(29,151,227,.12);color:inherit;font-weight:700;font-size:.9rem;line-height:1.3;text-decoration:none;transition:background .2s ease,border-color .2s ease}/*LT*/:where(html[data-theme="light"]) .ytw{border:1px solid rgba(23,124,187,.55);background:rgba(23,124,187,.12)}/*TL*/.ytw[hidden]{display:none!important}.ytw svg{width:1.6rem;height:1.6rem;flex:none}.ytw:hover,.ytw:focus-visible{background:rgba(29,151,227,.26);border-color:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw:hover,:where(html[data-theme="light"]) .ytw:focus-visible{background:rgba(23,124,187,.26);border-color:#177cbb}/*TL*/.ytw-dlg{padding:0;border:0;border-radius:16px;background:#060c1c;max-width:none;max-height:none;overflow:visible}/*LT*/:where(html[data-theme="light"]) .ytw-dlg{background:#f8fafd}/*TL*/.ytw-dlg::backdrop{background:rgba(2,6,16,.84)}/*LT*/:where(html[data-theme="light"]) .ytw-dlg::backdrop{background:rgba(251,252,254,.84)}/*TL*/.ytw-dlg__v{border-radius:16px;overflow:hidden;background:#060c1c}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__v{background:#f8fafd}/*TL*/.ytw-dlg__v--tall{width:min(92vw,calc(86vh * 9 / 16),506px);aspect-ratio:9/16}.ytw-dlg__v--wide{width:min(94vw,calc(84vh * 16 / 9),1100px);aspect-ratio:16/9}.ytw-dlg__v iframe{display:block;width:100%;height:100%;border:0}.ytw-dlg__x{position:absolute;top:-.7rem;right:-.7rem;z-index:1;width:2.75rem;height:2.75rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:#0b1430;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x{border:1.5px solid rgba(10,16,31,.4);background:#f3f7fb;color:#152242}/*TL*/.ytw-dlg__x:hover,.ytw-dlg__x:focus-visible{background:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x:hover,:where(html[data-theme="light"]) .ytw-dlg__x:focus-visible{background:#177cbb}/*TL*/</style><script>(function(){if(window.__ytw)return;window.__ytw=1;function go(){var now=Date.now();document.querySelectorAll("a[data-ytw]").forEach(function(a){var l=a.getAttribute("data-ytw-live");if(l&&now<Date.parse(l))return;a.hidden=false;a.addEventListener("click",function(e){var d=dlg();if(!d.showModal)return;e.preventDefault();play(d,a);});});}function dlg(){var d=document.getElementById("ytwdlg");if(d)return d;d=document.createElement("dialog");d.id="ytwdlg";d.className="ytw-dlg";d.setAttribute("aria-label","Video");d.innerHTML='<button type="button" class="ytw-dlg__x" aria-label="Close the video">&times;</button><div class="ytw-dlg__v"></div>';document.body.appendChild(d);if(!d.showModal)return d;d.querySelector(".ytw-dlg__x").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});d.addEventListener("close",function(){d.querySelector(".ytw-dlg__v").innerHTML="";});return d;}function play(d,a){var v=d.querySelector(".ytw-dlg__v"),id=a.getAttribute("data-ytw"),i=document.createElement("iframe");v.className="ytw-dlg__v ytw-dlg__v--"+(a.getAttribute("data-ytw-shape")||"wide");i.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";i.title=a.getAttribute("data-ytw-title");i.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture");i.setAttribute("allowfullscreen","");v.innerHTML="";v.appendChild(i);d.showModal();}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script><a class="ytw" href="https://www.youtube.com/watch?v=T3t0g2Z9DVI" target="_blank" rel="noopener" data-ytw="T3t0g2Z9DVI" data-ytw-shape="wide" data-ytw-title="How to Check Your PC Specs - 3 Free Ways (Windows 11) (YouTube)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ff0033"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg><span>The full guide: 3 free ways to check your specs (under 2 minutes)</span></a><style>.ytw{display:inline-flex;align-items:center;gap:.55rem;max-width:100%;box-sizing:border-box;margin:.65rem 0 0;padding:.45rem 1rem .45rem .5rem;border-radius:999px;border:1px solid rgba(29,151,227,.55);background:rgba(29,151,227,.12);color:inherit;font-weight:700;font-size:.9rem;line-height:1.3;text-decoration:none;transition:background .2s ease,border-color .2s ease}/*LT*/:where(html[data-theme="light"]) .ytw{border:1px solid rgba(23,124,187,.55);background:rgba(23,124,187,.12)}/*TL*/.ytw[hidden]{display:none!important}.ytw svg{width:1.6rem;height:1.6rem;flex:none}.ytw:hover,.ytw:focus-visible{background:rgba(29,151,227,.26);border-color:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw:hover,:where(html[data-theme="light"]) .ytw:focus-visible{background:rgba(23,124,187,.26);border-color:#177cbb}/*TL*/.ytw-dlg{padding:0;border:0;border-radius:16px;background:#060c1c;max-width:none;max-height:none;overflow:visible}/*LT*/:where(html[data-theme="light"]) .ytw-dlg{background:#f8fafd}/*TL*/.ytw-dlg::backdrop{background:rgba(2,6,16,.84)}/*LT*/:where(html[data-theme="light"]) .ytw-dlg::backdrop{background:rgba(251,252,254,.84)}/*TL*/.ytw-dlg__v{border-radius:16px;overflow:hidden;background:#060c1c}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__v{background:#f8fafd}/*TL*/.ytw-dlg__v--tall{width:min(92vw,calc(86vh * 9 / 16),506px);aspect-ratio:9/16}.ytw-dlg__v--wide{width:min(94vw,calc(84vh * 16 / 9),1100px);aspect-ratio:16/9}.ytw-dlg__v iframe{display:block;width:100%;height:100%;border:0}.ytw-dlg__x{position:absolute;top:-.7rem;right:-.7rem;z-index:1;width:2.75rem;height:2.75rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:#0b1430;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x{border:1.5px solid rgba(10,16,31,.4);background:#f3f7fb;color:#152242}/*TL*/.ytw-dlg__x:hover,.ytw-dlg__x:focus-visible{background:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x:hover,:where(html[data-theme="light"]) .ytw-dlg__x:focus-visible{background:#177cbb}/*TL*/</style><script>(function(){if(window.__ytw)return;window.__ytw=1;function go(){var now=Date.now();document.querySelectorAll("a[data-ytw]").forEach(function(a){var l=a.getAttribute("data-ytw-live");if(l&&now<Date.parse(l))return;a.hidden=false;a.addEventListener("click",function(e){var d=dlg();if(!d.showModal)return;e.preventDefault();play(d,a);});});}function dlg(){var d=document.getElementById("ytwdlg");if(d)return d;d=document.createElement("dialog");d.id="ytwdlg";d.className="ytw-dlg";d.setAttribute("aria-label","Video");d.innerHTML='<button type="button" class="ytw-dlg__x" aria-label="Close the video">&times;</button><div class="ytw-dlg__v"></div>';document.body.appendChild(d);if(!d.showModal)return d;d.querySelector(".ytw-dlg__x").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});d.addEventListener("close",function(){d.querySelector(".ytw-dlg__v").innerHTML="";});return d;}function play(d,a){var v=d.querySelector(".ytw-dlg__v"),id=a.getAttribute("data-ytw"),i=document.createElement("iframe");v.className="ytw-dlg__v ytw-dlg__v--"+(a.getAttribute("data-ytw-shape")||"wide");i.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";i.title=a.getAttribute("data-ytw-title");i.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture");i.setAttribute("allowfullscreen","");v.innerHTML="";v.appendChild(i);d.showModal();}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script></div>
       </div>
+    </section>
+    <section class="section" aria-label="PC benchmark" id="benchtool">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--center mono" data-reveal>FREE PC BENCHMARK</p>
+          <h2 class="section-title section-title--center" data-title>How fast is your computer, really?<span class="title-underline title-underline--center"></span></h2>
+          <p class="lede lede--center" data-reveal>Six real tests &mdash; <strong>processor (single &amp; all cores), encryption, memory, graphics and storage</strong> &mdash; run live in your browser with a clear score, honest advice and a share card. No downloads, no sign-up.</p>
+        </div>
+        <div id="bm" class="bmx tp-wrap">
+          <div class="tp bmx__panel" id="bm-panel" data-state="ready">
+            <div class="bmx__dialcol">
+              <div class="bmx__dial">
+                <svg class="bmx__svg" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="bmxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f8dff"/><stop offset="1" stop-color="#6be3ff"/></linearGradient></defs><path d="M68.48 331.52A186 186 0 0 1 110.91 36.73" class="bmx__z bmx__z--p"/><path d="M120.28 31.95A186 186 0 0 1 279.72 31.95" class="bmx__z bmx__z--a"/><path d="M289.09 36.73A186 186 0 0 1 331.52 331.52" class="bmx__z bmx__z--g"/><path d="M81.21 318.79A168 168 0 1 1 318.79 318.79" class="bmx__track"/><path d="M81.21 318.79A168 168 0 1 1 318.79 318.79" class="bmx__val" id="bm-ring" pathLength="100"/><path d="M84.4 295.6L89.8 291.2M75.9 284.3L81.7 280.4M68.6 272.3L74.7 268.9M62.3 259.6L68.8 256.8M53.6 232.7L60.4 231.2M51.2 218.8L58.1 217.9M50.1 204.7L57.1 204.5M50.3 190.6L57.3 191.0M54.7 162.7L61.5 164.4M58.9 149.2L65.5 151.6M64.3 136.1L70.6 139.1M70.9 123.6L76.9 127.2M87.5 100.8L92.7 105.4M97.3 90.7L102.1 95.8M108.1 81.5L112.4 87.0M119.6 73.4L123.4 79.3M144.8 60.5L147.4 67.0M158.2 56.0L160.1 62.7M171.9 52.7L173.2 59.5M185.9 50.7L186.5 57.6M214.1 50.7L213.5 57.6M228.1 52.7L226.8 59.5M241.8 56.0L239.9 62.7M255.2 60.5L252.6 67.0M280.4 73.4L276.6 79.3M291.9 81.5L287.6 87.0M302.7 90.7L297.9 95.8M312.5 100.8L307.3 105.4M329.1 123.6L323.1 127.2M335.7 136.1L329.4 139.1M341.1 149.2L334.5 151.6M345.3 162.7L338.5 164.4M349.7 190.6L342.7 191.0M349.9 204.7L342.9 204.5M348.8 218.8L341.9 217.9M346.4 232.7L339.6 231.2M337.7 259.6L331.2 256.8M331.4 272.3L325.3 268.9M324.1 284.3L318.3 280.4M315.6 295.6L310.2 291.2" class="bmx__tk"/><path d="M93.9 306.1L103.1 296.9M57.3 246.4L69.7 242.3M51.8 176.5L64.7 178.6M78.6 111.8L89.2 119.5M131.9 66.3L137.8 77.9M200.0 50.0L200.0 63.0M268.1 66.3L262.2 77.9M321.4 111.8L310.8 119.5M348.2 176.5L335.3 178.6M342.7 246.4L330.3 242.3M306.1 306.1L296.9 296.9" class="bmx__tk bmx__tk--b"/><g class="bmx__lb"><text x="114.4" y="290.6">0</text><text x="80.5" y="186.1">20</text><text x="145.1" y="97.2">40</text><text x="254.9" y="97.2">60</text><text x="319.5" y="186.1">80</text><text x="285.6" y="290.6">100</text></g></svg>
+                <div class="bmx__needle" id="bm-needle" aria-hidden="true"><i></i></div>
+                <canvas id="bm-canvas" width="640" height="360" aria-hidden="true"></canvas>
+                <button type="button" class="bmx__start" id="bm-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.6v16.8a1 1 0 0 0 1.5.86l14-8.4a1 1 0 0 0 0-1.72l-14-8.4A1 1 0 0 0 6 3.6z"/></svg>Start<small>about 20 seconds</small></button>
+                <div class="bmx__read" id="bm-read" hidden><b id="bm-score">0</b><span id="bm-read-l">out of 100</span></div>
+              </div>
+              <p class="bmx__phase" id="bm-phase" role="status">Press Start to test this computer</p>
+            </div>
+            <div class="bmx__verdict" id="bm-verdict" tabindex="-1" hidden></div>
+            <ol class="bmx__parts" id="bm-parts" aria-label="The six tests"><li class="bmx__part" data-k="single"><span class="bmx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></span><span class="bmx__n"><b>One job at a time</b><small>Processor, one core</small></span><span class="bmx__v"></span><span class="bmx__bar"><i></i></span><p class="bmx__why"></p></li><li class="bmx__part" data-k="multi"><span class="bmx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></span><span class="bmx__n"><b>Lots at once</b><small>Processor, every core</small></span><span class="bmx__v"></span><span class="bmx__bar"><i></i></span><p class="bmx__why"></p></li><li class="bmx__part" data-k="crypto"><span class="bmx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.8 3.2 8 7.5 9.9 4.3-1.9 7.5-5.1 7.5-9.9V5.6z"/><path d="m9 11.8 2.2 2.2 4-4.2"/></svg></span><span class="bmx__n"><b>Secure websites</b><small>Encryption (SHA-256)</small></span><span class="bmx__v"></span><span class="bmx__bar"><i></i></span><p class="bmx__why"></p></li><li class="bmx__part" data-k="mem"><span class="bmx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="9" rx="1.6"/><path d="M6.5 10v3M10.2 10v3M13.8 10v3M17.5 10v3M5 16v2.4M9.7 16v2.4M14.3 16v2.4M19 16v2.4"/></svg></span><span class="bmx__n"><b>Memory</b><small>How fast it moves things</small></span><span class="bmx__v"></span><span class="bmx__bar"><i></i></span><p class="bmx__why"></p></li><li class="bmx__part" data-k="gpu"><span class="bmx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 21h7M12 17v4"/><path d="m10 7.8 5 2.7-5 2.7z"/></svg></span><span class="bmx__n"><b>Pictures and games</b><small>Graphics</small></span><span class="bmx__v"></span><span class="bmx__bar"><i></i></span><p class="bmx__why"></p></li><li class="bmx__part" data-k="store"><span class="bmx__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 7 3.6h10l3 3.9v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13.5h16M8 17h.01M11.5 17h.01"/></svg></span><span class="bmx__n"><b>Opening and saving</b><small>Storage, as the browser sees it</small></span><span class="bmx__v"></span><span class="bmx__bar"><i></i></span><p class="bmx__why"></p></li></ol>
+            <div class="bmx__foot">
+              <p id="bm-device"></p>
+              <p class="bmx__hint">It works your computer hard for a few seconds, so the fan may spin up. That&rsquo;s normal and does no harm. For the fairest score, close other programs and plug a laptop in. Nothing is installed.</p>
+            </div>
+          </div>
+          <div class="bm-results" id="bm-results" hidden>
+            <div class="tp-under">
+              <style data-no-theme>.ask{container-type:inline-size;scroll-margin-top:calc(var(--header-h) + var(--ticker-h) + 1rem);border:1px solid var(--line);border-radius:26px;background:var(--glass);box-shadow:var(--shadow-1);padding:clamp(1.3rem,3.2vw,2.2rem);text-align:left}.ask h3{margin:0 0 .45rem;font:600 clamp(1.35rem,2.4vw,1.75rem)/1.18 var(--font-display);color:var(--ink);letter-spacing:-.01em}.ask__l{margin:0 0 1.2rem;color:var(--muted);font-size:1.05rem;line-height:1.55;max-width:38em}.ask .ask__f{margin:0;padding:0;border:0;background:none;box-shadow:none;display:grid;gap:.9rem 1rem;grid-template-columns:minmax(0,1fr)}.ask__f .field{margin:0}.ask__f .field>span{color:var(--ink);font-weight:600;font-size:1rem}.ask__f .field input,.ask__f .field textarea{min-height:52px;font-size:1.05rem}.ask__f .field textarea{min-height:84px}:root[data-theme="light"] .ask__f .field input,:root[data-theme="light"] .ask__f .field textarea{background:#fff;border-color:#9fb1ca}.ask__got{margin:0;padding:.7rem 1rem;border-radius:14px;background:color-mix(in srgb,var(--cyan) 10%,transparent);color:var(--ink);font-size:1rem;line-height:1.45}.ask__got b{font-weight:700}.ask__got:empty{display:none}.ask__go{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem}.ask__go .button{min-height:54px;padding-inline:1.7rem;font-size:1.05rem}.ask__or{margin:0;color:var(--muted);font-size:1rem;line-height:1.5}.ask__or a{color:var(--cyan-soft);font-weight:600;white-space:nowrap;display:inline-block;padding:.35rem 0}.ask__txt{display:none}@media (hover:none) and (pointer:coarse){.ask__txt{display:inline}}.ask__fine{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}.ask .form-status{margin:0;min-height:0;font-size:1.02rem;font-weight:600}.ask .form-status:empty{display:none}.ask__next{display:none;list-style:none;margin:1.5rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);counter-reset:n;gap:.7rem 1.2rem;grid-template-columns:repeat(3,minmax(0,1fr));color:var(--muted);font-size:.98rem;line-height:1.45}.ask__next li{margin:0;counter-increment:n}.ask__next li::before{content:counter(n);display:grid;place-items:center;width:1.9rem;height:1.9rem;margin-bottom:.45rem;border-radius:50%;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan-soft);font-weight:700}.ask__next b{color:var(--ink)}@container (min-width:480px){.ask__next{display:grid}.ask .ask__f{grid-template-columns:1fr 1fr}.ask__wide{grid-column:1/-1}}</style><script>(function(){if(window.ttAskResult)return;window.ttAskResult=function(id,t,sees){var a=document.getElementById(id);if(!a)return;var h=a.querySelector("[name=result]"),g=a.querySelector(".ask__got"),s=a.querySelector(".ask__txt a");if(h)h.value=t;if(g){g.textContent="";var b=document.createElement("b");b.textContent="We\u2019ll see: ";g.appendChild(b);g.appendChild(document.createTextNode(sees||t))}if(s)s.href=s.href.split("?")[0]+"?&body="+encodeURIComponent("Hello, can you tell me about this? "+t)};document.addEventListener("input",function(e){var x=e.target;if(!x.hasAttribute||!x.hasAttribute("data-either"))return;var f=x.form,v=x.value.trim(),m=/@/.test(v);f.querySelector("[name=email]").value=m?v:"";f.querySelector("[name=phone]").value=m?"":v})})();</script><div class="ask" id="bm-ask"><h3>Not sure what that means? Ask a techie</h3><p class="ask__l">Send us your score. We&rsquo;ll tell you, in plain English, what would make a difference and what isn&rsquo;t worth paying for. We help people anywhere in the UK.</p><form class="contact-form ask__f" method="post" action="/api/form-relay.php" data-ga-event="tool_ask" data-success="&#10003; Sent. A techie will look at it and get back to you within one working day."><input type="hidden" name="topic" value="PC Benchmark score"><input type="hidden" name="result" value=""><input type="text" name="company_website" tabindex="-1" autocomplete="one-time-code" style="position:absolute;left:-5000px" aria-hidden="true"><label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label><label class="field"><span>Phone number or email</span><input type="text" data-either required autocapitalize="none" spellcheck="false"><input type="hidden" name="email" value=""><input type="hidden" name="phone" value=""></label><label class="field ask__wide"><span>What&rsquo;s it doing that annoys you? (optional)</span><textarea name="message" rows="2"></textarea></label><p class="ask__got ask__wide"></p><div class="ask__go ask__wide"><button type="submit" class="button primary">Send it to a techie</button><p class="ask__or">Rather talk? <a href="tel:+441202775566">01202&nbsp;775566</a>, Monday to Friday, 9 to 5.<span class="ask__txt"> Or <a href="sms:+447520615332">text it to us</a>.</span></p></div><p class="form-status ask__wide" role="status"></p><p class="ask__fine ask__wide">It&rsquo;s free to ask, and we&rsquo;ll tell you if nothing needs doing. We only use your details to answer you.</p></form><ol class="ask__next" aria-label="What happens next"><li><b>We read it.</b> A person, not a robot.</li><li><b>We get back to you</b> within one working day.</li><li><b>You decide.</b> There&rsquo;s no pressure either way.</li></ol></div>
+              <div class="tp-card bm-fix" id="bm-fix"></div>
+              <div class="tp-card bm-app" id="bm-app" hidden>
+                <h3 class="bm-app__h">See inside it, free</h3>
+                <p class="bm-app__p">A browser can only time your computer. Our free Windows app, <b>365 PC Manager</b>, checks the rest.</p>
+                <p class="bm-app__fine">Free for Windows 10 and 11, no sign-up. Made by us, a family IT firm in Bournemouth since 1995, and digitally signed by 365 Techies Ltd. No fake errors, no scare tactics.</p>
+                <div class="bm-fix-cta"><a class="button primary" href="/downloads/pcm/365-pc-manager-setup-v54.exe" download>Download 365 PC Manager free &#8595;</a><a class="ms-store-badge ms-store-badge--auto" href="https://apps.microsoft.com/detail/XP99J1CFV8W876?mode=direct" aria-label="Download 365 PC Manager from the Microsoft Store" style="display:inline-block;vertical-align:middle;align-self:center;margin:.5rem"><img src="/images/ms-store-badge-en-gb-dark.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="lazy" style="display:block;height:44px;width:auto"></a><a class="button bm-ghost" href="/free-pc-health-check/">What else it checks</a></div>
+              </div>
+              <div id="bm-notes"></div>
+              <div class="tp-card tp-wide">
+                <h3>Where yours lands</h3>
+                <div class="bm-scale"><i class="bm-scale-me" id="bm-scale-me" style="left:0"><b>You</b></i></div>
+                <div class="bm-scale-ticks"><span>Older laptop, hard drive</span><span>Office PC, about 2017</span><span>Newer, mid-range</span><span>High-end desktop</span></div>
+                <div class="bm-chart" id="bm-chart" hidden>
+                  <div class="bm-hist" id="bm-hist" hidden></div>
+                  <div class="bm-hist-axis" id="bm-hist-axis" hidden><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                  <p class="bm-chart-line" id="bm-chart-line"></p>
+                </div>
+                <div class="bm-refs">For comparison, our own workstation scores <b>95</b> (Threadripper PRO 5965WX, RTX 3090, 128 GB, measured 12 Sep 2026).</div>
+                <div class="bm-submit" id="bm-submit">
+                  <button type="button" class="button bm-ghost" id="bm-add">Add my score to the chart</button>
+                  <p class="bm-submit-note" id="bm-add-note">Anonymous: your score, the six sub-scores, thread count, browser, operating system and the graphics card name where your browser shares it. Nothing personal is sent or kept, and each computer counts once.</p>
+                </div>
+              </div>
+              <div class="bm-actions tp-wide">
+                <button type="button" class="button bm-ghost" id="bm-dl">Download my score card &#8595;</button>
+                <button type="button" class="button bm-ghost" id="bm-copy">Copy my results</button>
+                <button type="button" class="button bm-ghost" data-ttshare data-share-title="Free PC Benchmark" data-share-text="Test how fast your computer really is - free, in your browser, no download:">Share this free tool</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="bm-powered">This is a quick test inside your browser. Real speed also depends on what starts up with Windows, the health of the drive, updates and malware. Scores are our own 0&ndash;100 scale and aren&rsquo;t comparable with native benchmark suites.</p>
+      </div>
+      <style data-no-theme>
+.bmx__panel{display:grid;gap:1.6rem clamp(1.4rem,3.4vw,3.2rem);grid-template-columns:minmax(0,1fr)}
+.bmx__dialcol{display:grid;justify-items:center;align-content:center;gap:.9rem;min-width:0}
+.bmx__dial{position:relative;width:min(100%,400px);aspect-ratio:1;margin-bottom:-7%}
+.bmx__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bmx__z{fill:none;stroke-width:4;stroke-linecap:round;opacity:.75}.bmx__z--p{stroke:var(--p)}.bmx__z--a{stroke:var(--a)}.bmx__z--g{stroke:var(--g)}
+.bmx__track,.bmx__val{fill:none;stroke-width:15;stroke-linecap:round}.bmx__track{stroke:rgba(150,195,255,.13)}
+.bmx__val{stroke:url(#bmxg);stroke-dasharray:0 200;opacity:0;transition:stroke-dasharray .28s linear}
+.bmx__tk{fill:none;stroke:rgba(190,215,250,.34);stroke-width:1.4}.bmx__tk--b{stroke:rgba(222,236,255,.8);stroke-width:2.2}
+.bmx__lb text{fill:#cfe0f7;font:600 14px var(--font-body);text-anchor:middle}
+.bmx__needle{position:absolute;inset:0;transform:rotate(-135deg);transition:transform .28s linear;opacity:0;pointer-events:none;will-change:transform}
+.bmx__needle i{position:absolute;left:50%;top:8%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(120,205,255,.35),0 0 26px 8px rgba(90,180,255,.75)}
+.bmx__panel:not([data-state=ready]) :is(.bmx__val,.bmx__needle){opacity:1}
+#bm-canvas{position:absolute;left:22%;top:22%;width:56%;height:56%;border-radius:50%;object-fit:cover;opacity:0}
+.bmx__panel[data-phase=gpu] #bm-canvas{opacity:.62}
+.bmx__start{position:absolute;left:23.5%;top:23.5%;width:53%;height:53%;border:0;border-radius:50%;cursor:pointer;color:#fff;font:600 1.5rem/1.1 var(--font-display);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;background:radial-gradient(circle at 34% 26%,#2c9df0 0,#0b6cb4 46%,#0a6b34 118%);box-shadow:0 0 0 7px rgba(130,195,255,.17),0 0 60px 6px rgba(50,150,255,.5),inset 0 2px 1px rgba(255,255,255,.45),inset 0 -14px 26px rgba(0,16,50,.42);transition:transform .2s,box-shadow .3s}
+.bmx__start svg{width:30px;height:30px;fill:#fff;margin-left:5px}.bmx__start small{font:500 .95rem/1.25 var(--font-body);opacity:.96}
+.bmx__start:hover{transform:scale(1.035);box-shadow:0 0 0 9px rgba(130,195,255,.25),0 0 78px 12px rgba(50,150,255,.65),inset 0 2px 1px rgba(255,255,255,.5),inset 0 -14px 26px rgba(0,16,50,.35)}
+.bmx__start:active{transform:scale(.985)}.bmx__start:focus-visible{outline:4px solid #ffd36b;outline-offset:6px}
+.bmx__read{position:absolute;inset:25% 20%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;text-shadow:0 2px 18px rgba(3,12,34,.9)}
+.bmx__read b{font:600 clamp(3.4rem,23cqw,5.6rem)/.95 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--c,#fff)}
+.bmx__read span{font-size:1.02rem;line-height:1.3;color:#dce9fb;margin-top:.45rem}
+.bmx__read[hidden],.bmx__verdict[hidden],.bmx__start[hidden]{display:none}.bmx__verdict:focus{outline:none}
+.bmx__phase{margin:0;min-height:1.5em;text-align:center;color:#fff;font-weight:600;font-size:1.1rem;line-height:1.35}
+.bmx__parts{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;align-content:center;min-width:0}
+.bmx__part{position:relative;display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:.1rem .85rem;align-items:center;align-content:start;margin:0;padding:.75rem 1rem .85rem;border-radius:18px;border:1px solid var(--hl);background:rgba(10,27,60,.55);transition:border-color .3s,background .3s}
+.bmx__ico{width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:13px;background:rgba(130,185,255,.14);color:#a9d5ff}.bmx__ico svg{width:1.45rem;height:1.45rem}
+.bmx__n{min-width:0}.bmx__n b{display:block;color:#fff;font-weight:600;font-size:1.06rem;line-height:1.25}.bmx__n small{display:block;color:var(--s);font-size:.92rem;line-height:1.3}
+.bmx__v{color:#fff;font-weight:700;font-size:1.35rem;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.bmx__v small{display:block;color:var(--s);font-weight:500;font-size:.85rem;line-height:1.25}
+.bmx__bar{grid-column:1/-1;height:6px;margin-top:.55rem;border-radius:9px;background:rgba(150,195,255,.15);overflow:hidden}
+.bmx__bar i{display:block;height:100%;width:100%;border-radius:9px;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#2f8dff,#6be3ff);transition:transform .3s linear}
+.bmx__why{grid-column:1/-1;margin:.55rem 0 0;color:#d3e1f5;font-size:.98rem;line-height:1.45}.bmx__why:empty{display:none}
+.bmx__part.is-on{border-color:#6cc6ff;background:rgba(28,84,160,.6);box-shadow:0 0 34px -6px rgba(80,175,255,.7)}
+.bmx__part[data-b=g]{--c:var(--g)}.bmx__part[data-b=a]{--c:var(--a)}.bmx__part[data-b=p]{--c:var(--p)}
+.bmx__part[data-b] .bmx__bar i{background:var(--c)}.bmx__part[data-b] .bmx__v{color:var(--c)}
+.bmx__panel[data-b=g]{--c:var(--g)}.bmx__panel[data-b=a]{--c:var(--a)}.bmx__panel[data-b=p]{--c:var(--p)}
+.bmx__panel[data-b] .bmx__val{stroke:var(--c);transition-duration:1.1s;transition-timing-function:cubic-bezier(.25,.8,.3,1)}
+.bmx__panel[data-b] .bmx__needle{transition:transform 1.1s cubic-bezier(.25,.8,.3,1)}
+.bmx__verdict{align-self:center;min-width:0}
+.bmx__verdict .bmx__band{margin:0 0 .5rem;font:600 clamp(2rem,6.4cqw,3.5rem)/1.04 var(--font-display);letter-spacing:-.02em;color:var(--c,#fff)}
+.bmx__verdict p{margin:0 0 .9rem;color:#dce8f9;font-size:1.12rem;line-height:1.55;max-width:34em}
+.bmx__verdict p b{color:#fff}.bmx__than{font-weight:600}
+.bmx__foot{margin:0;color:var(--s);font-size:1rem;line-height:1.55;max-width:70em}.bmx__foot b{color:#fff;font-weight:600}
+.bmx__foot p{margin:0}.bmx__foot p+p{margin-top:.35rem}
+.bmx__panel[data-state=done] .bmx__hint,.bmx__panel[data-state=done] .bmx__phase{display:none}
+@media (prefers-reduced-motion:no-preference){.bmx__start{animation:bmxb 3.4s ease-in-out infinite}.bmx__start:hover{animation:none}
+@keyframes bmxb{50%{box-shadow:0 0 0 13px rgba(130,195,255,.1),0 0 84px 16px rgba(50,150,255,.62),inset 0 2px 1px rgba(255,255,255,.45),inset 0 -14px 26px rgba(0,16,50,.42)}}}
+.bmx__panel:is([data-phase=multi],[data-phase=gpu]) *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.bmx *{transition:none!important}}
+@media (min-width:1000px) and (max-height:820px){.bmx__dial{max-width:340px}.bmx__panel{padding-block:1.7rem}}
+@container (min-width:600px){.bmx__parts{grid-template-columns:1fr 1fr}.bmx__read b{font-size:5.2rem}}
+@container (min-width:900px){.bmx__panel{grid-template-columns:minmax(0,392px) minmax(0,1fr);grid-template-areas:"d s" "f f"}.bmx__dialcol{grid-area:d}.bmx__parts{grid-area:s}.bmx__foot{grid-area:f}
+.bmx__panel[data-state=done]{grid-template-areas:"d v" "s s" "f f"}.bmx__verdict{grid-area:v}.bmx__panel[data-state=done] .bmx__parts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bm-fix-cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:auto}.bm-fix-cta .button{min-height:52px;padding-inline:1.35rem}
+.bm-fix,.bm-app{display:flex;flex-direction:column}.bm-app[hidden],.bm-fix[hidden],.ask[hidden]{display:none}
+.bm-app__fine,.bm-submit-note{font-size:.94rem!important;line-height:1.5}
+.bm-scale{position:relative;height:14px;margin:2.6rem 0 0;border-radius:9px;background:linear-gradient(90deg,#d8412f,#e6a51c 46%,#17904a 76%)}
+.bm-scale-me{position:absolute;top:-8px;width:6px;height:30px;margin-left:-3px;border-radius:4px;background:var(--ink);box-shadow:0 0 0 3px var(--bg-2);transition:left 1.1s cubic-bezier(.25,.8,.3,1);font-style:normal}
+.bm-scale-me b{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:1rem;color:var(--ink);white-space:nowrap}
+.bm-scale-ticks{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.7rem 0 0;font-size:.95rem;line-height:1.3}.bm-scale-ticks span:nth-child(n+2){text-align:center}.bm-scale-ticks span:last-child{text-align:right}
+.bm-chart{margin-top:2.2rem}.bm-chart[hidden],.bm-hist[hidden],.bm-hist-axis[hidden]{display:none}
+.bm-hist{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:1.4rem;border-bottom:1px solid var(--line)}
+.bm-hist i{flex:1;min-height:3px;border-radius:5px 5px 0 0;background:color-mix(in srgb,var(--cyan) 38%,transparent);position:relative}
+.bm-hist i.me{background:var(--green)}.bm-hist i.me::after{content:"You";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:700 .95rem var(--font-body);font-style:normal;color:var(--green-soft)}
+.bm-hist-axis{display:flex;justify-content:space-between;font-size:.92rem;margin-top:.3rem}
+.bm-chart-line{margin:.8rem 0 0!important;font-size:1.12rem;font-weight:600;color:var(--ink)}.bm-chart-line small{display:block;font-weight:400;font-size:.98rem;color:var(--muted);margin-top:.15rem}
+.bm-refs{margin-top:.9rem;font-size:.95rem}.bm-refs:empty{display:none}
+.bm-submit{display:flex;gap:.7rem 1.1rem;align-items:center;flex-wrap:wrap;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--line)}.bm-submit-note{flex:1 1 20rem}
+.bm-ghost{background:transparent;border:1.5px solid var(--line);border:1.5px solid color-mix(in srgb,var(--ink) 34%,transparent);color:var(--ink)}.bm-ghost.done,.bm-share.done{border-color:var(--green);color:var(--green-soft)}
+.bm-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.bm-note{margin:0!important;padding:.8rem 1.1rem;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--gold) 9%,transparent);color:var(--ink)}
+#bm-notes{display:grid;gap:.6rem}#bm-notes:empty{display:none}
+.bm-powered{text-align:center;font-size:.95rem;color:var(--muted);margin:1.3rem auto 0;max-width:64ch;line-height:1.5}
+@container (min-width:900px){.tp-under>#bm-notes{grid-column:1/-1}}
+@container (max-width:560px){.bm-fix-cta .button,.bm-actions .button,.bm-submit .button{width:100%;justify-content:center;text-align:center}.bm-scale-ticks{font-size:.86rem}.bmx__part .bmx__v small{display:none}}
+</style>
+      <script src="/js/pcbench-panel.min.js?v=28c04119" defer></script>
     </section>
     <section class="section section--alt" aria-label="Keep it fast and safe" id="beyond-browser">
       <div class="wrap">
@@ -964,7 +1115,7 @@
             <figure class="kx__rep"><a href="/free-pc-health-check/#six-weekly-service"><img src="/images/pcm-report-service-v427.webp" width="1200" height="1624" alt="A 365 Service Report: an overall 81% Very good, scores for storage, memory, processor, graphics, software, protection, stability and battery, then what the service did: backup, updates, clean-up, broadband test and more" loading="lazy" decoding="async"></a><figcaption class="mono">// SAMPLE SERVICE REPORT &middot; REAL TEMPLATE, EXAMPLE DATA &middot; WHAT EVERY FULL SERVICE ENDS WITH</figcaption></figure>
             <p class="kx__price"><b>&pound;18.25</b> a month per computer at home &middot; business from <b>&pound;24.38</b>. Rolling monthly, no lock-in.</p>
             <p class="kx__cta"><a class="button primary" href="/home-it-support-plans/">Home plans</a><a class="button secondary" href="/business-it-support-plans/">Business plans</a></p>
-            <p class="kx__fine">Something wrong right now and not on a plan? We check the fault free, then quote before we fix: <a href="tel:+441202775566">01202 775566</a>, Monday to Friday 9 to 5.</p>
+            <p class="kx__fine">Something wrong right now and not on a plan? We check the fault free, then quote before we fix: <a href="tel:+441202775566">01202&nbsp;775566</a>, Monday to Friday 9 to 5.</p>
           </div>
         </div>
         <details class="kx-more">
@@ -985,157 +1136,7 @@
       </div>
     </section>
 
-    <section class="section" aria-label="PC benchmark" id="benchtool">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>FREE PC BENCHMARK</p>
-          <h2 class="section-title section-title--center" data-title>How fast is your computer, really?<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Six real tests &mdash; <strong>processor (single &amp; all cores), encryption, memory, graphics and storage</strong> &mdash; run live in your browser with a clear score, honest advice and a share card. No downloads, no sign-up.</p>
-        </div>
-        <div id="bm" data-reveal>
-          <div class="bm-device" id="bm-device"></div>
-          <div style="text-align:center"><button type="button" class="button primary bm-start" id="bm-start">Start benchmark</button></div>
-          <p class="bm-hint">Takes about 20 seconds and will make your computer work hard (the fan may spin up briefly) &mdash; that&rsquo;s normal, and it does no harm. Close other heavy programs, and plug laptops in, for the fairest score.</p>
-          <div class="bm-running" id="bm-running" hidden>
-            <p class="bm-phase" id="bm-phase">Warming up&hellip;</p>
-            <p class="bm-live mono" id="bm-live">&nbsp;</p>
-            <div class="bm-prog-wrap"><div class="bm-prog" id="bm-prog"></div></div>
-            <canvas id="bm-canvas" width="640" height="360" hidden></canvas>
-          </div>
-          <div class="bm-results" id="bm-results" hidden>
-            <div class="bm-top">
-              <div class="bm-ring-wrap">
-                <div class="bm-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bm-ring-track" cx="60" cy="60" r="54"></circle><circle class="bm-ring-val" id="bm-ring" cx="60" cy="60" r="54" stroke-dasharray="339.292" stroke-dashoffset="339.292"></circle></svg><span class="bm-ring-num" id="bm-score">0</span></div>
-                <p class="bm-ring-lab">365 Benchmark Score</p>
-              </div>
-              <div class="bm-verdict" id="bm-verdict"></div>
-            </div>
-            <div class="bm-fix" id="bm-fix"></div>
-            <div class="bm-app" id="bm-app" hidden>
-              <p class="bm-app__tag mono">FREE APP &middot; WINDOWS 10 &amp; 11 &middot; NO SIGN-UP</p>
-              <h3 class="bm-app__h">See inside it, free</h3>
-              <p class="bm-app__p">A browser can only time your computer. Our free Windows app, <b>365 PC Manager</b>, checks the rest.</p>
-              <div class="bm-fix-cta"><a class="button primary" href="/downloads/pcm/365-pc-manager-setup-v54.exe" download>Download 365 PC Manager free &#8595;</a><a class="ms-store-badge ms-store-badge--auto" href="https://apps.microsoft.com/detail/XP99J1CFV8W876?mode=direct" aria-label="Download 365 PC Manager from the Microsoft Store" style="display:inline-block;vertical-align:middle;align-self:center;margin:.5rem"><img src="/images/ms-store-badge-en-gb-dark.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="lazy" style="display:block;height:44px;width:auto"></a><a class="button bm-ghost" href="/free-pc-health-check/">What else it checks</a></div>
-              <p class="bm-app__fine">Made by us, a family IT firm in Bournemouth since 1995, and digitally signed by 365 Techies Ltd. No fake errors, no scare tactics.</p>
-            </div>
-            <div class="bm-scale-wrap">
-              <p class="bm-scale-title">Where you land <span>(indicative bands &middot; &#9670; measured by us)</span></p>
-              <div class="bm-scale"><div class="bm-scale-fill" id="bm-scale-fill"></div><i class="bm-scale-me" id="bm-scale-me"><b>You</b></i><i class="bm-scale-ref" style="left:95%" title="365 workstation &middot; 95"><b>95</b></i></div>
-              <div class="bm-scale-ticks">
-                <span style="left:15%">Older laptop<br>&amp; hard drive</span>
-                <span style="left:50%">Typical office<br>PC (~2017)</span>
-                <span style="left:72%">Modern<br>mid-range</span>
-                <span style="left:95%">High-end<br>desktop</span>
-              </div>
-            </div>
-            <div class="bm-chart" id="bm-chart" hidden>
-              <p class="bm-scale-title">Against everyone tested here <span id="bm-chart-sub"></span></p>
-              <div class="bm-hist" id="bm-hist" hidden></div>
-              <div class="bm-hist-axis" id="bm-hist-axis" hidden><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
-              <p class="bm-chart-line" id="bm-chart-line"></p>
-            </div>
-            <div class="bm-refs">&#9670; Measured by us on this scale: <b>95</b> 365 workstation (Threadripper PRO 5965WX, RTX 3090, 128 GB, 12 Sep 2026).</div>
-            <div class="bm-submit" id="bm-submit">
-              <button type="button" class="button bm-ghost" id="bm-add">Add my score to the chart</button>
-              <span class="bm-submit-note" id="bm-add-note">Anonymous: your score, the six sub-scores, thread count, browser, operating system and the graphics card name where your browser shares it. Nothing personal is sent or kept, and each computer counts once.</span>
-            </div>
-            <div class="bm-rows" id="bm-rows"></div>
-            <div id="bm-history"></div>
-            <div id="bm-notes"></div>
-            <div class="bm-actions">
-              <button type="button" class="button bm-ghost" id="bm-dl">Download score card &#8595;</button>
-              <button type="button" class="button bm-ghost" id="bm-copy">Copy my results</button>
-              <button type="button" class="button primary bm-share" id="bm-share">Share my score</button>
-              <button type="button" class="button bm-ghost" data-ttshare data-share-title="Free PC Benchmark" data-share-text="Test how fast your computer really is - free, in your browser, no download:">Share this free tool</button>
-            </div>
-          </div>
-        </div>
-        <p class="bm-powered">An indicative browser benchmark &mdash; real-world speed also depends on startup programs, disk health, updates and malware. Scores are our own 0&ndash;100 scale and aren&rsquo;t comparable with native benchmark suites.</p>
-      </div>
-      <style>
-      #bm{max-width:760px;margin:0 auto}
-      #bm .bm-device{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.2rem}
-      #bm .bm-chip{font-size:.76rem;padding:.35rem .7rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #bm .bm-chip{border:1px solid rgba(10,16,31,.14);color:var(--muted,#475676)}/*TL*/
-      #bm .bm-chip b{color:#fff;font-weight:600}/*LT*/:where(html[data-theme="light"]) #bm .bm-chip b{color:#152242}/*TL*/
-      #bm .bm-hint{text-align:center;font-size:.76rem;color:var(--muted,#9aa6c2);margin:.9rem auto 0;max-width:56ch;line-height:1.5}/*LT*/:where(html[data-theme="light"]) #bm .bm-hint{color:var(--muted,#475676)}/*TL*/
-      #bm .bm-running{text-align:center;padding:1.6rem 0 0}
-      #bm .bm-phase{font-size:1rem;font-weight:600;margin:0 0 .2rem;min-height:1.3em}
-      #bm .bm-live{font-size:1.7rem;font-weight:700;color:var(--cyan,#37c2c2);margin:0 0 .9rem;min-height:1.3em;font-variant-numeric:tabular-nums}/*LT*/:where(html[data-theme="light"]) #bm .bm-live{color:var(--cyan,#217373)}/*TL*/
-      #bm .bm-prog-wrap{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;max-width:440px;margin:0 auto 1.2rem}/*LT*/:where(html[data-theme="light"]) #bm .bm-prog-wrap{background:rgba(10,16,31,.1)}/*TL*/
-      #bm .bm-prog{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1d97e3,#00ce1b);transition:width .5s}/*LT*/:where(html[data-theme="light"]) #bm .bm-prog{background:linear-gradient(90deg,#177cbb,#009413)}/*TL*/
-      #bm #bm-canvas{width:100%;max-width:440px;border-radius:12px;border:1px solid rgba(255,255,255,.14);margin:0 auto;display:block}/*LT*/:where(html[data-theme="light"]) #bm #bm-canvas{border:1px solid rgba(10,16,31,.14)}/*TL*/
-      #bm .bm-results{margin-top:1.6rem}
-      #bm .bm-top{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center;margin-bottom:1.6rem}
-      #bm .bm-ring{position:relative;width:132px;aspect-ratio:1;margin:0 auto}
-      #bm .bm-ring svg{width:100%;display:block;transform:rotate(-90deg)}
-      #bm .bm-ring-track{fill:none;stroke:rgba(255,255,255,.1);stroke-width:10}/*LT*/:where(html[data-theme="light"]) #bm .bm-ring-track{stroke:rgba(10,16,31,.1)}/*TL*/
-      #bm .bm-ring-val{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.8,.3,1)}
-      #bm .bm-ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums}
-      #bm .bm-ring-lab{text-align:center;font-size:.72rem;color:var(--muted,#9aa6c2);margin:.5rem 0 0;text-transform:uppercase;letter-spacing:.06em}/*LT*/:where(html[data-theme="light"]) #bm .bm-ring-lab{color:var(--muted,#475676)}/*TL*/
-      #bm .bm-good .bm-ring-val{stroke:#2ecc71}/*LT*/:where(html[data-theme="light"]) #bm .bm-good .bm-ring-val{stroke:#1b7943}/*TL*/#bm .bm-good .bm-ring-num{color:#2ecc71}/*LT*/:where(html[data-theme="light"]) #bm .bm-good .bm-ring-num{color:#1b7943}/*TL*/
-      #bm .bm-avg .bm-ring-val{stroke:#f1c40f}/*LT*/:where(html[data-theme="light"]) #bm .bm-avg .bm-ring-val{stroke:#ad8d0a}/*TL*/#bm .bm-avg .bm-ring-num{color:#f1c40f}/*LT*/:where(html[data-theme="light"]) #bm .bm-avg .bm-ring-num{color:#7d6607}/*TL*/
-      #bm .bm-poor .bm-ring-val{stroke:#e74c3c}/*LT*/:where(html[data-theme="light"]) #bm .bm-poor .bm-ring-val{stroke:#bf2717}/*TL*/#bm .bm-poor .bm-ring-num{color:#e74c3c}/*LT*/:where(html[data-theme="light"]) #bm .bm-poor .bm-ring-num{color:#a42114}/*TL*/
-      #bm .bm-verdict-g{margin:0 0 .35rem;font-size:1.45rem;font-weight:800}
-      #bm .bm-verdict p{margin:0;color:var(--muted,#9aa6c2);font-size:.93rem;line-height:1.6}/*LT*/:where(html[data-theme="light"]) #bm .bm-verdict p{color:var(--muted,#475676)}/*TL*/
-      #bm .bm-good .bm-verdict-g{color:#2ecc71}/*LT*/:where(html[data-theme="light"]) #bm .bm-good .bm-verdict-g{color:#1b7943}/*TL*/#bm .bm-avg .bm-verdict-g{color:#f1c40f}/*LT*/:where(html[data-theme="light"]) #bm .bm-avg .bm-verdict-g{color:#7d6607}/*TL*/#bm .bm-poor .bm-verdict-g{color:#e74c3c}/*LT*/:where(html[data-theme="light"]) #bm .bm-poor .bm-verdict-g{color:#a42114}/*TL*/
-      #bm .bm-scale-wrap{margin:0 0 1.8rem;padding:1.1rem 1.2rem 3.1rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}/*LT*/:where(html[data-theme="light"]) #bm .bm-scale-wrap{background:rgba(10,16,31,.03);border:1px solid rgba(10,16,31,.08)}/*TL*/
-      #bm .bm-scale-title{margin:0 0 .9rem;font-size:.85rem;font-weight:700;color:#fff}/*LT*/:where(html[data-theme="light"]) #bm .bm-scale-title{color:#152242}/*TL*/
-      #bm .bm-scale-title span{font-weight:400;color:var(--muted,#9aa6c2);font-size:.74rem}/*LT*/:where(html[data-theme="light"]) #bm .bm-scale-title span{color:var(--muted,#475676)}/*TL*/
-      #bm .bm-scale{position:relative;height:10px;border-radius:999px;background:linear-gradient(90deg,#e74c3c,#f1c40f 45%,#2ecc71 75%)}/*LT*/:where(html[data-theme="light"]) #bm .bm-scale{background:linear-gradient(90deg,#bf2717,#ad8d0a 45%,#1b7943 75%)}/*TL*/
-      #bm .bm-scale-fill{display:none}
-      #bm .bm-scale-me{position:absolute;top:-9px;width:4px;height:28px;background:#fff;border-radius:2px;transform:translateX(-50%);transition:left 1.2s cubic-bezier(.3,.8,.3,1)}
-      #bm .bm-scale-me b{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.68rem;color:#fff;letter-spacing:.04em}/*LT*/:where(html[data-theme="light"]) #bm .bm-scale-me b{color:#152242}/*TL*/
-      #bm .bm-scale-ticks{position:relative;height:0}
-      #bm .bm-scale-ticks span{position:absolute;top:14px;transform:translateX(-50%);font-size:.64rem;color:var(--muted,#9aa6c2);text-align:center;line-height:1.35;white-space:nowrap}/*LT*/:where(html[data-theme="light"]) #bm .bm-scale-ticks span{color:var(--muted,#475676)}/*TL*/
-      #bm .bm-rows{display:flex;flex-direction:column;gap:.75rem}
-      #bm .bm-row{padding:.8rem 1rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}/*LT*/:where(html[data-theme="light"]) #bm .bm-row{background:rgba(10,16,31,.03);border:1px solid rgba(10,16,31,.08)}/*TL*/
-      #bm .bm-row-h{display:flex;justify-content:space-between;gap:1rem;font-size:.88rem;margin-bottom:.45rem}
-      #bm .bm-row-h b{color:#fff}/*LT*/:where(html[data-theme="light"]) #bm .bm-row-h b{color:#152242}/*TL*/
-      #bm .bm-row-h span{color:var(--muted,#9aa6c2);font-variant-numeric:tabular-nums;white-space:nowrap}/*LT*/:where(html[data-theme="light"]) #bm .bm-row-h span{color:var(--muted,#475676)}/*TL*/
-      #bm .bm-bar-wrap{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}/*LT*/:where(html[data-theme="light"]) #bm .bm-bar-wrap{background:rgba(10,16,31,.08)}/*TL*/
-      #bm .bm-bar{height:100%;width:0;border-radius:999px;transition:width 1s ease}
-      #bm .bm-bar.g{background:#2ecc71}/*LT*/:where(html[data-theme="light"]) #bm .bm-bar.g{background:#1b7943}/*TL*/#bm .bm-bar.a{background:#f1c40f}/*LT*/:where(html[data-theme="light"]) #bm .bm-bar.a{background:#ad8d0a}/*TL*/#bm .bm-bar.p{background:#e74c3c}/*LT*/:where(html[data-theme="light"]) #bm .bm-bar.p{background:#bf2717}/*TL*/
-      #bm .bm-note{margin:.9rem 0 0;padding:.75rem 1rem;border-radius:10px;background:rgba(255,255,255,.03);border-left:4px solid #f1c40f;font-size:.86rem;color:var(--muted,#9aa6c2);line-height:1.55}/*LT*/:where(html[data-theme="light"]) #bm .bm-note{background:rgba(10,16,31,.03);border-left:4px solid #ad8d0a;color:var(--muted,#475676)}/*TL*/
-      #bm .bm-note b{color:#fff}/*LT*/:where(html[data-theme="light"]) #bm .bm-note b{color:#152242}/*TL*/
-      #bm .bm-note.bm-note-good{border-left-color:#2ecc71}/*LT*/:where(html[data-theme="light"]) #bm .bm-note.bm-note-good{border-left-color:#1b7943}/*TL*/
-      #bm .bm-scale-ref{position:absolute;top:-7px;transform:translateX(-50%);width:0;height:0;pointer-events:none}
-      #bm .bm-scale-ref::before{content:"◆";position:absolute;left:-6px;top:-4px;font-size:12px;color:#ffb400;line-height:1}/*LT*/:where(html[data-theme="light"]) #bm .bm-scale-ref::before{color:#855e00}/*TL*/
-      #bm .bm-scale-ref b{position:absolute;left:-30px;top:-26px;width:60px;text-align:center;font-size:.66rem;font-weight:600;color:#ffb400;white-space:nowrap}/*LT*/:where(html[data-theme="light"]) #bm .bm-scale-ref b{color:#855e00}/*TL*/
-      #bm .bm-chart{margin-top:1.3rem}
-      #bm .bm-chart[hidden]{display:none}
-      #bm .bm-hist{display:flex;align-items:flex-end;gap:2px;height:96px;padding:0 2px;border-bottom:1px solid rgba(125,170,220,.25)}/*LT*/:where(html[data-theme="light"]) #bm .bm-hist{border-bottom:1px solid rgba(35,80,130,.25)}/*TL*/
-      #bm .bm-hist[hidden],#bm .bm-hist-axis[hidden]{display:none}
-      #bm .bm-hist i{flex:1;min-height:2px;background:rgba(108,196,245,.35);border-radius:3px 3px 0 0;position:relative}/*LT*/:where(html[data-theme="light"]) #bm .bm-hist i{background:rgba(10,98,147,.35)}/*TL*/
-      #bm .bm-hist i.me{background:#2ecc71}/*LT*/:where(html[data-theme="light"]) #bm .bm-hist i.me{background:#1b7943}/*TL*/
-      #bm .bm-hist i.me::after{content:"You";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:.66rem;font-weight:700;color:#2ecc71}/*LT*/:where(html[data-theme="light"]) #bm .bm-hist i.me::after{color:#1b7943}/*TL*/
-      #bm .bm-hist-axis{display:flex;justify-content:space-between;font-family:var(--font-mono,monospace);font-size:.66rem;color:var(--muted,#9fb5d3);margin-top:.25rem}/*LT*/:where(html[data-theme="light"]) #bm .bm-hist-axis{color:var(--muted,#355074)}/*TL*/
-      #bm .bm-chart-line{margin:.7rem 0 0;font-size:.95rem;font-weight:600}
-      #bm .bm-chart-line small{display:block;font-weight:400;font-size:.78rem;color:var(--muted,#9fb5d3);margin-top:.2rem}/*LT*/:where(html[data-theme="light"]) #bm .bm-chart-line small{color:var(--muted,#355074)}/*TL*/
-      #bm .bm-refs{margin-top:.9rem;font-size:.8rem;color:var(--muted,#9fb5d3);line-height:1.6}/*LT*/:where(html[data-theme="light"]) #bm .bm-refs{color:var(--muted,#355074)}/*TL*/
-      #bm .bm-refs:empty{display:none}
-      #bm .bm-refs b{color:#ffb400}/*LT*/:where(html[data-theme="light"]) #bm .bm-refs b{color:#855e00}/*TL*/
-      #bm .bm-submit{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:1rem;padding:.8rem 1rem;border-radius:12px;border:1px dashed rgba(125,170,220,.3)}/*LT*/:where(html[data-theme="light"]) #bm .bm-submit{border:1px dashed rgba(35,80,130,.3)}/*TL*/
-      #bm .bm-submit-note{flex:1;min-width:220px;font-size:.74rem;line-height:1.5;color:var(--muted,#9fb5d3)}/*LT*/:where(html[data-theme="light"]) #bm .bm-submit-note{color:var(--muted,#355074)}/*TL*/
-      #bm .bm-submit.done{border-style:solid;border-color:rgba(46,204,113,.45)}/*LT*/:where(html[data-theme="light"]) #bm .bm-submit.done{border-color:rgba(27,121,67,.45)}/*TL*/
-      #bm .bm-actions{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-top:1.6rem}
-      #bm .bm-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}/*LT*/:where(html[data-theme="light"]) #bm .bm-ghost{border:1px solid rgba(10,16,31,.25)}/*TL*/
-      #bm .bm-ghost.done{border-color:#2ecc71;color:#2ecc71}/*LT*/:where(html[data-theme="light"]) #bm .bm-ghost.done{border-color:#1b7943;color:#1b7943}/*TL*/
-      #bm .bm-fix{margin-top:1.6rem;padding:1.6rem;border-radius:16px;border:1px solid rgba(55,194,194,.35);background:rgba(55,194,194,.07);text-align:center}/*LT*/:where(html[data-theme="light"]) #bm .bm-fix{border:1px solid rgba(33,115,115,.35);background:rgba(33,115,115,.07)}/*TL*/
-      #bm .bm-fix h3{margin:0 0 .5rem;font-size:1.2rem}
-      #bm .bm-fix p{margin:0 auto 1.1rem;max-width:52ch;color:var(--muted,#9aa6c2);font-size:.95rem;line-height:1.6}/*LT*/:where(html[data-theme="light"]) #bm .bm-fix p{color:var(--muted,#475676)}/*TL*/
-      #bm .bm-fix-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
-      #bm .bm-app{margin-top:1rem;padding:1.3rem 1.4rem;border-radius:16px;border:1px solid rgba(29,151,227,.42);background:linear-gradient(135deg,rgba(29,151,227,.10),rgba(255,255,255,.02));text-align:center}/*LT*/:where(html[data-theme="light"]) #bm .bm-app{border:1px solid rgba(23,124,187,.42);background:linear-gradient(135deg,rgba(23,124,187,.10),rgba(10,16,31,.02))}/*TL*/
-      #bm .bm-app__tag{margin:0 0 .4rem;font-size:.7rem;letter-spacing:.08em;color:var(--cyan-soft,#5cb8f0)}/*LT*/:where(html[data-theme="light"]) #bm .bm-app__tag{color:var(--cyan-soft,#0f6ba3)}/*TL*/
-      #bm .bm-app h3{margin:0 0 .5rem;font-size:1.2rem}
-      #bm .bm-app__p{margin:0 auto 1.1rem;max-width:56ch;color:var(--muted,#9aa6c2);font-size:.95rem;line-height:1.6}/*LT*/:where(html[data-theme="light"]) #bm .bm-app__p{color:var(--muted,#475676)}/*TL*/
-      #bm .bm-app__p b{color:var(--ink,#fff)}/*LT*/:where(html[data-theme="light"]) #bm .bm-app__p b{color:var(--ink,#0a101f)}/*TL*/
-      #bm .bm-app__fine{margin:.8rem auto 0;max-width:56ch;font-size:.78rem;line-height:1.5;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #bm .bm-app__fine{color:var(--muted,#475676)}/*TL*/
-      .bm-powered{text-align:center;font-size:.72rem;color:var(--muted,#9aa6c2);margin:1.4rem auto 0;opacity:.8;max-width:64ch;line-height:1.5}/*LT*/:where(html[data-theme="light"]) .bm-powered{color:var(--muted,#475676)}/*TL*/
-      @media(max-width:560px){#bm .bm-top{grid-template-columns:1fr}#bm .bm-verdict{text-align:center}#bm .bm-scale-ticks span{white-space:normal;max-width:70px}}
-      </style>
-      <script src="/js/pcbench.min.js?v=1416bc7e" defer></script>
-    </section>
-    <section class="section section--alt" aria-label="Can this PC run Windows 11" id="windows-11">
+    <section class="section" aria-label="Can this PC run Windows 11" id="windows-11">
       <div class="wrap" style="max-width:820px">
         <div class="section-head">
           <p class="eyebrow eyebrow--center mono" data-reveal>THE QUESTION BEHIND MOST SPEC CHECKS</p>
@@ -1222,7 +1223,7 @@
               <p style="margin:auto 0 0"><a class="button secondary" href="/windows-10-esu-free-enrolment-help/">Windows 10 ESU help</a></p>
             </div>
           </div>
-          <p class="mono" style="text-align:center;font-size:.8rem;color:var(--muted);margin:1rem 0 0">Not sure which? <a href="tel:+441202775566">Call 01202 775566</a> and we work it out with you.</p>
+          <p class="mono" style="text-align:center;font-size:.8rem;color:var(--muted);margin:1rem 0 0">Not sure which? <a href="tel:+441202775566">Call 01202&nbsp;775566</a> and we work it out with you.</p>
         </div>
         <script>
         /* The graphics chip the scan read is the one honest clue a browser has to the processor's age. Intel integrated
@@ -1535,7 +1536,7 @@
           <a href="/contact/" class="button primary button--lg">Ask a Techie</a>
           <a href="/book-service/" class="button secondary button--lg">Book a Service</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
     <section class="section section--alt" aria-label="How this tool works">
@@ -1796,8 +1797,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1852,7 +1853,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

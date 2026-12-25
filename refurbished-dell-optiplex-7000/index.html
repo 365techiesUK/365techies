@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/refurbished-dell-optiplex-7000/#webpage",
       "url": "https://365techies.co.uk/refurbished-dell-optiplex-7000/",
       "name": "Refurbished OptiPlex 7000 Tier",
-      "description": "Refurbished Dell OptiPlex 7080, 7090, 7000 &amp; 7010 from &pound;590 with a new 1TB Samsung 990 PRO, Windows 11 and full setup. The only OptiPlex tier with real Core i9.",
+      "description": "Refurbished Dell OptiPlex 7080, 7090, 7000 & 7010 from £590 with a new 1TB Samsung 990 PRO, Windows 11 and full setup. The only OptiPlex tier with real Core i9.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -300,12 +306,18 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/refurbished-dell-optiplex-7000/#service",
       "name": "Refurbished Dell OptiPlex 7000-tier desktops",
-      "description": "Refurbished Dell OptiPlex 7080, 7090, 7000 &amp; 7010 from &pound;590 with a new 1TB Samsung 990 PRO, Windows 11 and full setup. The only OptiPlex tier with real Core i9.",
+      "description": "Refurbished Dell OptiPlex 7080, 7090, 7000 & 7010 from £590 with a new 1TB Samsung 990 PRO, Windows 11 and full setup. The only OptiPlex tier with real Core i9.",
       "serviceType": "Refurbished Dell OptiPlex 7000-tier desktops",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -320,7 +332,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Tell us how you'll use it",
-          "text": "Call 01202 775566, text 07520 615332 or use the contact form. Describe your workload &mdash; multitasking, CAD, VMs, a business fleet &mdash; and we&rsquo;ll recommend the right generation and form factor, honestly, including whether a cheaper tier would do."
+          "text": "Call 01202 775566, text 07520 615332 or use the contact form. Describe your workload — multitasking, CAD, VMs, a business fleet — and we’ll recommend the right generation and form factor, honestly, including whether a cheaper tier would do."
         },
         {
           "@type": "HowToStep",
@@ -332,13 +344,13 @@
           "@type": "HowToStep",
           "position": 3,
           "name": "We build it for you",
-          "text": "Windows 11 Home or Pro &mdash; your choice &mdash; installed and configured, your data moved across from your old machine, and a brand-new 1TB Samsung 990 PRO SSD fitted. All included in the price."
+          "text": "Windows 11 Home or Pro — your choice — installed and configured, your data moved across from your old machine, and a brand-new 1TB Samsung 990 PRO SSD fitted. All included in the price."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Delivery, collection and aftercare",
-          "text": "UK-wide delivery, or we bring it to you locally, or meet you at the Kinson Community Centre by appointment. You&rsquo;re covered by a 12-month return-to-base guarantee as standard, or a 5-year guarantee for as long as you&rsquo;re on a 365 support plan."
+          "text": "UK-wide delivery, or we bring it to you locally, or meet you at the Kinson Community Centre by appointment. You’re covered by a 12-month return-to-base guarantee as standard, or a 5-year guarantee for as long as you’re on a 365 support plan."
         }
       ]
     },
@@ -346,7 +358,7 @@
       "@type": "Product",
       "@id": "https://365techies.co.uk/refurbished-dell-optiplex-7000/#product",
       "name": "Refurbished Dell OptiPlex 7000-Tier Desktop (7080 / 7090 / 7000 / 7010)",
-      "description": "Refurbished premium-tier Dell OptiPlex business desktop &mdash; securely wiped, fully tested and professionally set up with Windows 11 Home or Pro, your data moved across, and a brand-new 1TB Samsung 990 PRO SSD fitted. 12-month return-to-base guarantee as standard, or 5 years on a 365 support plan.",
+      "description": "Refurbished premium-tier Dell OptiPlex business desktop — securely wiped, fully tested and professionally set up with Windows 11 Home or Pro, your data moved across, and a brand-new 1TB Samsung 990 PRO SSD fitted. 12-month return-to-base guarantee as standard, or 5 years on a 365 support plan.",
       "brand": {
         "@type": "Brand",
         "name": "Dell"
@@ -357,7 +369,7 @@
         {
           "@type": "PropertyValue",
           "name": "Models",
-          "value": "OptiPlex 7080 (2020), 7090 (2021), 7000 (2022) &amp; 7010 (2023)"
+          "value": "OptiPlex 7080 (2020), 7090 (2021), 7000 (2022) & 7010 (2023)"
         },
         {
           "@type": "PropertyValue",
@@ -403,7 +415,7 @@
           "name": "Can I really get a Core i9 OptiPlex?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; this is the only OptiPlex tier where i9 genuinely exists. The 7080 and 7090 offered the 10-core i9-10900 in Tower, SFF and Micro (the Micro needs its 180W adapter); the 2022 OptiPlex 7000 offered the 16-core i9-12900 in all three form factors; the 2023 7010 offers the 24-core i9-13900 in Plus variants only. They&rsquo;re genuinely scarce second-hand, so we price them on inspection rather than publishing a figure &mdash; call and ask what we currently have."
+            "text": "Yes — this is the only OptiPlex tier where i9 genuinely exists. The 7080 and 7090 offered the 10-core i9-10900 in Tower, SFF and Micro (the Micro needs its 180W adapter); the 2022 OptiPlex 7000 offered the 16-core i9-12900 in all three form factors; the 2023 7010 offers the 24-core i9-13900 in Plus variants only. They’re genuinely scarce second-hand, so we price them on inspection rather than publishing a figure — call and ask what we currently have."
           }
         },
         {
@@ -411,7 +423,7 @@
           "name": "Is the 2023 OptiPlex 7010 the same as the old OptiPlex 7010?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; and this catches people out. Dell reused the 7010 name from a 2012 model, and those old machines sell for under &pound;50 on auction sites. We verify every unit by service tag and CPU generation, so a 7010 from us is always the 2023 Intel 13th-gen machine. If you see a suspiciously cheap 7010 elsewhere, check its processor before you buy."
+            "text": "No — and this catches people out. Dell reused the 7010 name from a 2012 model, and those old machines sell for under £50 on auction sites. We verify every unit by service tag and CPU generation, so a 7010 from us is always the 2023 Intel 13th-gen machine. If you see a suspiciously cheap 7010 elsewhere, check its processor before you buy."
           }
         },
         {
@@ -419,7 +431,7 @@
           "name": "Which form factor should I choose?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Micro if desk space matters &mdash; it&rsquo;s a 1-litre box that mounts behind the monitor yet still takes serious CPUs in this tier. SFF is the office all-rounder, with a bay for cheap bulk storage and room for a low-profile graphics card. Tower is the only choice for K-series processors and full-height graphics cards, so pick it for CAD, video editing or anything GPU-heavy. Tell us what you do and we&rsquo;ll recommend one honestly."
+            "text": "Micro if desk space matters — it’s a 1-litre box that mounts behind the monitor yet still takes serious CPUs in this tier. SFF is the office all-rounder, with a bay for cheap bulk storage and room for a low-profile graphics card. Tower is the only choice for K-series processors and full-height graphics cards, so pick it for CAD, video editing or anything GPU-heavy. Tell us what you do and we’ll recommend one honestly."
           }
         },
         {
@@ -427,7 +439,7 @@
           "name": "Can I add more memory later?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually, yes &mdash; and generously. 7080/7090 Towers and SFFs take up to 128GB of DDR4 across four slots; the 2022 Tower and 7010 Plus models take up to 128GB of DDR5. The exceptions are the Micros (two SODIMM slots, 64GB max) and the base 2023 7010 (two slots, 64GB max). Memory type varies within some generations, so we always confirm your exact unit&rsquo;s spec before quoting an upgrade."
+            "text": "Usually, yes — and generously. 7080/7090 Towers and SFFs take up to 128GB of DDR4 across four slots; the 2022 Tower and 7010 Plus models take up to 128GB of DDR5. The exceptions are the Micros (two SODIMM slots, 64GB max) and the base 2023 7010 (two slots, 64GB max). Memory type varies within some generations, so we always confirm your exact unit’s spec before quoting an upgrade."
           }
         },
         {
@@ -435,15 +447,15 @@
           "name": "Does the Samsung 990 PRO run at full speed in every model?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It fits every model in the tier, and runs at full PCIe Gen4 speed in the 2022 OptiPlex 7000, the 7010 Plus models and 11th-gen 7090 configurations. In the 7080 and base 7010 it runs at Gen3 speed &mdash; around 3.5GB/s, which is still far quicker than the drives these machines shipped with. Either way you get the same brand-new drive with headroom for a future machine."
+            "text": "It fits every model in the tier, and runs at full PCIe Gen4 speed in the 2022 OptiPlex 7000, the 7010 Plus models and 11th-gen 7090 configurations. In the 7080 and base 7010 it runs at Gen3 speed — around 3.5GB/s, which is still far quicker than the drives these machines shipped with. Either way you get the same brand-new drive with headroom for a future machine."
           }
         },
         {
           "@type": "Question",
-          "name": "What does the &pound;49 Setup Pack add on top of the standard setup?",
+          "name": "What does the £49 Setup Pack add on top of the standard setup?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every machine already includes professional setup, Windows 11 Home or Pro and your data moved across. The &pound;49 Setup Pack adds a tailored home or business configuration, 30 days of remote support, and a full service after your first 30 days. The comparison table further up the page shows exactly how the pack and our monthly support plans stack up."
+            "text": "Every machine already includes professional setup, Windows 11 Home or Pro and your data moved across. The £49 Setup Pack adds a tailored home or business configuration, 30 days of remote support, and a full service after your first 30 days. The comparison table further up the page shows exactly how the pack and our monthly support plans stack up."
           }
         },
         {
@@ -451,7 +463,7 @@
           "name": "Do you deliver, or can I collect?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Both. We deliver UK-wide, or we&rsquo;ll bring it to you locally and set it up, Monday to Friday 9&ndash;5. There&rsquo;s no call-out fee if you&rsquo;d like us to set the machine up at your home or business locally. Call 01202 775566 or text 07520 615332 to arrange either."
+            "text": "Both. We deliver UK-wide, or we’ll bring it to you locally and set it up, Monday to Friday 9–5. There’s no call-out fee if you’d like us to set the machine up at your home or business locally. Call 01202 775566 or text 07520 615332 to arrange either."
           }
         },
         {
@@ -459,14 +471,13 @@
           "name": "What guarantee comes with a refurbished 7000-tier desktop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A 12-month return-to-base guarantee as standard on every machine. If you&rsquo;re on a 365 support plan (home &pound;18.25/month per computer, business from &pound;24.38/month), that becomes a 5-year guarantee for as long as you stay on the plan. Every unit is securely wiped and fully tested before sale, whatever its cosmetic grade."
+            "text": "A 12-month return-to-base guarantee as standard on every machine. If you’re on a 365 support plan (home £18.25/month per computer, business from £24.38/month), that becomes a 5-year guarantee for as long as you stay on the plan. Every unit is securely wiped and fully tested before sale, whatever its cosmetic grade."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -504,8 +515,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -598,7 +609,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -734,7 +745,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -746,11 +757,11 @@
           <h1>Refurbished Dell OptiPlex <em class="grad grad--cyan">7000 Tier</em></h1>
           <p class="lede">Dell&rsquo;s premium business desktop line &mdash; and the only OptiPlex tier where Core i9 is real. Ex-fleet 7080, 7090, 7000 and 7010 machines with 10&ndash;24-core CPU options that still outrun many brand-new budget desktops, each one professionally set up by 365 Techies with a brand-new 1TB Samsung 990 PRO fitted. From <strong>&pound;590</strong>.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -809,7 +820,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">THE &middot; DEAL</p>
         <h2 class="section-title" data-title>What every 7000-tier machine includes &mdash; and who&rsquo;s behind it<span class="title-underline"></span></h2>
-<p>Every machine is <strong>securely wiped and fully tested</strong>, graded A/B/C on looks alone (every grade gets the same full testing), and professionally set up by 365 Techies with <strong>Windows 11 Home or Pro &mdash; your choice</strong> &mdash; your data moved across, and a <strong>brand-new 1TB Samsung 990 PRO SSD</strong> fitted. All included in the price.</p><p>Your guarantee: <strong>12-month return-to-base as standard</strong>, or a <strong>5-year guarantee</strong> for as long as you&rsquo;re on a 365 support plan (home &pound;18.25/month per computer, business from &pound;24.38/month). There&rsquo;s also an optional <strong>&pound;49 Setup Pack</strong>: a tailored home or business setup, 30 days of remote support, and a full service after your first 30 days.</p><p>We&rsquo;ve been a <strong>Dell reseller since 2001</strong> and family-run since 1995, working from Kinson, Bournemouth (BH10 7LH) with UK-wide delivery and no call-out fee. We&rsquo;re deliberately <strong>independent</strong> &mdash; not a Dell Authorised Service Provider &mdash; which means we&rsquo;ll fit the parts and give the advice that suit you, not a franchise agreement. Customers rate us <strong>4.9 on Google</strong>. Mon&ndash;Fri 9&ndash;5, on 01202 775566 or text 07520 615332.</p>
+<p>Every machine is <strong>securely wiped and fully tested</strong>, graded A/B/C on looks alone (every grade gets the same full testing), and professionally set up by 365 Techies with <strong>Windows 11 Home or Pro &mdash; your choice</strong> &mdash; your data moved across, and a <strong>brand-new 1TB Samsung 990 PRO SSD</strong> fitted. All included in the price.</p><p>Your guarantee: <strong>12-month return-to-base as standard</strong>, or a <strong>5-year guarantee</strong> for as long as you&rsquo;re on a 365 support plan (home &pound;18.25/month per computer, business from &pound;24.38/month). There&rsquo;s also an optional <strong>&pound;49 Setup Pack</strong>: a tailored home or business setup, 30 days of remote support, and a full service after your first 30 days.</p><p>We&rsquo;ve been a <strong>Dell reseller since 2001</strong> and family-run since 1995, working from Kinson, Bournemouth (BH10 7LH) with UK-wide delivery and no call-out fee. We&rsquo;re deliberately <strong>independent</strong> &mdash; not a Dell Authorised Service Provider &mdash; which means we&rsquo;ll fit the parts and give the advice that suit you, not a franchise agreement. Customers rate us <strong>4.9 on Google</strong>. Mon&ndash;Fri 9&ndash;5, on 01202&nbsp;775566 or text 07520&nbsp;615332.</p>
       </div>
     </section>
     <section class="section section--alt" aria-label="Why prices have risen">
@@ -932,7 +943,7 @@
 <p>New to the range? Start with our <a href="/dell-optiplex-guide/">OptiPlex buyer&rsquo;s guide</a>, or compare the mid-range <a href="/refurbished-dell-optiplex-5000/">OptiPlex 5000 tier</a> and value <a href="/refurbished-dell-optiplex-3000/">OptiPlex 3000 tier</a>. Weighing up a proper workstation instead? Read <a href="/dell-precision-vs-latitude/">Precision vs Latitude</a>. You can also browse all our <a href="/dell-hardware/">refurbished Dell hardware</a> or ask about a <a href="/custom-pc-builds/">custom PC build</a>.</p>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="section" aria-label="Free PC health check" id="health-check-link">
       <div class="wrap" style="max-width:980px">
         <p class="eyebrow mono">BEFORE YOU BUY</p>
@@ -972,7 +983,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>Do you deliver, or can I collect?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Both. We deliver UK-wide, or we&rsquo;ll bring it to you locally and set it up, Monday to Friday 9&ndash;5. There&rsquo;s no call-out fee if you&rsquo;d like us to set the machine up at your home or business locally. Call 01202 775566 or text 07520 615332 to arrange either.</p></div>
+          <div class="faq__ans"><p>Both. We deliver UK-wide, or we&rsquo;ll bring it to you locally and set it up, Monday to Friday 9&ndash;5. There&rsquo;s no call-out fee if you&rsquo;d like us to set the machine up at your home or business locally. Call 01202&nbsp;775566 or text 07520&nbsp;615332 to arrange either.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>What guarantee comes with a refurbished 7000-tier desktop?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -984,12 +995,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Tell us what you throw at a computer<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>We&rsquo;ll match you to the right generation and form factor &mdash; and tell you honestly if a cheaper tier would do. Call <strong>01202 775566</strong>, text <strong>07520 615332</strong>, Mon&ndash;Fri 9&ndash;5 &mdash; we bring machines to you to try, or deliver UK-wide.</p>
+        <p class="lede lede--center" data-reveal>We&rsquo;ll match you to the right generation and form factor &mdash; and tell you honestly if a cheaper tier would do. Call <strong>01202&nbsp;775566</strong>, text <strong>07520&nbsp;615332</strong>, Mon&ndash;Fri 9&ndash;5 &mdash; we bring machines to you to try, or deliver UK-wide.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/contact/" class="button secondary button--lg">Talk to a Techie</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1231,8 +1242,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1287,7 +1298,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

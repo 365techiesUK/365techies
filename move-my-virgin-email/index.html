@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -294,12 +300,20 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-12-19"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "FAQPage",
       "@id": "https://365techies.co.uk/move-my-virgin-email/#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can someone move my Virgin Media email to Gmail for me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we can, wherever you live in the UK. You follow a few steps on your phone, tablet or computer and text us two codes. We copy every email and folder into Gmail on our own computers, then send you a list of every place that has your old address. It costs £60 per email address, and you pay when the move is finished."
+          }
+        },
         {
           "@type": "Question",
           "name": "Do I need a computer?",
@@ -313,15 +327,15 @@
           "name": "Is it safe to text you the two codes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They are app passwords: they only work in email programs, they can&rsquo;t be used to sign in to your Virgin or Google account or change anything, and you cancel both when we&rsquo;re done (steps 7 and 10). Never send us your normal passwords. Once we&rsquo;ve told you both codes work, you can delete the text."
+            "text": "They are app passwords: they only work in email programs, they can’t be used to sign in to your Virgin or Google account or change anything, and you cancel both when we’re done (steps 7 and 10). Never send us your normal passwords. Once we’ve told you both codes work, you can delete the text."
           }
         },
         {
           "@type": "Question",
-          "name": "How will I know everywhere I&rsquo;ve used my old email address?",
+          "name": "How will I know everywhere I’ve used my old email address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "That&rsquo;s what your change list is for. While we copy your email, we note every organisation that has written to your old address. When the move is done we send you the list as a PDF, with banks, insurance, health, the council and bills first, and a box to tick for each. It also reminds you of the ones that often write by post, like your pension and the DVLA."
+            "text": "That’s what your change list is for. While we copy your email, we note every organisation that has written to your old address. When the move is done we send you the list as a PDF, with banks, insurance, health, the council and bills first, and a box to tick for each. It also reminds you of the ones that often write by post, like your pension and the DVLA."
           }
         },
         {
@@ -342,10 +356,10 @@
         },
         {
           "@type": "Question",
-          "name": "What if I can&rsquo;t find the app password in the My Virgin Media app?",
+          "name": "What if I can’t find the app password in the My Virgin Media app?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Virgin only offers it for the main email address on the account, not for extra mailboxes. That&rsquo;s why step 1 checks for it first. If it isn&rsquo;t there, stop and text us. With a Windows PC we can still move it another way. With only a phone or tablet, we&rsquo;ll tell you straight if there&rsquo;s no way to do it."
+            "text": "Virgin only offers it for the main email address on the account, not for extra mailboxes. That’s why step 1 checks for it first. If it isn’t there, stop and text us. With a Windows PC we can still move it another way. With only a phone or tablet, we’ll tell you straight if there’s no way to do it."
           }
         },
         {
@@ -353,7 +367,7 @@
           "name": "What if I get stuck?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Stop at that step and text or ring us: nothing is lost by stopping. Most people get stuck on Google&rsquo;s 2-Step Verification, and we can talk you through it."
+            "text": "Stop at that step and text or ring us: nothing is lost by stopping. Most people get stuck on Google’s 2-Step Verification, and we can talk you through it."
           }
         },
         {
@@ -361,14 +375,13 @@
           "name": "My mailbox has already moved to Junara",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Then you don&rsquo;t need the Virgin code. Text us before you start: the move still works, but the steps are different. <a href=\"/virgin-media-email-moving-to-junara/\">What the Junara change means</a>."
+            "text": "Then you don’t need the Virgin code. Text us before you start: the move still works, but the steps are different. What the Junara change means."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -406,8 +419,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -500,7 +513,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -636,7 +649,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -645,9 +658,9 @@
       <div class="wrap"><div class="taskhead__in">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/email-support/">Email Support</a> <span>/</span> <span aria-current="page">We Move Your Virgin Email</span></nav>
         <h1 class="taskhead__h">Move your Virgin email to Gmail, <em class="grad grad--cyan">no computer needed</em></h1>
-        <p class="taskhead__lede">Do these steps on your iPhone, iPad, Android phone or computer, then text us two codes. We move every email into Gmail for you, and give you a list of every place that has your old address.</p>
+        <p class="taskhead__lede">We move your Virgin Media, blueyonder, ntlworld or virgin.net email to Gmail for you, anywhere in the UK, for &pound;60 an address. You do a few steps on your phone, tablet or computer and text us two codes. We do the rest, and send you a list of every place that has your old address.</p>
         <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; 4.9 on Google</a></span><span>Family-run since 1995</span><span>Nothing on Virgin is deleted</span></p>
-        <p class="page-hero__byline mono">An independent service from the <a href="/meet-the-team/">365 Techies team</a>. We are not Virgin Media or Junara, and we never ask for your Virgin password, only the two codes on this page. &middot; Reviewed 19 December 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w">An independent service from the <a href="/meet-the-team/">365 Techies team</a>. We are not Virgin Media or Junara, and we never ask for your Virgin password, only the two codes on this page. &middot; Reviewed 24 December 2026</span></p>
       </div></div>
       <style>
         .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
@@ -758,7 +771,25 @@
         <p class="hvf-cap">34 s &middot; a spoken summary with captions &middot; the mailbox shown is made up &middot; <a href="https://www.youtube.com/watch?v=Nm3XC0hz6hA" target="_blank" rel="noopener">Watch on YouTube</a></p>
         <details class="hvf-says"><summary>What the video says</summary><p>Virgin Media email moving to Junara? We&rsquo;ll move it to Gmail for you. No computer needed. On your phone, you make two codes and text them to us. Never your password. Just the two codes, and you cancel them when we&rsquo;re done. We copy every folder into Gmail, with the dates kept. Nothing on Virgin is deleted. &pound;60 per address, and you pay when it&rsquo;s finished. Text 365 Techies. The steps are on our website.</p></details>
         <script>(function(){var s=document.currentScript,w=s&&s.parentNode,f=w&&w.querySelector("[data-hvf]");if(!f)return;var b=f.querySelector(".hvf-play");b.addEventListener("click",function(){var i=document.createElement("iframe");i.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture");i.setAttribute("allowfullscreen","");i.setAttribute("title",f.getAttribute("data-title"));i.src="https://www.youtube-nocookie.com/embed/"+f.getAttribute("data-hvf")+"?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=en";f.innerHTML="";f.appendChild(i);i.focus();});})();</script>
-        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://365techies.co.uk/move-my-virgin-email/#howto-film", "name": "Virgin Media Email Moving to Junara? We Move It to Gmail for You", "description": "A 34-second summary from 365 Techies: you make two codes on your phone and text them to us, never your password, and we copy every folder of your Virgin Media email into Gmail for \u00a360 per address, paid when the move is finished.", "thumbnailUrl": ["https://365techies.co.uk/images/howto-virgin-dfy-tall-v1.jpg", "https://i.ytimg.com/vi/Nm3XC0hz6hA/maxresdefault.jpg"], "uploadDate": "2026-12-19", "duration": "PT0M34S", "embedUrl": "https://www.youtube.com/embed/Nm3XC0hz6hA", "transcript": "Virgin Media email moving to Junara? We'll move it to Gmail for you. No computer needed. On your phone, you make two codes and text them to us. Never your password. Just the two codes, and you cancel them when we're done. We copy every folder into Gmail, with the dates kept. Nothing on Virgin is deleted. \u00a360 per address, and you pay when it's finished. Text 365 Techies. The steps are on our website.", "inLanguage": "en-GB", "publisher": {"@id": "https://365techies.co.uk/#business"}}</script>
+        <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://365techies.co.uk/move-my-virgin-email/#howto-film",
+  "name": "Virgin Media Email Moving to Junara? We Move It to Gmail for You",
+  "description": "A 34-second summary from 365 Techies: you make two codes on your phone and text them to us, never your password, and we copy every folder of your Virgin Media email into Gmail for £60 per address, paid when the move is finished.",
+  "thumbnailUrl": [
+    "https://365techies.co.uk/images/howto-virgin-dfy-tall-v1.jpg",
+    "https://i.ytimg.com/vi/Nm3XC0hz6hA/maxresdefault.jpg"
+  ],
+  "uploadDate": "2026-12-19",
+  "duration": "PT0M34S",
+  "embedUrl": "https://www.youtube.com/embed/Nm3XC0hz6hA",
+  "transcript": "Virgin Media email moving to Junara? We'll move it to Gmail for you. No computer needed. On your phone, you make two codes and text them to us. Never your password. Just the two codes, and you cancel them when we're done. We copy every folder into Gmail, with the dates kept. Nothing on Virgin is deleted. £60 per address, and you pay when it's finished. Text 365 Techies. The steps are on our website.",
+  "inLanguage": "en-GB",
+  "publisher": {
+    "@id": "https://365techies.co.uk/#business"
+  }
+}</script>
       </div>
     </section>
 
@@ -781,7 +812,7 @@
         <ol class="vr-steps" start="4">
           <li class="vr-step" id="step-4"><span class="vr-n" aria-hidden="true">4</span><div class="vr-b"><h3 class="vr-h3">Make your Google code</h3><p>Open <b>myaccount.google.com/apppasswords</b> and sign in if it asks. Type a name such as <b>365 Mail Mover</b> and tap <span class="vr-path">Create</span>.</p><p>Google shows a code of 16 letters. Copy it (press and hold it, then tap Copy) or write it down before you close the box.</p></div></li>
           <li class="vr-step" id="step-5"><span class="vr-n" aria-hidden="true">5</span><div class="vr-b"><h3 class="vr-h3">Make your Virgin code</h3><p>In the My Virgin Media app, tap <span class="vr-path">Account settings</span>, then <span class="vr-path">Account details</span>. Under Virgin Media Mail, tap <span class="vr-path">Manage</span>, then <span class="vr-path">Generate new App password</span>.</p><p>Copy the password it shows, or write it down.</p><p class="vr-small">If your Mail app asks for your Virgin password afterwards, type this same code in there.</p></div></li>
-          <li class="vr-step" id="step-6"><span class="vr-n" aria-hidden="true">6</span><div class="vr-b"><h3 class="vr-h3">Text us both codes</h3><p>Send one text to <b>07520 615332</b> with these four things:</p><p class="vr-text"><span>Your Virgin email address</span><span>Your Gmail address</span><span>The Google code (16 letters)</span><span>The Virgin code</span></p><div class="vr-send"><a class="button primary" href="sms:+447520615332">Text us: 07520 615332</a><a class="button secondary" href="tel:+441202775566">Or ring 01202 775566 and read them out</a></div><p class="vr-small">Only ever send these two codes, never your normal passwords. They only work in email programs, and you cancel both when we&rsquo;re done.</p></div></li>
+          <li class="vr-step" id="step-6"><span class="vr-n" aria-hidden="true">6</span><div class="vr-b"><h3 class="vr-h3">Text us both codes</h3><p>Send one text to <b>07520&nbsp;615332</b> with these four things:</p><p class="vr-text"><span>Your Virgin email address</span><span>Your Gmail address</span><span>The Google code (16 letters)</span><span>The Virgin code</span></p><div class="vr-send"><a class="button primary" href="sms:+447520615332">Text us: 07520&nbsp;615332</a><a class="button secondary" href="tel:+441202775566">Or ring 01202&nbsp;775566 and read them out</a></div><p class="vr-small">Only ever send these two codes, never your normal passwords. They only work in email programs, and you cancel both when we&rsquo;re done.</p></div></li>
         </ol>
       </div>
     </section>
@@ -807,7 +838,7 @@
           <p class="vtr__d">Moving a mailbox means letting someone into it, so check who they are first. This is who we are.</p>
           <ul class="vtr__list">
             <li><b>A registered UK company</b>365 Techies Limited, company number 11073501. <a href="https://find-and-update.company-information.service.gov.uk/company/11073501" rel="noopener" target="_blank">Look us up at Companies House</a>.</li>
-            <li><b>A phone that people answer</b>Ring <a href="tel:+441202775566">01202 775566</a>, Monday to Friday, 9 to 5. Family-run since 1995 and <a href="/reviews/">rated 4.9 on Google</a>.</li>
+            <li><b>A phone that people answer</b>Ring <a href="tel:+441202775566">01202&nbsp;775566</a>, Monday to Friday, 9 to 5. Family-run since 1995 and <a href="/reviews/">rated 4.9 on Google</a>.</li>
             <li><b>Codes, never your passwords</b>We never ask for your Virgin or Google password. The codes we use only work in email programs: they can&rsquo;t sign in to your accounts or change anything, and you cancel both when the move is done.</li>
             <li><b>Your Virgin code is never saved</b>We use it once to copy your email. Nothing in your Virgin mailbox is deleted, moved or marked as read.</li>
             <li><b>Software with our name on it</b>Our free app is signed by 365 Techies Ltd and is <a href="https://apps.microsoft.com/detail/XP99J1CFV8W876?mode=direct" rel="noopener" target="_blank">in the Microsoft Store</a>.</li>
@@ -860,6 +891,10 @@
         <h2 class="section-title section-title--center" data-title>Frequently asked<span class="title-underline title-underline--center"></span></h2>
         <div class="faq-wrap">
         <details class="faq" data-reveal>
+          <summary>Can someone move my Virgin Media email to Gmail for me?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>Yes, we can, wherever you live in the UK. You follow a few steps on your phone, tablet or computer and text us two codes. We copy every email and folder into Gmail on our own computers, then send you a list of every place that has your old address. It costs &pound;60 per email address, and you pay when the move is finished.</p></div>
+        </details>
+        <details class="faq" data-reveal>
           <summary>Do I need a computer?<span class="faq__icon" aria-hidden="true"></span></summary>
           <div class="faq__ans"><p>No. You do the steps on this page on your iPhone, iPad or Android phone. We do the move itself on our own computers, and nothing is ever installed on your phone or tablet.</p></div>
         </details>
@@ -899,10 +934,10 @@
         <h2 data-title>Stuck on a step?<span class="title-underline title-underline--center"></span></h2>
         <p class="lede lede--center" data-reveal>Stop where you are and text or ring us. Real people answer, Monday to Friday, 9 to 5.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="sms:+447520615332" class="button primary button--lg">Text us: 07520 615332</a>
-          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+          <a href="sms:+447520615332" class="button primary button--lg">Text us: 07520&nbsp;615332</a>
+          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1144,8 +1179,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1200,7 +1235,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

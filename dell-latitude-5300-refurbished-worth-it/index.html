@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/dell-latitude-5300-refurbished-worth-it/#webpage",
       "url": "https://365techies.co.uk/dell-latitude-5300-refurbished-worth-it/",
       "name": "Dell Latitude 5300 - Worth It?",
-      "description": "Light, well built and cheap now &mdash; but check the processor generation before you buy. Honest advice on this 13.3-inch business laptop, who it suits, and when to spend a little more.",
+      "description": "Light, well built and cheap now — but check the processor generation before you buy. Honest advice on this 13.3-inch business laptop, who it suits, and when to spend a little more.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -299,9 +305,9 @@
     {
       "@type": "Service",
       "@id": "https://365techies.co.uk/dell-latitude-5300-refurbished-worth-it/#service",
-      "name": "Refurbished Dell Latitude 5300 sales &amp; buyer advice",
-      "description": "Light, well built and cheap now &mdash; but check the processor generation before you buy. Honest advice on this 13.3-inch business laptop, who it suits, and when to spend a little more.",
-      "serviceType": "Refurbished Dell Latitude 5300 sales &amp; buyer advice",
+      "name": "Refurbished Dell Latitude 5300 sales & buyer advice",
+      "description": "Light, well built and cheap now — but check the processor generation before you buy. Honest advice on this 13.3-inch business laptop, who it suits, and when to spend a little more.",
+      "serviceType": "Refurbished Dell Latitude 5300 sales & buyer advice",
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": "Dorset, UK"
@@ -320,13 +326,13 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Check the battery health",
-          "text": "Ask for the current battery wear or health figure. A 2019 laptop with a worn battery may only last an hour on a charge &mdash; replaceable, but budget for it."
+          "text": "Ask for the current battery wear or health figure. A 2019 laptop with a worn battery may only last an hour on a charge — replaceable, but budget for it."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Confirm it has an SSD",
-          "text": "Make sure the drive is a solid-state drive of a sensible size (256&nbsp;GB or more), not an old spinning hard disk. The 5300 uses a standard M.2 stick, so upgrading is easy."
+          "text": "Make sure the drive is a solid-state drive of a sensible size (256 GB or more), not an old spinning hard disk. The 5300 uses a standard M.2 stick, so upgrading is easy."
         },
         {
           "@type": "HowToStep",
@@ -338,7 +344,7 @@
           "@type": "HowToStep",
           "position": 4,
           "name": "Verify clean, licensed Windows",
-          "text": "Confirm it boots to a clean, activated copy of Windows with no previous owner&rsquo;s data left on it &mdash; or ask 365 Techies in Bournemouth to check it for you."
+          "text": "Confirm it boots to a clean, activated copy of Windows with no previous owner’s data left on it — or ask 365 Techies in Bournemouth to check it for you."
         }
       ]
     },
@@ -351,7 +357,7 @@
           "name": "Is a refurbished Dell Latitude 5300 good enough for everyday use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For web, email, Microsoft 365, video calls and streaming, yes &mdash; a Latitude 5300 with an SSD handles all of that comfortably. It&rsquo;s an everyday laptop rather than a machine for heavy video editing or big spreadsheets. If you&rsquo;re near Bournemouth or Poole we&rsquo;re happy to show you one running and let you judge the speed yourself."
+            "text": "For web, email, Microsoft 365, video calls and streaming, yes — a Latitude 5300 with an SSD handles all of that comfortably. It’s an everyday laptop rather than a machine for heavy video editing or big spreadsheets. If you’re near Bournemouth or Poole we’re happy to show you one running and let you judge the speed yourself."
           }
         },
         {
@@ -359,7 +365,7 @@
           "name": "How old is the Dell Latitude 5300 and is it out of date?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It launched around 2019 with 8th-generation Intel Core processors. That makes it a few years old, but far from useless &mdash; with a solid-state drive it still feels quick for normal tasks. As a business-grade Dell it was built to last longer than a typical consumer laptop."
+            "text": "It launched around 2019 with 8th-generation Intel Core processors. That makes it a few years old, but far from useless — with a solid-state drive it still feels quick for normal tasks. As a business-grade Dell it was built to last longer than a typical consumer laptop."
           }
         },
         {
@@ -367,7 +373,7 @@
           "name": "Can the Dell Latitude 5300 run Windows 11?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; the Latitude 5300 is Windows 11-capable. 8th-generation Intel Core is the oldest processor generation Microsoft officially supports for Windows 11, and the 5300 has the TPM 2.0 security chip it needs, so it qualifies (Dell even publishes a Windows 11 driver pack for it). With Windows 10 out of free support since October 2025 that matters, and 365 Techies can check your exact unit and set it up properly."
+            "text": "Yes — the Latitude 5300 is Windows 11-capable. 8th-generation Intel Core is the oldest processor generation Microsoft officially supports for Windows 11, and the 5300 has the TPM 2.0 security chip it needs, so it qualifies (Dell even publishes a Windows 11 driver pack for it). With Windows 10 out of free support since October 2025 that matters, and 365 Techies can check your exact unit and set it up properly."
           }
         },
         {
@@ -375,7 +381,7 @@
           "name": "How much should I pay for a refurbished Latitude 5300?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It varies with condition, memory, storage and battery health, but our professionally tested units start at &pound;510 &mdash; each with a brand-new Samsung Pro SSD, clean licensed Windows and our 5-year guarantee on a support plan. Very cheap private-sale units often have tired batteries or old hard drives, so check those first."
+            "text": "It varies with condition, memory, storage and battery health, but our professionally tested units start at £510 — each with a brand-new Samsung Pro SSD, clean licensed Windows and our 5-year guarantee on a support plan. Very cheap private-sale units often have tired batteries or old hard drives, so check those first."
           }
         },
         {
@@ -383,7 +389,7 @@
           "name": "Is the Latitude 5300 or the 5410 better for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The 5300 is smaller and lighter (13.3-inch), ideal if portability matters most; the 5410 gives you a larger 14-inch screen and a bit more comfort at a desk. Tell us how you work and we&rsquo;ll match you to the right one from our Dorset stock."
+            "text": "The 5300 is smaller and lighter (13.3-inch), ideal if portability matters most; the 5410 gives you a larger 14-inch screen and a bit more comfort at a desk. Tell us how you work and we’ll match you to the right one from our Dorset stock."
           }
         },
         {
@@ -391,14 +397,13 @@
           "name": "Do you sell and repair Dell Latitude laptops in Bournemouth?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; 365 Techies sells professionally refurbished Dell Latitude laptops from &pound;510 and repairs them too (screens, batteries, SSD upgrades and more) across Bournemouth, Christchurch, Poole and wider Dorset. Call 01202 775566 &mdash; we&rsquo;ll bring stock to you to see, hands-on repairs are by collection, or we can meet at the Kinson Community Centre by appointment."
+            "text": "Yes — 365 Techies sells professionally refurbished Dell Latitude laptops from £510 and repairs them too (screens, batteries, SSD upgrades and more) across Bournemouth, Christchurch, Poole and wider Dorset. Call 01202 775566 — we’ll bring stock to you to see, hands-on repairs are by collection, or we can meet at the Kinson Community Centre by appointment."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -436,8 +441,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -530,7 +535,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -666,7 +671,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -678,11 +683,11 @@
           <h1>Is a refurbished <em class="grad grad--cyan">Dell Latitude 5300</em> worth it?</h1>
           <p class="lede">Yes &mdash; a refurbished Dell Latitude 5300 is still a sensible buy in 2026 if you want a genuinely light, 13.3-inch business laptop for browsing, email, Office and travel, provided it has a solid-state drive and a healthy battery. It&rsquo;s a 2019-era 8th-generation Intel machine from Dell&rsquo;s mainstream 5000 business range &mdash; built tougher than a typical consumer laptop, easy to service, and cheap second-hand. Below is honest advice on who it suits, what to check, and the tested version we sell from &pound;510.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -737,7 +742,7 @@
 <p>Comparing models? See our honest take on <a href="/are-dell-latitude-laptops-good/">whether Dell Latitude laptops are any good</a> and <a href="/how-long-do-dell-latitude-laptops-last/">how long they last</a>, or read the <a href="/dell-latitude-series-explained-3000-5000-7000/">3000 vs 5000 vs 7000 series explained</a>. Prefer a bigger screen? Weigh up the <a href="/dell-latitude-5410-worth-it-2026/">Latitude 5410</a> or the <a href="/dell-latitude-3510-refurbished-worth-it/">budget Latitude 3510</a>. When you&rsquo;re ready, browse our <a href="/refurbished-dell-laptops-bournemouth/">refurbished Dell laptops in Bournemouth</a> or ask about an <a href="/laptop-ssd-upgrade-bournemouth/">SSD upgrade</a>.</p>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="section" aria-label="Free PC health check" id="health-check-link">
       <div class="wrap" style="max-width:980px">
         <p class="eyebrow mono">BEFORE YOU BUY</p>
@@ -773,7 +778,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>Do you sell and repair Dell Latitude laptops in Bournemouth?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Yes &mdash; 365 Techies sells professionally refurbished Dell Latitude laptops from &pound;510 and repairs them too (screens, batteries, SSD upgrades and more) across Bournemouth, Christchurch, Poole and wider Dorset. Call 01202 775566 &mdash; we&rsquo;ll bring stock to you to see, hands-on repairs are by collection, or we can meet at the Kinson Community Centre by appointment.</p></div>
+          <div class="faq__ans"><p>Yes &mdash; 365 Techies sells professionally refurbished Dell Latitude laptops from &pound;510 and repairs them too (screens, batteries, SSD upgrades and more) across Bournemouth, Christchurch, Poole and wider Dorset. Call 01202&nbsp;775566 &mdash; we&rsquo;ll bring stock to you to see, hands-on repairs are by collection, or we can meet at the Kinson Community Centre by appointment.</p></div>
         </details>
         </div>
       </div>
@@ -781,12 +786,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Want us to check one before you buy?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>Call 01202 775566 and we&rsquo;ll tell you honestly whether a 5300 fits what you do &mdash; and bring tested stock to you to see. No pressure, no jargon.</p>
+        <p class="lede lede--center" data-reveal>Call 01202&nbsp;775566 and we&rsquo;ll tell you honestly whether a 5300 fits what you do &mdash; and bring tested stock to you to see. No pressure, no jargon.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/contact/" class="button secondary button--lg">Talk to a Techie</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1028,8 +1033,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1084,7 +1089,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

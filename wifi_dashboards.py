@@ -116,9 +116,11 @@ DEMO = r"""
 .wd__btn:hover,.wd__btn:focus-visible{border-color:var(--cyan,#1d97e3);color:var(--cyan,#1d97e3)}
 .wd__btn--pulse{animation:wdPulse 2.4s ease-in-out infinite}
 @keyframes wdPulse{0%,100%{box-shadow:0 0 0 0 rgba(29,151,227,.5)}50%{box-shadow:0 0 0 7px rgba(29,151,227,0)}}
-.wd__dots{display:flex;gap:.3rem;padding:0 .3rem}
-.wd__dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:#2a3b63;cursor:pointer}
-.wd__dots button[aria-selected="true"]{background:var(--cyan,#1d97e3);width:20px;border-radius:4px}
+.wd__dots{display:flex;gap:0;padding:0 .1rem}
+.wd__dots button{width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
+.wd__dots button::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#2a3b63}
+.wd__dots button[aria-selected="true"]{width:36px}
+.wd__dots button[aria-selected="true"]::before{width:20px;margin-left:-10px;border-radius:4px;background:var(--cyan,#1d97e3)}
 .wd__viewport{overflow:hidden;border-radius:12px;touch-action:pan-y}
 .wd__track{display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1)}
 .wd__screen{min-width:100%;flex:0 0 100%}

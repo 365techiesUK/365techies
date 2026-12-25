@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -299,7 +305,7 @@
           "name": "Why do I have to turn WiFi off?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because otherwise you&rsquo;d be measuring the router you&rsquo;re connected to, not your phone&rsquo;s mobile signal. The test refuses to run on WiFi for exactly that reason."
+            "text": "Because otherwise you’d be measuring the router you’re connected to, not your phone’s mobile signal. The test refuses to run on WiFi for exactly that reason."
           }
         },
         {
@@ -307,7 +313,7 @@
           "name": "Is this measuring my signal, or my speed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Speed, honestly &mdash; and it&rsquo;s worth being clear about the difference. Your phone knows its real radio figures (RSRP, SINR, the numbers behind the bars), but no browser will hand them to a web page, and it won&rsquo;t say which network you&rsquo;re on either. So we measure what a browser can: a 10&nbsp;MB download from a Cloudflare server close to you, timed over the whole file, and the round-trip delay, taken three times with the middle one kept. That&rsquo;s the number you actually feel &mdash; whether the call holds and the page loads &mdash; which is why the bands say &lsquo;great for working&rsquo;, &lsquo;fine for calls and email&rsquo; and &lsquo;struggles&rsquo; rather than dBm. If it&rsquo;s the radio figures you&rsquo;re after, our <a href=\"/van-signal-map/\">campervan map</a> logs RSRP, SINR and band from a roof-mounted router every 30 seconds &mdash; one instrument, one network, kept separate from this page on purpose."
+            "text": "Speed, honestly — and it’s worth being clear about the difference. Your phone knows its real radio figures (RSRP, SINR, the numbers behind the bars), but no browser will hand them to a web page, and it won’t say which network you’re on either. So we measure what a browser can: a 10 MB download from a Cloudflare server close to you, timed over the whole file, and the round-trip delay, taken three times with the middle one kept. That’s the number you actually feel — whether the call holds and the page loads — which is why the bands say ‘great for working’, ‘fine for calls and email’ and ‘struggles’ rather than dBm. If it’s the radio figures you’re after, our campervan map logs RSRP, SINR and band from a roof-mounted router every 30 seconds — one instrument, one network, kept separate from this page on purpose."
           }
         },
         {
@@ -315,15 +321,15 @@
           "name": "Where does my reading go?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It&rsquo;s kept as part of an area &mdash; never your exact spot &mdash; with the speed, the time of day, whether you were indoors or out, and the network you told us. Inland that area is ~500&nbsp;m, so it can never point at a home. On the beaches, piers and promenade, where nobody lives, it&rsquo;s ~140&nbsp;m, because the signal there really does change from the end of the pier to the big wheel and we&rsquo;d rather the map showed it. Nothing that identifies you. It goes into a pool that only ever compares <em>you</em> against <em>your area</em>."
+            "text": "It’s kept as part of an area — never your exact spot — with the speed, the time of day, whether you were indoors or out, and the network you told us. Inland that area is ~500 m, so it can never point at a home. On the beaches, piers and promenade, where nobody lives, it’s ~140 m, because the signal there really does change from the end of the pier to the big wheel and we’d rather the map showed it. Nothing that identifies you. It goes into a pool that only ever compares you against your area."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you record whether I&rsquo;m indoors, or what&rsquo;s blocking the signal?",
+          "name": "Do you record whether I’m indoors, or what’s blocking the signal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Indoors or outdoors, yes &mdash; you tell us with the button you press, and it&rsquo;s the single most useful thing you can add. A slow reading through thick walls or foil-backed insulation says more about the building than about the network, and without knowing which, the two look identical on a map. Whether something is <em>blocking the line of sight</em> to the mast, we genuinely can&rsquo;t tell &mdash; and neither can any other web page, because you&rsquo;d need to know where the mast is, and almost nobody does. The indoors/outdoors answer is the honest version of that question. We also record how good your phone says its GPS fix is, so a vague position isn&rsquo;t placed on the map more precisely than it deserves."
+            "text": "Indoors or outdoors, yes — you tell us with the button you press, and it’s the single most useful thing you can add. A slow reading through thick walls or foil-backed insulation says more about the building than about the network, and without knowing which, the two look identical on a map. Whether something is blocking the line of sight to the mast, we genuinely can’t tell — and neither can any other web page, because you’d need to know where the mast is, and almost nobody does. The indoors/outdoors answer is the honest version of that question. We also record how good your phone says its GPS fix is, so a vague position isn’t placed on the map more precisely than it deserves."
           }
         },
         {
@@ -331,7 +337,7 @@
           "name": "Can you tell how many other people are using the same signal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, and it&rsquo;s worth explaining why, because it&rsquo;s a fair question. On your home broadband, &lsquo;how many devices are sharing it&rsquo; is a real and often decisive question. On mobile it&rsquo;s different: your phone usually has that connection to itself, and the sharing happens up at the mast, between you and everyone around you. Nothing on the handset can see that. What we do record is the <em>time of day</em>, because that&rsquo;s what actually moves it &mdash; the same spot can be excellent at 9am and painful at 6pm on the seafront in August. For home and business lines, our <a href=\"/broadband-speed-checker/\">broadband speed checker</a> does ask about the size of the household or team."
+            "text": "No, and it’s worth explaining why, because it’s a fair question. On your home broadband, ‘how many devices are sharing it’ is a real and often decisive question. On mobile it’s different: your phone usually has that connection to itself, and the sharing happens up at the mast, between you and everyone around you. Nothing on the handset can see that. What we do record is the time of day, because that’s what actually moves it — the same spot can be excellent at 9am and painful at 6pm on the seafront in August. For home and business lines, our broadband speed checker does ask about the size of the household or team."
           }
         },
         {
@@ -339,15 +345,15 @@
           "name": "Do you rank the networks against each other?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, and we won&rsquo;t. We show you your own network because it&rsquo;s your result. We don&rsquo;t publish network league tables &mdash; every network has good and bad patches, and one phone on one day can&rsquo;t settle that fairly. Areas compete, and so can you: the towns race each other on the map and a shared result is a challenge to beat. That&rsquo;s fair because it&rsquo;s the same phones on both sides. A network table built from whichever phones happened to test wouldn&rsquo;t be."
+            "text": "No, and we won’t. We show you your own network because it’s your result. We don’t publish network league tables — every network has good and bad patches, and one phone on one day can’t settle that fairly. Areas compete, and so can you: the towns race each other on the map and a shared result is a challenge to beat. That’s fair because it’s the same phones on both sides. A network table built from whichever phones happened to test wouldn’t be."
           }
         },
         {
           "@type": "Question",
-          "name": "One number for a whole square, on every network &mdash; what does it actually tell me?",
+          "name": "One number for a whole square, on every network — what does it actually tell me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "That a phone works there, or doesn&rsquo;t. The square&rsquo;s figure is the median of everyone&rsquo;s readings on whatever network they carry, so it isn&rsquo;t a forecast of what <em>your</em> operator will give you on that corner &mdash; it&rsquo;s the district-level answer to &lsquo;can I take a video call from this car park?&rsquo;, across the phones people actually have. Next to it you see how many readings that is and the middle half of them, so a wide spread shows as a wide spread rather than vanishing into an average, and a square only counts as verified at eight readings (five on the seafront). Where it earns its keep is the other way round: a square that stays red after eight outdoor readings is a gap no coverage model would admit to, and that is the kind of thing we can take to BCP Council and the operators."
+            "text": "That a phone works there, or doesn’t. The square’s figure is the median of everyone’s readings on whatever network they carry, so it isn’t a forecast of what your operator will give you on that corner — it’s the district-level answer to ‘can I take a video call from this car park?’, across the phones people actually have. Next to it you see how many readings that is and the middle half of them, so a wide spread shows as a wide spread rather than vanishing into an average, and a square only counts as verified at eight readings (five on the seafront). Where it earns its keep is the other way round: a square that stays red after eight outdoor readings is a gap no coverage model would admit to, and that is the kind of thing we can take to BCP Council and the operators."
           }
         },
         {
@@ -355,15 +361,15 @@
           "name": "How is this different from the campervan map?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The <a href=\"/van-signal-map/\">van map</a> is one instrument &mdash; a roof-mounted router on one network &mdash; measured the same way every time, which is what makes its ranked places citable. This page is everyone&rsquo;s phones. Different data, kept separate on purpose."
+            "text": "The van map is one instrument — a roof-mounted router on one network — measured the same way every time, which is what makes its ranked places citable. This page is everyone’s phones. Different data, kept separate on purpose."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does it say &lsquo;not enough readings yet&rsquo;?",
+          "name": "Why does it say ‘not enough readings yet’?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Two people isn&rsquo;t &lsquo;typical for your area&rsquo; &mdash; it&rsquo;s two people. We only show a comparison once a square has eight or more readings, so early on you might be one of the first. Eight is the point where one phone in a basement stops moving the median; three isn&rsquo;t, and thirty would take a year. On the seafront the floor is five, because those squares are a quarter of the size and almost every reading there is taken outdoors."
+            "text": "Two people isn’t ‘typical for your area’ — it’s two people. We only show a comparison once a square has eight or more readings, so early on you might be one of the first. Eight is the point where one phone in a basement stops moving the median; three isn’t, and thirty would take a year. On the seafront the floor is five, because those squares are a quarter of the size and almost every reading there is taken outdoors."
           }
         },
         {
@@ -371,31 +377,31 @@
           "name": "Why are we doing this? Does it matter whether my phone works where I am?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because the moments you most need it are the ones you can&rsquo;t plan for. A 999 call will try any network your phone can see, not just your own, but it still needs <em>a</em> signal &mdash; and when you&rsquo;ve been borrowed onto another network, the call handler can&rsquo;t ring you back. The government&rsquo;s Emergency Alerts only arrive over 4G or 5G; a phone sitting on 2G, 3G or WiFi gets nothing. Knowing where your phone actually works &mdash; the end of the garden, the beach car park, the back of the shop &mdash; is worth ten seconds."
+            "text": "Because the moments you most need it are the ones you can’t plan for. A 999 call will try any network your phone can see, not just your own, but it still needs a signal — and when you’ve been borrowed onto another network, the call handler can’t ring you back. The government’s Emergency Alerts only arrive over 4G or 5G; a phone sitting on 2G, 3G or WiFi gets nothing. Knowing where your phone actually works — the end of the garden, the beach car park, the back of the shop — is worth ten seconds."
           }
         },
         {
           "@type": "Question",
-          "name": "I can&rsquo;t always make a voice call. Can I text 999?",
+          "name": "I can’t always make a voice call. Can I text 999?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; but only if you register your phone first, and that has to happen <strong>before</strong> you ever need it. Text the word <strong>register</strong> to <strong>999</strong>, read the reply and answer <strong>YES</strong>, and you&rsquo;re done; it takes about ten seconds. It&rsquo;s meant for people who are deaf, hard of hearing or speech-impaired, and it is slower than a voice call. If you&rsquo;re in danger and can&rsquo;t speak, call 999 from a mobile and press 55 when prompted instead (the police Silent Solution). A reply to an emergency text can take a couple of minutes; if nothing arrives, get help another way. You&rsquo;ll need to register again if you change your number, and it&rsquo;s worth doing on the phone of anyone you look after who is deaf, hard of hearing or speech-impaired. Whether you call or text, it still needs a signal to leave your phone &mdash; which is the whole point of knowing where yours works."
+            "text": "Yes — but only if you register your phone first, and that has to happen before you ever need it. Text the word register to 999, read the reply and answer YES, and you’re done; it takes about ten seconds. It’s meant for people who are deaf, hard of hearing or speech-impaired, and it is slower than a voice call. If you’re in danger and can’t speak, call 999 from a mobile and press 55 when prompted instead (the police Silent Solution). A reply to an emergency text can take a couple of minutes; if nothing arrives, get help another way. You’ll need to register again if you change your number, and it’s worth doing on the phone of anyone you look after who is deaf, hard of hearing or speech-impaired. Whether you call or text, it still needs a signal to leave your phone — which is the whole point of knowing where yours works."
           }
         },
         {
           "@type": "Question",
-          "name": "What does &lsquo;better connected&rsquo; actually mean for me?",
+          "name": "What does ‘better connected’ actually mean for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nothing grand. It means the bus app loads before the bus goes, the card machine takes the payment, the GP&rsquo;s text arrives, the photo sends from the beach on the first try. Most of that needs a modest, steady signal rather than a fast one, which is why the map&rsquo;s middle band is &lsquo;fine for calls and email&rsquo; and not a speed number. Being connected beats not being connected; this page just tells you where that&rsquo;s true."
+            "text": "Nothing grand. It means the bus app loads before the bus goes, the card machine takes the payment, the GP’s text arrives, the photo sends from the beach on the first try. Most of that needs a modest, steady signal rather than a fast one, which is why the map’s middle band is ‘fine for calls and email’ and not a speed number. Being connected beats not being connected; this page just tells you where that’s true."
           }
         },
         {
           "@type": "Question",
-          "name": "What&rsquo;s a not-spot, and why bother finding them?",
+          "name": "What’s a not-spot, and why bother finding them?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A not-spot is somewhere no network gives you a usable signal; a partial not-spot is where some do and some don&rsquo;t. On paper they barely exist, which is exactly why the remaining gaps are so hard to find from a desk. A square that stays red after eight outdoor readings is something we can take to BCP Council and the operators &mdash; and until it&rsquo;s fixed, something you can route around."
+            "text": "A not-spot is somewhere no network gives you a usable signal; a partial not-spot is where some do and some don’t. On paper they barely exist, which is exactly why the remaining gaps are so hard to find from a desk. A square that stays red after eight outdoor readings is something we can take to BCP Council and the operators — and until it’s fixed, something you can route around."
           }
         },
         {
@@ -403,7 +409,7 @@
           "name": "I work from home or hybrid. How does this help?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "More than a quarter of working adults in Great Britain now hybrid-work, and a lot of those days happen somewhere that isn&rsquo;t an office: the kitchen, a caf&eacute;, a parked car between visits. &lsquo;Fine for calls&rsquo; and &lsquo;fine for a video call with your screen shared&rsquo; are different bars, which is why the map has separate bands. Test outside, then test inside where you actually sit: if the number collapses between the two, it&rsquo;s the building, not the network &mdash; and that&rsquo;s fixable."
+            "text": "More than a quarter of working adults in Great Britain now hybrid-work, and a lot of those days happen somewhere that isn’t an office: the kitchen, a café, a parked car between visits. ‘Fine for calls’ and ‘fine for a video call with your screen shared’ are different bars, which is why the map has separate bands. Test outside, then test inside where you actually sit: if the number collapses between the two, it’s the building, not the network — and that’s fixable."
           }
         },
         {
@@ -411,7 +417,7 @@
           "name": "Can it tell me the fastest place near me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, once enough squares near you are verified. After your test the page lists the fastest measured squares within a walk or a short drive, each with a distance and a compass direction, and a tap shows it on the map. It only lists squares with eight or more readings (five on the seafront), so early on it will say &lsquo;still filling in&rsquo; rather than guess; and the figure is the typical speed of everyone&rsquo;s phones on every network, not anyone&rsquo;s best day."
+            "text": "Yes, once enough squares near you are verified. After your test the page lists the fastest measured squares within a walk or a short drive, each with a distance and a compass direction, and a tap shows it on the map. It only lists squares with eight or more readings (five on the seafront), so early on it will say ‘still filling in’ rather than guess; and the figure is the typical speed of everyone’s phones on every network, not anyone’s best day."
           }
         },
         {
@@ -419,7 +425,7 @@
           "name": "I work from a campervan, a beach, or wherever the job takes me.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Then you already know the problem: the pitch with the view is the pitch with no signal. Our own campervan carries a roof-mounted router and logs what it gets around Bournemouth on the <a href=\"/van-signal-map/\">van map</a>, but that&rsquo;s one instrument on one network. This page is the other half: everyone&rsquo;s phones, every network, so the square you&rsquo;re parked in reflects the phone in your pocket rather than our roof. The two sets of data are kept apart on purpose and never averaged together."
+            "text": "Then you already know the problem: the pitch with the view is the pitch with no signal. Our own campervan carries a roof-mounted router and logs what it gets around Bournemouth on the van map, but that’s one instrument on one network. This page is the other half: everyone’s phones, every network, so the square you’re parked in reflects the phone in your pocket rather than our roof. The two sets of data are kept apart on purpose and never averaged together."
           }
         },
         {
@@ -427,15 +433,15 @@
           "name": "Ofcom already has a coverage checker. Why measure it ourselves?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because Ofcom&rsquo;s checker is a prediction, not a measurement. It&rsquo;s built from the operators&rsquo; own computer models on a 50&nbsp;m grid, and Ofcom itself says the models cannot guarantee coverage at a very local level. In 2025 Dorset Council put measuring kit on 32 bin lorries and drove 2,400 miles: the model said about 90% of Dorset had good coverage from all four networks, and the lorries measured under half. That survey stopped at the Dorset Council boundary, so Bournemouth, Christchurch and Poole were never driven. This page is how BCP gets measured, one phone at a time."
+            "text": "Because Ofcom’s checker is a prediction, not a measurement. It’s built from the operators’ own computer models on a 50 m grid, and Ofcom itself says the models cannot guarantee coverage at a very local level. In 2025 Dorset Council put measuring kit on 32 bin lorries and drove 2,400 miles: the model said about 90% of Dorset had good coverage from all four networks, and the lorries measured under half. That survey stopped at the Dorset Council boundary, so Bournemouth, Christchurch and Poole were never driven. This page is how BCP gets measured, one phone at a time."
           }
         },
         {
           "@type": "Question",
-          "name": "Why can&rsquo;t I drop a pin exactly where I stood?",
+          "name": "Why can’t I drop a pin exactly where I stood?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because a map of exact pins is a map of where people live, and most readings are taken at home. So your phone&rsquo;s real position exists for one instant on our server and is then replaced by the centre of a ~500&nbsp;m square: enough to show a district, never enough to show a door. On the beaches, piers and promenade, where nobody lives, the squares are ~140&nbsp;m, because the signal really does change along the front. Your phone also tells us how good its fix was, and a vague fix is never placed on the fine grid."
+            "text": "Because a map of exact pins is a map of where people live, and most readings are taken at home. So your phone’s real position exists for one instant on our server and is then replaced by the centre of a ~500 m square: enough to show a district, never enough to show a door. On the beaches, piers and promenade, where nobody lives, the squares are ~140 m, because the signal really does change along the front. Your phone also tells us how good its fix was, and a vague fix is never placed on the fine grid."
           }
         },
         {
@@ -443,7 +449,7 @@
           "name": "What do you do with the data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We publish it. The squares are already public &mdash; the same feed the map draws from &mdash; as squares and medians &mdash; nothing finer, and the data stays ours. If a council, researcher or journalist needs the underlying figures, ask us and we&rsquo;ll share them case by case. Verified squares appear on our town pages, and once an area has enough outdoor readings to stand behind, we&rsquo;ll take it to BCP Council, the operators and the local press, because a red square with numbers on it gets fixed faster than a complaint does. No reading ever carries a name, an address or anything that identifies a phone, and no network-by-network figures leave here."
+            "text": "We publish it. The squares are already public — the same feed the map draws from — as squares and medians — nothing finer, and the data stays ours. If a council, researcher or journalist needs the underlying figures, ask us and we’ll share them case by case. Verified squares appear on our town pages, and once an area has enough outdoor readings to stand behind, we’ll take it to BCP Council, the operators and the local press, because a red square with numbers on it gets fixed faster than a complaint does. No reading ever carries a name, an address or anything that identifies a phone, and no network-by-network figures leave here."
           }
         },
         {
@@ -451,7 +457,7 @@
           "name": "Who runs this, and why is it free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A family IT support business &mdash; <b>365 Techies</b>, in Bournemouth since 1995. Our day job is looking after people&rsquo;s laptops, PCs, WiFi and email on monthly plans (from &pound;18.25 a month for homes, and business plans for teams) across Bournemouth, Christchurch and Poole. The signal map is free because measured coverage helps everyone stay safe and connected &mdash; and, honestly, because it shows what we can do. If your computer or WiFi needs looking after, see <a href=\"/monthly-it-support/\">monthly IT support</a> or ring 01202&nbsp;775566."
+            "text": "A family IT support business — 365 Techies, in Bournemouth since 1995. Our day job is looking after people’s laptops, PCs, WiFi and email on monthly plans (from £18.25 a month for homes, and business plans for teams) across Bournemouth, Christchurch and Poole. The signal map is free because measured coverage helps everyone stay safe and connected — and, honestly, because it shows what we can do. If your computer or WiFi needs looking after, see monthly IT support or ring 01202 775566."
           }
         }
       ]
@@ -472,8 +478,7 @@
       }
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -511,8 +516,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -605,7 +610,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -741,7 +746,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -751,7 +756,7 @@
         <p class="eyebrow mono">YOUR PHONE &middot; RIGHT HERE &middot; FREE</p>
         <h1>How good is your <em class="grad grad--cyan">mobile signal</em> right here?</h1>
         <p class="lede">Ten seconds, no app, no sign-up: measure your phone&rsquo;s real mobile data right where you stand, then see your square &mdash; and everyone else&rsquo;s &mdash; on the map.</p>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 6 October 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 6 October 2026</span></p>
       </div>
     </section>
     <section class="section" id="sigcheck" aria-label="Mobile signal check">
@@ -1842,7 +1847,7 @@
           <a href="/book-service/" class="button primary button--lg">Book a Free Chat</a>
           <a href="/wifi-support/" class="button secondary button--lg">Wi-Fi Support</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -2084,8 +2089,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -2135,7 +2140,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

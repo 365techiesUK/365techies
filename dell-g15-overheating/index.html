@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/dell-g15-overheating/#webpage",
       "url": "https://365techies.co.uk/dell-g15-overheating/",
       "name": "G15 Overheating",
-      "description": "Dell G15 hitting 90&deg;C+ with fans at full blast? Try these free fixes first &mdash; then the honest answer on fan cleaning &amp; repaste, with free collection across Bournemouth, Poole &amp; Dorset.",
+      "description": "Dell G15 hitting 90°C+ with fans at full blast? Try these free fixes first — then the honest answer on fan cleaning & repaste, with free collection across Bournemouth, Poole & Dorset.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -299,9 +305,9 @@
     {
       "@type": "Service",
       "@id": "https://365techies.co.uk/dell-g15-overheating/#service",
-      "name": "Dell G15 Overheating &amp; Thermal Service (Fan Clean &amp; Repaste)",
-      "description": "Dell G15 hitting 90&deg;C+ with fans at full blast? Try these free fixes first &mdash; then the honest answer on fan cleaning &amp; repaste, with free collection across Bournemouth, Poole &amp; Dorset.",
-      "serviceType": "Dell G15 Overheating &amp; Thermal Service (Fan Clean &amp; Repaste)",
+      "name": "Dell G15 Overheating & Thermal Service (Fan Clean & Repaste)",
+      "description": "Dell G15 hitting 90°C+ with fans at full blast? Try these free fixes first — then the honest answer on fan cleaning & repaste, with free collection across Bournemouth, Poole & Dorset.",
+      "serviceType": "Dell G15 Overheating & Thermal Service (Fan Clean & Repaste)",
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": "Dorset, UK"
@@ -351,15 +357,15 @@
           "name": "Why does my Dell G15 get so hot when gaming?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It packs a gaming CPU and GPU into a budget chassis, so the cooling runs near its limits from new. Add two-plus years of internal dust on the heatsink fins and factory thermal paste that has dried out, and temperatures climb while the fans work harder for less effect. The 5510, 5511 and 5515 all have long threads about exactly this on Dell&rsquo;s community forum."
+            "text": "It packs a gaming CPU and GPU into a budget chassis, so the cooling runs near its limits from new. Add two-plus years of internal dust on the heatsink fins and factory thermal paste that has dried out, and temperatures climb while the fans work harder for less effect. The 5510, 5511 and 5515 all have long threads about exactly this on Dell’s community forum."
           }
         },
         {
           "@type": "Question",
-          "name": "Is 90&deg;C dangerous for a Dell G15?",
+          "name": "Is 90°C dangerous for a Dell G15?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Gaming laptops are designed to run hot under load, and we won&rsquo;t invent a magic safe number &mdash; Dell doesn&rsquo;t publish one as policy. The signs that matter are change and behaviour: hotter and louder than it used to be, stuttering or frame drops as the machine throttles itself, or shutting down mid-game. Those are the machine protecting itself, and the cue to act."
+            "text": "Gaming laptops are designed to run hot under load, and we won’t invent a magic safe number — Dell doesn’t publish one as policy. The signs that matter are change and behaviour: hotter and louder than it used to be, stuttering or frame drops as the machine throttles itself, or shutting down mid-game. Those are the machine protecting itself, and the cue to act."
           }
         },
         {
@@ -367,15 +373,15 @@
           "name": "What is Game Shift or G-mode on the G15?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A built-in maximum-fan mode for demanding games. Press Fn + F9 (the key marked with a &lsquo;G&rsquo;) to toggle it. It&rsquo;s deliberately loud &mdash; that&rsquo;s the extra cooling headroom Dell built in. Many owners never discover it."
+            "text": "A built-in maximum-fan mode for demanding games. Press Fn + F9 (the key marked with a ‘G’) to toggle it. It’s deliberately loud — that’s the extra cooling headroom Dell built in. Many owners never discover it."
           }
         },
         {
           "@type": "Question",
-          "name": "Will cleaning the fans and repasting actually fix my G15&rsquo;s overheating?",
+          "name": "Will cleaning the fans and repasting actually fix my G15’s overheating?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Often, yes, on a two-to-four-year-old G15 &mdash; dust blanketing the heatsink fins and dried thermal paste are the consensus hardware causes across Dell&rsquo;s community forum and every credible fix guide. What it won&rsquo;t fix is a genuinely failed graphics chip or board fault, and we&rsquo;ll tell you if the diagnosis points that way rather than sell you a service that won&rsquo;t help."
+            "text": "Often, yes, on a two-to-four-year-old G15 — dust blanketing the heatsink fins and dried thermal paste are the consensus hardware causes across Dell’s community forum and every credible fix guide. What it won’t fix is a genuinely failed graphics chip or board fault, and we’ll tell you if the diagnosis points that way rather than sell you a service that won’t help."
           }
         },
         {
@@ -383,7 +389,7 @@
           "name": "How much does a G15 thermal service cost with you?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We quote each job individually after diagnosis, and you approve the quote before any work starts. With us there&rsquo;s no postage either way: collection across Bournemouth, Christchurch, Poole and Dorset is free."
+            "text": "We quote each job individually after diagnosis, and you approve the quote before any work starts. With us there’s no postage either way: collection across Bournemouth, Christchurch, Poole and Dorset is free."
           }
         },
         {
@@ -391,7 +397,7 @@
           "name": "Can I drop my G15 in to your shop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We don&rsquo;t have a walk-in shop &mdash; and honestly, you don&rsquo;t need one. We collect for free from your home or workplace anywhere across Bournemouth, Christchurch, Poole and the wider Dorset area. Collection is how all our hands-on repairs work."
+            "text": "We don’t have a walk-in shop — and honestly, you don’t need one. We collect for free from your home or workplace anywhere across Bournemouth, Christchurch, Poole and the wider Dorset area. Collection is how all our hands-on repairs work."
           }
         },
         {
@@ -399,7 +405,7 @@
           "name": "Do you repair failed GPUs or do board-level repair on the G15?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; we don&rsquo;t do board-level GPU repair, and we&rsquo;d rather say so plainly than take your machine in on false hope. Our thermal service covers fan de-dusting, repasting, fan replacement where needed, BIOS updates and thermal-profile setup. If diagnosis points to a failed graphics chip, we&rsquo;ll tell you and talk through the honest keep-or-replace options."
+            "text": "No — we don’t do board-level GPU repair, and we’d rather say so plainly than take your machine in on false hope. Our thermal service covers fan de-dusting, repasting, fan replacement where needed, BIOS updates and thermal-profile setup. If diagnosis points to a failed graphics chip, we’ll tell you and talk through the honest keep-or-replace options."
           }
         },
         {
@@ -407,15 +413,15 @@
           "name": "Should I undervolt my Dell G15 to run cooler?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Undervolting genuinely lowers temperatures for some enthusiast owners, but it trades stability for heat and needs careful testing &mdash; it&rsquo;s a tinkerer&rsquo;s technique, not something we recommend or offer as a service. If a G15 needs undervolting just to behave, dust and dried paste are almost always the real problem."
+            "text": "Undervolting genuinely lowers temperatures for some enthusiast owners, but it trades stability for heat and needs careful testing — it’s a tinkerer’s technique, not something we recommend or offer as a service. If a G15 needs undervolting just to behave, dust and dried paste are almost always the real problem."
           }
         },
         {
           "@type": "Question",
-          "name": "My G15 shuts down in the middle of games &mdash; is that overheating?",
+          "name": "My G15 shuts down in the middle of games — is that overheating?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Very likely. Sudden shutdowns under load are the classic thermal-protection response: the machine cuts power to protect the silicon. Try the free fixes on this page first (surface, vents, Game Shift, BIOS, thermal profile). If shutdowns continue, it needs opening up &mdash; get in touch and we&rsquo;ll diagnose it before quoting."
+            "text": "Very likely. Sudden shutdowns under load are the classic thermal-protection response: the machine cuts power to protect the silicon. Try the free fixes on this page first (surface, vents, Game Shift, BIOS, thermal profile). If shutdowns continue, it needs opening up — get in touch and we’ll diagnose it before quoting."
           }
         },
         {
@@ -423,14 +429,13 @@
           "name": "Are you a Dell-authorised repair centre?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; we&rsquo;re independent Dell specialists, not authorised or endorsed by Dell. Our Dell relationship is as resellers since 2001, and we&rsquo;ve been a family-run Dorset firm since 1995, rated 4.9 on Google. If your G15 is still under Dell warranty, use Dell&rsquo;s warranty route first; for everything out of warranty, that independence is why you get a straight answer."
+            "text": "No — we’re independent Dell specialists, not authorised or endorsed by Dell. Our Dell relationship is as resellers since 2001, and we’ve been a family-run Dorset firm since 1995, rated 4.9 on Google. If your G15 is still under Dell warranty, use Dell’s warranty route first; for everything out of warranty, that independence is why you get a straight answer."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -468,8 +473,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -562,7 +567,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -698,7 +703,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -710,11 +715,11 @@
           <h1>Dell G15 Overheating or Fans Screaming? Try the Free Fixes First</h1>
           <p class="lede">The G15 is Dell&rsquo;s budget gaming laptop, and running hot is a common complaint &mdash; the 5510, 5511 and 5515 all have long threads about it on Dell&rsquo;s own community forum. The good news: a surprising number of overheating G15s are fixed for free. This page gives you those fixes first. Then, if yours is a two-to-four-year-old machine that still sounds like a jet, we&rsquo;ll give you the honest hardware answer &mdash; and a quote before anyone touches a screw. We&rsquo;re independent Dell specialists in Bournemouth (Dell resellers since 2001, not authorised or endorsed by Dell), family-run since 1995.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="#fixflow" class="button secondary button--lg">Fix it with me</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -822,14 +827,14 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Sorted{mins}. Nice work.</h3><p>Play or render for twenty minutes and check the fans and temperatures again.</p><div class="ff-plan"><b>Rather have it looked after?</b> On a 365 support plan every computer gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time. Home &pound;18.25 per computer a month, business from &pound;24.38, rolling monthly.</div><div class="ff-cta"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Still hot after all five free fixes? That is the two-to-four-year fan de-dust and repaste, and we quote first.</h3><p>Tell us the model and the age; we quote the thermal service first and collect free across Dorset.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Still hot after all five free fixes? That is the two-to-four-year fan de-dust and repaste, and we quote first.</h3><p>Tell us the model and the age; we quote the thermal service first and collect free across Dorset.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">Dell G15 Overheating or Fans Screaming? Try the Free Fixes First - the fix order (365techies.co.uk/dell-g15-overheating/)
 1. Hard, flat surface only: Hard, flat surface only. The G15 pulls most of its cool air through the underside. On a bed, sofa, carpet or your lap, that intake is smothered and temperatures climb within minutes. A desk or even a hardback book makes a measurable difference. It sounds too simple to matter, but it’s a common cause.
 2. Clear the vents of dust: Clear the vents of dust. Power off, unplug, and use a can of compressed air in short bursts through the rear and side vents and the underside intake grille. If a grey mat of dust puffs out, you’ve found a big part of your problem. This matches Dell’s own published overheating guidance — dust on the fans and heatsink fins is the first thing they tell owners to rule out.
 3. Use Game Shift (G-mode): Use Game Shift (G-mode). Press Fn + F9 (the key with the little ‘G’) to toggle Game Shift, which runs the fans at maximum during demanding games. It’s loud by design, but that’s the cooling headroom Dell built in — many owners never discover it exists.
 4. Update the BIOS: Update the BIOS. Dell has shipped fan-curve and thermal-behaviour changes for G15 models in BIOS updates. Put your Service Tag into dell.com/support and install any pending BIOS and thermal-related updates. Plug the charger in first and don’t interrupt it.
 5. Check your thermal profile: Check your thermal profile. In the Dell power/thermal software your G15 shipped with (Dell Power Manager on some models, the command-centre app on others), make sure you’re not stuck in a “Quiet” profile while gaming — it deliberately holds fan speed down and lets temperatures rise. “Ultra Performance” or “Performance” prioritises cooling.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -897,7 +902,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">Our service</p>
         <h2 class="section-title" data-title>Quote first, free collection &mdash; no posting your laptop to London<span class="title-underline"></span></h2>
-<p>Most specialists for Dell gaming thermal work are mail-in operations: you box the machine up and post it away. We quote each job individually, and we do one thing differently: <strong>your G15 never goes in the post</strong>.</p><p>Here&rsquo;s how it works with us:</p><ul><li><strong>Tell us the model and symptoms.</strong> Call 01202 775566, text 07520 615332, or use the booking form. The model number (5510, 5511, 5515, 5520, 5530&hellip;) is on the sticker underneath.</li><li><strong>Free collection.</strong> We collect from your home or workplace anywhere across Bournemouth, Christchurch, Poole and the wider Dorset area &mdash; no courier, no packaging anxiety, no walk-in shop needed (we don&rsquo;t have one; collection is genuinely how we work).</li><li><strong>Diagnosis first, then a quote.</strong> We test under load, confirm whether it&rsquo;s dust, paste, a failing fan or something a thermal service won&rsquo;t fix, and call you with a clear quote <em>before</em> any work starts. If the honest answer is &ldquo;don&rsquo;t spend money on this machine&rdquo;, that&rsquo;s what we&rsquo;ll say.</li><li><strong>The full thermal service.</strong> Fan and heatsink de-dust, CPU/GPU repaste with quality compound, BIOS brought up to date, thermal profile and Game Shift set up sensibly, then a sustained load test before it comes back to you.</li></ul><p>We&rsquo;re a family-run firm, trading since 1995, rated 4.9 on Google &mdash; and you&rsquo;ll deal with the same faces from first call to return visit. We&rsquo;re independent Dell specialists and long-standing Dell resellers, not a Dell-authorised repair centre, which is exactly why we can give you a straight answer rather than a warranty-script one. (If your G15 is still under Dell warranty, use Dell&rsquo;s warranty route first &mdash; it&rsquo;s already paid for.)</p>
+<p>Most specialists for Dell gaming thermal work are mail-in operations: you box the machine up and post it away. We quote each job individually, and we do one thing differently: <strong>your G15 never goes in the post</strong>.</p><p>Here&rsquo;s how it works with us:</p><ul><li><strong>Tell us the model and symptoms.</strong> Call 01202&nbsp;775566, text 07520&nbsp;615332, or use the booking form. The model number (5510, 5511, 5515, 5520, 5530&hellip;) is on the sticker underneath.</li><li><strong>Free collection.</strong> We collect from your home or workplace anywhere across Bournemouth, Christchurch, Poole and the wider Dorset area &mdash; no courier, no packaging anxiety, no walk-in shop needed (we don&rsquo;t have one; collection is genuinely how we work).</li><li><strong>Diagnosis first, then a quote.</strong> We test under load, confirm whether it&rsquo;s dust, paste, a failing fan or something a thermal service won&rsquo;t fix, and call you with a clear quote <em>before</em> any work starts. If the honest answer is &ldquo;don&rsquo;t spend money on this machine&rdquo;, that&rsquo;s what we&rsquo;ll say.</li><li><strong>The full thermal service.</strong> Fan and heatsink de-dust, CPU/GPU repaste with quality compound, BIOS brought up to date, thermal profile and Game Shift set up sensibly, then a sustained load test before it comes back to you.</li></ul><p>We&rsquo;re a family-run firm, trading since 1995, rated 4.9 on Google &mdash; and you&rsquo;ll deal with the same faces from first call to return visit. We&rsquo;re independent Dell specialists and long-standing Dell resellers, not a Dell-authorised repair centre, which is exactly why we can give you a straight answer rather than a warranty-script one. (If your G15 is still under Dell warranty, use Dell&rsquo;s warranty route first &mdash; it&rsquo;s already paid for.)</p>
       </div>
     </section>
     <section id="s5" class="section" aria-label="When a thermal service is worth it &mdash; and when it isn&rsquo;t">
@@ -920,7 +925,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
 <ul><li><a href="/laptop-overheating/">Any laptop overheating</a> &mdash; the free fixes for every make, and what our free app shows</li><li><a href="/alienware-dell-g-series-repair-bournemouth/">Alienware &amp; Dell G-Series repair in Bournemouth</a> &mdash; the pillar page for the whole Dell gaming range</li><li><a href="/dell-laptop-repair-bournemouth/">Dell laptop repair in Bournemouth</a> &mdash; every Dell laptop fault, one honest starting point</li><li><a href="/book-service/">Book a repair or thermal service</a> &mdash; pick a time that suits you</li><li><a href="/refurbished-dell-laptops-bournemouth/">Refurbished Dell laptops</a> &mdash; business-grade Latitude machines from &pound;510 if the gaming days are over</li><li><a href="/dell-it-support-dorset/">Dell IT support in Dorset</a> &mdash; the full Dell hub</li></ul>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -974,7 +979,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="dpan__card">
         <p class="dpan__kicker">Still stuck?</p>
         <h2 class="dpan__title">Fans screaming and frames dropping?</h2>
-        <p class="dpan__lede">Tell us your G15 model and what it&rsquo;s doing &mdash; we&rsquo;ll say honestly whether it needs a thermal service, quote it first, and collect it for free anywhere in Bournemouth, Christchurch, Poole or wider Dorset. Call 01202 775566 (Mon&ndash;Fri, 9&ndash;5) or text 07520 615332.</p>
+        <p class="dpan__lede">Tell us your G15 model and what it&rsquo;s doing &mdash; we&rsquo;ll say honestly whether it needs a thermal service, quote it first, and collect it for free anywhere in Bournemouth, Christchurch, Poole or wider Dorset. Call 01202&nbsp;775566 (Mon&ndash;Fri, 9&ndash;5) or text 07520&nbsp;615332.</p>
         <div class="dpan__grid">
           <div class="dpan__col hp-c-fix">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>We&rsquo;ll get to the bottom of it</p>
@@ -997,7 +1002,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
             <div class="dpan__cta"><a class="dpan__btn" href="/monthly-it-support/">See plans &amp; prices</a><a class="dpan__link" href="/free-pc-health-check/">Or get our free app</a></div>
           </div>
         </div>
-        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202 775566 &#8594;</a></p>
+        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202&nbsp;775566 &#8594;</a></p>
       </div>
       <script>
       /* plan_cta: which link people take out of the fix panel (same event as the keep bands and fix-flow endings) */
@@ -1245,8 +1250,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1301,7 +1306,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

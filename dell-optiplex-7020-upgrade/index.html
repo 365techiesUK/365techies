@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/dell-optiplex-7020-upgrade/#webpage",
       "url": "https://365techies.co.uk/dell-optiplex-7020-upgrade/",
       "name": "OptiPlex 7020 (2014) Upgrade",
-      "description": "Is the original OptiPlex 7020 (2014) still good? It can&rsquo;t run Windows 11 officially, and Windows 10 support ended Oct 2025. Honest upgrade-or-replace advice from Bournemouth&rsquo;s family-run Dell specialists.",
+      "description": "Is the original OptiPlex 7020 (2014) still good? It can’t run Windows 11 officially, and Windows 10 support ended Oct 2025. Honest upgrade-or-replace advice from Bournemouth’s family-run Dell specialists.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -300,7 +306,7 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/dell-optiplex-7020-upgrade/#service",
       "name": "OptiPlex 7020 (2014) Upgrade Service, Dorset",
-      "description": "Is the original OptiPlex 7020 (2014) still good? It can&rsquo;t run Windows 11 officially, and Windows 10 support ended Oct 2025. Honest upgrade-or-replace advice from Bournemouth&rsquo;s family-run Dell specialists.",
+      "description": "Is the original OptiPlex 7020 (2014) still good? It can’t run Windows 11 officially, and Windows 10 support ended Oct 2025. Honest upgrade-or-replace advice from Bournemouth’s family-run Dell specialists.",
       "serviceType": "OptiPlex 7020 (2014) Upgrade Service, Dorset",
       "areaServed": {
         "@type": "AdministrativeArea",
@@ -320,13 +326,13 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Get an honest triage",
-          "text": "Call 01202 775566 or text 07520 615332 and tell us what your OptiPlex 7020 (2014) does day to day. If an SSD or RAM upgrade genuinely makes sense for offline or light use, we&rsquo;ll say so and quote just that."
+          "text": "Call 01202 775566 or text 07520 615332 and tell us what your OptiPlex 7020 (2014) does day to day. If an SSD or RAM upgrade genuinely makes sense for offline or light use, we’ll say so and quote just that."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Pick the successor and get a quote",
-          "text": "If it&rsquo;s time to replace, choose a refurbished OptiPlex 3080 or 3090 online at /dell-hardware/#pick &mdash; check availability, get a quote, and see exactly how much faster it is than your current machine."
+          "text": "If it’s time to replace, choose a refurbished OptiPlex 3080 or 3090 online at /dell-hardware/#pick — check availability, get a quote, and see exactly how much faster it is than your current machine."
         },
         {
           "@type": "HowToStep",
@@ -338,7 +344,7 @@
           "@type": "HowToStep",
           "position": 4,
           "name": "Old machine wiped and recycled",
-          "text": "We securely wipe your old 7020&rsquo;s drive and responsibly recycle the machine, with a 12-month return-to-base guarantee on the replacement &mdash; extended to 5 years on a 365 support plan."
+          "text": "We securely wipe your old 7020’s drive and responsibly recycle the machine, with a 12-month return-to-base guarantee on the replacement — extended to 5 years on a 365 support plan."
         }
       ]
     },
@@ -351,7 +357,7 @@
           "name": "Can a Dell OptiPlex 7020 (2014) run Windows 11?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not officially. Windows 11 requires an 8th-generation Intel processor or newer plus TPM 2.0, and the original 7020&rsquo;s 4th-generation chips don&rsquo;t meet either requirement. Bypass tricks exist, but Microsoft doesn&rsquo;t guarantee updates on unsupported installs, so we honestly recommend against them."
+            "text": "Not officially. Windows 11 requires an 8th-generation Intel processor or newer plus TPM 2.0, and the original 7020’s 4th-generation chips don’t meet either requirement. Bypass tricks exist, but Microsoft doesn’t guarantee updates on unsupported installs, so we honestly recommend against them."
           }
         },
         {
@@ -359,7 +365,7 @@
           "name": "Is the OptiPlex 7020 (2014) still good in 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "As hardware, it&rsquo;s a testament to Dell&rsquo;s build quality &mdash; many still run fine. But Windows 10 support ended on 14 October 2025 and the original 2014 7020 can&rsquo;t officially run Windows 11, so it&rsquo;s no longer safe as an everyday internet-connected machine. For offline or very light duties, it can still earn its keep."
+            "text": "As hardware, it’s a testament to Dell’s build quality — many still run fine. But Windows 10 support ended on 14 October 2025 and the original 2014 7020 can’t officially run Windows 11, so it’s no longer safe as an everyday internet-connected machine. For offline or very light duties, it can still earn its keep."
           }
         },
         {
@@ -367,7 +373,7 @@
           "name": "Is Windows 10 still safe to use on my OptiPlex 7020 (2014)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Free Windows 10 security updates ended on 14 October 2025; a PC is now patched only if it is enrolled in Extended Security Updates, which run to 12 October 2027. The machine won&rsquo;t suddenly stop working, but every month online without patches is a growing risk &mdash; especially for email, banking and anything involving passwords."
+            "text": "Free Windows 10 security updates ended on 14 October 2025; a PC is now patched only if it is enrolled in Extended Security Updates, which run to 12 October 2027. The machine won’t suddenly stop working, but every month online without patches is a growing risk — especially for email, banking and anything involving passwords."
           }
         },
         {
@@ -375,7 +381,7 @@
           "name": "Is an SSD upgrade worth it on an OptiPlex 7020 (2014)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sometimes, yes &mdash; and we&rsquo;ll say so when it is. If the machine lives offline or does very light work, an SSD is a sensible, inexpensive way to keep it useful. If it&rsquo;s your daily online computer, an SSD can&rsquo;t fix the Windows 11 problem, so we&rsquo;d recommend putting the money towards a supported machine instead."
+            "text": "Sometimes, yes — and we’ll say so when it is. If the machine lives offline or does very light work, an SSD is a sensible, inexpensive way to keep it useful. If it’s your daily online computer, an SSD can’t fix the Windows 11 problem, so we’d recommend putting the money towards a supported machine instead."
           }
         },
         {
@@ -383,7 +389,7 @@
           "name": "What should I replace an OptiPlex 7020 (2014) with?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The natural successor is a refurbished OptiPlex 3080 (guide &pound;545) or 3090 (guide &pound;550) &mdash; same business-grade family, several generations newer, with 16GB RAM, a new 1TB Samsung 990 PRO SSD, Windows 11 properly set up and your data moved across. You can pick one and get a quote at /dell-hardware/#pick."
+            "text": "The natural successor is a refurbished OptiPlex 3080 (guide £545) or 3090 (guide £550) — same business-grade family, several generations newer, with 16GB RAM, a new 1TB Samsung 990 PRO SSD, Windows 11 properly set up and your data moved across. You can pick one and get a quote at /dell-hardware/#pick."
           }
         },
         {
@@ -391,7 +397,7 @@
           "name": "Will you move my files, photos and email to the new computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; data transfer is included in every replacement price. Documents, photos, email and browser favourites come across, and the new machine arrives set up and ready to use rather than factory-fresh in a box."
+            "text": "Yes — data transfer is included in every replacement price. Documents, photos, email and browser favourites come across, and the new machine arrives set up and ready to use rather than factory-fresh in a box."
           }
         },
         {
@@ -399,7 +405,7 @@
           "name": "What happens to my old OptiPlex 7020 (2014)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We securely wipe the drive so nothing readable remains, then responsibly recycle the machine. See our secure IT disposal page for how that works. You never have to worry about your old data turning up somewhere it shouldn&rsquo;t."
+            "text": "We securely wipe the drive so nothing readable remains, then responsibly recycle the machine. See our secure IT disposal page for how that works. You never have to worry about your old data turning up somewhere it shouldn’t."
           }
         },
         {
@@ -407,14 +413,13 @@
           "name": "Do you have a shop I can bring it to?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No walk-in shop &mdash; we come to you across Bournemouth, Christchurch, Poole and Dorset (priced before we come), offer free local collection for hands-on work, and can meet at the Kinson Community Centre by appointment. Most support happens remotely. Call 01202 775566 or text 07520 615332, Mon&ndash;Fri 9&ndash;5."
+            "text": "No walk-in shop — we come to you across Bournemouth, Christchurch, Poole and Dorset (priced before we come), offer free local collection for hands-on work, and can meet at the Kinson Community Centre by appointment. Most support happens remotely. Call 01202 775566 or text 07520 615332, Mon–Fri 9–5."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -452,8 +457,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -546,7 +551,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -682,7 +687,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -694,11 +699,11 @@
           <h1>Your OptiPlex 7020 (2014) is still running. Here&rsquo;s the honest truth about what to do next.</h1>
           <p class="lede">The original OptiPlex 7020 (2014) is now well over a decade old &mdash; and plenty are still quietly working away in Dorset homes and offices. That says everything about Dell&rsquo;s business-grade build quality. But with Windows 10 support now ended and the 7020 unable to run Windows 11 officially, it&rsquo;s genuinely time for a plan. We&rsquo;ll help you make one, without any hard sell.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -751,7 +756,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">No drama</p>
         <h2 class="section-title" data-title>Switching without the stress<span class="title-underline"></span></h2>
-<p>The thing that keeps most people on an old machine isn&rsquo;t the money &mdash; it&rsquo;s the dread of moving everything. So we handle that:</p><ul><li><strong>Your data comes with you.</strong> Documents, photos, email and browser favourites moved across as part of the price.</li><li><strong>Windows 11 Home or Pro, professionally set up</strong> &mdash; updates done, printer connected, sensible settings from day one.</li><li><strong>Optional &pound;49 Setup Pack</strong> &mdash; full home or business setup, 30 days of remote support, and a full service check at the 30-day mark.</li><li><strong>Your old 7020 handled properly.</strong> Data <a href="/secure-it-disposal/">securely wiped and the machine responsibly recycled</a> &mdash; nothing readable leaves your ownership.</li></ul><p>We&rsquo;re a family team, so you deal with the same faces throughout &mdash; and we call before we connect, every time. Mon&ndash;Fri 9&ndash;5 on <strong>01202 775566</strong>, or text <strong>07520 615332</strong>.</p>
+<p>The thing that keeps most people on an old machine isn&rsquo;t the money &mdash; it&rsquo;s the dread of moving everything. So we handle that:</p><ul><li><strong>Your data comes with you.</strong> Documents, photos, email and browser favourites moved across as part of the price.</li><li><strong>Windows 11 Home or Pro, professionally set up</strong> &mdash; updates done, printer connected, sensible settings from day one.</li><li><strong>Optional &pound;49 Setup Pack</strong> &mdash; full home or business setup, 30 days of remote support, and a full service check at the 30-day mark.</li><li><strong>Your old 7020 handled properly.</strong> Data <a href="/secure-it-disposal/">securely wiped and the machine responsibly recycled</a> &mdash; nothing readable leaves your ownership.</li></ul><p>We&rsquo;re a family team, so you deal with the same faces throughout &mdash; and we call before we connect, every time. Mon&ndash;Fri 9&ndash;5 on <strong>01202&nbsp;775566</strong>, or text <strong>07520&nbsp;615332</strong>.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -762,7 +767,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="section" aria-label="Free PC health check" id="health-check-link">
       <div class="wrap" style="max-width:980px">
         <p class="eyebrow mono">CHECK YOUR OWN PC</p>
@@ -806,7 +811,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>Do you have a shop I can bring it to?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>No walk-in shop &mdash; we come to you across Bournemouth, Christchurch, Poole and Dorset (priced before we come), offer free local collection for hands-on work, and can meet at the Kinson Community Centre by appointment. Most support happens remotely. Call 01202 775566 or text 07520 615332, Mon&ndash;Fri 9&ndash;5.</p></div>
+          <div class="faq__ans"><p>No walk-in shop &mdash; we come to you across Bournemouth, Christchurch, Poole and Dorset (priced before we come), offer free local collection for hands-on work, and can meet at the Kinson Community Centre by appointment. Most support happens remotely. Call 01202&nbsp;775566 or text 07520&nbsp;615332, Mon&ndash;Fri 9&ndash;5.</p></div>
         </details>
         </div>
       </div>
@@ -814,12 +819,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Not sure whether to upgrade or replace?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>Tell us what your OptiPlex 7020 (2014) does all day and we&rsquo;ll give you a straight answer &mdash; even if that answer is &ldquo;keep it&rdquo;. Call 01202 775566, text 07520 615332, or pick a successor and get a quote online.</p>
+        <p class="lede lede--center" data-reveal>Tell us what your OptiPlex 7020 (2014) does all day and we&rsquo;ll give you a straight answer &mdash; even if that answer is &ldquo;keep it&rdquo;. Call 01202&nbsp;775566, text 07520&nbsp;615332, or pick a successor and get a quote online.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="/dell-hardware/#pick" class="button primary button--lg">Plan My Upgrade</a>
-          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1061,8 +1066,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1117,7 +1122,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

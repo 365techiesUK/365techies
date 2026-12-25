@@ -39,7 +39,7 @@ T1_FILM = ("AqKPq0a-qNo", 111, None, "Techies One: free email, letters, sums and
 # The Virgin Media -> Junara Short (37.6 s, reels/shorts-2026-10-15 info-a; facts re-checked on Virgin's page 19 Oct 2026).
 # Owner, 19 Oct: "Publish the private Junara Short and add it to the page".
 # The Spec Checker Short (30.9 s, reels/shorts-2026-10-15 cuts: the checker + its benchmark on a real PC; matched against
-# js/spec-checker.js 19 Oct) - made PUBLIC 19 Oct (owner: "put that short live ... get views ... when people go to our
+# js/spec-checker.js 19 Oct; that script is js/spec-panel.js since 25 Dec) - made PUBLIC 19 Oct (owner: "put that short live ... get views ... when people go to our
 # page") - and the full PC specs how-to it is cut from (1:47, public since 14 Oct).
 SPEC_SHORT = ("_GVi_FQNeAM", 31, None, "Check Your PC Free and Score It Out of 100")
 PC_SPECS_FILM = ("T3t0g2Z9DVI", 107, None, "How to Check Your PC Specs - 3 Free Ways (Windows 11)")

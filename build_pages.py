@@ -39,8 +39,9 @@ def _jsv(name):
             return _h.sha1(_f.read().replace(b"\r\n", b"\n")).hexdigest()[:8]
     except Exception:
         return TODAY
-SPECV = _jsv("spec-checker.js")
-BENCHV = _jsv("pcbench.js")
+SPECV = _jsv("spec-panel.js")
+BENCHV = _jsv("pcbench-panel.js")
+WIFIV = _jsv("wifi-test.js")
 # Per-page attributes on <main>: data-cv marks the scene-heavy pages that get content-visibility on phones
 # (the static home page carries it by hand). Volatile in the content hash, see _VOLATILE.
 MAIN_ATTRS = {"dell-hardware": " data-cv"}
@@ -170,10 +171,29 @@ _VOLATILE = [
     (_cdre.compile(r'365-pc-manager-setup-v\d+\.exe'), '365-pc-manager-setup-vX.exe'),
     (_cdre.compile(r'<span class="t1v">[^<]*</span>'), '<span class="t1v"></span>'),
     (_cdre.compile(r'\?v=[\w.\-]+'), '?v=X'),
+    # 25 Dec 2026: the benchmark and spec checker scripts were rewritten together with their pages, so they went live under
+    # new file names (the old pages kept the old files until the pages changed). A script's file name is plumbing.
+    (_cdre.compile(r'/js/pcbench-panel\.min\.js'), '/js/pcbench.min.js'),
+    (_cdre.compile(r'/js/spec-panel\.min\.js'), '/js/spec-checker.min.js'),
     (_cdre.compile(r'checked on \d{1,2} \w+ \d{4}', _cdre.I), 'checked on X'),
     (_cdre.compile(r'Dates checked: \d{1,2} \w+ \d{4}', _cdre.I), 'Dates checked: X'),
     (_cdre.compile(r'Checked: \d{1,2} \w+ \d{4}', _cdre.I), 'Checked: X'),
     (_cdre.compile(r'portal build [^<]*'), 'portal build X'),
+    # 24 Dec 2026: the laptop picture beside a guide's heading (guide_pics.py) and the same picture as its share card are
+    # illustration, not advice: adding or changing one must not re-date the guide.
+    (_cdre.compile(r'\s*<figure class="gpic[^"]*">.*?</figure>', _cdre.S), ''),
+    (_cdre.compile(r'https://365techies\.co\.uk/images/guide/[\w-]+\.jpg'), 'https://365techies.co.uk/og-image.jpg'),
+    # 24 Dec 2026: the logo named in an article's publisher block moved to the new ring logo. Mapped to its old address, so no re-base.
+    (_cdre.compile(r'https://365techies\.co\.uk/images/logo-365-techies\.png'), 'https://365techies.co.uk/logo.jpg'),
+    # 24 Dec 2026: who we are (BUSINESS_NODE), where a service reaches (areaServed) and three shared lines - the contact line
+    # under every closing band, the trust line above a guide's questions and the "fix this now" box - are the same on
+    # hundreds of pages. Rewording one is not new advice, so it must not re-date them. Re-based once with REBASE_HASHES=1
+    # with these rules in place, before any of the five was changed.
+    (_cdre.compile(r'\n    \{\n      "@type": \[\n        "LocalBusiness",\n        "ProfessionalService"\n      \],\n      "@id": "https://365techies\.co\.uk/#business",.*?\n    \}', _cdre.S), '\n    {BUSINESS}'),
+    (_cdre.compile(r'"areaServed":\s*(?:\{[^{}]*\}|\[[^\[\]]*\])'), '"areaServed":"X"'),
+    (_cdre.compile(r'\s*<p class="cta__contact mono"[^>]*>.*?</p>', _cdre.S), ''),
+    (_cdre.compile(r'\s*<p class="trust-line mono"[^>]*>.*?</p>', _cdre.S), ''),
+    (_cdre.compile(r'\s*<section class="section" aria-label="Fix this now with remote support">.*?</section>', _cdre.S), ''),
 ]
 
 
@@ -233,7 +253,7 @@ except Exception:
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://365techies.co.uk"
-CSSV = "126"   # bumped 2026-12-21: site refresh (white panels, tighter sections, folded footer). Earlier: v125 2026-12-19: the menu bar shows from 1340px wide (was 1560), buttons on the right fold to icons to make room. Earlier: v124 2026-11-13: labels in the body font (--font-mono is the label face, --font-code for real code) + SOS white on red in light. Earlier: v123 2026-11-12: light theme by default, dark by choice (light_theme.py + css/light-extra.css). Earlier: v122 2026-10-12: backdrop blur OFF on every screen (it was phones only) - the owner's video of the header and hero card flickering in Chrome on a customer's Dell 9020 (69 blurred elements on one page, two of them fixed). Earlier: v121 2026-10-10: links inside IT Advice posts styled like prose links (.article p a - they were the same colour as the text, no underline). Earlier: v120 2026-10-06: phones with big text (Chrome turns the text size into page zoom: 180-330 px wide) - the menu button stays on screen, slimmer header/Call bar, cookie note stacks, headings wrap. Earlier: v119 2026-10-03: links inside FAQ answers styled like prose links (they were invisible). Earlier: v118 2026-10-02 (2nd): the accessibility button moves into the strip left of the open phone menu, off its arrows. Earlier: v117 2026-10-02: the menus reorganised (nav check) - Services, Free Tools and Get Help open as three-column panels (.dropdown--mega). Earlier: v116 2026-09-26: the shared first-screen CSS moved into styles.css (was inlined in 520 pages) + compact phone tiles (site audit items 2 + 4). Earlier: v115 2026-09-25: phone footer folds into accordions + badge grid (it was 8,316 px at 390 wide). Earlier: v114 2026-09-14 (2nd): accessibility audit (tooltip box, breadcrumb contrast, focus ring, reveal on focus, clip). Earlier: v113 2026-09-14: performance audit (scenes paused off screen, content-visibility on phones, self-hosted body fonts, compositor glows). Earlier: v112 2026-09-13 (9th): inline form messages + jargon-term hint (UX audit item 6). Earlier: v111 2026-09-13 (8th): the phone cookie banner as one strip (UX audit item 4). Earlier: v110 2026-09-13 (7th): 12px floor for readable phone text (UX audit item 3). Earlier: v109 2026-09-13 (6th): tap-target padding on breadcrumb/towns/byline links (UX audit item 2); also retires v108, whose URL was requested before the file landed. Earlier: v108 2026-09-13 (5th): phone heroes under one screen (UX audit item 1). Earlier: v107 2026-09-13 (4th): the hero byline (.page-hero__byline). Earlier: v106 2026-09-13 (3rd): metric-matched local fallback fonts (size-adjust/ascent/descent overrides) so the web-font swap moves nothing; the lab home CLS of 0.169 was entirely the swap (SEO audit item 6). Earlier: v105 2026-09-13 (2nd): the phone cookie banner pins under the header, not over the hero Call button. Earlier: v104 2026-09-13: the Text size pill is an icon at bottom-right on phones (nav audit: it covered the hero Call button). Earlier: v103 2026-09-07: scam alert in the strip + homepage band, strip re-timed to 85s. Earlier: v102 2026-09-05 (3rd): mobile-menu contact links lifted to a 44px tap target. Earlier the same day: v101 = the >=1960 header expand moved to 2040 so "Contact" is never clipped. Earlier the same day: v100 = the A+ text steps hand the nav to the hamburger instead of clipping it (nav audit). Earlier: v99 2026-09-02: hero console card no longer tilted. Earlier: v98   # bumped 2026-09-02 again: v97 was poisoned in the SiteGround proxy by a pre-completion page load (old CSS cached under the new URL for browsers; curl variants showed MISS). NEVER load a page carrying a new ?v= until the deploy run is completed+success. v97 = 2026-09-02 (live-map launcher + overlay).   # bumped 2026-09-02 (Bournemouth365 live-map launcher + overlay). Earlier: v96 2026-08-27 (skip-link could not be outgrown by the a11y ladder). Earlier: v95 2026-08-19 (proof bar replaces the duplicate reviews teaser). Earlier: v94 2026-08-17 (status strip rebuild). Earlier the same day: v88 was poisoned in the SiteGround proxy by a pre-deploy probe (see deploy-hash-sync-blindspot); NEVER request a new ?v= URL before the deploy that ships it is confirmed complete
+CSSV = "127"   # bumped 2026-12-25: the refresh (css/stage.css: colour tiles, lifelike pictures, plan pages, the free tools; slim cookie strip). Earlier: v126 2026-12-21: site refresh (white panels, tighter sections, folded footer). Earlier: v125 2026-12-19: the menu bar shows from 1340px wide (was 1560), buttons on the right fold to icons to make room. Earlier: v124 2026-11-13: labels in the body font (--font-mono is the label face, --font-code for real code) + SOS white on red in light. Earlier: v123 2026-11-12: light theme by default, dark by choice (light_theme.py + css/light-extra.css). Earlier: v122 2026-10-12: backdrop blur OFF on every screen (it was phones only) - the owner's video of the header and hero card flickering in Chrome on a customer's Dell 9020 (69 blurred elements on one page, two of them fixed). Earlier: v121 2026-10-10: links inside IT Advice posts styled like prose links (.article p a - they were the same colour as the text, no underline). Earlier: v120 2026-10-06: phones with big text (Chrome turns the text size into page zoom: 180-330 px wide) - the menu button stays on screen, slimmer header/Call bar, cookie note stacks, headings wrap. Earlier: v119 2026-10-03: links inside FAQ answers styled like prose links (they were invisible). Earlier: v118 2026-10-02 (2nd): the accessibility button moves into the strip left of the open phone menu, off its arrows. Earlier: v117 2026-10-02: the menus reorganised (nav check) - Services, Free Tools and Get Help open as three-column panels (.dropdown--mega). Earlier: v116 2026-09-26: the shared first-screen CSS moved into styles.css (was inlined in 520 pages) + compact phone tiles (site audit items 2 + 4). Earlier: v115 2026-09-25: phone footer folds into accordions + badge grid (it was 8,316 px at 390 wide). Earlier: v114 2026-09-14 (2nd): accessibility audit (tooltip box, breadcrumb contrast, focus ring, reveal on focus, clip). Earlier: v113 2026-09-14: performance audit (scenes paused off screen, content-visibility on phones, self-hosted body fonts, compositor glows). Earlier: v112 2026-09-13 (9th): inline form messages + jargon-term hint (UX audit item 6). Earlier: v111 2026-09-13 (8th): the phone cookie banner as one strip (UX audit item 4). Earlier: v110 2026-09-13 (7th): 12px floor for readable phone text (UX audit item 3). Earlier: v109 2026-09-13 (6th): tap-target padding on breadcrumb/towns/byline links (UX audit item 2); also retires v108, whose URL was requested before the file landed. Earlier: v108 2026-09-13 (5th): phone heroes under one screen (UX audit item 1). Earlier: v107 2026-09-13 (4th): the hero byline (.page-hero__byline). Earlier: v106 2026-09-13 (3rd): metric-matched local fallback fonts (size-adjust/ascent/descent overrides) so the web-font swap moves nothing; the lab home CLS of 0.169 was entirely the swap (SEO audit item 6). Earlier: v105 2026-09-13 (2nd): the phone cookie banner pins under the header, not over the hero Call button. Earlier: v104 2026-09-13: the Text size pill is an icon at bottom-right on phones (nav audit: it covered the hero Call button). Earlier: v103 2026-09-07: scam alert in the strip + homepage band, strip re-timed to 85s. Earlier: v102 2026-09-05 (3rd): mobile-menu contact links lifted to a 44px tap target. Earlier the same day: v101 = the >=1960 header expand moved to 2040 so "Contact" is never clipped. Earlier the same day: v100 = the A+ text steps hand the nav to the hamburger instead of clipping it (nav audit). Earlier: v99 2026-09-02: hero console card no longer tilted. Earlier: v98   # bumped 2026-09-02 again: v97 was poisoned in the SiteGround proxy by a pre-completion page load (old CSS cached under the new URL for browsers; curl variants showed MISS). NEVER load a page carrying a new ?v= until the deploy run is completed+success. v97 = 2026-09-02 (live-map launcher + overlay).   # bumped 2026-09-02 (Bournemouth365 live-map launcher + overlay). Earlier: v96 2026-08-27 (skip-link could not be outgrown by the a11y ladder). Earlier: v95 2026-08-19 (proof bar replaces the duplicate reviews teaser). Earlier: v94 2026-08-17 (status strip rebuild). Earlier the same day: v88 was poisoned in the SiteGround proxy by a pre-deploy probe (see deploy-hash-sync-blindspot); NEVER request a new ?v= URL before the deploy that ships it is confirmed complete
 HERITAGE_DIMS = {'heritage-01.jpg': (1400, 787), 'heritage-02.jpg': (787, 1400), 'heritage-03.jpg': (1400, 787), 'heritage-04.jpg': (1400, 787), 'heritage-05.jpg': (787, 1400), 'heritage-07.jpg': (1400, 787), 'heritage-kinson.jpg': (1200, 710), 'heritage-moordown.jpg': (1400, 788), 'heritage-stock.jpg': (1400, 788), 'heritage-storefront.jpg': (1024, 683)}
 try:
     from hero_scenes import SCENES as HERO_SCENES
@@ -327,18 +347,6 @@ def gc_badge(variant=None, label="Payments powered by", h=22):
             f'border:1px solid rgba(125,170,220,.22);border-radius:999px;'
             f'background:rgba(125,170,220,.06)">{lab}{img}</span>')
 
-GC_NOTE = '''    <section class="section section--alt" aria-label="Direct Debit payments">
-      <div class="wrap wrap--narrow" style="text-align:center">
-        <p class="eyebrow eyebrow--center mono" data-reveal>// SIMPLE MONTHLY PAYMENTS</p>
-        <h2 class="section-title section-title--center" data-title>Pay monthly by Direct Debit<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>Pay monthly by secure Direct Debit, powered by GoCardless. Tell us your setup and we&rsquo;ll send your secure sign-up link the same working day — no card to re-enter each month, no contract, change or cancel anytime.</p>
-        <div style="display:flex;justify-content:center;margin-top:1.6rem" data-reveal>''' + gc_badge() + '''</div>
-        <div class="partner-badges" style="justify-content:center;margin-top:1rem" data-reveal>
-          <span class="partner-badge partner-badge--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>FCA-regulated payments</span>
-          <span class="partner-badge partner-badge--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cancel anytime</span>
-        </div>
-      </div>
-    </section>'''
 HUBSPOT_REGION = "eu1"
 
 IMPORTMAP = '{ "imports": { "three": "/js/vendor/three-0.165.0-three.module.js?v=1" } }'
@@ -1008,7 +1016,33 @@ VIS_BEACON = "" if not VISITORS_WORKER else (
     '}catch(e){}})();</script>\n')
 
 
+# 24 Dec 2026: a guide with a plain heading gets the laptop beside it on computers, showing what the visitor is looking at
+# (guide_pics.py). The same picture is its share card and the picture named in its schema. Phones never download it.
+import guide_pics as _gp
+import plan_ui as _PU
+import html as _html_mod
+_GP_HERO = re.compile(r'(<section class="page-hero" aria-label="Introduction">.*?)(\n      </div>\n    </section>)', re.S)
+_GP_PHONE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+def _guide_picture(slug, content, schema_json, og_image):
+    key = _gp.GUIDES.get(slug)
+    if not key:
+        return content, schema_json, og_image
+    name, alt = _gp.PICS[key]
+    u = f"/images/guide/{name}"
+    h1 = re.search(r'<h1>(.*?)</h1>', content, re.S)
+    lng = " gpic--long" if h1 and len(_html_mod.unescape(re.sub(r"<[^>]+>", "", h1.group(1)))) > 70 else ""   # a long headline gets smaller letters
+    fig = (f'\n        <figure class="gpic{lng}"><picture><source media="(max-width:999px)" srcset="{_GP_PHONE}">'
+           f'<source type="image/avif" srcset="{u}-720.avif 720w, {u}-1150.avif 1153w" sizes="(min-width:1620px) 680px, 42vw">'
+           f'<img src="{u}-720.webp" width="1153" height="770" alt="{alt}" decoding="async"></picture></figure>')
+    content, n = _GP_HERO.subn(lambda m: m.group(1) + fig + m.group(2), content, count=1)
+    if not n:
+        raise SystemExit(f"guide_pics: /{slug}/ no longer has a plain heading, take it out of GUIDES")
+    schema_json = re.sub(r'https://365techies\.co\.uk/og-image\.jpg(?!",\s*"logo")', f"{SITE}{u}.jpg", schema_json)
+    return content, schema_json, og_image or f"{u}.jpg"
+
+
 def page(slug, title, desc, og_title, schema_json, content, og_image=None, robots=None):
+    content, schema_json, og_image = _guide_picture(slug, content, schema_json, og_image)
     # the shared first-screen CSS moved into styles.css (26 Sep 2026): drop the empty inline tags its old call sites leave
     content = re.sub(r"[ \t]*<style>\s*</style>\n?", "", content)
     canon = f"{SITE}/{slug}/"
@@ -1219,7 +1253,7 @@ def page(slug, title, desc, og_title, schema_json, content, og_image=None, robot
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v={SEARCHV}" defer></script>
@@ -1262,7 +1296,7 @@ BUSINESS_NODE = {
     "@type": ["LocalBusiness", "ProfessionalService"], "@id": SITE + "/#business",
     "name": "365 Techies", "legalName": "365 Techies Limited", "url": SITE + "/",
     "telephone": "+441202775566", "email": "help@365techies.co.uk", "foundingDate": "1995",
-    "image": SITE + "/og-image.jpg", "logo": SITE + "/logo.jpg", "priceRange": "££",
+    "image": SITE + "/og-image.jpg", "logo": SITE + "/images/logo-365-techies.png", "priceRange": "££",
     # Every name real people and real backlinks actually use. "365techies" as one
     # word is not cosmetic: the 3-month GSC export shows "365 techies" (spaced)
     # at position 1 but "365techies" at position 29 on 96 impressions - people
@@ -1273,7 +1307,7 @@ BUSINESS_NODE = {
     # Tracxn and a pile of directory listings still call the business.
     "alternateName": ["365 Techies Ltd", "365techies", "365 Computers", "365 Computers Limited"],
     "slogan": "The IT support experts",
-    "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+    "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
     "currenciesAccepted": "GBP",
     "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
     "identifier": {"@type": "PropertyValue", "name": "Company registration number", "value": "11073501"},
@@ -1282,7 +1316,9 @@ BUSINESS_NODE = {
     "address": {"@type": "PostalAddress", "streetAddress": "Kinson Community Centre, Millhams Road, Kinson",
                 "addressLocality": "Bournemouth", "addressRegion": "Dorset", "postalCode": "BH10 7LH", "addressCountry": "GB"},
     "geo": {"@type": "GeoCoordinates", "latitude": 50.7192, "longitude": -1.8808},
-    "areaServed": [{"@type": "AdministrativeArea", "name": "Dorset"},
+    # 24 Dec 2026: the UK first - remote help and the monthly plans work anywhere in it (visits are Dorset and around)
+    "areaServed": [{"@type": "Country", "name": "United Kingdom"},
+                   {"@type": "AdministrativeArea", "name": "Dorset"},
                    {"@type": "AdministrativeArea", "name": "Bournemouth, Christchurch and Poole"},
                    {"@type": "AdministrativeArea", "name": "New Forest"}],
     "openingHoursSpecification": {"@type": "OpeningHoursSpecification",
@@ -1300,7 +1336,11 @@ BUSINESS_NODE = {
                "https://find-and-update.company-information.service.gov.uk/company/11073501",
                # Help & Kindness (Dorset community help directory) listing - live 2026-07-27,
                # confirmed by their CEO; two dofollow links back. Real third-party profile.
-               "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"],
+               "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+               # our own YouTube channel, LinkedIn page and Microsoft Store publisher page (24 Dec 2026)
+               "https://www.youtube.com/@365techies",
+               "https://www.linkedin.com/company/365techies/",
+               "https://apps.microsoft.com/search/publisher?name=365%20Techies"],
 }
 WEBSITE_NODE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
                 "name": "365 Techies", "alternateName": ["365techies", "365 Techies Ltd"],
@@ -1376,10 +1416,34 @@ SERVICE_OFFERS = {
 }
 # Fixed-price jobs done remotely for anyone in the UK (owner, 19 Dec 2026): their Service node says so,
 # instead of the "Dorset, UK" default, so search and AI answers don't read them as local-only.
-UK_REMOTE_SLUGS = {"windows-reinstall", "windows-11-upgrade-service"}
+UK_REMOTE_SLUGS = {"windows-reinstall", "windows-11-upgrade-service", "remote-it-support", "remote-support", "move-my-virgin-email",
+                   "dell-remote-support", "excel-spreadsheet-rescue", "gaming-pc-tune-up", "gaming-pc-slow-wont-load-games"}
+# 24 Dec 2026 (search + AI check): 96% of our UK visitors live outside Dorset, and 746 of 839 pages never said we can help
+# them. helps_uk(slug) is the ONE place that knows which pages are about work done remotely. False: a town's or an area's
+# page, work that needs hands (screens, cabling, CCTV, a PC that won't start), the worldwide Victron pages and Bournemouth365.
+_LOCAL_PAGE = re.compile(r'(?:^|[-/])(?:bournemouth|poole|christchurch|dorset|new-forest|ferndown|wimborne|verwood|boscombe|kinson|westbourne|canford|'
+    r'highcliffe|ringwood|blandford|wareham|swanage|weymouth|dorchester|bridport|shaftesbury|sherborne|gillingham|southbourne|winton|parkstone|'
+    r'broadstone|upton|hamworthy|lymington|new-milton|beaminster|portland|sturminster|lyme|west-moors|west-parley|corfe|st-ives|wool|wyke|sandbanks|'
+    r'branksome|fordingbridge|hythe|totton|southampton|brockenhurst|lyndhurst)(?:[-/]|$)|^computer-repair-')
+_HANDS_ON = re.compile(r'victron|vrm|cerbo|off-grid|starlink|motorhome|campervan|van-|glamping|white-label|website|web-|wordpress|wix|simplybook|unitree|'
+    r'home-cinema|laptop-repair|screen-repair|hinge|swollen|out-of-warranty|overheating|caps-lock|fan-error|wont-turn-on|wont-boot|turns-off-when|'
+    r'shuts-(?:off|down)|clicking-noise|secure-it-disposal|wifi-installation|home-network-setup|data-recovery|heatwave|hard-drive-upgrade|threadripper|'
+    r'content-creator|gaming-pcs|custom-pc|boat|shepherds|granny|cctv|emergency-internet|business-continuity-internet|between-two-buildings|smart-tv|'
+    r'power-cut|deceased|elderly-parents|office-moves|not-charging|windows-xp|gift-for-parents|refurbished|worth-it|worth-repairing|^dell-(?!remote|this-pc|support-plans)|collection|'
+    r'^(?:careers|join|areas-covered|book-service|contact|laptop-stuck-on-logo.*)$')
+# caught by the words above, but the work IS remote
+_STILL_REMOTE = {"it-jargon-buster/web-browser", "how-to-spot-a-fake-website", "what-websites-know", "website-hacked-what-to-do", "dell-supportassist-keeps-popping-up",
+                 "dell-killer-wifi-problems", "dell-inspiron-15-3000-windows-11", "dell-inspiron-15-5000-windows-11", "dell-inspiron-desktop-windows-11"}
+def helps_uk(slug):
+    return slug in _STILL_REMOTE or (bool(slug) and not _LOCAL_PAGE.search(slug) and not _HANDS_ON.search(slug))
+_UK = {"@type": "Country", "name": "United Kingdom"}
 def service(slug, name, desc, stype=None, area=None):
     if area is None and slug in UK_REMOTE_SLUGS:
-        area = {"@type": "Country", "name": "United Kingdom"}
+        area = _UK
+    elif area is None and slug.startswith("refurbished-dell-"):   # we bring one to you to try, or deliver UK-wide
+        area = [_UK, {"@type": "AdministrativeArea", "name": "Dorset, UK"}]
+    elif area is None and helps_uk(slug):   # remotely anywhere in the UK, visits across Dorset
+        area = [_UK, {"@type": "AdministrativeArea", "name": "Dorset, UK"}]
     n = {"@type": "Service", "@id": f"{SITE}/{slug}/#service", "name": name, "description": desc,
          "serviceType": stype or name,
          "areaServed": area or {"@type": "AdministrativeArea", "name": "Dorset, UK"},
@@ -1444,7 +1508,7 @@ SOS_BAND = '''    <section class="section" aria-label="Fix this now with remote 
       <div class="wrap" style="max-width:860px;margin:0 auto">
         <div class="callout callout--good callout--center" data-reveal>
           <p class="eyebrow eyebrow--center mono" style="margin-bottom:0.5rem">// NEED THIS FIXED RIGHT NOW?</p>
-          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202 775566</strong> and we can be looking at your screen within minutes. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
+          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202 775566</strong> and we can be looking at your screen within minutes, wherever you are in the UK. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
           <p class="callout__row">
             <a class="button primary" href="/sos/">Start SOS Remote Support</a>
             <a class="button secondary" href="tel:+441202775566">Call 01202 775566</a>
@@ -1512,6 +1576,18 @@ def faq_html(faqs):
       </div>
     </section>'''
 
+def short_answers(faqs):
+    """One or two questions a page answers in a couple of sentences, as plain headings (an accordion of one looks lost)."""
+    if not faqs:
+        return ""
+    qa = "\n".join(f'        <h2 class="section-title" data-title>{q}<span class="title-underline"></span></h2>\n        <p>{a}</p>' for q, a in faqs)
+    return f'''    <section class="section" id="faq" aria-label="The short answer">
+      <div class="wrap wrap--narrow prose" data-reveal>
+        <p class="eyebrow mono">// THE SHORT ANSWER</p>
+{qa}
+      </div>
+    </section>'''
+
 MAPS_REVIEWS_URL = "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI"
 
 def next_strip():
@@ -1553,7 +1629,7 @@ def cta(title, text, primary=("See Plans &amp; Prices", "/monthly-it-support/"),
           <a href="{primary[1]}" class="button primary button--lg">{primary[0]}</a>
           <a href="{secondary[1]}" class="button secondary button--lg">{secondary[0]}</a>
         </div>{strip}
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
       </div>
     </section>'''
 
@@ -3717,168 +3793,20 @@ def tools_strip(keys, title="Try our free tools", lede_text="No sign-up, no catc
 # Shared PC benchmark (ULTIMATE: 6 tests — CPU single/multi via Web Workers, SHA-256 crypto, memory, WebGL graphics, Cache-API storage —
 # with live readouts, comparison spectrum, run history, battery detection and a downloadable share card. All in-browser, no key).
 # Score bands calibrated against a real 11th-gen i5-1135G7 (8 threads): 305M iter/s single, 1791M multi, 911 MB/s SHA-256, ~11.8GB/s copy = score 70.
-PCBENCH_TOOL = r'''    <section class="section" aria-label="PC benchmark" id="benchtool">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>// FREE PC BENCHMARK</p>
-          <h2 class="section-title section-title--center" data-title>How fast is your computer, really?<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Six real tests &mdash; <strong>processor (single &amp; all cores), encryption, memory, graphics and storage</strong> &mdash; run live in your browser with a clear score, honest advice and a share card. No downloads, no sign-up.</p>
-        </div>
-        <div id="bm" data-reveal>
-          <div class="bm-device" id="bm-device"></div>
-          <div style="text-align:center"><button type="button" class="button primary bm-start" id="bm-start">Start benchmark</button></div>
-          <p class="bm-hint">Takes about 20 seconds and will make your computer work hard (the fan may spin up briefly) &mdash; that&rsquo;s normal, and it does no harm. Close other heavy programs, and plug laptops in, for the fairest score.</p>
-          <div class="bm-running" id="bm-running" hidden>
-            <p class="bm-phase" id="bm-phase">Warming up&hellip;</p>
-            <p class="bm-live mono" id="bm-live">&nbsp;</p>
-            <div class="bm-prog-wrap"><div class="bm-prog" id="bm-prog"></div></div>
-            <canvas id="bm-canvas" width="640" height="360" hidden></canvas>
-          </div>
-          <div class="bm-results" id="bm-results" hidden>
-            <div class="bm-top">
-              <div class="bm-ring-wrap">
-                <div class="bm-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bm-ring-track" cx="60" cy="60" r="54"></circle><circle class="bm-ring-val" id="bm-ring" cx="60" cy="60" r="54" stroke-dasharray="339.292" stroke-dashoffset="339.292"></circle></svg><span class="bm-ring-num" id="bm-score">0</span></div>
-                <p class="bm-ring-lab">365 Benchmark Score</p>
-              </div>
-              <div class="bm-verdict" id="bm-verdict"></div>
-            </div>
-            <div class="bm-fix" id="bm-fix"></div>
-            <div class="bm-app" id="bm-app" hidden>
-              <p class="bm-app__tag mono">FREE APP &middot; WINDOWS 10 &amp; 11 &middot; NO SIGN-UP</p>
-              <h3 class="bm-app__h">See inside it, free</h3>
-              <p class="bm-app__p">A browser can only time your computer. Our free Windows app, <b>365 PC Manager</b>, checks the rest.</p>
-              <div class="bm-fix-cta"><a class="button primary" href="__PCMSETUP__" download>Download 365 PC Manager free &#8595;</a><a class="button bm-ghost" href="/free-pc-health-check/">What else it checks</a></div>
-              <p class="bm-app__fine">Made by us, a family IT firm in Bournemouth since 1995, and digitally signed by 365 Techies Ltd. No fake errors, no scare tactics.</p>
-            </div>
-            <div class="bm-scale-wrap">
-              <p class="bm-scale-title">Where you land <span>(indicative bands &middot; &#9670; measured by us)</span></p>
-              <div class="bm-scale"><div class="bm-scale-fill" id="bm-scale-fill"></div><i class="bm-scale-me" id="bm-scale-me"><b>You</b></i>__BENCH_REF_MARKS__</div>
-              <div class="bm-scale-ticks">
-                <span style="left:15%">Older laptop<br>&amp; hard drive</span>
-                <span style="left:50%">Typical office<br>PC (~2017)</span>
-                <span style="left:72%">Modern<br>mid-range</span>
-                <span style="left:95%">High-end<br>desktop</span>
-              </div>
-            </div>
-            <div class="bm-chart" id="bm-chart" hidden>
-              <p class="bm-scale-title">Against everyone tested here <span id="bm-chart-sub"></span></p>
-              <div class="bm-hist" id="bm-hist" hidden></div>
-              <div class="bm-hist-axis" id="bm-hist-axis" hidden><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
-              <p class="bm-chart-line" id="bm-chart-line"></p>
-            </div>
-            <div class="bm-refs">__BENCH_REF_LIST__</div>
-            <div class="bm-submit" id="bm-submit">
-              <button type="button" class="button bm-ghost" id="bm-add">Add my score to the chart</button>
-              <span class="bm-submit-note" id="bm-add-note">Anonymous: your score, the six sub-scores, thread count, browser, operating system and the graphics card name where your browser shares it. Nothing personal is sent or kept, and each computer counts once.</span>
-            </div>
-            <div class="bm-rows" id="bm-rows"></div>
-            <div id="bm-history"></div>
-            <div id="bm-notes"></div>
-            <div class="bm-actions">
-              <button type="button" class="button bm-ghost" id="bm-dl">Download score card &#8595;</button>
-              <button type="button" class="button bm-ghost" id="bm-copy">Copy my results</button>
-              <button type="button" class="button primary bm-share" id="bm-share">Share my score</button>
-              <button type="button" class="button bm-ghost" data-ttshare data-share-title="Free PC Benchmark" data-share-text="Test how fast your computer really is - free, in your browser, no download:">Share this free tool</button>
-            </div>
-          </div>
-        </div>
-        <p class="bm-powered">An indicative browser benchmark &mdash; real-world speed also depends on startup programs, disk health, updates and malware. Scores are our own 0&ndash;100 scale and aren&rsquo;t comparable with native benchmark suites.</p>
-      </div>
-      <style>
-      #bm{max-width:760px;margin:0 auto}
-      #bm .bm-device{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.2rem}
-      #bm .bm-chip{font-size:.76rem;padding:.35rem .7rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:var(--muted,#9aa6c2)}
-      #bm .bm-chip b{color:#fff;font-weight:600}
-      #bm .bm-hint{text-align:center;font-size:.76rem;color:var(--muted,#9aa6c2);margin:.9rem auto 0;max-width:56ch;line-height:1.5}
-      #bm .bm-running{text-align:center;padding:1.6rem 0 0}
-      #bm .bm-phase{font-size:1rem;font-weight:600;margin:0 0 .2rem;min-height:1.3em}
-      #bm .bm-live{font-size:1.7rem;font-weight:700;color:var(--cyan,#37c2c2);margin:0 0 .9rem;min-height:1.3em;font-variant-numeric:tabular-nums}
-      #bm .bm-prog-wrap{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;max-width:440px;margin:0 auto 1.2rem}
-      #bm .bm-prog{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1d97e3,#00ce1b);transition:width .5s}
-      #bm #bm-canvas{width:100%;max-width:440px;border-radius:12px;border:1px solid rgba(255,255,255,.14);margin:0 auto;display:block}
-      #bm .bm-results{margin-top:1.6rem}
-      #bm .bm-top{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center;margin-bottom:1.6rem}
-      #bm .bm-ring{position:relative;width:132px;aspect-ratio:1;margin:0 auto}
-      #bm .bm-ring svg{width:100%;display:block;transform:rotate(-90deg)}
-      #bm .bm-ring-track{fill:none;stroke:rgba(255,255,255,.1);stroke-width:10}
-      #bm .bm-ring-val{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.8,.3,1)}
-      #bm .bm-ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums}
-      #bm .bm-ring-lab{text-align:center;font-size:.72rem;color:var(--muted,#9aa6c2);margin:.5rem 0 0;text-transform:uppercase;letter-spacing:.06em}
-      #bm .bm-good .bm-ring-val{stroke:#2ecc71}#bm .bm-good .bm-ring-num{color:#2ecc71}
-      #bm .bm-avg .bm-ring-val{stroke:#f1c40f}#bm .bm-avg .bm-ring-num{color:#f1c40f}
-      #bm .bm-poor .bm-ring-val{stroke:#e74c3c}#bm .bm-poor .bm-ring-num{color:#e74c3c}
-      #bm .bm-verdict-g{margin:0 0 .35rem;font-size:1.45rem;font-weight:800}
-      #bm .bm-verdict p{margin:0;color:var(--muted,#9aa6c2);font-size:.93rem;line-height:1.6}
-      #bm .bm-good .bm-verdict-g{color:#2ecc71}#bm .bm-avg .bm-verdict-g{color:#f1c40f}#bm .bm-poor .bm-verdict-g{color:#e74c3c}
-      #bm .bm-scale-wrap{margin:0 0 1.8rem;padding:1.1rem 1.2rem 3.1rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
-      #bm .bm-scale-title{margin:0 0 .9rem;font-size:.85rem;font-weight:700;color:#fff}
-      #bm .bm-scale-title span{font-weight:400;color:var(--muted,#9aa6c2);font-size:.74rem}
-      #bm .bm-scale{position:relative;height:10px;border-radius:999px;background:linear-gradient(90deg,#e74c3c,#f1c40f 45%,#2ecc71 75%)}
-      #bm .bm-scale-fill{display:none}
-      #bm .bm-scale-me{position:absolute;top:-9px;width:4px;height:28px;background:#fff;border-radius:2px;transform:translateX(-50%);transition:left 1.2s cubic-bezier(.3,.8,.3,1)}
-      #bm .bm-scale-me b{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.68rem;color:#fff;letter-spacing:.04em}
-      #bm .bm-scale-ticks{position:relative;height:0}
-      #bm .bm-scale-ticks span{position:absolute;top:14px;transform:translateX(-50%);font-size:.64rem;color:var(--muted,#9aa6c2);text-align:center;line-height:1.35;white-space:nowrap}
-      #bm .bm-rows{display:flex;flex-direction:column;gap:.75rem}
-      #bm .bm-row{padding:.8rem 1rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
-      #bm .bm-row-h{display:flex;justify-content:space-between;gap:1rem;font-size:.88rem;margin-bottom:.45rem}
-      #bm .bm-row-h b{color:#fff}
-      #bm .bm-row-h span{color:var(--muted,#9aa6c2);font-variant-numeric:tabular-nums;white-space:nowrap}
-      #bm .bm-bar-wrap{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
-      #bm .bm-bar{height:100%;width:0;border-radius:999px;transition:width 1s ease}
-      #bm .bm-bar.g{background:#2ecc71}#bm .bm-bar.a{background:#f1c40f}#bm .bm-bar.p{background:#e74c3c}
-      #bm .bm-note{margin:.9rem 0 0;padding:.75rem 1rem;border-radius:10px;background:rgba(255,255,255,.03);border-left:4px solid #f1c40f;font-size:.86rem;color:var(--muted,#9aa6c2);line-height:1.55}
-      #bm .bm-note b{color:#fff}
-      #bm .bm-note.bm-note-good{border-left-color:#2ecc71}
-      #bm .bm-scale-ref{position:absolute;top:-7px;transform:translateX(-50%);width:0;height:0;pointer-events:none}
-      #bm .bm-scale-ref::before{content:"◆";position:absolute;left:-6px;top:-4px;font-size:12px;color:#ffb400;line-height:1}
-      #bm .bm-scale-ref b{position:absolute;left:-30px;top:-26px;width:60px;text-align:center;font-size:.66rem;font-weight:600;color:#ffb400;white-space:nowrap}
-      #bm .bm-chart{margin-top:1.3rem}
-      #bm .bm-chart[hidden]{display:none}
-      #bm .bm-hist{display:flex;align-items:flex-end;gap:2px;height:96px;padding:0 2px;border-bottom:1px solid rgba(125,170,220,.25)}
-      #bm .bm-hist[hidden],#bm .bm-hist-axis[hidden]{display:none}
-      #bm .bm-hist i{flex:1;min-height:2px;background:rgba(108,196,245,.35);border-radius:3px 3px 0 0;position:relative}
-      #bm .bm-hist i.me{background:#2ecc71}
-      #bm .bm-hist i.me::after{content:"You";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:.66rem;font-weight:700;color:#2ecc71}
-      #bm .bm-hist-axis{display:flex;justify-content:space-between;font-family:var(--font-mono,monospace);font-size:.66rem;color:var(--muted,#9fb5d3);margin-top:.25rem}
-      #bm .bm-chart-line{margin:.7rem 0 0;font-size:.95rem;font-weight:600}
-      #bm .bm-chart-line small{display:block;font-weight:400;font-size:.78rem;color:var(--muted,#9fb5d3);margin-top:.2rem}
-      #bm .bm-refs{margin-top:.9rem;font-size:.8rem;color:var(--muted,#9fb5d3);line-height:1.6}
-      #bm .bm-refs:empty{display:none}
-      #bm .bm-refs b{color:#ffb400}
-      #bm .bm-submit{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:1rem;padding:.8rem 1rem;border-radius:12px;border:1px dashed rgba(125,170,220,.3)}
-      #bm .bm-submit-note{flex:1;min-width:220px;font-size:.74rem;line-height:1.5;color:var(--muted,#9fb5d3)}
-      #bm .bm-submit.done{border-style:solid;border-color:rgba(46,204,113,.45)}
-      #bm .bm-actions{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-top:1.6rem}
-      #bm .bm-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}
-      #bm .bm-ghost.done{border-color:#2ecc71;color:#2ecc71}
-      #bm .bm-fix{margin-top:1.6rem;padding:1.6rem;border-radius:16px;border:1px solid rgba(55,194,194,.35);background:rgba(55,194,194,.07);text-align:center}
-      #bm .bm-fix h3{margin:0 0 .5rem;font-size:1.2rem}
-      #bm .bm-fix p{margin:0 auto 1.1rem;max-width:52ch;color:var(--muted,#9aa6c2);font-size:.95rem;line-height:1.6}
-      #bm .bm-fix-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
-      #bm .bm-app{margin-top:1rem;padding:1.3rem 1.4rem;border-radius:16px;border:1px solid rgba(29,151,227,.42);background:linear-gradient(135deg,rgba(29,151,227,.10),rgba(255,255,255,.02));text-align:center}
-      #bm .bm-app__tag{margin:0 0 .4rem;font-size:.7rem;letter-spacing:.08em;color:var(--cyan-soft,#5cb8f0)}
-      #bm .bm-app h3{margin:0 0 .5rem;font-size:1.2rem}
-      #bm .bm-app__p{margin:0 auto 1.1rem;max-width:56ch;color:var(--muted,#9aa6c2);font-size:.95rem;line-height:1.6}
-      #bm .bm-app__p b{color:var(--ink,#fff)}
-      #bm .bm-app__fine{margin:.8rem auto 0;max-width:56ch;font-size:.78rem;line-height:1.5;color:var(--muted,#9aa6c2)}
-      .bm-powered{text-align:center;font-size:.72rem;color:var(--muted,#9aa6c2);margin:1.4rem auto 0;opacity:.8;max-width:64ch;line-height:1.5}
-      @media(max-width:560px){#bm .bm-top{grid-template-columns:1fr}#bm .bm-verdict{text-align:center}#bm .bm-scale-ticks span{white-space:normal;max-width:70px}}
-      </style>
-      <script src="/js/pcbench.min.js?v=__BENCHV__" defer></script>
-    </section>'''
+import pcbench_panel   # the panel, its styles and the "ask a techie" box (24 Dec 2026); the test is js/pcbench-panel.js
+PCBENCH_TOOL = pcbench_panel.tool()
 
 # Machines we have actually run this benchmark on, on the 12 Sep 2026 scale. Only real runs go here: the
 # scale's bands are indicative, these markers are measured. Add a line when a reference machine is run.
 BENCH_REFS = [
-    {"label": "365 workstation", "spec": "Threadripper PRO 5965WX, RTX 3090, 128 GB", "score": 95, "date": "12 Sep 2026"},
+    {"label": "our own workstation", "spec": "Threadripper PRO 5965WX, RTX 3090, 128 GB", "score": 95, "date": "12 Sep 2026"},
 ]
 def _bench_ref_marks():
     return "".join('<i class="bm-scale-ref" style="left:%d%%" title="%s &middot; %d"><b>%d</b></i>' % (r["score"], r["label"], r["score"], r["score"]) for r in BENCH_REFS)
 def _bench_ref_list():
     if not BENCH_REFS: return ""
-    items = " &middot; ".join('<b>%d</b> %s (%s, %s)' % (r["score"], r["label"], r["spec"], r["date"]) for r in BENCH_REFS)
-    return "&#9670; Measured by us on this scale: " + items + "."
+    items = "; ".join("%s scores <b>%d</b> (%s, measured %s)" % (r["label"], r["score"], r["spec"], r["date"]) for r in BENCH_REFS)
+    return "For comparison, " + items + "."
 PCBENCH_TOOL = PCBENCH_TOOL.replace("__BENCH_REF_MARKS__", _bench_ref_marks()).replace("__BENCH_REF_LIST__", _bench_ref_list()).replace("__BENCHV__", BENCHV)
 
 
@@ -4219,97 +4147,9 @@ SSLCHECK_TOOL = r'''    <section class="section" aria-label="SSL certificate che
     </section>'''
 
 # Shared domain expiry checker (RDAP via api/domain-check.php) — /domain-expiry-checker/
-DOMEXP_TOOL = r'''    <section class="section" aria-label="Domain expiry checker" id="dxtool">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>// FREE DOMAIN CHECK</p>
-          <h2 class="section-title section-title--center" data-title>When does your domain expire?<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Businesses really do lose their domain &mdash; and with it their website and email &mdash; because a renewal slipped by. Check any domain&rsquo;s renewal date straight from the official registry.</p>
-        </div>
-        <div id="dx" data-reveal>
-          <form class="dx-form" id="dx-form" novalidate>
-            <input type="text" id="dx-domain" inputmode="url" autocomplete="off" spellcheck="false" placeholder="yourbusiness.co.uk" aria-label="Domain to check">
-            <button type="submit" class="button primary dx-go">Check expiry date</button>
-          </form>
-          <p class="dx-hint">Live from the registry&rsquo;s official records (RDAP) &mdash; free, nothing stored.</p>
-          <div class="dx-loading" id="dx-loading" hidden><div class="dx-spinner" aria-hidden="true"></div><p>Asking the registry&hellip;</p></div>
-          <div class="dx-error" id="dx-error" hidden></div>
-          <div class="dx-results" id="dx-results" hidden>
-            <div id="dx-verdict"></div>
-            <div class="dx-rows" id="dx-rows"></div>
-            <div class="dx-fix">
-              <h3>Domains, quietly looked after</h3>
-              <p>We manage domains, DNS and renewals for Dorset businesses so nothing ever lapses &mdash; and if your domain is with a registrar you&rsquo;ve lost track of, we&rsquo;ll untangle it.</p>
-              <div class="dx-fix-cta"><a class="button primary" href="/contact/">Look after my domain &#8594;</a><a class="button dx-ghost" href="/dns-lookup/">DNS lookup</a></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <style>
-      #dx{max-width:720px;margin:0 auto}
-      #dx .dx-form{display:flex;gap:.6rem;flex-wrap:wrap}
-      #dx #dx-domain{flex:1 1 240px;min-width:0;padding:.95rem 1.1rem;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:inherit;font:inherit}
-      #dx #dx-domain:focus{outline:none;border-color:var(--cyan,#37c2c2)}
-      #dx .dx-hint{font-size:.78rem;color:var(--muted,#9aa6c2);margin:.6rem 0 0}
-      #dx .dx-loading{text-align:center;padding:2rem 1rem}
-      #dx .dx-spinner{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:var(--cyan,#37c2c2);margin:0 auto 1rem;animation:dx-spin 1s linear infinite}
-      @keyframes dx-spin{to{transform:rotate(360deg)}}
-      #dx .dx-error{margin-top:1.3rem;padding:1rem 1.2rem;border-radius:12px;border:1px solid rgba(231,76,60,.45);background:rgba(231,76,60,.1);font-size:.92rem;line-height:1.55}
-      #dx .dx-results{margin-top:1.8rem}
-      #dx .dx-verdict-box{text-align:center;padding:1.6rem;border-radius:16px;border:1px solid rgba(255,255,255,.12);margin-bottom:1.2rem}
-      #dx .dx-v-dom{margin:0;font-size:.85rem;color:var(--muted,#9aa6c2);word-break:break-all}
-      #dx .dx-v-g{margin:.2rem 0 .4rem;font-size:1.7rem;font-weight:800}
-      #dx .dx-v-m{margin:0 auto;max-width:52ch;font-size:.94rem;line-height:1.6;color:var(--muted,#9aa6c2)}
-      #dx .good{border-color:rgba(46,204,113,.4);background:rgba(46,204,113,.08)} #dx .good .dx-v-g{color:#2ecc71}
-      #dx .avg{border-color:rgba(241,196,15,.4);background:rgba(241,196,15,.08)} #dx .avg .dx-v-g{color:#f1c40f}
-      #dx .poor{border-color:rgba(231,76,60,.4);background:rgba(231,76,60,.1)} #dx .poor .dx-v-g{color:#e74c3c}
-      #dx .dx-rows{display:flex;flex-direction:column;gap:.55rem}
-      #dx .dx-row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 1rem;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);font-size:.88rem}
-      #dx .dx-row b{color:#fff;font-weight:600}
-      #dx .dx-row span{color:var(--muted,#9aa6c2);text-align:right;word-break:break-word}
-      #dx .dx-fix{margin-top:1.8rem;padding:1.6rem;border-radius:16px;border:1px solid rgba(55,194,194,.35);background:rgba(55,194,194,.07);text-align:center}
-      #dx .dx-fix h3{margin:0 0 .5rem;font-size:1.2rem}
-      #dx .dx-fix p{margin:0 auto 1.1rem;max-width:52ch;color:var(--muted,#9aa6c2);font-size:.95rem;line-height:1.6}
-      #dx .dx-fix-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
-      #dx .dx-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}
-      @media(max-width:560px){#dx .dx-go{flex:1 1 100%}}
-      </style>
-      <script>
-      (function(){
-        var root=document.getElementById('dx'); if(!root) return;
-        var form=root.querySelector('#dx-form'), input=root.querySelector('#dx-domain');
-        var load=root.querySelector('#dx-loading'), err=root.querySelector('#dx-error'), res=root.querySelector('#dx-results');
-        function esc(s){ var d=document.createElement('div'); d.textContent=(s==null?'':s); return d.innerHTML; }
-        var STATUS={ 'client transfer prohibited':'Transfer-locked (good)','clienttransferprohibited':'Transfer-locked (good)','client delete prohibited':'Delete-locked (good)','clientdeleteprohibited':'Delete-locked (good)','client update prohibited':'Update-locked','clientupdateprohibited':'Update-locked','active':'Active','registered until expiry date':'Registered','server hold':'&#9888; On hold','serverhold':'&#9888; On hold' };
-        form.addEventListener('submit',function(e){
-          e.preventDefault();
-          var v=input.value.trim(); if(!v){ input.focus(); return; }
-          res.hidden=true; err.hidden=true; load.hidden=false; var btn=form.querySelector('.dx-go'); btn.disabled=true;
-          fetch('/api/domain-check.php?domain='+encodeURIComponent(v),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-            load.hidden=true; btn.disabled=false;
-            if(!j||!j.ok){ var m={'bad-domain':'That doesn&rsquo;t look like a valid domain name.','not-found':'The registry has no record of that domain &mdash; check the spelling (some country domains don&rsquo;t publish records).','rate':'The checker is busy &mdash; try again in a minute.'}[(j&&j.error)||'']; err.innerHTML=m||'Something went wrong &mdash; please try again.'; err.hidden=false; return; }
-            var d=j.daysLeft, v2;
-            if(d==null) v2={g:'Registered',c:'good',m:'This registry doesn&rsquo;t publish an expiry date, but the domain is registered'+(j.registrar?(' with '+esc(j.registrar)):'')+'.'};
-            else if(d<0) v2={g:'EXPIRED',c:'poor',m:'This domain&rsquo;s registration has lapsed &mdash; if it&rsquo;s yours, contact the registrar immediately; there&rsquo;s often a short grace period to save it.'};
-            else if(d<30) v2={g:'Renew NOW &mdash; '+d+' days left',c:'poor',m:'Under a month to renewal. If auto-renew isn&rsquo;t on (or the card on file has expired), the website and email on this domain will stop.'};
-            else if(d<60) v2={g:'Renewal coming up &mdash; '+d+' days',c:'avg',m:'Renewal is close. Two minutes now to confirm auto-renew is on saves a very bad week later.'};
-            else v2={g:'Safe &mdash; '+d+' days to renewal',c:'good',m:'No action needed for a while. Still worth having auto-renew on and card details current with your registrar.'};
-            root.querySelector('#dx-verdict').innerHTML='<div class="dx-verdict-box '+v2.c+'"><p class="dx-v-dom">'+esc(j.domain)+'</p><p class="dx-v-g">'+v2.g+'</p><p class="dx-v-m">'+v2.m+'</p></div>';
-            function row(k,val){ return val?('<div class="dx-row"><b>'+k+'</b><span>'+val+'</span></div>'):''; }
-            var sts=(j.statuses||[]).map(function(s){ var k=String(s).toLowerCase(); return STATUS[k]||esc(s); }).join(' &middot; ');
-            root.querySelector('#dx-rows').innerHTML=
-              row('Expires',esc(j.expires))+
-              row('Registrar',esc(j.registrar))+
-              row('Registered since',esc(j.created))+
-              row('Status',sts);
-            res.hidden=false;
-            window.ttToolDone&&window.ttToolDone("domain-expiry-checker");
-            try{ res.scrollIntoView({behavior:'smooth',block:'start'}); }catch(x){}
-          }).catch(function(){ load.hidden=true; btn.disabled=false; err.innerHTML='We couldn&rsquo;t run the check just now &mdash; please try again.'; err.hidden=false; });
-        });
-      })();
-      </script>
-    </section>'''
+# 24 Dec 2026: an address bar and a tear-off calendar, in mini_tools.py
+import mini_tools as _mini
+DOMEXP_TOOL = _mini.domain()
 
 # Shared off-grid battery & solar calculator (client-side maths, calibrated & labelled indicative) — /solar-battery-calculator/
 SOLARCALC_TOOL = r'''    <section class="section" aria-label="Battery and solar calculator" id="soltool">
@@ -4442,133 +4282,8 @@ SOLARCALC_TOOL = r'''    <section class="section" aria-label="Battery and solar 
     </section>'''
 
 # Shared webcam / mic / speaker tester (getUserMedia + WebAudio, fully on-device) — /webcam-mic-test/
-AVTEST_TOOL = r'''    <section class="section" aria-label="Webcam and microphone test" id="avtool">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>// FREE CAMERA &amp; MIC TEST</p>
-          <h2 class="section-title section-title--center" data-title>Test your webcam, mic &amp; speakers<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Video call in ten minutes and nothing works? Test everything here first. <strong>Everything stays on your device</strong> &mdash; nothing is recorded, streamed or sent anywhere.</p>
-        </div>
-        <div id="av" data-reveal>
-          <div class="av-grid">
-            <div class="av-card">
-              <h3>&#127909; Camera</h3>
-              <video id="av-video" autoplay muted playsinline hidden></video>
-              <p class="av-status" id="av-cam-status">Click to see what your camera sees.</p>
-              <button type="button" class="button primary" id="av-cam-btn">Test my camera</button>
-            </div>
-            <div class="av-card">
-              <h3>&#127908; Microphone</h3>
-              <canvas id="av-meter" width="280" height="56" hidden></canvas>
-              <p class="av-status" id="av-mic-status">Click, then speak normally.</p>
-              <button type="button" class="button primary" id="av-mic-btn">Test my microphone</button>
-            </div>
-            <div class="av-card">
-              <h3>&#128266; Speakers</h3>
-              <p class="av-status" id="av-spk-status">Play a tone through each side.</p>
-              <div class="av-spk-btns">
-                <button type="button" class="button av-ghost" data-pan="-1">&#9664; Left</button>
-                <button type="button" class="button av-ghost" data-pan="0">Both</button>
-                <button type="button" class="button av-ghost" data-pan="1">Right &#9654;</button>
-              </div>
-            </div>
-          </div>
-          <p class="av-note">&#128274; 100% private: the video and audio never leave your computer &mdash; this page has no recording and no uploading. When you leave the page, everything stops.</p>
-          <div class="av-fix">
-            <h3>Still not working in Teams or Zoom?</h3>
-            <p>If it works here but not in your meeting app, it&rsquo;s usually permissions or the wrong device selected &mdash; a five-minute fix. We sort cameras, mics, Teams and Zoom for home workers and businesses every week, remotely.</p>
-            <div class="av-fix-cta"><a class="button primary" href="/contact/">Fix my video calls &#8594;</a><a class="button av-ghost" href="/it-support-for-home-workers/">Home worker IT support</a></div>
-          </div>
-        </div>
-      </div>
-      <style>
-      #av{max-width:920px;margin:0 auto}
-      #av .av-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-      #av .av-card{padding:1.2rem;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);text-align:center;display:flex;flex-direction:column;gap:.8rem;align-items:center}
-      #av .av-card h3{margin:0;font-size:1.05rem}
-      #av #av-video{width:100%;border-radius:10px;background:#000;aspect-ratio:4/3;object-fit:cover}
-      #av #av-meter{width:100%;max-width:280px;border-radius:8px;background:rgba(0,0,0,.3)}
-      #av .av-status{margin:0;font-size:.82rem;color:var(--muted,#9aa6c2);line-height:1.5;min-height:2.4em}
-      #av .av-status.ok{color:#2ecc71}
-      #av .av-status.bad{color:#e74c3c}
-      #av .av-spk-btns{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
-      #av .av-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}
-      #av .av-note{margin:1.4rem auto 0;max-width:64ch;text-align:center;font-size:.76rem;color:var(--muted,#9aa6c2);line-height:1.6}
-      #avtool .av-fix{max-width:920px;margin:2rem auto 0;padding:1.6rem;border-radius:16px;border:1px solid rgba(55,194,194,.35);background:rgba(55,194,194,.07);text-align:center}
-      #avtool .av-fix h3{margin:0 0 .5rem;font-size:1.2rem}
-      #avtool .av-fix p{margin:0 auto 1.1rem;max-width:56ch;color:var(--muted,#9aa6c2);font-size:.95rem;line-height:1.6}
-      #avtool .av-fix-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
-      </style>
-      <script>
-      (function(){
-        var root=document.getElementById('av'); if(!root) return;
-        var camStream=null, micStream=null, ac=null, raf=null;
-        function errMsg(e){
-          if(e&&(e.name==='NotAllowedError'||e.name==='PermissionDeniedError')) return 'Permission blocked. Click the camera icon in the address bar (or the padlock) and allow access, then try again.';
-          if(e&&(e.name==='NotFoundError'||e.name==='DevicesNotFoundError')) return 'No device found. Check it&rsquo;s plugged in and not disabled in Windows Settings &#8594; Privacy.';
-          if(e&&e.name==='NotReadableError') return 'The device is busy &mdash; another app (Teams? Zoom?) is using it. Close that app and try again.';
-          return 'Couldn’t start the device — try a different browser, or ask us.';
-        }
-        var camBtn=root.querySelector('#av-cam-btn'), vid=root.querySelector('#av-video'), camSt=root.querySelector('#av-cam-status');
-        camBtn.addEventListener('click',function(){
-          if(camStream){ camStream.getTracks().forEach(function(t){t.stop();}); camStream=null; vid.hidden=true; camBtn.textContent='Test my camera'; camSt.textContent='Stopped.'; camSt.className='av-status'; return; }
-          if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){ camSt.innerHTML='Your browser can&rsquo;t do this test &mdash; try Chrome or Edge.'; camSt.className='av-status bad'; return; }
-          camSt.textContent='Asking for permission…';
-          navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280}}}).then(function(s){
-            camStream=s; vid.srcObject=s; vid.hidden=false; camBtn.textContent='Stop camera';
-            var t=s.getVideoTracks()[0], set=t&&t.getSettings?t.getSettings():{};
-            camSt.innerHTML='&#10003; Camera working'+(set.width?(' &mdash; '+set.width+'&times;'+set.height):'')+'. If you can see yourself, you&rsquo;re meeting-ready.';
-            camSt.className='av-status ok';
-          }).catch(function(e){ camSt.innerHTML=errMsg(e); camSt.className='av-status bad'; });
-        });
-        var micBtn=root.querySelector('#av-mic-btn'), meter=root.querySelector('#av-meter'), micSt=root.querySelector('#av-mic-status');
-        var heard=false;
-        micBtn.addEventListener('click',function(){
-          if(micStream){ micStream.getTracks().forEach(function(t){t.stop();}); micStream=null; if(raf)cancelAnimationFrame(raf); meter.hidden=true; micBtn.textContent='Test my microphone'; micSt.textContent='Stopped.'; micSt.className='av-status'; return; }
-          if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){ micSt.innerHTML='Your browser can&rsquo;t do this test &mdash; try Chrome or Edge.'; micSt.className='av-status bad'; return; }
-          micSt.textContent='Asking for permission…'; heard=false;
-          navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
-            micStream=s; meter.hidden=false; micBtn.textContent='Stop microphone';
-            micSt.textContent='Speak normally…';
-            if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
-            var src=ac.createMediaStreamSource(s), an=ac.createAnalyser(); an.fftSize=512; src.connect(an);
-            var data=new Uint8Array(an.frequencyBinCount), ctx=meter.getContext('2d');
-            (function draw(){
-              raf=requestAnimationFrame(draw);
-              an.getByteFrequencyData(data);
-              var sum=0; for(var i=0;i<data.length;i++) sum+=data[i];
-              var lvl=sum/data.length/255;
-              ctx.clearRect(0,0,meter.width,meter.height);
-              var bars=24;
-              for(var b=0;b<bars;b++){
-                var on=(b/bars)<lvl*2.2;
-                ctx.fillStyle=on?(b>bars*0.75?'#e74c3c':(b>bars*0.5?'#f1c40f':'#2ecc71')):'rgba(255,255,255,0.12)';
-                ctx.fillRect(b*(meter.width/bars)+2,10,(meter.width/bars)-4,meter.height-20);
-              }
-              if(lvl>0.09&&!heard){ heard=true; micSt.innerHTML='&#10003; We can hear you &mdash; your microphone works.'; micSt.className='av-status ok'; }
-            })();
-          }).catch(function(e){ micSt.innerHTML=errMsg(e); micSt.className='av-status bad'; });
-        });
-        var spkSt=root.querySelector('#av-spk-status');
-        root.querySelectorAll('[data-pan]').forEach(function(b){
-          b.addEventListener('click',function(){
-            try{
-              if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
-              if(ac.state==='suspended') ac.resume();
-              var o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=440; g.gain.value=0.15;
-              var pan=parseFloat(b.getAttribute('data-pan')), node=o;
-              if(ac.createStereoPanner){ var p=ac.createStereoPanner(); p.pan.value=pan; o.connect(p); node=p; }
-              node.connect(g); g.connect(ac.destination);
-              o.start(); setTimeout(function(){ o.stop(); },900);
-              spkSt.innerHTML='Playing '+(pan<0?'LEFT':(pan>0?'RIGHT':'BOTH'))+'&hellip; heard it? &#10003;';
-              spkSt.className='av-status ok';
-            }catch(e){ spkSt.textContent='Couldn’t play a tone in this browser.'; spkSt.className='av-status bad'; }
-          });
-        });
-        window.addEventListener('pagehide',function(){ try{ if(camStream)camStream.getTracks().forEach(function(t){t.stop();}); if(micStream)micStream.getTracks().forEach(function(t){t.stop();}); }catch(e){} });
-      })();
-      </script>
-    </section>'''
+# 24 Dec 2026: one button for both, then a plain answer for each, in mini_tools.py
+AVTEST_TOOL = _mini.webcam()
 
 # Shared Victron system builder (ULTIMATE v3: sizing engine -> component spec + per-circuit cables/lugs/fusing, tools,
 # golden rules, INDICATIVE PRICE BANDS (typical UK retail, clearly labelled guide — live links show today's price),
@@ -5300,7 +5015,6 @@ _TOOLNEXT_CSS = """      <style>
 _TOOL_HEAD_KEEP = {
     "custom-pc-builder": ("lede",),          # the gaming PC tune-up pointer (a link) is not in the header
     "is-it-down": ("h2", "lede"),            # "First: is your connection OK?" is step 1 of the tool itself
-    "computer-spec-checker": ("h2",),        # "Scanning your computer... live" labels the live scan
     "website-checker": ("lede",),            # only its last sentence is new (below)
 }
 _TOOL_LEDE_FROM = {"website-checker": "Every check also shows"}   # "...compares to our own website - we lead by example"
@@ -5331,6 +5045,15 @@ def _tool_task_first(content, tiles, slug=None, trust=None):
         return content
     tool = content[s0:e0]
     ids = set(re.findall(r'\bid="([^"]+)"', tool))
+    # 24 Dec 2026: the data-file tests have a row of contents chips between the header and the tool. It goes under the tool,
+    # without the chip that only points back at the tool.
+    gap = content[m.end():s0]
+    toc = re.search(r'\s*<nav class="toc mono".*?</nav>', gap, re.S)
+    toc_html = ""
+    if toc:
+        gap = gap.replace(toc.group(0), "")
+        chips = [c for c in re.findall(r'<a href="#[^"]+">.*?</a>', toc.group(0), re.S) if re.match(r'<a href="#([^"]+)"', c).group(1) not in ids]
+        toc_html = '\n    <nav class="toc mono" aria-label="On this page" data-reveal>' + "".join(chips) + "</nav>" if chips else ""
     # the tool's own heading block (eyebrow, heading, lede) mostly re-said the page's H1 and lede in other words, so
     # right under the header it goes - except the lines only it carries (_TOOL_HEAD_KEEP, checked page by page)
     sh = re.search(r'<div class="section-head">(.*?)</div>', tool, re.S)
@@ -5369,8 +5092,9 @@ def _tool_task_first(content, tiles, slug=None, trust=None):
     </section>''' if keep or also else ""
     if trust == "chips":   # the courses: the Google rating, then the hero's own dot-chips ("100% free", "7 short lessons"...)
         trust = [_TOOL_TRUST[0]] + [c.strip() for c in re.findall(r'<li>&#9679; (.*?)</li>', h, re.S)]
-    head = task_head(crumbs.group(1).strip(), h1.group(1).strip(), lede.group(1).strip(), trust=trust or _TOOL_TRUST)
-    return content[:m.start()] + head + content[m.end():s0] + tool + nxt + content[e0:]
+    # the rating is in the trust line just below, so the sentence hero_trust() adds to a lede would say it twice
+    head = task_head(crumbs.group(1).strip(), h1.group(1).strip(), lede.group(1).strip().replace(" Rated 4.9 on Google.", ""), trust=trust or _TOOL_TRUST)
+    return content[:m.start()] + head + gap + tool + toc_html + nxt + content[e0:]
 
 
 def add(**kw):
@@ -5435,79 +5159,61 @@ def add(**kw):
     PAGES.append(kw)
 
 # ============================================================ MONTHLY IT SUPPORT
+# what the plan and subscription pages share (plan_ui.py), 24 Dec 2026
+_HOUSEHOLD = lambda: _PU.household(subscribe_href("home-support"), subscribe_href("home-support-365"))
+_HOME_STEPS = [("Pick your plan", "It&rsquo;s monthly, with no contract. Not sure? Ring us and we&rsquo;ll choose it with you."), ("We ring, then connect", "We phone first, then set everything up securely while you watch."), ("You&rsquo;re covered", "A full service every six weeks, and a real person whenever you&rsquo;re stuck.")]
+_BIZ_STEPS = [("We review", "We go through your computers, your people and where the risks are."), ("We take it on", "Microsoft 365, security, backups and support move over to us."), ("We plan ahead", "Regular check-ins, and honest advice on what to replace and when.")]
+_ALSO_HOME = lambda: _PU.also("Also yours on every home plan", [("See a home demo", "/next-gen-home-dashboards/")],
+    'New to this? See <a href="/your-first-6-weekly-service/">what your first 6-weekly service looks like</a>, and how we help <a href="/it-support-for-retired-users/">retired people</a> and <a href="/it-support-for-home-workers/">home workers</a>.')
+_ALSO_BIZ = lambda: _PU.also("Also yours on every business plan", [("See the business demo", "/custom-wifi-dashboards/")],
+    'Moving from another provider? <a href="/switching-it-provider/">We handle the switch</a>. See <a href="/your-first-6-weekly-service/">what your first 6-weekly service looks like</a>, or <a href="/quick-quote/">get a quote</a>.', business=True)
+_CTA_HOME = lambda: cta("Not sure which one fits? Ring us", "Tell us who&rsquo;s in the house and what you use. We&rsquo;ll say honestly which plan fits, or whether you need one at all.",
+                        ("Call 01202 775566", "tel:+441202775566"), ("Send us a message", "/contact/?topic=home-it-support"), whats_next=True)
+_CTA_BIZ = lambda: cta("Let&rsquo;s price it for your business", "Tell us how many people and computers you have. We&rsquo;ll look at your set-up, then give you one clear monthly price before you decide.",
+                       ("Call 01202 775566", "tel:+441202775566"), ("Ask for a quote", "/contact/?topic=business-it-support"), whats_next=True)
+
+# 24 Dec 2026 (search + AI check): the two plan pages people buy from had no questions at all
+HOME_PLAN_FAQS = [
+  ("Do I have to live in Dorset to have a home plan?", "No. We help you and service your computer remotely, so a home plan works anywhere in the UK for the same &pound;18.25 a month. If you&rsquo;re in Bournemouth, Christchurch, Poole or the rest of Dorset, we can visit you too."),
+  ("What do I get for &pound;18.25 a month?", "Unlimited remote help when something goes wrong, a <a href=\"/preventative-maintenance/\">full service of your computer every six weeks</a> with a written report, and regular checks on your security and backup. It covers one person on one computer. With Microsoft 365 added, it&rsquo;s &pound;23.10."),
+  ("Is there a contract?", "No. You pay month by month and can cancel whenever you like. Here&rsquo;s <a href=\"/no-contract-it-support/\">how support without a contract works</a>."),
+  ("What if I only need one thing fixed?", "Then you don&rsquo;t need a plan. A one-off <a href=\"/remote-it-support/\">remote fix</a> is usually &pound;60, and we agree the price with you before we start."),
+]
+BIZ_PLAN_FAQS = [
+  ("Do you only look after businesses in Dorset?", "No. Day-to-day support, updates, security and Microsoft 365 are all handled remotely, so we can look after a business anywhere in the UK. On-site visits are across Bournemouth, Christchurch, Poole and the rest of Dorset, with no call-out fee."),
+  ("How much does IT support cost for a small business?", "From &pound;24.38 a month per person, per computer. We look at your set-up first, then give you one clear monthly price before you decide."),
+  ("Are we tied into a contract?", "No. Plans run month by month with no lock-in, so you can stop whenever you like. Read more about <a href=\"/no-contract-it-support/\">IT support without a contract</a>."),
+  ("Can you take over from our current IT company?", "Yes. We review what you have, then move Microsoft 365, security, backups and support across to us. Here&rsquo;s <a href=\"/switching-it-provider/\">how switching works</a> and <a href=\"/how-onboarding-works/\">what your first weeks look like</a>."),
+]
+
 add(
  slug="monthly-it-support",
  title="Monthly IT Support Subscriptions | 365 Techies",
- desc="Monthly IT support for homes and businesses across Dorset — £18.25/month per computer, cancel anytime, no call-out fee. Rated 4.9 on Google, friendly and family-run since 1995.",
+ desc="Monthly IT support from £18.25 a computer: unlimited remote help anywhere in the UK, visits across Dorset and a full service every six weeks. Cancel any time.",
  og_title="Monthly IT Support Subscriptions | 365 Techies",
  schema=lambda s: graph([
-   crumb(s, "Monthly IT Support"), webpage(s, "Monthly IT Support Subscriptions", "Monthly IT support subscriptions for homes and small businesses across Dorset."),
+   crumb(s, "Monthly IT Support"), webpage(s, "Monthly IT Support Subscriptions", "Monthly IT support subscriptions for homes and small businesses: remote help anywhere in the UK, visits across Dorset."),
    service(s, "Monthly IT Support", "Subscription IT support with regular maintenance, security checks and unlimited remote help.", "IT support subscription"),
    faqpage(s, [
      ("What is monthly IT support?", "Monthly IT support is a subscription: ongoing help, regular maintenance, security checks and priority response for one predictable monthly cost. You stop paying per repair when something breaks."),
      ("How much does monthly IT support cost?", "Home support is £18.25/month per person, per computer, and business support starts from £24.38/month per person, per computer. Each price is for one person on one computer. If someone else uses the same computer with their own login, that's the same price again, because each person's accounts, email and settings are set up and looked after separately. Microsoft 365 can be added to a home plan for £4.85/month per user. Every plan includes a full computer service every six weeks, finished with a <a href=\"/free-pc-health-check/#six-weekly-service\">written Service Report</a>. It is emailed to you, saved in your portal and left on your Desktop, covering what we did, how the computer scored, and anything worth planning."),
      ("Can I cancel my plan?", "Yes. Plans are monthly and cancel-anytime with no lock-in contract."),
-     ("Do you support homes and businesses?", "Yes — we support home users, home workers, sole traders and small businesses across Bournemouth, Poole and Dorset."),
+     ("Do you support homes and businesses?", "Yes. We support home users, home workers, sole traders and small businesses."),
      ("What is it like dealing with you day to day?", "Friendly and unhurried. We phone before we connect for a remote session or a full computer service, we call ahead with an estimated arrival time when we're visiting you, and if you'd like, we can send you a text reminder when your backup is due. Because we're a family team, you deal with the same familiar people who get to know how you like things set up."),
    ]),
  ]),
  content="\n".join([
    # 27 Sep 2026 task-first pass: the plans straight under a short heading (they were 6,919 px down on a phone)
    task_head(bc("Monthly IT Support"), 'Monthly IT support <em class="grad grad--cyan">subscriptions</em>',
-        "Reliable monthly IT support for homes and businesses: remote help, regular maintenance, security checks and a friendly techie whenever you need one, from &pound;18.25 a month per computer. We visit across Bournemouth, Poole and Dorset, and <a href=\"/remote-it-support/\">help remotely</a> anywhere in the UK."),
-   f'''    <section class="section section--alt" id="plans" aria-label="Home or business">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>// PICK A PLAN</p>
-          <h2 class="section-title section-title--center" data-title>Home or business support<span class="title-underline title-underline--center"></span></h2>
-        </div>
-        <style>
-        /* Most of our customers are homes and retired users, so HOME is the featured card here (owner,
-           25 Sep 2026). .plan-card--business carries the featured look site-wide and main.js uses the
-           --home/--business classes only for slide-in direction, so the swap is scoped to this section. */
-        #plans .plan-card--home.is-featured{{border:1px solid transparent;background:linear-gradient(165deg,rgba(13,27,52,.86),rgba(7,15,32,.92)) padding-box,linear-gradient(135deg,rgba(29,151,227,.85),rgba(0,206,27,.85),rgba(29,151,227,.85)) border-box;box-shadow:var(--shadow-2),0 0 32px rgba(29,151,227,.2)}}
-        #plans .plan-card--home.is-featured .plan-card__tag{{color:var(--green)}}
-        #plans .plan-card--business.is-plain{{border:1px solid rgba(125,170,220,.16);background:linear-gradient(165deg,rgba(13,27,52,.72),rgba(7,15,32,.82));box-shadow:var(--shadow-2)}}
-        #plans .plan-card--business.is-plain .plan-card__tag{{color:var(--cyan)}}
-        #plans .section-head{{margin-bottom:1.2rem}}
-        #plans .section-title{{font-size:clamp(1.7rem,3.2vw,2.3rem)}}
-        </style>
-        <div class="plan-grid">
-          <article class="plan-card plan-card--home is-featured" data-reveal>
-            <p class="plan-card__badge mono">&#9733; MOST POPULAR</p>
-            <p class="plan-card__tag mono">FOR HOMES</p>
-            <h3>Home IT Support</h3>
-            <p class="plan-card__desc">Friendly monthly computer support for homes, families, home workers and retired users.</p>
-            <p class="plan-card__price">&pound;18.25<span class="per">/mo per person, per computer</span></p>
-            <ul class="plan-card__features">
-              <li>Unlimited remote support</li>
-              <li>Full service every 6 weeks + written Service Report</li>
-              <li>Wi-Fi, printer &amp; email help</li>
-              <li>Microsoft 365 &amp; security</li>
-              <li>Loyalty discount on any fault work</li>
-            </ul>
-            <a href="/home-it-support-plans/" class="button primary plan-card__cta">See Home Plans &amp; Prices</a>
-            <p class="mono" style="text-align:center;margin-top:.7rem;color:var(--faint);font-size:.75rem;letter-spacing:.1em">DIRECT DEBIT BY GOCARDLESS &middot; CANCEL ANYTIME</p>
-          </article>
-          <article class="plan-card plan-card--business is-plain" data-reveal>
-            <p class="plan-card__tag mono">FOR BUSINESS</p>
-            <h3>Business IT Support</h3>
-            <p class="plan-card__desc">Reliable monthly IT support for sole traders and small businesses across Dorset.</p>
-            <p class="plan-card__price"><span class="from mono">FROM</span> &pound;24.38<span class="per">/mo per person, per computer</span></p>
-            <ul class="plan-card__features">
-              <li>Priority response</li>
-              <li>Microsoft 365 management</li>
-              <li>Cybersecurity &amp; backups</li>
-              <li>Staff onboarding &amp; advice</li>
-              <li><strong>Remote fixes included</strong></li>
-            </ul>
-            <a href="/business-it-support-plans/" class="button primary plan-card__cta">See Business Plans &amp; Prices</a>
-            <p class="mono" style="text-align:center;margin-top:.7rem;color:var(--faint);font-size:.75rem;letter-spacing:.1em">DIRECT DEBIT BY GOCARDLESS &middot; CANCEL ANYTIME</p>
-          </article>
-        </div>
-        <p class="plans-note mono" data-reveal>// NO LOCK-IN &middot; CANCEL ANYTIME &middot; FULL COMPUTER SERVICE EVERY 6 WEEKS &middot; BUSINESS: REMOTE FIXES INCLUDED &middot; HOME: LOYALTY DISCOUNT ON FAULT WORK</p>
+        "Remote help, regular maintenance, security checks and a friendly techie whenever you need one, from &pound;18.25 a month. We visit across Bournemouth, Christchurch, Poole and Dorset, and <a href=\"/remote-it-support/\">help remotely</a> anywhere in the UK."),
+   f'''    <section class="support-options" id="plans" aria-label="Home or business">
+      <h2 class="sr-only">Home or business support</h2>
+      <div class="plan-grid">
+{_PU.card("Home IT Support", "Friendly monthly computer support for homes, families, home workers and retired users.", _PU.HOME, "per person, per computer", ["Unlimited remote support", "Full service every 6 weeks, with a written Service Report", "Wi-Fi, printer &amp; email help", "Microsoft 365 &amp; security", "Loyalty discount on any fault work"], "See home plans &amp; prices", "/home-it-support-plans/", note="Pay monthly by Direct Debit. Cancel any time.", top=True)}
+{_PU.card("Business IT Support", "Reliable monthly IT support for sole traders and small businesses across Dorset.", _SWO.SUPPORT_FROM, "per person, per computer", ["<strong>Remote fixes included</strong>", "Priority response", "Microsoft 365 management", "Cybersecurity &amp; backups", "Staff onboarding &amp; advice"], "See business plans &amp; prices", "/business-it-support-plans/", note="Pay monthly by Direct Debit. Cancel any time.", frm=True)}
       </div>
     </section>''',
+   _PU.six_weeks(),
    f'''    <section class="section" aria-label="What is included">
       <div class="wrap">
         <div class="section-head">
@@ -5521,69 +5227,57 @@ add(
         <p class="mono" style="text-align:center;margin-top:1.6rem"><a href="/preventative-maintenance/" style="color:var(--cyan)">See exactly what our 6-weekly preventative maintenance includes &#8594;</a></p>
       </div>
     </section>''',
-   f'''    <section class="how section--alt" aria-label="How remote support works">
-      <div class="wrap">
-        <p class="eyebrow eyebrow--center mono" data-reveal>// HOW IT WORKS</p>
-        <h2 class="section-title section-title--center" data-title>Up and running in 15 minutes<span class="title-underline title-underline--center"></span></h2>
-        <ol class="how__steps">
-{steps([("Pick your plan","Choose a home or business plan. Monthly rolling, no contracts, cancel anytime."),("We call, then connect","We phone to check you&rsquo;re ready, then connect securely via Splashtop SOS &mdash; you watch everything on screen."),("Covered every month","Maintenance, protection and a friendly techie on hand, every single month.")])}
-        </ol>
-      </div>
-    </section>''',
+   _PU.steps("Up and running in three steps", _HOME_STEPS),
    faq_html([
      ("What is monthly IT support?", "Monthly IT support is a subscription: ongoing help, regular maintenance, security checks and priority response for one predictable monthly cost. You stop paying per repair when something breaks."),
-     ("How much does it cost?", "Home support is &pound;18.25/month per person, per computer, and business support starts from &pound;24.38/month per person, per computer. Each price is for one person on one computer. If someone else uses the same computer with their own login, that&rsquo;s the same price again, because each person&rsquo;s accounts, email and settings are set up and looked after separately. Microsoft 365 can be added to a home plan for &pound;4.85/month per user. Every plan includes a full computer service every six weeks, finished with a <a href=\"/free-pc-health-check/#six-weekly-service\">written Service Report</a>. It is emailed to you, saved in your portal and left on your Desktop, covering what we did, how the computer scored, and anything worth planning."),
+     ("How much does monthly IT support cost?", "Home support is &pound;18.25/month per person, per computer, and business support starts from &pound;24.38/month per person, per computer. Each price is for one person on one computer. If someone else uses the same computer with their own login, that&rsquo;s the same price again, because each person&rsquo;s accounts, email and settings are set up and looked after separately. Microsoft 365 can be added to a home plan for &pound;4.85/month per user. Every plan includes a full computer service every six weeks, finished with a <a href=\"/free-pc-health-check/#six-weekly-service\">written Service Report</a>. It is emailed to you, saved in your portal and left on your Desktop, covering what we did, how the computer scored, and anything worth planning."),
      ("Can I cancel my plan?", "Yes — plans are monthly and cancel-anytime with no lock-in contract."),
-     ("Do you support both homes and businesses?", "Yes. We support home users, home workers, sole traders and small businesses across Bournemouth, Poole and the rest of Dorset."),
+     ("Do you support homes and businesses?", "Yes. We support home users, home workers, sole traders and small businesses."),
+     ("Do I have to live in Dorset?", "No. The help and the six-weekly service are done remotely, so a plan works <a href=\"/it-support-uk-europe/\">anywhere in the UK</a> at the same price. In Bournemouth, Christchurch, Poole and the rest of Dorset we can visit you as well."),
      ("What is it like dealing with you day to day?", "Friendly and unhurried. We phone before we connect for a remote session or a full computer service, and we call ahead with an arrival time when we&rsquo;re visiting. If you&rsquo;d like, we can text you a reminder when your backup&rsquo;s due. Because we&rsquo;re a family team, you deal with the same familiar people who get to know how you like things set up."),
    ]),
-   '''    <p class="taskmore">Also on every plan: your own 365 dashboard (<a href="/join/">try it free</a>, or see the demos for <a href="/next-gen-home-dashboards/">homes</a> and <a href="/custom-wifi-dashboards/">businesses</a>), the free <a href="/free-pc-health-check/">365 PC Manager app</a>, your <a href="/portal/">customer portal</a> and, if you want it, <a href="/splashtop-business-guide/">your own PC from anywhere</a>. New to it? See <a href="/your-first-6-weekly-service/">what your first 6-weekly service looks like</a>, or <a href="/contact/">talk to a techie first</a>.</p>''',
+   _PU.also("Also yours on every plan", [("Home demo", "/next-gen-home-dashboards/"), ("Business demo", "/custom-wifi-dashboards/")],
+            'New to it? See <a href="/your-first-6-weekly-service/">what your first 6-weekly service looks like</a>, read <a href="/how-onboarding-works/">what happens in your first few weeks</a>, or <a href="/contact/">talk to a techie first</a>.'),
+   _CTA_HOME(),
  ]),
 )
 
 # ============================================================ PLAN CARDS (home + business plans and subscriptions pages)
-def plan_card(variant, badge, tag, name, desc, price, per, feats, cta_label, cta_href, cta_note=""):
-    badge_html = f'\n            <p class="plan-card__badge mono">{badge}</p>' if badge else ""
-    # Only promise "Set up Direct Debit" when there's a real GoCardless link; otherwise the button
-    # routes to /contact/ to choose/start the plan, so label it honestly.
-    is_link = str(cta_href).startswith("http")
-    # Honest-label guard: a non-link CTA routes to /contact/, so it must never promise
-    # a Direct Debit setup (subscribe_href falls back to /contact/ when no GoCardless
-    # link exists yet). Passed labels are kept otherwise.
-    if not is_link and (not cta_label or "Direct Debit" in cta_label):
-        cta_label = "Get a quote"
-    feats_html = "\n".join(f"              <li>{f}</li>" for f in feats)
-    # A fixed per-1-computer Direct Debit link needs an honest "more than one?" note so a customer
-    # with several computers doesn't set up the single-computer amount by mistake.
-    note_html = (f'\n            <p class="plan-card__note mono" style="margin:.55rem 0 0;font-size:.72rem;color:var(--muted);text-align:center;line-height:1.4">{cta_note}</p>'
-                 if (cta_note and is_link) else "")
-    return f'''          <article class="plan-card plan-card--{variant}" data-reveal>{badge_html}
-            <p class="plan-card__tag mono">{tag}</p>
-            <h3>{name}</h3>
-            <p class="plan-card__desc">{desc}</p>
-            <p class="plan-card__price{'' if price else ' plan-card__price--flat'}"><span class="from mono">{per[0]}</span> {price}<span class="per">{per[1]}</span></p>
-            <ul class="plan-card__features">
-{feats_html}
-            </ul>
-            <a href="{cta_href}" class="button primary plan-card__cta"{' target="_blank" rel="noopener"' if is_link else ''}>{cta_label}</a>{note_html}
-          </article>'''
-
-
+# 24 Dec 2026: the card itself is plan_ui.card() - price and button first, then what you get.
 # 28 Sep 2026: the plan cards live here ONCE - the plans pages and the subscriptions pages all print these, so a
 # price or feature can never differ between them.
 def home_plan_cards():
+    more = '<a href="#your-price">More of you, or more computers?</a>'
+    per = "per person, per computer"
+    # a card may only promise "Set up Direct Debit" when there is a real GoCardless link behind it
+    def go(key):
+        u = subscribe_href(key)
+        return ("Set up Direct Debit", u) if str(u).startswith("http") else ("Get a quote", u)
     return "\n".join([
-      plan_card("home", None, "HOME SUPPORT", "Home IT Support", "Friendly cover for your computer &mdash; remote help, regular maintenance and security, all year round.", "&pound;18.25", ("","/mo per person, per computer"), ["Support for one person on one computer","Unlimited remote support","Full service every 6 weeks","Written Service Report each visit","Your own 365 dashboard","Security &amp; backup checks","Backup set up, with reminder texts if you like","Wi-Fi, printer &amp; email help","Loyalty discount on any fault work","Patient, jargon-free help"], "Set up Direct Debit", subscribe_href("home-support"), "Sets up <strong>one person on one computer</strong> at &pound;18.25/mo. Someone else uses it with their own login, or more than one computer? <a href=\"/contact/?topic=home-it-support\">Tell us</a> and we&rsquo;ll set the exact amount."),
-      plan_card("business", "&#9733; MOST POPULAR", "+ MICROSOFT 365", "Home Support + Microsoft 365", "Everything in Home IT Support, plus Microsoft 365 set up and looked after for you.", "&pound;23.10", ("","/mo per person, per computer"), ["Everything in Home IT Support","Microsoft 365 set up &amp; supported","Outlook email &amp; Office apps","OneDrive backup help","One Microsoft 365 licence included","Extra licences &pound;4.85/mo each","Your own 365 dashboard"], "Set up Direct Debit", subscribe_href("home-support-365"), "Sets up <strong>one person on one computer</strong> at &pound;23.10/mo (one Microsoft 365 licence). More people, computers or licences? <a href=\"/contact/?topic=home-it-support\">Tell us</a> and we&rsquo;ll set the exact amount."),
+      _PU.card("Home IT Support", "Friendly cover for your computer: remote help, regular maintenance and security, all year round.", _PU.HOME, per,
+               ["Unlimited remote support", "Full service every 6 weeks", "Written Service Report each time", "Security &amp; backup checks", "Backup set up, with reminder texts if you like", "Wi-Fi, printer &amp; email help", "Your own 365 dashboard", "Loyalty discount on any fault work", "Patient, jargon-free help"],
+               *go("home-support"), note="For one person on one computer. " + more),
+      _PU.card("Home Support + Microsoft 365", "Everything in Home IT Support, plus Microsoft 365 set up and looked after for you.", _PU.HOME_M365, per,
+               ["<strong>Everything in Home IT Support</strong>", "One Microsoft 365 licence included", "Outlook email &amp; Office apps", "Microsoft 365 set up &amp; supported", "OneDrive backup help", f"Extra licences &pound;{_PU.M365} a month each"],
+               *go("home-support-365"), note="For one person on one computer, with one licence. " + more, top=True),
     ])
 
 
 def biz_plan_cards():
-    # MOST POPULAR = Business Premium (owner, 29 Sep 2026; every business still gets a custom quote)
+    # MOST POPULAR = Business Premium (owner, 29 Sep 2026; every business still gets a custom quote).
+    # Standard and Premium start from the same price as Starter: the service level is what changes (owner's prices).
+    per, frm = "per person, per computer", _SWO.SUPPORT_FROM
+    ask = lambda p: f"/contact/?topic=business-it-support&amp;product=Business%20{p}%20plan"
     return "\n".join([
-      plan_card("business", None, "STARTER", "Business Starter", "For sole traders and very small businesses.", "&pound;24.38", ("FROM","/mo per person, per computer"), ["Support for 1&ndash;3 computers","<strong>Remote fixes included</strong>","Email support","Microsoft 365 help","Basic security checks","Loyalty discount on on-site &amp; hardware work","Computer maintenance with written Service Reports","Your own 365 estate dashboard"], "Set up Direct Debit", GOCARDLESS.get("business-starter") or "/contact/?topic=business-it-support"),   # no DD link: a quote, on the business topic
-      plan_card("business", None, "STANDARD", "Business Standard", "For small businesses needing regular IT support.", "", ("SAME FROM-PRICE AS STARTER","&mdash; you choose the service level"), ["<strong>Steps up from Starter: Microsoft 365 administration, backup checks &amp; new-user setup</strong>","Support for multiple users","Outlook, Teams &amp; OneDrive","Cybersecurity guidance","Monthly maintenance","Written Service Report each service","Your own 365 estate dashboard"], "Get a Standard quote", "/contact/?topic=business-it-support"),
-      plan_card("business", "&#9733; MOST POPULAR", "PREMIUM", "Business Premium", "For businesses that rely on IT every day.", "", ("SAME FROM-PRICE AS STARTER","&mdash; you choose the service level"), ["<strong>Steps up from Standard: priority response, on-site included &amp; full 365 management</strong>","Cybersecurity &amp; backup planning","Staff onboarding &amp; offboarding","Device setup &amp; technology planning","Your own 365 estate dashboard"], "Get a Premium quote", "/contact/?topic=business-it-support"),
+      _PU.card("Business Starter", "For sole traders and very small businesses.", frm, per,
+               ["Support for 1 to 3 computers", "<strong>Remote fixes included</strong>", "Email support", "Microsoft 365 help", "Basic security checks", "Computer maintenance with written Service Reports", "Loyalty discount on on-site &amp; hardware work", "Your own 365 estate dashboard"],
+               "Get a quote", GOCARDLESS.get("business-starter") or ask("Starter"), note="We look at what you have, then confirm your price.", frm=True),
+      _PU.card("Business Standard", "For small businesses needing regular IT support.", frm, per,
+               ["<strong>Everything in Starter, plus Microsoft 365 administration, backup checks and new-user setup</strong>", "Support for multiple users", "Outlook, Teams &amp; OneDrive", "Cybersecurity guidance", "Monthly maintenance", "Written Service Report each service"],
+               "Get a Standard quote", ask("Standard"), note="Starts at the same price as Starter. You choose the service level.", frm=True),
+      _PU.card("Business Premium", "For businesses that rely on IT every day.", frm, per,
+               ["<strong>Everything in Standard, plus priority response, on-site help included and full Microsoft 365 management</strong>", "Cybersecurity &amp; backup planning", "Staff onboarding &amp; offboarding", "Device setup &amp; technology planning"],
+               "Get a Premium quote", ask("Premium"), note="Starts at the same price as Starter. You choose the service level.", frm=True, top=True),
     ])
 
 
@@ -5591,7 +5285,7 @@ def biz_plan_cards():
 add(
  slug="home-it-support-subscriptions",
  title="Home IT Support Subscriptions | Monthly Computer Support",
- desc="Monthly home IT support subscriptions for home users, families, home workers and retired users in Dorset. Help with computers, laptops, printers, email, Wi-Fi, Microsoft 365 and security — £18.25/month per computer.",
+ desc="Monthly computer help for home users, families and retired people: £18.25 a month per computer. Remote help anywhere in the UK, visits across Dorset.",
  og_title="Home IT Support Subscriptions | 365 Techies",
  schema=lambda s: graph([
    crumb(s, "Home IT Support"), webpage(s, "Home IT Support Subscriptions", "Monthly home IT support for home users, families and home workers in Dorset."),
@@ -5606,15 +5300,16 @@ add(
    # 28 Sep 2026 (site-wide check, item 5): the plans straight under a short heading - on a phone there were no prices
    # until ~13,500 px, under three advert bands (their links are in the .taskmore line at the end)
    task_head(bc("Home IT Support"), 'Home IT support <em class="grad grad--cyan">subscriptions</em>',
-        "Friendly monthly computer support for your home. Help with computers, laptops, printers, email, Wi-Fi, Microsoft 365, online accounts and security — patient, jargon-free and one message away.",
+        "Friendly monthly help with computers, printers, email, Wi-Fi, Microsoft 365 and staying safe online. Patient, jargon-free and one message away, anywhere in the UK.",
         trust=['<a href="/reviews/">&#9733; Rated 4.9 on Google</a>', "&pound;18.25/mo per person, per computer", "Patient, jargon-free help", "Full service every 6 weeks"]),
    f'''    <section class="support-options" id="plans" aria-label="Home support plans">
 <h2 class="sr-only">Home support plans</h2>
       <div class="plan-grid">
 {home_plan_cards()}
       </div>
-      <p class="plans-note mono" data-reveal>// NO CONTRACT &middot; CANCEL ANYTIME &middot; MORE THAN ONE PERSON OR COMPUTER? JUST TELL US &middot; <a href="/home-it-support-plans/#compare" style="color:var(--cyan)">COMPARE THE PLANS</a></p>
     </section>''',
+   _HOUSEHOLD(),
+   _PU.six_weeks(),
    f'''    <section class="section section--alt" aria-label="What is included">
       <div class="wrap split-2">
         <div class="prose" data-reveal>
@@ -5640,23 +5335,16 @@ add(
         </div>
       </div>
     </section>''',
-   f'''    <section class="how" aria-label="How it works">
-      <div class="wrap">
-        <p class="eyebrow eyebrow--center mono" data-reveal>/03 — GETTING STARTED</p>
-        <h2 class="section-title section-title--center" data-title>Help in three simple steps<span class="title-underline title-underline--center"></span></h2>
-        <ol class="how__steps">
-{steps([("Tell us your setup","Each computer is &pound;18.25/mo, with Microsoft 365 available for &pound;4.85/mo per user. Monthly, no contract, cancel anytime."),("We get you set up","A quick secure connection and a friendly welcome — usually within minutes."),("Relax — you&rsquo;re covered","Message us any time you&rsquo;re stuck, and we&rsquo;ll keep everything healthy each month.")])}
-        </ol>
-      </div>
-    </section>''',
+   _PU.steps("Up and running in three steps", _HOME_STEPS),
    reviews_block(pick("Alan Bevis", "Free Spirit", "Cordelia Cutler")),
    faq_html([
      ("Who is home IT support for?", "Home users, families, retired and disabled people, students and home workers who want patient, jargon-free help with their everyday technology. Supporting retired and disabled people is one of our specialisms."),
-     ("What does it cover?", "Computers and laptops, printers, Wi-Fi, email, Microsoft 365, Windows updates, security checks, slow-computer fixes, backups, new device setup and scam-prevention advice."),
+     ("What does home IT support cover?", "Computers and laptops, printers, Wi-Fi, email, Microsoft 365, Windows updates, security checks, slow-computer fixes, backups, new device setup and scam-prevention advice."),
      ("How quickly can you help?", "Most remote sessions start within minutes during opening hours (Mon&ndash;Fri, 9am&ndash;5pm), and subscribers always jump the queue."),
      ("Do I need to be good with computers?", "Not at all. We explain everything in plain English and there&rsquo;s no such thing as a silly question."),
    ]),
-   '''    <p class="taskmore">Also on every plan: your own 365 dashboard (<a href="/join/">try it free</a>, or <a href="/next-gen-home-dashboards/">see the home demo</a>), the free <a href="/free-pc-health-check/">365 PC Manager app</a>, your <a href="/portal/">customer portal</a> and, if you want it, <a href="/splashtop-business-guide/">your own PC from anywhere</a>. New to it? See <a href="/your-first-6-weekly-service/">what your first 6-weekly service looks like</a>, compare <a href="/home-it-support-plans/">the home plans in detail</a>, or <a href="/contact/">talk to a techie first</a> on <a href="tel:+441202775566">01202 775566</a>.</p>''',
+   _ALSO_HOME(),
+   _CTA_HOME(),
  ]),
 )
 
@@ -5664,7 +5352,7 @@ add(
 add(
  slug="business-it-support-subscriptions",
  title="Business IT Support Subscriptions Bournemouth | 365 Techies",
- desc="Monthly business IT support subscriptions for sole traders and small businesses in Bournemouth, Poole and Dorset. Microsoft 365, cybersecurity, backups, staff support and remote help — without employing in-house IT.",
+ desc="Your IT looked after every month from £24.38 a computer: Microsoft 365, security, backups and staff support. Remote anywhere in the UK, on site across Dorset.",
  og_title="Business IT Support Subscriptions | 365 Techies",
  schema=lambda s: graph([
    crumb(s, "Business IT Support"), webpage(s, "Business IT Support Subscriptions", "Monthly business IT support for sole traders and small businesses in Dorset."),
@@ -5672,22 +5360,22 @@ add(
    faqpage(s, [
      ("Who is business IT support for?", "Sole traders, home offices and small businesses — including estate agents, accountants, consultants, trades and retail — who need reliable IT without employing full-time staff."),
      ("What does business IT support include?", "Remote support, staff support, Microsoft 365 administration, Outlook/Teams/OneDrive/SharePoint help, cybersecurity checks, Windows updates, backup checks, new PC setup, user onboarding and leaver checks."),
-     ("Do you offer on-site support?", "Yes — we provide on-site support across Bournemouth, Poole and the rest of Dorset alongside fast remote help."),
+     ("Do you offer on-site support?", "Yes. We visit across Bournemouth, Christchurch, Poole and the rest of Dorset, alongside fast remote help anywhere in the UK."),
    ]),
  ]),
  content="\n".join([
    # 28 Sep 2026 (site-wide check, item 5): the plans straight under a short heading - on a phone there were no prices
    # until ~14,200 px, under four advert bands (their links are in the .taskmore line at the end)
    task_head(bc("Business IT Support"), 'Business IT support <em class="grad grad--green">subscriptions</em>',
-        "Reliable monthly IT support for sole traders and small businesses — Microsoft 365, cybersecurity, backups and staff support, all proactively managed for you. Like having your own IT department, without the cost of employing one.",
+        "Microsoft 365, cybersecurity, backups and staff support, looked after for you every month, anywhere in the UK. Like having your own IT department, without the cost of employing one.",
         trust=['<a href="/reviews/">&#9733; Rated 4.9 on Google</a>', "Family-run since 1995", "From &pound;24.38/mo per person, per computer", "Remote &amp; on-site across Dorset"]),
    f'''    <section class="support-options" id="plans" aria-label="Business support plans">
 <h2 class="sr-only">Business support plans</h2>
       <div class="plan-grid plan-grid--3">
 {biz_plan_cards()}
       </div>
-      <p class="plans-note mono" data-reveal>// FROM &pound;24.38/MO PER PERSON, PER COMPUTER &middot; NO LOCK-IN &middot; TELL US YOUR SETUP FOR A QUOTE &middot; <a href="/business-it-support-plans/#compare" style="color:var(--cyan)">COMPARE THE PLANS</a></p>
     </section>''',
+   _PU.six_weeks("Every six weeks, on every computer"),
    f'''    <section class="section section--alt" aria-label="What is included">
       <div class="wrap split-2">
         <div class="prose" data-reveal>
@@ -5715,23 +5403,16 @@ add(
         </div>
       </div>
     </section>''',
-   f'''    <section class="how" aria-label="How it works">
-      <div class="wrap">
-        <p class="eyebrow eyebrow--center mono" data-reveal>/03 — HOW WE WORK</p>
-        <h2 class="section-title section-title--center" data-title>Onboarding made painless<span class="title-underline title-underline--center"></span></h2>
-        <ol class="how__steps">
-{steps([("Quick IT review","We learn your setup, devices and priorities — no jargon, no disruption."),("Secure setup","We connect your team&rsquo;s devices, tidy up Microsoft 365 and lock down security."),("Ongoing support","Priority help, monitoring and monthly maintenance keep your business running.")])}
-        </ol>
-      </div>
-    </section>''',
+   _PU.steps("Your IT, handled in three steps", _BIZ_STEPS),
    reviews_block(pick("JAR Accountants", "Hardie", "Sarah Austin")),
    faq_html([
      ("Who is business IT support for?", "Sole traders, home offices and small businesses — estate agents, accountants, consultants, trades and retail — who need reliable IT without employing full-time staff."),
-     ("What does it include?", "Remote support, staff support, Microsoft 365 administration, Outlook/Teams/OneDrive/SharePoint help, cybersecurity checks, Windows updates, backup checks, new PC setup, user onboarding and leaver checks."),
-     ("Do you offer on-site support?", "Yes — we provide on-site support across Bournemouth, Poole and the rest of Dorset alongside fast remote help."),
+     ("What does business IT support include?", "Remote support, staff support, Microsoft 365 administration, Outlook/Teams/OneDrive/SharePoint help, cybersecurity checks, Windows updates, backup checks, new PC setup, user onboarding and leaver checks."),
+     ("Do you offer on-site support?", "Yes. We visit across Bournemouth, Christchurch, Poole and the rest of Dorset, alongside fast remote help anywhere in the UK."),
      ("Can you support Microsoft 365?", "Absolutely — licensing, migration, security and day-to-day administration of Outlook, Teams, OneDrive, SharePoint and Exchange Online. Not sure which plan you need? Our <a href=\"/which-microsoft-365-plan/\">Microsoft 365 plan picker</a> compares Business Basic, Standard and Premium in plain English."),
    ]),
-   '''    <p class="taskmore">Also on every plan: your own 365 estate dashboard (<a href="/join/">try it free</a>, or <a href="/custom-wifi-dashboards/">see the business demo</a>), the free <a href="/free-pc-health-check/">365 PC Manager app</a> on every computer, your <a href="/portal/">customer portal</a> and <a href="/splashtop-business-guide/">your own PCs from anywhere</a>. We visit across Dorset and <a href="/remote-it-support/">help remotely anywhere in the UK</a>. New to it? See <a href="/your-first-6-weekly-service/">what your first 6-weekly service looks like</a>, compare <a href="/business-it-support-plans/">the business plans in detail</a>, <a href="/plan-finder/">let the Plan Finder pick one</a>, or <a href="/contact/">book a chat</a>.</p>''',
+   _ALSO_BIZ(),
+   _CTA_BIZ(),
  ]),
 )
 
@@ -5813,43 +5494,34 @@ _HP_HERO, _HP_PROOF, _HP_STEPS, _HP_REVIEWS = _home_plans_v2()
 add(
  slug="home-it-support-plans",
  title="Home IT Support Plans & Pricing | From £18.25/mo",
- desc="Simple monthly home IT support — £18.25/month per person, per computer, with Microsoft 365 available for £4.85/month per user. Remote support, regular maintenance, security and backups for home users and families in Dorset.",
+ desc="Home IT support for £18.25 a month per computer: unlimited remote help anywhere in the UK, a full service every six weeks with a written report, no contract.",
  og_title="Home IT Support Plans | 365 Techies",
  schema=lambda s: graph([
    crumb(s, "Home Support Plans"), webpage(s, "Home IT Support Plans", "Monthly home IT support packages for home users and families."),
    service(s, "Home IT Support Plans", "Monthly home IT support at £18.25 per person, per computer, with optional Microsoft 365 at £4.85 per user.", "Home IT support"),
+   faqpage(s, HOME_PLAN_FAQS),
  ]),
  content="\n".join([
    # 27 Sep 2026 task-first pass: a short heading, then the plans; the tiles and proof strip repeated the plan facts
    task_head(bc("Home Support Plans"), 'Home IT support <em class="grad grad--cyan">plans</em>',
-        "&pound;18.25 a month per person, per computer: a full service every six weeks with a written report, unlimited remote help, your security checked, and your backup set up and checked. Change or cancel any time.",
+        "&pound;18.25 a month per person, per computer. Unlimited remote help anywhere in the UK, a full service every six weeks with a written report, and your security and backup checked. Cancel any time.",
         trust=['<a href="/reviews/">&#9733; Rated 4.9 on Google</a>', "Family-run since 1995", "No contract"]),
    f'''    <section class="support-options" id="plans" aria-label="Home support plans">
 <h2 class="sr-only">Home support plans</h2>
       <div class="plan-grid">
 {home_plan_cards()}
       </div>
-      <p class="plans-note mono" data-reveal>// &pound;18.25/MO PER PERSON, PER COMPUTER &middot; ADD MICROSOFT 365 FOR &pound;4.85/MO PER USER &middot; MORE THAN ONE PERSON OR COMPUTER? JUST TELL US</p>
-      <p class="plans-note mono" data-reveal style="margin-top:.5rem"><a href="/our-guarantees/" style="color:var(--cyan)">&#10003; Cancel anytime, no contract &middot; No call-out fee for remote help &middot; Family-run since 1995 &mdash; see our guarantees</a></p>
     </section>''',
-   _HP_STEPS,
-   f'''    <section class="section" aria-label="Popular add-ons">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>// POPULAR ADD-ONS</p>
-          <h2 class="section-title section-title--center" data-title>Add extra protection any time<span class="title-underline title-underline--center"></span></h2>
-        </div>
-        <div class="tile-grid" data-stagger>
-{tiles([("globe","Malwarebytes Premium &amp; VPN","Award-winning protection with a private VPN, set up &amp; managed by us. <a href=\"/malwarebytes-premium/\">See Malwarebytes &amp; VPN &#8594;</a>"),("shield","Managed cybersecurity","Layered, monitored protection &mdash; security, backups and peace of mind. <a href=\"/cybersecurity-support/\">See cybersecurity &#8594;</a>"),("monitor","Need a computer too?","Refurbished, business-grade Dell laptops &amp; PCs, set up and supported. <a href=\"/dell-hardware/\">See refurbished Dell &#8594;</a>")])}
-        </div>
-      </div>
-    </section>''',
+   _HOUSEHOLD(),
+   _PU.six_weeks(),
+   _PU.steps("Up and running in three steps", _HOME_STEPS),
+   _HP_REVIEWS,
    f'''    <section class="section section--alt" id="compare" aria-label="What's included">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow eyebrow--center mono" data-reveal>// COMPARE</p>
           <h2 class="section-title section-title--center" data-title>What&rsquo;s included<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Every home plan covers one person on one computer for &pound;18.25/month &mdash; add Microsoft 365 for &pound;4.85/month per user. Several computers, or someone else using the same computer with their own login? Each is the same price again, because everyone&rsquo;s accounts and settings are set up and looked after separately &mdash; just tell us your setup.</p>
+          <p class="lede lede--center" data-reveal>Each plan covers one person on one computer. More of you? <a href="#your-price">Work out your price</a>.</p>
         </div>
         <div class="price-table-wrap" tabindex="0" role="group" aria-label="Price table (scrolls sideways on a small screen)" data-reveal>
           <table class="price-table">
@@ -5871,9 +5543,21 @@ add(
         </div>
       </div>
     </section>''',
-   _HP_REVIEWS,
-   GC_NOTE,
-   '''    <p class="taskmore">Also on every plan: your own 365 dashboard (<a href="/join/">try it free</a>, or see <a href="/next-gen-home-dashboards/">the home demo</a>), the free <a href="/free-pc-health-check/">365 PC Manager app</a>, your <a href="/portal/">customer portal</a> and, if you want it, <a href="/splashtop-business-guide/">your own PC from anywhere</a>. See <a href="/your-first-6-weekly-service/">what your first 6-weekly service looks like</a>, and how we help <a href="/it-support-for-retired-users/">retired people</a> and <a href="/it-support-for-home-workers/">home workers</a>. Not sure which plan fits? <a href="/contact/">Tell us about your setup</a> or call <a href="tel:+441202775566">01202 775566</a>.</p>''',
+   f'''    <section class="section" aria-label="Popular add-ons">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--center mono" data-reveal>// POPULAR ADD-ONS</p>
+          <h2 class="section-title section-title--center" data-title>Add extra protection any time<span class="title-underline title-underline--center"></span></h2>
+        </div>
+        <div class="tile-grid" data-stagger>
+{tiles([("globe","Malwarebytes Premium &amp; VPN","Award-winning protection with a private VPN, set up &amp; managed by us. <a href=\"/malwarebytes-premium/\">See Malwarebytes &amp; VPN &#8594;</a>"),("shield","Managed cybersecurity","Layered, monitored protection &mdash; security, backups and peace of mind. <a href=\"/cybersecurity-support/\">See cybersecurity &#8594;</a>"),("monitor","Need a computer too?","Refurbished, business-grade Dell laptops &amp; PCs, set up and supported. <a href=\"/dell-hardware/\">See refurbished Dell &#8594;</a>")])}
+        </div>
+      </div>
+    </section>''',
+   faq_html(HOME_PLAN_FAQS),
+   _PU.dd(gc_badge()),
+   _ALSO_HOME(),
+   _CTA_HOME(),
  ]),
 )
 
@@ -5963,23 +5647,24 @@ add(
  schema=lambda s: graph([
    crumb(s, "Business Support Plans"), webpage(s, "Business IT Support Plans", "Monthly business IT support packages for small businesses."),
    service(s, "Business IT Support Plans", "Starter, Standard and Premium monthly business IT support packages.", "Business IT support"),
+   faqpage(s, BIZ_PLAN_FAQS),
  ]),
  content="\n".join([
    # 27 Sep 2026 task-first pass: a short heading, then the plans; the tiles and proof strip repeated the plan facts
    task_head(bc("Business Support Plans"), 'Business IT support <em class="grad grad--green">plans</em>',
-        "Monthly plans from &pound;24.38 per person, per computer, no lock-in. Remote fixes included and usually done in minutes, on-site across Dorset with no call-out fee, and Microsoft 365, backups and security looked after for you. Pay monthly by Direct Debit and cancel any time.",
+        "From &pound;24.38 a month per person, per computer, with no lock-in. Remote fixes included anywhere in the UK, on-site help across Dorset with no call-out fee, and Microsoft 365, backups and security looked after for you.",
         trust=['<a href="/reviews/">&#9733; Rated 4.9 on Google</a>', "Family-run since 1995", "No call-out fee on-site in Dorset"]),
    f'''    <section class="support-options" id="plans" aria-label="Business support plans">
 <h2 class="sr-only">Business support plans</h2>
       <div class="plan-grid plan-grid--3">
 {biz_plan_cards()}
       </div>
-      <p class="plans-note mono" data-reveal>// FROM &pound;24.38/MO PER PERSON, PER COMPUTER &middot; NO LOCK-IN &middot; TELL US YOUR SETUP FOR A QUOTE</p>
-      <p class="plans-note mono" data-reveal style="margin-top:.5rem"><a href="/our-guarantees/" style="color:var(--cyan)">&#10003; No lock-in, cancel anytime &middot; No-fix-no-fee repairs &middot; Family-run since 1995 &mdash; see our guarantees</a></p>
       <p data-reveal style="text-align:center;max-width:62ch;margin:1.4rem auto 0;color:var(--muted)">From a home office to a supercar workshop: since 2016 we&rsquo;ve looked after <a href="https://www.emblemsportscars.com/" target="_blank" rel="noopener">Emblem Sports Cars</a>, Poole&rsquo;s Ferrari, Maserati &amp; Lamborghini specialists &mdash; diagnostic systems and all. We tailor support to your trade too &mdash; see <a href="/it-support-by-industry/">IT support by industry</a>.</p>
     </section>''',
    _SWO.bundles_section(),   # Business Care GBP 35 / Care Plus GBP 45 (owner, 3 Oct 2026) - prices live in software_offers.py
-   _BPL_STEPS,
+   _PU.six_weeks("Every six weeks, on every computer"),
+   _PU.steps("Your IT, handled in three steps", _BIZ_STEPS),
+   _BPL_REVIEWS,
    f'''    <section class="section" aria-label="Popular add-ons">
       <div class="wrap">
         <div class="section-head">
@@ -6016,8 +5701,8 @@ add(
         </div>
       </div>
     </section>''',
-   _BPL_REVIEWS,
-   GC_NOTE,
+   faq_html(BIZ_PLAN_FAQS),
+   _PU.dd(gc_badge()),
    f'''    <section class="section" id="trades" aria-label="IT support by industry">
       <style>#trades .related__links{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}} #trades .related__links a{{margin:0}} @media(max-width:1000px){{#trades .related__links{{grid-template-columns:repeat(3,minmax(0,1fr))}}}} @media(max-width:700px){{#trades .related__links{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}</style>
       <div class="wrap">
@@ -6030,7 +5715,8 @@ add(
         </div>
       </div>
     </section>''',
-   '''    <p class="taskmore">Also on every plan: your own 365 estate dashboard (<a href="/join/">try it free</a>, or see <a href="/custom-wifi-dashboards/">the business demo</a>), the free <a href="/free-pc-health-check/">365 PC Manager app</a> on every computer, and <a href="/splashtop-business-guide/">secure access to your own PC from anywhere</a>. Moving from another provider? <a href="/switching-it-provider/">We handle the switch</a>. See <a href="/your-first-6-weekly-service/">what your first 6-weekly service looks like</a> and your <a href="/portal/">customer portal</a>. Not sure which plan fits? <a href="/contact/?topic=business-it-support">Get a quote</a> or call <a href="tel:+441202775566">01202 775566</a>.</p>''',
+   _ALSO_BIZ(),
+   _CTA_BIZ(),
  ]),
 )
 
@@ -6085,7 +5771,7 @@ add(
  content="\n".join([
    hero(bc("Remote IT Support"), "// UK-WIDE REMOTE SUPPORT",
         'UK-wide remote IT support, <em class="grad grad--cyan">in minutes</em>',
-        hero_trust("Wherever you are in the UK, many computer problems can be fixed remotely &mdash; no waiting in for an engineer. We connect securely over Splashtop SOS, you watch everything happen on screen, and access ends the moment we&rsquo;re done."),
+        hero_trust("Wherever you are in the UK, we can fix most computer problems remotely, with no waiting in for an engineer. A one-off fix is usually &pound;60, agreed before we start. We connect securely over Splashtop SOS, you watch everything on your own screen, and our access ends the moment we&rsquo;re done."),
         cta1=("Get Remote Support", "/contact/"), cta2=("SOS Emergency Session", "/sos/"),
         chips=["Anywhere in the UK", "Encrypted &amp; secure", "Usually within minutes"], scene=HERO_SCENES.get("remote")),
    f'''    <section class="section" aria-label="Overview">
@@ -6118,7 +5804,7 @@ add(
      ("Do you provide remote IT support across the whole of the UK?", "Yes &mdash; we&rsquo;re based in Dorset, but remote support isn&rsquo;t limited by distance. We help homes and businesses <strong>anywhere in the UK</strong> over a secure, encrypted Splashtop SOS connection, and we can often fix the problem without a visit. For hands-on hardware work we also visit on-site &mdash; see our <a href=\"/it-support-dorset/\">IT support across Dorset</a> for every town we cover."),
      ("Is remote support safe?", "Yes. Sessions run over Splashtop SOS — an encrypted, industry-standard remote support tool. You watch everything on screen and access ends the moment the session is over."),
      ("What can be fixed remotely?", "Most things: email problems, software issues, Microsoft 365, slow computers, printer setup and Windows updates. Even a scare like <a href=\"/onedrive-files-disappeared/\">OneDrive files that have vanished</a>, and general troubleshooting for home and business users."),
-     ("How fast is it?", "Most remote sessions start within minutes during opening hours (Mon&ndash;Fri, 9am&ndash;5pm). Subscribers always jump the queue."),
+     ("How fast is remote support?", "Most remote sessions start within minutes during opening hours (Mon&ndash;Fri, 9am&ndash;5pm). Subscribers always jump the queue."),
      ("How much does a remote fix cost?", "Remote fix jobs are priced on difficulty and the time they take, <strong>usually &pound;60</strong>. A senior techie connects first to confirm what&rsquo;s needed and agrees the price with you before any chargeable work. Every pay-as-you-go job also includes <strong>30 days&rsquo; follow-up remote support</strong> and a <strong>health check at 30 days</strong>. A full <a href=\"/windows-reinstall/\">Windows reinstall</a>, or an upgrade to Windows 11, with all your data backed up is a fixed <strong>&pound;60</strong> however long it takes. On a <a href=\"/monthly-it-support/\">monthly plan</a> your computer is kept maintained and running, with priority support included and any fault work <strong>discounted</strong> &mdash; our customer loyalty promise. On a business plan, remote fixes are included."),
      ("Will you connect to my computer without warning?", "No &mdash; we always phone you first to say we&rsquo;re ready and to check you&rsquo;re ready before we connect. We never connect out of the blue, and a session can only start when you open our support tool and read us its code."),
      ("Should I let someone remote into my computer?", "Only when you trust them and <em>you</em> started it. A genuine session (like ours over Splashtop SOS) only begins when you click a link you asked for, and we always phone first to check you&rsquo;re ready. If someone rings out of the blue claiming to be Microsoft, BT or your bank and asks for remote access, hang up &mdash; that&rsquo;s a scam. See our <a href=\"/spot-the-scam/\">Spot the Scam</a> guide."),
@@ -6170,7 +5856,7 @@ add(
         # Jobs pass, 13 Sep 2026: position 1.7 for "microsoft 365 support dorset" with zero clicks.
         # The first screen now says the jobs, the real prices and the number; the heritage paragraph
         # that used to be the lede sits in the overview below, word for word.
-        hero_trust("Setup, email migration, licensing, admin lockouts and the everyday Outlook, Teams and OneDrive problems, for Bournemouth, Poole and Dorset homes and businesses. Home Microsoft 365 with us is &pound;4.85 per user a month, business plans are <a href=\"/which-microsoft-365-plan/\">priced per plan</a>, remote fixes are usually &pound;60, and there is no call-out fee on site."),
+        hero_trust("Setup, email migration, licensing, admin lockouts and the everyday Outlook, Teams and OneDrive problems, for homes and businesses in Bournemouth, Poole and Dorset, and remotely anywhere in the UK. Home Microsoft 365 with us is &pound;4.85 per user a month, business plans are <a href=\"/which-microsoft-365-plan/\">priced per plan</a>, remote fixes are usually &pound;60, and there is no call-out fee on site."),
         cta1=("Call 01202 775566", "tel:+441202775566"), cta2=("Get Microsoft 365 Support", "/contact/"),
         chips=["Microsoft Partner", "Office Specialists", "Setup, migration &amp; security"], scene=HERO_SCENES.get("m365")),
    f'''    <section class="section" aria-label="Overview">
@@ -6499,7 +6185,7 @@ def _repairs_v2():
           <nav class="breadcrumb" aria-label="Breadcrumb">{bc("Computer Repairs")}</nav>
           <p class="eyebrow mono">// ONE-OFF FIXES</p>
           <h1>Computer &amp; laptop <em class="grad grad--cyan">repairs</em></h1>
-          <p class="lede">Slow, broken, a virus, or it won&rsquo;t start? We find the fault, tell you the price first and fix it &mdash; remotely the same day where we can, with free collection across Bournemouth, Poole and Dorset when it needs hands-on work. No subscription needed.</p>
+          <p class="lede">Slow, broken, a virus, or it won&rsquo;t start? We find the fault, tell you the price first and fix it &mdash; remotely the same day where we can, anywhere in the UK, with free collection across Bournemouth, Poole and Dorset when it needs hands-on work. No subscription needed.</p>
           <div class="page-hero__cta">
             <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
             <a href="/book-a-collection/" class="button secondary button--lg">Book a free collection</a>
@@ -8173,12 +7859,120 @@ def _human_date(iso):
 # 10 Oct 2026: changes made to a finished page, (slug, html) -> html, before its date is decided. A module that needs to
 # put something at a fixed place on pages built by other builders adds itself here (techies_one_boxes.py).
 PAGE_FILTERS = []
+# 24 Dec 2026: one switch for every picture of 365 PC Manager (app_look.py). Does nothing until the new version is released.
+import app_look as _app_look
+PAGE_FILTERS.append(_app_look.page_filter)
 # 12 Nov 2026: light by default, dark for visitors who choose it (light_theme.py). Last filter in spirit: it reads the
 # finished page. Its marks are in _VOLATILE so switching the theme on re-dates nothing.
 import light_theme as _light
 # 13 Nov 2026: the Microsoft Store badge beside every app download button (store_badges.py)
 import store_badges as _badges
 _VOLATILE.extend(_light.VOLATILE)
+
+# 24 Dec 2026: a phone number never splits across two lines (one page in three did it on a phone). Only the words between
+# tags are touched, never a link, a script or the structured data, and it runs after the date is decided: nothing re-dates.
+import re as _nre
+_NOT_WORDS = _nre.compile(r'(<(?:script|style|title|textarea|pre|code|option|noscript)\b.*?</(?:script|style|title|textarea|pre|code|option|noscript)>|<!--.*?-->|<[^>]*>)', _nre.S | _nre.I)
+_PHONE_NO = _nre.compile(r'(?<![\d.,/-])0\d{2,4} (?:\d{6}|\d{3,4} \d{3,4})(?![\d])')
+def keep_numbers(html):
+    bits = _NOT_WORDS.split(html)
+    for i in range(0, len(bits), 2):
+        if '0' in bits[i] and ' ' in bits[i]:
+            bits[i] = _PHONE_NO.sub(lambda m: m.group(0).replace(' ', '&nbsp;'), bits[i])
+    return ''.join(bits)
+
+# ...and the words of the "Reviewed" line are one piece, so css/stage.css can keep a place beside them for the Share button
+# that js/interior.js adds (every page used to move down when it arrived).
+_BYLINE_P = _nre.compile(r'(<p class="page-hero__byline mono">)(?!<span class="page-hero__byline-w">)(.*?)(</p>)', _nre.S)
+
+# 24 Dec 2026 (search + AI check): what a search engine or an AI assistant is told is what a visitor can read. All of it runs
+# after the date is decided, so none of it re-dates a page:
+#  - raw codes and tags come out of the hidden data (598 pages told a machine "don&rsquo;t" or "<p>...");
+#  - a page's question list is the list the page SHOWS, in the same words (71 questions were hidden, 10 answers had drifted);
+#  - an article always names a picture;
+#  - the first screen says we help UK-wide, on pages about work we do remotely (helps_uk).
+from html import unescape as _unesc_ld
+_LD_RX = _nre.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', _nre.S)
+_TAG_GAP = _nre.compile(r'</?(?:p|br|li|ul|ol|div|h[1-6]|table|tr|td|th)\b[^>]*>', _nre.I)
+_TAG_IN = _nre.compile(r'</?(?:a|b|strong|em|i|u|s|span|code|kbd|sup|sub|small|abbr|mark)\b[^>]*>', _nre.I)
+_SHOWN_Q = _nre.compile(r'<details class="faq"[^>]*>\s*<summary>(.*?)</summary>\s*<div class="faq__ans">(.*?)</div>\s*</details>', _nre.S)
+_OG_IMG = _nre.compile(r'<meta property="og:image" content="([^"]+)"')
+_RATING = _nre.compile(r'<a class="dh-rating"[^>]*>.*?</a>', _nre.S)
+_LETTERS = _nre.compile(r'[^a-z0-9]+')
+_ARTICLES = {"Article", "BlogPosting", "NewsArticle", "TechArticle"}
+HIDDEN_QUESTIONS = []          # (page, question) the hidden data has and the page does not show: write_all() prints them
+
+def _plain(x):
+    """Words only: no tags, no &codes;. An address is left alone (html.unescape would eat '&copy=' in a query)."""
+    if ('&' not in x and '<' not in x) or x.startswith(('http://', 'https://')):
+        return x
+    x = _unesc_ld(_TAG_IN.sub('', _TAG_GAP.sub(' ', x))).replace('\u00a0', ' ')
+    return _nre.sub(r'\s+', ' ', x).strip()
+
+def _said(x):
+    """An answer may hold HTML, so a real "<name>" in one (C:\\Users\\<name>\\...) stays coded or a reader drops it as an unknown tag."""
+    return _nre.sub(r'<(/?[A-Za-z][^<>]*)>', r'&lt;\1&gt;', _plain(x))
+
+def _plain_all(o):
+    if isinstance(o, str): return _plain(o)
+    if isinstance(o, list): return [_plain_all(x) for x in o]
+    if isinstance(o, dict): return {k: (_said(v) if k == "text" and isinstance(v, str) else _plain_all(v)) for k, v in o.items()}
+    return o
+
+def _key(x): return _LETTERS.sub('', x.lower())
+
+def tidy_data(html, slug=""):
+    def one(m):
+        try:
+            data = _plain_all(json.loads(m.group(2)))
+        except ValueError:
+            return m.group(0)
+        nodes = data.get("@graph", [data]) if isinstance(data, dict) else []
+        for n in nodes:
+            if not isinstance(n, dict): continue
+            kinds = n.get("@type"); kinds = {kinds} if isinstance(kinds, str) else set(kinds or [])
+            if kinds & _ARTICLES and not n.get("image"):
+                og = _OG_IMG.search(html)
+                if og: n["image"] = _unesc_ld(og.group(1))
+            if "FAQPage" in kinds:
+                shown = [(_plain(_nre.sub(r'<span class="faq__icon".*?</span>', '', q)), _said(a)) for q, a in _SHOWN_Q.findall(html)]
+                have = {_key(q) for q, _ in shown}
+                rest = [x for x in n.get("mainEntity", []) if isinstance(x, dict) and _key(x.get("name", "")) not in have]
+                if rest:   # asked another way on the page (a heading, a card)? Then it stays. Not on the page at all? Then it goes, loudly.
+                    body = _key(_unesc_ld(_nre.sub(r'<[^>]+>', ' ', _nre.sub(r'<(script|style)\b.*?</\1>', ' ', html, flags=_nre.S))))
+                    HIDDEN_QUESTIONS.extend((slug, x.get("name", "")) for x in rest if _key(x.get("name", "")) not in body)
+                    rest = [x for x in rest if _key(x.get("name", "")) in body]
+                n["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in shown] + rest
+        if isinstance(data, dict) and "@graph" in data:
+            data["@graph"] = [n for n in nodes if not (isinstance(n, dict) and n.get("@type") == "FAQPage" and not n.get("mainEntity"))]
+        return m.group(1) + json.dumps(data, indent=2, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--") + m.group(3)
+    return _LD_RX.sub(one, html)
+
+def say_uk(html, slug):
+    if not helps_uk(slug): return html
+    return _RATING.sub(lambda m: m.group(0).replace(' &middot; real people, no call centre</span>', ' &middot; remote help anywhere in the UK</span>')
+                       .replace(' &middot; no fix, no fee</span>', ' &middot; no fix, no fee &middot; remote help UK-wide</span>'), html, count=1)
+
+# ...and on the contact line above the footer the opening hours stay in one piece ("MON-" and "FRI" were split on a phone).
+_HOURS = _nre.compile(r'(<p class="cta__contact[^"]*"[^>]*>(?:(?!</p>|<span).)*?)MON(?:&ndash;|\u2013)FRI 9AM(?:&ndash;|\u2013)5PM', _nre.S)
+
+def last_touches(html, slug=""):
+    html = say_uk(tidy_data(html, slug), slug)
+    html = _HOURS.sub(r'\1<span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span>', html)
+    return keep_numbers(_BYLINE_P.sub(r'\1<span class="page-hero__byline-w">\2</span>\3', html))
+
+
+def _open_page(fp):
+    """Windows refuses to open a page for writing while another program has it mapped for a moment (a git diff, say):
+    "Errno 22 Invalid argument". That stopped two whole builds on 24 and 25 Dec 2026, so wait and try again first."""
+    import time
+    for n in range(40):
+        try:
+            return open(fp, "w", encoding="utf-8")
+        except OSError as e:
+            if e.errno != 22 or n == 39:
+                raise
+            time.sleep(0.1)
 
 
 def write_all():
@@ -8195,17 +7989,21 @@ def write_all():
         # it genuinely last changed. The hash ignores the dateModified value, so this
         # ordering is safe; the old order wrote TODAY into every page on every build.
         html = stamp_lastmod(slug, html)
-        html = _light.plain_labels(html)
+        html = last_touches(_light.plain_labels(html), slug)
         d = os.path.join(BASE, slug)
         os.makedirs(d, exist_ok=True)
         fp = os.path.join(d, "index.html")
-        with open(fp, "w", encoding="utf-8") as f:
+        with _open_page(fp) as f:
             f.write(html)
         written.append(slug + "/index.html")
     written.append(write_embed_page())
     written.append(write_press_page())
     written.append(write_crowd_press_page())
     save_content_dates()
+    if HIDDEN_QUESTIONS:
+        print("  QUESTION WARNING: %d question(s) in the hidden data are not on the page, so they were left out. Show them with faq_html():" % len(HIDDEN_QUESTIONS))
+        for _s, _q in HIDDEN_QUESTIONS[:12]:
+            print("    /%s/  %s" % (_s, _q[:90]))
     return written
 
 if __name__ == "__main__":

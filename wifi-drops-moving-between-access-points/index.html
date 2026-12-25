@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -288,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-11-12"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "FAQPage",
@@ -361,8 +367,7 @@
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -400,8 +405,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -494,7 +499,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -630,7 +635,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -642,11 +647,11 @@
           <h1>WiFi drops when you <em class="grad grad--cyan">walk around</em> the building?</h1>
           <p class="lede">Staff walk from the office to the warehouse and their session dies, then recovers a few seconds later. The infrastructure looks perfect in the controller. This page explains the one fact that makes sense of it: roaming is decided by the client device, not by your access points. Then it gives you the ordered walk test that finds the fault.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/wifi-signal-test/" class="button secondary button--lg">Run the free WiFi test</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -713,7 +718,7 @@
         <div class="section-head">
           <p class="eyebrow eyebrow--center mono" data-reveal>DIAGNOSE IT WITH ME &middot; CHECK BY CHECK</p>
           <h2 class="section-title section-title--center" data-title>Pin the fault down with me, one check at a time<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>The checks from this playbook, one at a time. Do each one and it shows the next. Nothing here leaves your device.<span class="ff-rev mono">Last reviewed 12 November 2026</span></p>
+          <p class="lede lede--center" data-reveal>The checks from this playbook, one at a time. Do each one and it shows the next. Nothing here leaves your device.<span class="ff-rev mono">Last reviewed 24 December 2026</span></p>
         </div>
         <div class="ff" id="ff">
           <div class="ff-top"><span class="ff-os" id="ff-os">Checking which Windows you have&hellip;</span><button type="button" class="ff-oslink" id="ff-ostoggle" hidden>Not right? Switch to Windows 10</button><span class="ff-prog" id="ff-prog" aria-live="polite">STEP 1 OF 4</span></div>
@@ -742,13 +747,13 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Checks done{mins}. Now you know which fault it is.</h3><p>Change one thing at a time, and re-walk the same route after each change.</p><div class="ff-cta"><button type="button" class="button primary" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Stuck on a check? Send us what you have so far.</h3><p>Call, or send the drop diary through the contact page; a same-day answer is usual.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Stuck on a check? Send us what you have so far.</h3><p>Call, or send the drop diary through the contact page; a same-day answer is usual.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">WiFi Drops When Moving Between Access Points - the checks (365techies.co.uk/wifi-drops-moving-between-access-points/)
 1. Work out which fault this really is: Six complaints get described in the same words. Only one of them is a roaming fault, and the fix for the other five is somewhere else entirely.
 2. Walk it, then read it: the ordered diagnosis: Pick one fixed route and write it down. Same start, same finish, same doors, same walking pace.
 3. Match where the fault shows itself: Symptom Likely cause First thing to check Laptop keeps the far access point after walking Classic sticky client in an estate with no real cell edges Transmit power across the whole estate, then the minimum data rate. Look for “every access point audible from everywhere”.
 4. Prove the change actually worked: Roaming is an easy fault to convince yourself you have fixed, because the evidence is a walking human being with an opinion. Two people can walk the same corridor an hour apart and come back with opposite verdicts, both honestly reported.
-Stuck? Call 365 Techies on 01202 775566 or send the details: https://365techies.co.uk/contact/</template>
+Stuck? Call 365 Techies on 01202&nbsp;775566 or send the details: https://365techies.co.uk/contact/</template>
         </div>
       </div>
       <script>
@@ -870,15 +875,55 @@ Stuck? Call 365 Techies on 01202 775566 or send the details: https://365techies.
 <p><strong>When a redesign genuinely is the answer:</strong> there are real coverage holes that no amount of tuning will close, because there is no access point anywhere near them. There is not enough capacity for the number of devices now on the floor, which is a different fault wearing the same coat. Or the kit is old enough that it cannot offer modern roaming assistance at all, and the controller cannot be brought forward to a version that can. Those are honest reasons to spend, and in those cases the sequence is survey first, design second, hardware last &mdash; see <a href="/business-wifi-installation/">business WiFi installation</a>. If you would rather check the coverage yourself before anyone quotes you for anything, our <a href="/wifi-signal-test/">free WiFi signal test</a> runs in a browser and costs nothing.</p></div></div></div></section>
     <section class="section" aria-label="Free measurement tool"><div class="wrap" style="max-width:860px;margin:0 auto"><div class="repairs__card" data-reveal style="border-color:rgba(29,151,227,.4)"><div><p class="eyebrow mono">THE WALK TEST, WITHOUT THE KIT HIRE</p><h2 class="repairs__title">Walk the route and record what people actually get</h2><p class="lede">Our <a href="/wifi-signal-test/">free WiFi test</a> has a business mode built for exactly this: walk your fixed route, record each spot, and keep the result as a branded PDF. It will not replace a controller survey, but it gives you the before-and-after evidence that settles whether a change helped.</p></div><a href="/wifi-signal-test/" class="button primary">Open the business mode</a></div></div></section>
     <section class="section section--alt" aria-label="The other playbooks"><div class="wrap wrap--narrow prose" data-reveal><h2 class="section-title" data-title>Not quite your fault? The rest of the family<span class="title-underline"></span></h2><p>Same method, different situation. These are separate pages because they are genuinely separate faults &mdash; not the same advice reworded.</p><ul class="pbfam"><li><a href="/wifi-keeps-dropping/"><strong>WiFi keeps dropping at home</strong><span>Intermittent drops on a home broadband line: is it the WiFi, the line, or one misbehaving device?</span></a></li><li><a href="/campervan-wifi-keeps-dropping/"><strong>Campervan and motorhome WiFi</strong><span>Four links can drop in a vehicle &mdash; including the 12V supply nobody checks. Diagnose before you buy.</span></a></li></ul></div></section>
+    <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
+        <h2 class="section-title section-title--center" data-title>Frequently asked<span class="title-underline title-underline--center"></span></h2>
+        <div class="faq-wrap">
+        <details class="faq" data-reveal>
+          <summary>Does mesh WiFi fix roaming problems?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>No, and it can make them harder to diagnose. Mesh describes how access points talk to each other, usually wirelessly, not how a client chooses between them. The client still decides when to leave. A mesh system also puts your backhaul over the air: on a dual-band system that backhaul competes directly with your users for airtime, and even a tri-band system with a dedicated backhaul radio still spends spectrum on it. If you already have cabled access points and a controller, mesh is a step backwards.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>Will WiFi 6 fix devices that will not roam?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>Not by itself. WiFi 6 improves how efficiently many devices share airtime, which is a real gain on a busy floor, but it does not take the roaming decision away from the client. An old scanner clinging to a distant access point will cling to a WiFi 6 one just as firmly. If your estate is being replaced anyway, newer kit usually has better roaming assistance to offer, but the device still has to accept it.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>At what signal level should a device hand over to the next access point?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>There is no fixed figure you can enforce, because each client vendor sets its own threshold and is not obliged to publish it. As a design rule of thumb, wireless designers commonly aim for around -67 dBm at the edge of every cell where roaming or voice matters, with adjacent cells overlapping at that level. Client roam triggers are looser and vary widely by chipset, with commonly quoted figures somewhere between -70 dBm and -80 dBm. Treat all of those as design guidance rather than a setting. What matters more is that a cell edge exists at all.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>Why do only the barcode scanners drop off the WiFi?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>Because they are usually the oldest radios on the estate, often 2.4GHz only, and many enterprise handhelds carry their own roaming thresholds set in the device or MDM configuration rather than on your controller. 2.4GHz also reaches further, so a scanner can hold a distant access point from halfway across a warehouse. Check the handheld manufacturer's admin guide for its roam trigger before you change anything centrally.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>What is a sticky client?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>A device that stays associated with an access point long after a nearer one became the better choice. It is not really a fault in the device. Most clients are built to hold on until the current link becomes genuinely poor, rather than to move the moment something better appears, so the connection degrades quietly for a long time before anything visibly breaks. Users describe that ending as a sudden drop.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>Should I turn my access points up or down to fix roaming?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>Down, in most cases, which is the opposite of most people's instinct. If every access point is audible from everywhere, no client ever reaches the point where its current link feels bad enough to leave. Roaming needs cell edges, and an estate turned up loud has none. Reduce power in steps, re-walk your test route after each step, and check you have not opened a genuine coverage hole.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>Do I need 802.11k, 802.11v and 802.11r turned on?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>They help, but none of them takes the decision away from the client. 802.11k gives a device a list of neighbouring access points so it does not have to scan blindly. 802.11v lets the network suggest a better one, which the client is free to ignore. 802.11r speeds up the reconnection once the client has decided to move. Enable them one area at a time, because older handhelds are commonly reported to fail with 802.11r.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>Why does my WiFi drop when I walk between floors?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>Usually because the device roamed on to an access point on the floor above or below, then walked away from it. Ceiling-mounted units radiate upwards and downwards as well as outwards, so a client standing in a stairwell can pick a unit on another floor as its best option. Check which access point the device is associated with while it is in the stairwell, not where it finally drops.</p></div>
+        </details>
+        </div>
+      </div>
+    </section>
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Want someone to walk the floor with you?<span class="title-underline title-underline--center"></span></h2>
         <p class="lede lede--center" data-reveal>We survey multi-access-point sites across Dorset and Hampshire (priced before we come), and we will tell you honestly if the answer is configuration rather than hardware &mdash; that answer costs you nothing to hear.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/business-wifi-installation/" class="button secondary button--lg">Business WiFi installation</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1120,8 +1165,8 @@ Stuck? Call 365 Techies on 01202 775566 or send the details: https://365techies.
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1176,7 +1221,7 @@ Stuck? Call 365 Techies on 01202 775566 or send the details: https://365techies.
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

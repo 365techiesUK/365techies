@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -263,7 +269,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Recover a Loved One&rsquo;s Photos",
+          "name": "Recover a Loved One’s Photos",
           "item": "https://365techies.co.uk/recover-photos-deceased-relatives-laptop/"
         }
       ]
@@ -272,7 +278,7 @@
       "@type": "WebPage",
       "@id": "https://365techies.co.uk/recover-photos-deceased-relatives-laptop/#webpage",
       "url": "https://365techies.co.uk/recover-photos-deceased-relatives-laptop/",
-      "name": "Recover a Loved One&rsquo;s Photos",
+      "name": "Recover a Loved One’s Photos",
       "description": "Gently recover the photos and files from a loved one's Windows laptop, even without the password. Family-run Dorset help, handled privately, no fix no fee.",
       "inLanguage": "en-GB",
       "isPartOf": {
@@ -293,9 +299,9 @@
     {
       "@type": "Service",
       "@id": "https://365techies.co.uk/recover-photos-deceased-relatives-laptop/#service",
-      "name": "Data Recovery from a Loved One&rsquo;s Laptop",
+      "name": "Data Recovery from a Loved One’s Laptop",
       "description": "Gently recover the photos and files from a loved one's Windows laptop, even without the password. Family-run Dorset help, handled privately, no fix no fee.",
-      "serviceType": "Data Recovery from a Loved One&rsquo;s Laptop",
+      "serviceType": "Data Recovery from a Loved One’s Laptop",
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": "Dorset, UK"
@@ -314,15 +320,15 @@
           "name": "Can you get the photos off without the password?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes, in almost all cases. Your relative&rsquo;s photos are stored as files on the laptop&rsquo;s drive, separate from the Windows login. By reading that drive directly on another computer, we can reach the <strong>Pictures</strong>, <strong>Documents</strong> and desktop folders without ever needing the password. The only common exception is a drive protected by encryption, which needs a recovery key.</p>"
+            "text": "Yes, in almost all cases. Your relative’s photos are stored as files on the laptop’s drive, separate from the Windows login. By reading that drive directly on another computer, we can reach the Pictures, Documents and desktop folders without ever needing the password. The only common exception is a drive protected by encryption, which needs a recovery key."
           }
         },
         {
           "@type": "Question",
-          "name": "The laptop won&rsquo;t turn on at all. Are the photos lost?",
+          "name": "The laptop won’t turn on at all. Are the photos lost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Usually not. A laptop can fail to start because of a dead battery, a broken screen or a damaged Windows installation while the storage drive inside stays perfectly healthy &mdash; and the photos can still be recovered from that drive. The exception is a drive making a <strong>clicking or grinding</strong> noise, which suggests physical damage; if you hear that, switch the laptop off and let us look before trying anything else.</p>"
+            "text": "Usually not. A laptop can fail to start because of a dead battery, a broken screen or a damaged Windows installation while the storage drive inside stays perfectly healthy — and the photos can still be recovered from that drive. The exception is a drive making a clicking or grinding noise, which suggests physical damage; if you hear that, switch the laptop off and let us look before trying anything else."
           }
         },
         {
@@ -330,7 +336,7 @@
           "name": "Is there anything that would stop you recovering the files?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Two things, and we&rsquo;ll always be straight with you about them. If the drive is protected by <strong>BitLocker encryption</strong> and the recovery key genuinely can&rsquo;t be found, the files may be unreadable by anyone, including us. And if the drive has suffered serious <strong>physical failure</strong>, recovery becomes specialist work and isn&rsquo;t always possible. We check for both before quoting &mdash; encryption is more common on newer Windows 11 laptops than it used to be, but the recovery key can usually be found, and genuine physical failure is uncommon.</p>"
+            "text": "Two things, and we’ll always be straight with you about them. If the drive is protected by BitLocker encryption and the recovery key genuinely can’t be found, the files may be unreadable by anyone, including us. And if the drive has suffered serious physical failure, recovery becomes specialist work and isn’t always possible. We check for both before quoting — encryption is more common on newer Windows 11 laptops than it used to be, but the recovery key can usually be found, and genuine physical failure is uncommon."
           }
         },
         {
@@ -338,15 +344,15 @@
           "name": "Can you just do all of this for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes &mdash; that&rsquo;s exactly what most families ask for, and you don&rsquo;t need to be technical. We can <a href=\"/book-a-collection/\">collect the laptop</a> from across Bournemouth, Christchurch, Poole and Dorset, recover the photos and files, and hand them back to you on a USB stick or in a private cloud folder. You&rsquo;re welcome to take as long as you need before starting, and it&rsquo;s no fix, no fee.</p>"
+            "text": "Yes — that’s exactly what most families ask for, and you don’t need to be technical. We can collect the laptop from across Bournemouth, Christchurch, Poole and Dorset, recover the photos and files, and hand them back to you on a USB stick or in a private cloud folder. You’re welcome to take as long as you need before starting, and it’s no fix, no fee."
           }
         },
         {
           "@type": "Question",
-          "name": "Do I need to prove I&rsquo;m allowed to access the laptop?",
+          "name": "Do I need to prove I’m allowed to access the laptop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>We don&rsquo;t give legal advice, but as a rule it&rsquo;s the executor or next of kin who arranges recovering a loved one&rsquo;s files, and that&rsquo;s a decision for your family to make. Our role is simply the practical, technical work &mdash; getting the photos and documents off the machine and, if you wish, wiping it afterwards &mdash; carried out privately and with care.</p>"
+            "text": "We don’t give legal advice, but as a rule it’s the executor or next of kin who arranges recovering a loved one’s files, and that’s a decision for your family to make. Our role is simply the practical, technical work — getting the photos and documents off the machine and, if you wish, wiping it afterwards — carried out privately and with care."
           }
         },
         {
@@ -354,7 +360,7 @@
           "name": "How will I actually get the photos back?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Whatever suits you best. We usually copy everything onto a <strong>USB memory stick</strong> or external drive you can keep, or into a <strong>private cloud folder</strong> you can share with the rest of the family so everyone has their own copy. We can also help load the photos onto a phone or tablet. The original laptop is left untouched until you&rsquo;re completely happy.</p>"
+            "text": "Whatever suits you best. We usually copy everything onto a USB memory stick or external drive you can keep, or into a private cloud folder you can share with the rest of the family so everyone has their own copy. We can also help load the photos onto a phone or tablet. The original laptop is left untouched until you’re completely happy."
           }
         },
         {
@@ -362,7 +368,7 @@
           "name": "What does it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Because every machine is different, we give you a clear, no-obligation quote first &mdash; there are no surprises. Our recovery work is <strong>no fix, no fee</strong>, so if we genuinely can&rsquo;t recover anything, you won&rsquo;t pay for the recovery. Just call us on <strong>01202 775566</strong> or <a href=\"/contact/\">get in touch</a> and we&rsquo;ll talk it through with you.</p>"
+            "text": "Because every machine is different, we give you a clear, no-obligation quote first — there are no surprises. Our recovery work is no fix, no fee, so if we genuinely can’t recover anything, you won’t pay for the recovery. Just call us on 01202 775566 or get in touch and we’ll talk it through with you."
           }
         },
         {
@@ -370,7 +376,7 @@
           "name": "Can you wipe the laptop afterwards so we can pass it on?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes, whenever you&rsquo;re ready. Once you have the recovered photos safely, we can <strong>securely erase</strong> the drive so none of your relative&rsquo;s personal information is left behind, and help you donate or recycle the machine responsibly if you don&rsquo;t want to keep it. There&rsquo;s no rush &mdash; many families keep the laptop for a while first. Our <a href=\"/secure-it-disposal/\">secure IT disposal</a> page explains more.</p>"
+            "text": "Yes, whenever you’re ready. Once you have the recovered photos safely, we can securely erase the drive so none of your relative’s personal information is left behind, and help you donate or recycle the machine responsibly if you don’t want to keep it. There’s no rush — many families keep the laptop for a while first. Our secure IT disposal page explains more."
           }
         },
         {
@@ -378,14 +384,13 @@
           "name": "Will you look through the photos and files?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No. Everything on the machine is treated as private and confidential. We recover the folders you&rsquo;ve asked for and hand them straight back to you &mdash; we don&rsquo;t browse, copy or share anything else on the drive. If it would put your mind at ease, we&rsquo;re glad to talk through exactly what will and won&rsquo;t be touched before we begin.</p>"
+            "text": "No. Everything on the machine is treated as private and confidential. We recover the folders you’ve asked for and hand them straight back to you — we don’t browse, copy or share anything else on the drive. If it would put your mind at ease, we’re glad to talk through exactly what will and won’t be touched before we begin."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -423,8 +428,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -517,7 +522,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -653,7 +658,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -665,11 +670,11 @@
           <h1>Getting the photos off a <em class="grad grad--cyan">deceased relative&rsquo;s laptop</em></h1>
           <p class="lede">Losing someone is hard enough without a locked laptop standing between you and the photos you want to keep. In almost every case those pictures and files can be recovered gently and privately &mdash; even without the password &mdash; and we can take the whole job off your hands whenever you feel ready.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/book-a-collection/" class="button secondary button--lg">Book a collection</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 6 October 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 6 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -722,7 +727,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">HOW WE CAN HELP</p>
         <h2 class="section-title" data-title>Handing it over &mdash; gently and privately<span class="title-underline"></span></h2>
-<p>This is a job we handle often, and we know it usually comes at a hard time. You don&rsquo;t have to be technical, and you don&rsquo;t have to do any of it yourself. If you&rsquo;d rather simply hand it over, here&rsquo;s how it works with us:</p><ul><li><strong>Take as long as you need.</strong> There&rsquo;s no pressure and no deadline &mdash; get in touch whenever you feel ready, whether that&rsquo;s next week or next year.</li><li><strong>Collection or a home visit (priced before we come).</strong> We can <a href="/book-a-collection/">collect the laptop</a> from you across Bournemouth, Christchurch, Poole and the wider Dorset area, or help remotely if you prefer &mdash; whatever is easiest for you.</li><li><strong>Handled privately.</strong> Everything on the machine is treated as private and confidential. We recover only what you&rsquo;ve asked for, and nothing on the drive is shared with anyone.</li><li><strong>No fix, no fee.</strong> We&rsquo;ll always give you a clear, no-obligation quote first, and if we genuinely can&rsquo;t recover anything, you won&rsquo;t be charged for the recovery.</li></ul><p>As a family-run business in Kinson, Bournemouth &mdash; helping people here since 1995 &mdash; we&rsquo;ll talk to you like a person, not a ticket number. If you&rsquo;d like to start, you can <a href="/contact/">get in touch</a> or call us on 01202 775566, and we&rsquo;ll take it from there, gently.</p>
+<p>This is a job we handle often, and we know it usually comes at a hard time. You don&rsquo;t have to be technical, and you don&rsquo;t have to do any of it yourself. If you&rsquo;d rather simply hand it over, here&rsquo;s how it works with us:</p><ul><li><strong>Take as long as you need.</strong> There&rsquo;s no pressure and no deadline &mdash; get in touch whenever you feel ready, whether that&rsquo;s next week or next year.</li><li><strong>Collection or a home visit (priced before we come).</strong> We can <a href="/book-a-collection/">collect the laptop</a> from you across Bournemouth, Christchurch, Poole and the wider Dorset area, or help remotely if you prefer &mdash; whatever is easiest for you.</li><li><strong>Handled privately.</strong> Everything on the machine is treated as private and confidential. We recover only what you&rsquo;ve asked for, and nothing on the drive is shared with anyone.</li><li><strong>No fix, no fee.</strong> We&rsquo;ll always give you a clear, no-obligation quote first, and if we genuinely can&rsquo;t recover anything, you won&rsquo;t be charged for the recovery.</li></ul><p>As a family-run business in Kinson, Bournemouth &mdash; helping people here since 1995 &mdash; we&rsquo;ll talk to you like a person, not a ticket number. If you&rsquo;d like to start, you can <a href="/contact/">get in touch</a> or call us on 01202&nbsp;775566, and we&rsquo;ll take it from there, gently.</p>
       </div>
     </section>
     <section id="s7" class="section" aria-label="Afterwards: keeping the memories safe">
@@ -740,7 +745,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -772,7 +777,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>What does it cost?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p><p>Because every machine is different, we give you a clear, no-obligation quote first &mdash; there are no surprises. Our recovery work is <strong>no fix, no fee</strong>, so if we genuinely can&rsquo;t recover anything, you won&rsquo;t pay for the recovery. Just call us on <strong>01202 775566</strong> or <a href="/contact/">get in touch</a> and we&rsquo;ll talk it through with you.</p></p></div>
+          <div class="faq__ans"><p><p>Because every machine is different, we give you a clear, no-obligation quote first &mdash; there are no surprises. Our recovery work is <strong>no fix, no fee</strong>, so if we genuinely can&rsquo;t recover anything, you won&rsquo;t pay for the recovery. Just call us on <strong>01202&nbsp;775566</strong> or <a href="/contact/">get in touch</a> and we&rsquo;ll talk it through with you.</p></p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Can you wipe the laptop afterwards so we can pass it on?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -790,10 +795,10 @@
         <h2 data-title>There&rsquo;s no rush &mdash; we&rsquo;ll take good care of it<span class="title-underline title-underline--center"></span></h2>
         <p class="lede lede--center" data-reveal>Whenever you feel ready, we&rsquo;ll recover the photos and files privately and hand them back to you. Family-run, no fix no fee, with collection across Bournemouth, Christchurch, Poole and Dorset.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/book-a-collection/" class="button secondary button--lg">Book a collection</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1035,8 +1040,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1091,7 +1096,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

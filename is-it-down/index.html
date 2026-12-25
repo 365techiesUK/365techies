@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -288,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-11-18"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "WebApplication",
@@ -311,10 +317,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How can I tell if it&rsquo;s the service or my connection?",
+          "name": "How can I tell if it’s the service or my connection?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Two signals together answer it. If the connection panel at the top says your connection is fine and a service&rsquo;s official feed shows problems &mdash; it&rsquo;s them. If several unrelated services fail from your connection while their feeds look healthy &mdash; it&rsquo;s you (or your router). The clincher: try the same site on your phone with Wi&#8209;Fi turned off. Works on mobile data? Your broadband is the problem."
+            "text": "Two signals together answer it. If the connection panel at the top says your connection is fine and a service’s official feed shows problems — it’s them. If several unrelated services fail from your connection while their feeds look healthy — it’s you (or your router). The clincher: try the same site on your phone with Wi‑Fi turned off. Works on mobile data? Your broadband is the problem."
           }
         },
         {
@@ -322,7 +328,7 @@
           "name": "Why does half the internet go down at once?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because much of the web quietly runs on the same shared infrastructure &mdash; Cloudflare, AWS, Azure and a handful of DNS providers. When one of them has a bad day, thousands of unrelated websites break at the same time. That&rsquo;s why Cloudflare and Azure have their own cards on this page: if one of those shows red, the &lsquo;dozens of sites down&rsquo; mystery is solved."
+            "text": "Because much of the web quietly runs on the same shared infrastructure — Cloudflare, AWS, Azure and a handful of DNS providers. When one of them has a bad day, thousands of unrelated websites break at the same time. That’s why Cloudflare and Azure have their own cards on this page: if one of those shows red, the ‘dozens of sites down’ mystery is solved."
           }
         },
         {
@@ -330,7 +336,7 @@
           "name": "What is a DDoS attack?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A Distributed Denial of Service attack floods a website or service with junk traffic from thousands of hijacked machines until real users can&rsquo;t get through. It almost always targets <em>services</em>, not home users &mdash; your router is very unlikely to be the target. If you run a business site and are threatened or attacked, don&rsquo;t pay: report it to Report Fraud (formerly Action Fraud) on 0300 123 2040 and talk to your host about protection (<a href=\"/cybersecurity-support/\">we can help</a>)."
+            "text": "A Distributed Denial of Service attack floods a website or service with junk traffic from thousands of hijacked machines until real users can’t get through. It almost always targets services, not home users — your router is very unlikely to be the target. If you run a business site and are threatened or attacked, don’t pay: report it to Report Fraud (formerly Action Fraud) on 0300 123 2040 and talk to your host about protection (we can help)."
           }
         },
         {
@@ -338,7 +344,7 @@
           "name": "Who do I call when my broadband is down?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your provider &mdash; the main UK status checkers and support numbers are listed on this page. Check for a power cut first (call 105, free) and restart the router properly. If the provider says the line is fine but your computer, Wi&#8209;Fi or network still misbehaves, that&rsquo;s exactly what we fix &mdash; call 01202 775566."
+            "text": "Your provider — the main UK status checkers and support numbers are listed on this page. Check for a power cut first (call 105, free) and restart the router properly. If the provider says the line is fine but your computer, Wi‑Fi or network still misbehaves, that’s exactly what we fix — call 01202 775566."
           }
         },
         {
@@ -346,7 +352,7 @@
           "name": "Does turning the router off and on again actually help?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Genuinely, yes &mdash; it clears the router&rsquo;s memory and forces a fresh connection to your provider, which fixes a surprising share of faults. Do it properly: unplug the power, wait 30 seconds, plug back in, and give it up to 5 minutes to fully reconnect. Never press the recessed reset pin &mdash; that wipes your settings entirely."
+            "text": "Genuinely, yes — it clears the router’s memory and forces a fresh connection to your provider, which fixes a surprising share of faults. Do it properly: unplug the power, wait 30 seconds, plug back in, and give it up to 5 minutes to fully reconnect. Never press the recessed reset pin — that wipes your settings entirely."
           }
         },
         {
@@ -354,7 +360,7 @@
           "name": "Is my bank down? (Santander, NatWest, Barclays, Lloyds and more)",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Filter the grid to &ldquo;UK Banks&rdquo;. Each card checks whether the bank&rsquo;s website answers, from our server and from your connection, and links to the bank&rsquo;s own service status page. Banks don&rsquo;t publish live feeds, so the website check can&rsquo;t see an app-only fault: if the site answers but the app won&rsquo;t, the bank&rsquo;s status page is where they&rsquo;ll say so. Never act on a text or call about &ldquo;fixing&rdquo; your account during an outage; ring 159 to reach your own bank safely."
+            "text": "Filter the grid to “UK Banks”. Each card checks whether the bank’s website answers, from our server and from your connection, and links to the bank’s own service status page. Banks don’t publish live feeds, so the website check can’t see an app-only fault: if the site answers but the app won’t, the bank’s status page is where they’ll say so. Never act on a text or call about “fixing” your account during an outage; ring 159 to reach your own bank safely."
           }
         },
         {
@@ -362,7 +368,7 @@
           "name": "How live is this page?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The official feeds are re-read every couple of minutes through our server (so the providers aren&rsquo;t hammered by every visitor), and the &lsquo;from your connection&rsquo; checks run live in your browser the moment you load or refresh the page. One honest caveat: a service can answer a reachability check yet still have a partial fault &mdash; that&rsquo;s why cards link to the official status pages too."
+            "text": "The official feeds are re-read every couple of minutes through our server (so the providers aren’t hammered by every visitor), and the ‘from your connection’ checks run live in your browser the moment you load or refresh the page. One honest caveat: a service can answer a reachability check yet still have a partial fault — that’s why cards link to the official status pages too."
           }
         },
         {
@@ -429,8 +435,7 @@
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -468,8 +473,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -562,7 +567,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -698,7 +703,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -706,9 +711,9 @@
       <div class="wrap"><div class="taskhead__in">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Is It Down?</span></nav>
         <h1 class="taskhead__h">Is it down, or is it <em class="grad grad--cyan">just you?</em></h1>
-        <p class="taskhead__lede">Live status for 30+ big services &mdash; Facebook, WhatsApp, Microsoft 365, Gmail, PlayStation, the big UK banks and more &mdash; plus an instant test of your own connection, the main UK providers&rsquo; outage lines, and honest advice on what to do next.</p>
+        <p class="taskhead__lede">Live status for 30+ big services: Facebook, WhatsApp, Microsoft 365, Gmail, PlayStation, the big UK banks and more. We test your own connection first, so you know whose fault it is.</p>
         <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; Rated 4.9 on Google</a></span><span>Family-run since 1995</span><span>No fix, no fee</span></p>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 18 November 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
       </div></div>
       <style>
         .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
@@ -727,22 +732,39 @@
     </section>
     <section class="section" aria-label="Is it down checker" id="downtool">
       <div class="wrap">
-        <div class="section-head toolfirst__head"><h2 class="section-title section-title--center toolfirst__h2">First: is <em>your</em> connection OK?</h2><p class="lede lede--center toolfirst__lede">Before blaming Facebook, let&rsquo;s rule you out. Your browser contacts three independent sites and checks DNS &mdash; live, right now, from <strong>your</strong> connection.</p></div>
         <div id="iid" data-reveal>
-          <div class="iid-conn checking" id="iid-conn" role="status">
-            <div class="iid-conn-dot"><span class="iid-bigdot pending" id="iid-conn-d"></span></div>
-            <div class="iid-conn-txt">
-              <p class="iid-conn-title" id="iid-conn-title">Testing your connection&hellip;</p>
-              <p class="iid-conn-sub" id="iid-conn-sub">Contacting Google, the BBC and Cloudflare, and checking DNS.</p>
+          <div class="tp mt iid-panel">
+            <h2 class="iid-first">First: is it your own connection?</h2>
+            <div class="iid-conn checking" id="iid-conn" role="status">
+              <div class="iid-conn-dot"><span class="iid-bigdot pending" id="iid-conn-d"></span></div>
+              <div class="iid-conn-txt">
+                <p class="iid-conn-title" id="iid-conn-title">Testing your connection&hellip;</p>
+                <p class="iid-conn-sub" id="iid-conn-sub">Contacting Google, the BBC and Cloudflare.</p>
+              </div>
+              <button type="button" class="tp__btn tp__btn--w iid-again" id="iid-again">Check again</button>
             </div>
-            <button type="button" class="button iid-ghost iid-again" id="iid-again">Check again</button>
           </div>
+          <style data-no-theme>
+          #iid .iid-panel{padding:clamp(1.2rem,2.6vw,2rem) clamp(1.3rem,3vw,2.4rem);color:#dfe9f7;box-shadow:0 30px 60px -22px rgba(6,20,52,.55),inset 0 0 0 1.5px var(--iid-e,transparent)}
+          #iid .iid-panel:has(.iid-conn.ok){--iid-e:rgba(70,224,138,.55)}#iid .iid-panel:has(.iid-conn.warn){--iid-e:rgba(255,197,77,.7)}#iid .iid-panel:has(.iid-conn.down){--iid-e:rgba(255,131,114,.8)}
+          #iid .iid-first{margin:0 0 .7rem;color:#8fd0ff;font:600 1.05rem/1.3 var(--font-body);letter-spacing:0}
+          #iid .iid-conn{display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap}
+          #iid .iid-bigdot{width:30px;height:30px;border-radius:50%;display:block;position:relative;margin:0 .3rem}
+          #iid .iid-bigdot.pending{background:rgba(190,220,255,.45);animation:iid-breathe 1.2s ease-in-out infinite alternate}
+          #iid .iid-bigdot.ok{background:#46e08a;color:#46e08a}#iid .iid-bigdot.warn{background:#ffc54d;color:#ffc54d}#iid .iid-bigdot.down{background:#ff8372;color:#ff8372}
+          #iid .iid-bigdot:not(.pending)::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid currentColor;animation:iid-ping 2.2s ease-out infinite}
+          #iid .iid-conn-txt{flex:1 1 320px;min-width:0}
+          #iid .iid-conn-title{margin:0;color:#fff;font:600 clamp(1.45rem,2.6vw,2rem)/1.15 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+          #iid .iid-conn-sub{margin:.45rem 0 0;color:#b9cbe6;font-size:1.03rem;line-height:1.5;text-wrap:pretty}#iid .iid-conn-sub a{color:#8fd0ff}#iid .iid-conn-sub b,#iid .iid-conn-sub strong{color:#fff}
+          @media(max-width:560px){#iid .iid-panel{padding:1.1rem 1.15rem 1.25rem}#iid .iid-first{min-height:44px;margin:0 8.6rem .6rem 0;display:flex;align-items:center;line-height:1.2}#iid .iid-conn{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.6rem .9rem}#iid .iid-bigdot{width:22px;height:22px;margin:.35rem .1rem 0 .2rem}#iid .iid-again{position:absolute;top:1.1rem;right:1.15rem;min-height:44px;padding:.3rem 1.05rem;font-size:1rem}}
+          #iid{container-type:inline-size}@container (max-width:18.5rem){#iid .iid-first{min-height:0;margin-right:0}#iid .iid-again{position:static;grid-column:1/-1}}
+          </style>
 
           <div class="iid-sumwrap">
             <div class="iid-summary" id="iid-summary" role="status"><span class="iid-dot pending"></span><span id="iid-sum-txt">Checking the official status feeds&hellip;</span></div>
             <p class="iid-updated mono" id="iid-updated"></p>
           </div>
-          <div class="iid-feednote" id="iid-feednote" hidden>Our live-feed relay didn&rsquo;t answer just now, so the &ldquo;official feed&rdquo; column is paused &mdash; the checks from <strong>your</strong> connection below still work, and every card links to the official status page.</div>
+          <div class="iid-feednote" id="iid-feednote" hidden></div>
 
           <div class="iid-controls">
             <div class="iid-cats" id="iid-cats" role="group" aria-label="Filter by category">
@@ -768,7 +790,7 @@
           </div>
 
           <div class="iid-grid" id="iid-grid"></div>
-          <div class="iid-empty" id="iid-empty" hidden>Nothing matches those filters &mdash; if you ticked &ldquo;Problems only&rdquo;, that&rsquo;s good news: nothing is flagged (or the checks are still running).</div>
+          <div class="iid-empty" id="iid-empty" hidden></div>
           <p class="iid-caveat">Each card shows two honest signals: the service&rsquo;s <strong>official feed</strong> (or the nearest public signal &mdash; it&rsquo;s labelled) and whether the service <strong>answers from your connection</strong>. Browser ad&#8209;blockers can block the social-network checks &mdash; a red &ldquo;you&rdquo; dot with a green feed usually means exactly that. The reachability checks talk to each service directly from your browser; nothing about you is sent to us.</p>
         </div>
       </div>
@@ -782,54 +804,40 @@
       #iid .iid-dot.pending{background:rgba(255,255,255,.22);color:transparent}/*LT*/:where(html[data-theme="light"]) #iid .iid-dot.pending{background:rgba(10,16,31,.22)}/*TL*/
       #iid .iid-dot.ok::after,#iid .iid-dot.warn::after,#iid .iid-dot.down::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid currentColor;animation:iid-ping 2.6s ease-out infinite}
       @keyframes iid-ping{0%{transform:scale(.55);opacity:.85}70%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}
-      #iid .iid-conn{display:flex;align-items:center;gap:1.1rem;padding:1.3rem 1.4rem;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);flex-wrap:wrap}/*LT*/:where(html[data-theme="light"]) #iid .iid-conn{border:1px solid rgba(10,16,31,.12);background:rgba(10,16,31,.03)}/*TL*/
-      #iid .iid-bigdot{width:22px;height:22px;border-radius:50%;display:block;position:relative}
-      #iid .iid-bigdot.pending{background:rgba(255,255,255,.2);animation:iid-breathe 1.2s ease-in-out infinite alternate}/*LT*/:where(html[data-theme="light"]) #iid .iid-bigdot.pending{background:rgba(10,16,31,.2)}/*TL*/
       @keyframes iid-breathe{from{opacity:.35}to{opacity:1}}
-      #iid .iid-bigdot.ok{background:#2ecc71;color:#2ecc71}/*LT*/:where(html[data-theme="light"]) #iid .iid-bigdot.ok{background:#1b7943;color:#1b7943}/*TL*/#iid .iid-bigdot.warn{background:#f1c40f;color:#f1c40f}/*LT*/:where(html[data-theme="light"]) #iid .iid-bigdot.warn{background:#ad8d0a;color:#ad8d0a}/*TL*/#iid .iid-bigdot.down{background:#e74c3c;color:#e74c3c}/*LT*/:where(html[data-theme="light"]) #iid .iid-bigdot.down{background:#bf2717;color:#bf2717}/*TL*/
-      #iid .iid-bigdot.ok::after,#iid .iid-bigdot.warn::after,#iid .iid-bigdot.down::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid currentColor;animation:iid-ping 2.2s ease-out infinite}
-      #iid .iid-conn.ok{border-color:rgba(46,204,113,.45);background:rgba(46,204,113,.07)}/*LT*/:where(html[data-theme="light"]) #iid .iid-conn.ok{border-color:rgba(27,121,67,.45);background:rgba(27,121,67,.07)}/*TL*/
-      #iid .iid-conn.warn{border-color:rgba(241,196,15,.45);background:rgba(241,196,15,.07)}/*LT*/:where(html[data-theme="light"]) #iid .iid-conn.warn{border-color:rgba(173,141,10,.45);background:rgba(173,141,10,.07)}/*TL*/
-      #iid .iid-conn.down{border-color:rgba(231,76,60,.5);background:rgba(231,76,60,.09)}/*LT*/:where(html[data-theme="light"]) #iid .iid-conn.down{border-color:rgba(191,39,23,.5);background:rgba(191,39,23,.09)}/*TL*/
-      #iid .iid-conn-txt{flex:1 1 320px;min-width:0}
-      #iid .iid-conn-title{margin:0;font-size:1.15rem;font-weight:800}
-      #iid .iid-conn-sub{margin:.25rem 0 0;font-size:.9rem;line-height:1.55;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #iid .iid-conn-sub{color:var(--muted,#475676)}/*TL*/
-      #iid .iid-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}/*LT*/:where(html[data-theme="light"]) #iid .iid-ghost{border:1px solid rgba(10,16,31,.25)}/*TL*/
-      #iid .iid-again{flex:none}
-      #iid .iid-sumwrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:1.5rem 0 .4rem;flex-wrap:wrap}
-      #iid .iid-summary{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1rem}
-      #iid .iid-updated{font-size:.68rem;color:var(--muted,#9aa6c2);margin:0}/*LT*/:where(html[data-theme="light"]) #iid .iid-updated{color:var(--muted,#475676)}/*TL*/
-      #iid .iid-feednote{margin:.6rem 0;padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(241,196,15,.4);background:rgba(241,196,15,.08);font-size:.85rem;line-height:1.55}/*LT*/:where(html[data-theme="light"]) #iid .iid-feednote{border:1px solid rgba(173,141,10,.4);background:rgba(173,141,10,.08)}/*TL*/
-      #iid .iid-controls{display:flex;justify-content:space-between;gap:.8rem;margin:.8rem 0;flex-wrap:wrap}
-      #iid .iid-cats{display:flex;gap:.4rem;flex-wrap:wrap}
-      #iid .iid-cat{padding:.4rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;font-size:.78rem;cursor:pointer}/*LT*/:where(html[data-theme="light"]) #iid .iid-cat{border:1px solid rgba(10,16,31,.16)}/*TL*/
+      #iid .iid-sumwrap{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem 1rem;margin:1.6rem 0 .5rem;flex-wrap:wrap}
+      #iid .iid-summary{display:flex;align-items:center;gap:.65rem;font-weight:700;font-size:1.12rem;line-height:1.35}
+      #iid .iid-updated{font-size:.9rem;letter-spacing:0;color:var(--muted,#9aa6c2);margin:0}/*LT*/:where(html[data-theme="light"]) #iid .iid-updated{color:var(--muted,#475676)}/*TL*/
+      #iid .iid-feednote{margin:.6rem 0;padding:.9rem 1.1rem;border-radius:14px;border:1px solid rgba(241,196,15,.4);background:rgba(241,196,15,.08);font-size:.98rem;line-height:1.5}/*LT*/:where(html[data-theme="light"]) #iid .iid-feednote{border:1px solid rgba(173,141,10,.4);background:rgba(173,141,10,.08)}/*TL*/
+      #iid .iid-controls{display:grid;gap:.9rem;margin:1rem 0}
+      #iid .iid-tools{order:-1;display:flex;gap:.7rem 1.2rem;align-items:center;flex-wrap:wrap}
+      #iid .iid-cats{display:flex;gap:.5rem;flex-wrap:wrap}
+      #iid .iid-cat{min-height:44px;padding:.4rem 1.05rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:600 .95rem/1.2 var(--font-body);cursor:pointer}/*LT*/:where(html[data-theme="light"]) #iid .iid-cat{border:1.5px solid rgba(10,16,31,.2)}/*TL*/
       #iid .iid-cat.on{border-color:var(--cyan,#37c2c2);background:rgba(55,194,194,.12)}/*LT*/:where(html[data-theme="light"]) #iid .iid-cat.on{border-color:var(--cyan,#217373);background:rgba(33,115,115,.12)}/*TL*/
-      #iid .iid-tools{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
-      #iid #iid-search{padding:.45rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:inherit;font:inherit;font-size:.82rem;width:180px}/*LT*/:where(html[data-theme="light"]) #iid #iid-search{border:1px solid rgba(10,16,31,.16);background:rgba(10,16,31,.04)}/*TL*/
-      #iid #iid-search:focus{outline:none;border-color:var(--cyan,#37c2c2)}/*LT*/:where(html[data-theme="light"]) #iid #iid-search:focus{border-color:var(--cyan,#217373)}/*TL*/
-      #iid .iid-prob{font-size:.8rem;color:var(--muted,#9aa6c2);display:flex;align-items:center;gap:.35rem;cursor:pointer}/*LT*/:where(html[data-theme="light"]) #iid .iid-prob{color:var(--muted,#475676)}/*TL*/
-      #iid .iid-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.66rem;color:var(--muted,#9aa6c2);margin:.2rem 0 1rem}/*LT*/:where(html[data-theme="light"]) #iid .iid-legend{color:var(--muted,#475676)}/*TL*/
-      #iid .iid-legend span{display:flex;align-items:center;gap:.35rem}
-      #iid .iid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.7rem}
-      #iid .iid-card{padding:.95rem 1rem;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:.5rem;transition:border-color .3s}/*LT*/:where(html[data-theme="light"]) #iid .iid-card{border:1px solid rgba(10,16,31,.1);background:rgba(10,16,31,.03)}/*TL*/
-      #iid .iid-card.has-issue{border-color:rgba(231,76,60,.45)}/*LT*/:where(html[data-theme="light"]) #iid .iid-card.has-issue{border-color:rgba(191,39,23,.45)}/*TL*/
+      #iid #iid-search{flex:1 1 320px;max-width:520px;min-height:56px;padding:.5rem 1.3rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:var(--bg-2);color:var(--ink);font:inherit;font-size:1.08rem}/*LT*/:where(html[data-theme="light"]) #iid #iid-search{border:1.5px solid rgba(10,16,31,.3)}/*TL*/
+      #iid #iid-search:focus{outline:3px solid var(--cyan,#37c2c2);outline-offset:2px}/*LT*/:where(html[data-theme="light"]) #iid #iid-search:focus{outline:3px solid var(--cyan,#217373)}/*TL*/
+      #iid .iid-prob{min-height:44px;font-size:1rem;color:var(--ink,#eaf4ff);display:flex;align-items:center;gap:.5rem;cursor:pointer}/*LT*/:where(html[data-theme="light"]) #iid .iid-prob{color:var(--ink,#0e1d2f)}/*TL*/
+      #iid .iid-legend{display:flex;gap:.4rem 1.2rem;flex-wrap:wrap;font-size:.92rem;letter-spacing:0;color:var(--muted,#9aa6c2);margin:.2rem 0 1rem}/*LT*/:where(html[data-theme="light"]) #iid .iid-legend{color:var(--muted,#475676)}/*TL*/
+      #iid .iid-legend span{display:flex;align-items:center;gap:.4rem}
+      #iid .iid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:.9rem}
+      #iid .iid-card{padding:1.1rem 1.2rem;border-radius:20px;border:1px solid var(--line,rgba(255,255,255,.1));background:var(--glass,rgba(255,255,255,.03));box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.5rem;transition:border-color .3s}/*LT*/:where(html[data-theme="light"]) #iid .iid-card{border:1px solid var(--line,rgba(10,16,31,.1));background:var(--glass,rgba(10,16,31,.03))}/*TL*/
+      #iid .iid-card.has-issue{border-color:rgba(231,76,60,.6)}/*LT*/:where(html[data-theme="light"]) #iid .iid-card.has-issue{border-color:rgba(191,39,23,.6)}/*TL*/
       #iid .iid-card.hide{display:none}
       #iid .iid-c-top{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
-      #iid .iid-c-top b{font-size:.95rem}
-      #iid .iid-kind{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#9aa6c2);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.12rem .5rem;white-space:nowrap;cursor:help}/*LT*/:where(html[data-theme="light"]) #iid .iid-kind{color:var(--muted,#475676);border:1px solid rgba(10,16,31,.14)}/*TL*/
-      #iid .iid-srv,#iid .iid-you{display:flex;align-items:center;gap:.5rem;font-size:.82rem;line-height:1.4}
-      #iid .iid-you{font-size:.74rem;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #iid .iid-you{color:var(--muted,#475676)}/*TL*/
+      #iid .iid-c-top b{font-size:1.1rem;color:var(--ink,#eaf4ff)}/*LT*/:where(html[data-theme="light"]) #iid .iid-c-top b{color:var(--ink,#0e1d2f)}/*TL*/
+      #iid .iid-kind{font-size:.82rem;color:var(--muted,#9aa6c2);white-space:nowrap;cursor:help}/*LT*/:where(html[data-theme="light"]) #iid .iid-kind{color:var(--muted,#475676)}/*TL*/
+      #iid .iid-srv,#iid .iid-you{display:flex;align-items:center;gap:.55rem;font-size:1rem;line-height:1.4}
+      #iid .iid-you{font-size:.95rem;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #iid .iid-you{color:var(--muted,#475676)}/*TL*/
       #iid .iid-s-txt b{font-weight:700}
       #iid .iid-links{margin-top:auto}
-      #iid .iid-links a{font-size:.72rem;color:var(--cyan,#37c2c2);text-decoration:none;display:inline-block;padding:.3rem 0}/*LT*/:where(html[data-theme="light"]) #iid .iid-links a{color:var(--cyan,#217373)}/*TL*/
-#iid-problems{width:20px;height:20px}
-      #iid .iid-links a:hover{text-decoration:underline}
-      #iid .iid-note{margin:0;font-size:.68rem;color:var(--muted,#9aa6c2);font-style:italic}/*LT*/:where(html[data-theme="light"]) #iid .iid-note{color:var(--muted,#475676)}/*TL*/
-      #iid .iid-caveat{margin:1.2rem auto 0;max-width:76ch;font-size:.76rem;line-height:1.6;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #iid .iid-caveat{color:var(--muted,#475676)}/*TL*/
-      #iid .iid-empty{padding:1.6rem;text-align:center;border:1px dashed rgba(255,255,255,.18);border-radius:14px;color:var(--muted,#9aa6c2);font-size:.9rem}/*LT*/:where(html[data-theme="light"]) #iid .iid-empty{border:1px dashed rgba(10,16,31,.18);color:var(--muted,#475676)}/*TL*/
+      #iid .iid-links a{font-size:.95rem;color:var(--cyan-soft,#37c2c2);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:.35rem 0}/*LT*/:where(html[data-theme="light"]) #iid .iid-links a{color:var(--cyan-soft,#217373)}/*TL*/
+      #iid-problems{width:22px;height:22px;margin:0;accent-color:#0a7a22}/*LT*/:where(html[data-theme="light"]) #iid-problems{accent-color:#8ff6a5}/*TL*/
+      #iid .iid-note{margin:0;font-size:.92rem;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #iid .iid-note{color:var(--muted,#475676)}/*TL*/
+      #iid .iid-caveat{margin:1.4rem auto 0;max-width:76ch;font-size:.98rem;line-height:1.55;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #iid .iid-caveat{color:var(--muted,#475676)}/*TL*/
+      #iid .iid-empty{padding:1.6rem;text-align:center;border:1px dashed rgba(255,255,255,.18);border-radius:14px;color:var(--muted,#9aa6c2);font-size:1rem}/*LT*/:where(html[data-theme="light"]) #iid .iid-empty{border:1px dashed rgba(10,16,31,.18);color:var(--muted,#475676)}/*TL*/
       #iid .iid-skel{color:transparent!important;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.13),rgba(255,255,255,.05));background-size:200% 100%;animation:iid-sh 1.4s linear infinite}/*LT*/:where(html[data-theme="light"]) #iid .iid-skel{background:linear-gradient(90deg,rgba(10,16,31,.05),rgba(10,16,31,.13),rgba(10,16,31,.05))}/*TL*/
       @keyframes iid-sh{from{background-position:200% 0}to{background-position:-200% 0}}
-      @media(max-width:560px){#iid .iid-conn{padding:1.1rem}#iid .iid-again{width:100%}#iid #iid-search{width:100%;flex:1 1 100%}}
+      @media(max-width:560px){#iid #iid-search{max-width:none;flex:1 1 100%}}
       @media(prefers-reduced-motion:reduce){#iid *,#iid *::after{animation:none!important;transition:none!important}}
       </style>
       <script>
@@ -839,7 +847,7 @@
         function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
         var KIND={live:['Official feed','A real status feed published by the service itself — we read it every couple of minutes.'],
                   signal:['Platform signal','Meta publishes status for its business systems only. Big consumer outages usually show up there too — but it is a signal, not an official consumer feed.'],
-                  probe:['Reachability','No official public status feed exists for this service, so we test whether it answers — from our monitoring server and from your browser.'],
+                  probe:['Our own check','No official public status feed exists for this service, so we test whether it answers — from our monitoring server and from your browser.'],
                   bank:['Website check','Banks publish status pages for people to read, not live feeds. We test whether the bank’s website answers, from our server and from your browser. The app or online banking can still fail while the website answers, so check the bank’s own status page too.']};
         /* id, name, category, kind, host probed from YOUR browser, official status page, note */
         var SVC=[
@@ -954,6 +962,7 @@
           var g=++feedGen;
           function failed(){
             if(g!==feedGen)return;
+            $('#iid-feednote').innerHTML='Our live-feed relay didn&rsquo;t answer just now, so the &ldquo;official feed&rdquo; column is paused &mdash; the checks from <strong>your</strong> connection below still work, and every card links to the official status page.';
             $('#iid-feednote').hidden=false;
             SVC.forEach(function(sv){ state[sv[0]].srv={s:'unknown',d:''}; paintSrv(sv); });
             $('#iid-summary .iid-dot').className='iid-dot unknown';
@@ -998,6 +1007,7 @@
             if(vis)shown++;
             c.classList.toggle('hide',!vis);
           });
+          if(!shown)$('#iid-empty').innerHTML='Nothing matches those filters &mdash; if you ticked &ldquo;Problems only&rdquo;, that&rsquo;s good news: nothing is flagged (or the checks are still running).';
           $('#iid-empty').hidden=shown>0;
         }
         Array.prototype.forEach.call(root.querySelectorAll('.iid-cat'),function(b){
@@ -1018,7 +1028,7 @@
           var box=$('#iid-conn'),bd=$('#iid-conn-d'),ti=$('#iid-conn-title'),su=$('#iid-conn-sub');
           box.className='iid-conn checking';bd.className='iid-bigdot pending';
           ti.textContent='Testing your connection…';
-          su.textContent='Contacting Google, the BBC and Cloudflare, and checking DNS.';
+          su.textContent='Contacting Google, the BBC and Cloudflare.';
           var anchors=['www.google.com','www.bbc.co.uk','www.cloudflare.com'];
           var okc=0,fail=0,best=null,results=0,dnsOK=null;
           function now(){return (window.performance&&performance.now)?performance.now():(new Date()).getTime();}
@@ -1045,13 +1055,13 @@
             if(okc===0&&!navigator.onLine){c='down';v='You’re offline';
               s='Your device isn’t connected to any network. Check Wi‑Fi is switched on and you’re joined to the right network — then see the step-by-step help further down this page.';}
             else if(okc===0&&!dnsOK){c='down';v='Your internet connection looks down';
-              s='None of our three independent test sites answered, and DNS isn’t responding either. This is almost certainly your connection, not the websites — the “Internet completely dead?” steps below will get you going.';}
+              s='None of our three test sites answered, so it’s almost certainly your connection, not the websites. The “Internet completely dead?” steps below will get you going.';}
             else if(okc===0){c='down';v='Websites aren’t loading from your connection';
-              s='DNS answers but real websites don’t — that often means a router, firewall or provider fault. Try the router restart steps below, and check your provider’s status page further down.';}
+              s='The line answers but websites don’t. That often means a router, firewall or provider fault. Try the router restart steps below, and check your provider’s status page further down.';}
             else if(fail>0||!dnsOK){c='warn';v='Your connection is partly working';
-              s=okc+' of 3 test sites answered'+(dnsOK?'':' and DNS looks shaky')+'. That can mean a flaky line, weak Wi‑Fi or an overloaded router — if a specific service is failing, check its card below before blaming your broadband.';}
+              s=okc+' of 3 test sites answered'+(dnsOK?'':', and looking up addresses is failing')+'. That can mean a flaky line, weak Wi‑Fi or an overloaded router. If one service is failing, check its card below before blaming your broadband.';}
             else{c='ok';v='Your connection is fine';
-              s='Google, the BBC and Cloudflare all answered — quickest reply in about '+Math.round(best)+' ms. If something isn’t working, the problem is almost certainly at <b>their</b> end: find it in the live grid below.';}
+              s='Google, the BBC and Cloudflare all answered. If something won’t open, the problem is almost certainly at <b>their</b> end: look for it below.';}
             box.className='iid-conn '+c;bd.className='iid-bigdot '+c;
             ti.textContent=v;su.innerHTML=s;
             setTimeout(runProbes,120);
@@ -1187,7 +1197,7 @@
               <li><strong>Power cut nearby?</strong> Street equipment loses power too. Call <a href="tel:105"><strong>105</strong></a> (free) to check and report power cuts.</li>
               <li><strong>Restart the router properly.</strong> Unplug the power, wait 30 seconds, plug back in, then give it a full 2&ndash;5 minutes to reconnect. <em>Don&rsquo;t</em> press the tiny reset pin &mdash; that factory-wipes your settings.</li>
               <li><strong>Still dead after 15 minutes?</strong> Check your provider&rsquo;s status page above, then call them &mdash; the numbers are above too.</li>
-              <li><strong>Line fine but your kit won&rsquo;t connect?</strong> That&rsquo;s us: <a href="tel:+441202775566">01202 775566</a> &mdash; same-day help, usually within minutes remotely (once you&rsquo;re back online) or by phone when you&rsquo;re not.</li>
+              <li><strong>Line fine but your kit won&rsquo;t connect?</strong> That&rsquo;s us: <a href="tel:+441202775566">01202&nbsp;775566</a> &mdash; same-day help, usually within minutes remotely (once you&rsquo;re back online) or by phone when you&rsquo;re not.</li>
             </ol>
           </div></details>
           <details class="iid-play"><summary>One website or app won&rsquo;t work &mdash; everything else is fine</summary><div>
@@ -1206,7 +1216,7 @@
               <li><strong>Outlook in particular?</strong> Our <a href="/is-outlook-down/">Is Outlook down?</a> page checks Microsoft&rsquo;s own feed and tells you what to do while you wait.</li>
               <li><strong>Storage full?</strong> A full mailbox silently stops new mail. Check your quota in webmail settings.</li>
               <li><strong>Password or security lock?</strong> A forced sign-out on every device usually means a security check &mdash; or someone tried to get in. Change the password from a known-good device.</li>
-              <li><strong>Business email misbehaving is our bread and butter</strong> &mdash; <a href="/email-support/">email support</a> or call <a href="tel:+441202775566">01202 775566</a>.</li>
+              <li><strong>Business email misbehaving is our bread and butter</strong> &mdash; <a href="/email-support/">email support</a> or call <a href="tel:+441202775566">01202&nbsp;775566</a>.</li>
             </ol>
           </div></details>
           <details class="iid-play"><summary>Banking app or online banking not working</summary><div>
@@ -1230,7 +1240,7 @@
             <ol>
               <li><strong>A big-name outage is almost never &ldquo;hackers&rdquo;.</strong> It&rsquo;s usually a botched update or a broken dependency &mdash; DDoS makes headlines, config errors make outages.</li>
               <li><strong>Home connections are rarely the target</strong> &mdash; attacks almost always aim at big services, not your router (the exception is online gaming, where paid &ldquo;booter&rdquo; attacks on players do happen). If you&rsquo;re offline, work the connection steps above.</li>
-              <li><strong>Received a threat demanding payment to stop an attack?</strong> It&rsquo;s almost always an empty threat. Don&rsquo;t pay &mdash; report it to Report Fraud on <a href="tel:03001232040">0300 123 2040</a>.</li>
+              <li><strong>Received a threat demanding payment to stop an attack?</strong> It&rsquo;s almost always an empty threat. Don&rsquo;t pay &mdash; report it to Report Fraud on <a href="tel:03001232040">0300&nbsp;123&nbsp;2040</a>.</li>
               <li><strong>Run a business website that&rsquo;s genuinely under attack?</strong> Talk to your host about DDoS protection (Cloudflare&rsquo;s free tier stops most of it) &mdash; <a href="/cybersecurity-support/">we can set this up</a>.</li>
             </ol>
           </div></details>
@@ -1301,11 +1311,11 @@
         </details>
         <details class="faq" data-reveal>
           <summary>What is a DDoS attack?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>A Distributed Denial of Service attack floods a website or service with junk traffic from thousands of hijacked machines until real users can&rsquo;t get through. It almost always targets <em>services</em>, not home users &mdash; your router is very unlikely to be the target. If you run a business site and are threatened or attacked, don&rsquo;t pay: report it to Report Fraud (formerly Action Fraud) on 0300 123 2040 and talk to your host about protection (<a href="/cybersecurity-support/">we can help</a>).</p></div>
+          <div class="faq__ans"><p>A Distributed Denial of Service attack floods a website or service with junk traffic from thousands of hijacked machines until real users can&rsquo;t get through. It almost always targets <em>services</em>, not home users &mdash; your router is very unlikely to be the target. If you run a business site and are threatened or attacked, don&rsquo;t pay: report it to Report Fraud (formerly Action Fraud) on 0300&nbsp;123&nbsp;2040 and talk to your host about protection (<a href="/cybersecurity-support/">we can help</a>).</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Who do I call when my broadband is down?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Your provider &mdash; the main UK status checkers and support numbers are listed on this page. Check for a power cut first (call 105, free) and restart the router properly. If the provider says the line is fine but your computer, Wi&#8209;Fi or network still misbehaves, that&rsquo;s exactly what we fix &mdash; call 01202 775566.</p></div>
+          <div class="faq__ans"><p>Your provider &mdash; the main UK status checkers and support numbers are listed on this page. Check for a power cut first (call 105, free) and restart the router properly. If the provider says the line is fine but your computer, Wi&#8209;Fi or network still misbehaves, that&rsquo;s exactly what we fix &mdash; call 01202&nbsp;775566.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Does turning the router off and on again actually help?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1344,7 +1354,7 @@
           <a href="/contact/" class="button primary button--lg">Get Help Now</a>
           <a href="/monthly-it-support/" class="button secondary button--lg">See Plans &amp; Prices</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
     <section class="section section--alt" aria-label="How this tool works">
@@ -1608,8 +1618,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1664,7 +1674,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

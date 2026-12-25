@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/dell-latitude-5420-vs-5430-which-to-buy/#webpage",
       "url": "https://365techies.co.uk/dell-latitude-5420-vs-5430-which-to-buy/",
       "name": "Dell Latitude 5420 vs 5430",
-      "description": "The 5430 brings a newer chip and a better screen &mdash; but secondhand, the 5420 is often the smarter buy. An honest side-by-side from a 25-year Dell specialist, with what each is genuinely worth today.",
+      "description": "The 5430 brings a newer chip and a better screen — but secondhand, the 5420 is often the smarter buy. An honest side-by-side from a 25-year Dell specialist, with what each is genuinely worth today.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -299,9 +305,9 @@
     {
       "@type": "Service",
       "@id": "https://365techies.co.uk/dell-latitude-5420-vs-5430-which-to-buy/#service",
-      "name": "Refurbished Dell Latitude 5420 &amp; 5430 supply and advice",
-      "description": "The 5430 brings a newer chip and a better screen &mdash; but secondhand, the 5420 is often the smarter buy. An honest side-by-side from a 25-year Dell specialist, with what each is genuinely worth today.",
-      "serviceType": "Refurbished Dell Latitude 5420 &amp; 5430 supply and advice",
+      "name": "Refurbished Dell Latitude 5420 & 5430 supply and advice",
+      "description": "The 5430 brings a newer chip and a better screen — but secondhand, the 5420 is often the smarter buy. An honest side-by-side from a 25-year Dell specialist, with what each is genuinely worth today.",
+      "serviceType": "Refurbished Dell Latitude 5420 & 5430 supply and advice",
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": "Dorset, UK"
@@ -320,7 +326,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Set your budget",
-          "text": "Decide your top price. A refurbished 5420 starts from &pound;540 with us and a 5430 from &pound;555, so a small budget bump can move you up a whole Intel generation."
+          "text": "Decide your top price. A refurbished 5420 starts from £540 with us and a 5430 from £555, so a small budget bump can move you up a whole Intel generation."
         },
         {
           "@type": "HowToStep",
@@ -332,13 +338,13 @@
           "@type": "HowToStep",
           "position": 3,
           "name": "Check the refurbishment quality",
-          "text": "Confirm a new SSD, an honest battery and cosmetic grade, a clean licensed Windows install and a real warranty &mdash; these matter far more than the model number."
+          "text": "Confirm a new SSD, an honest battery and cosmetic grade, a clean licensed Windows install and a real warranty — these matter far more than the model number."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Buy from a local specialist",
-          "text": "See the actual machine, have it set up, and keep support close. Call 365 Techies on 01202 775566 in Bournemouth to check today&rsquo;s stock."
+          "text": "See the actual machine, have it set up, and keep support close. Call 365 Techies on 01202 775566 in Bournemouth to check today’s stock."
         }
       ]
     },
@@ -351,7 +357,7 @@
           "name": "Is the Dell Latitude 5430 better than the 5420?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On paper yes &mdash; the 5430 uses newer 12th-gen Intel chips (2022) versus the 5420&rsquo;s 11th-gen (2021), so it has stronger sustained performance and a slightly longer support runway. But for everyday office work, email and Microsoft 365 the difference is small, which is why the 5420 is often the smarter-value refurbished buy."
+            "text": "On paper yes — the 5430 uses newer 12th-gen Intel chips (2022) versus the 5420’s 11th-gen (2021), so it has stronger sustained performance and a slightly longer support runway. But for everyday office work, email and Microsoft 365 the difference is small, which is why the 5420 is often the smarter-value refurbished buy."
           }
         },
         {
@@ -359,7 +365,7 @@
           "name": "Should I buy a refurbished Dell Latitude 5420 or 5430 for office work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For documents, browsing, Teams and general Microsoft 365 use, the 5420 is plenty and usually the better value &mdash; put the money you save toward more RAM or a bigger SSD. Choose the 5430 only if you multitask heavily or want the newest platform for the money."
+            "text": "For documents, browsing, Teams and general Microsoft 365 use, the 5420 is plenty and usually the better value — put the money you save toward more RAM or a bigger SSD. Choose the 5430 only if you multitask heavily or want the newest platform for the money."
           }
         },
         {
@@ -367,7 +373,7 @@
           "name": "How much is a refurbished Dell Latitude 5420 or 5430?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At 365 Techies in Bournemouth start from &pound;540 (5420) and &pound;555 (5430), professionally refurbished with a brand-new Samsung Pro SSD, a clean licensed Windows install and a 5-year guarantee. The exact price depends on the specification and cosmetic grade of the unit in stock &mdash; call 01202 775566 for today&rsquo;s range."
+            "text": "At 365 Techies in Bournemouth start from £540 (5420) and £555 (5430), professionally refurbished with a brand-new Samsung Pro SSD, a clean licensed Windows install and a 5-year guarantee. The exact price depends on the specification and cosmetic grade of the unit in stock — call 01202 775566 for today’s range."
           }
         },
         {
@@ -375,7 +381,7 @@
           "name": "Will the Dell Latitude 5420 and 5430 run Windows 11?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; both the 11th-gen 5420 and the 12th-gen 5430 comfortably meet Windows 11&rsquo;s requirements, so either is a sensible choice now that Windows 10 support has ended. Every machine we sell comes ready on a clean, licensed Windows install."
+            "text": "Yes — both the 11th-gen 5420 and the 12th-gen 5430 comfortably meet Windows 11’s requirements, so either is a sensible choice now that Windows 10 support has ended. Every machine we sell comes ready on a clean, licensed Windows install."
           }
         },
         {
@@ -383,7 +389,7 @@
           "name": "Can you repair a Dell Latitude 5420 or 5430?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. As an independent Dell specialist serving Bournemouth and Poole we repair and upgrade both &mdash; screens, batteries, SSD upgrades, keyboards and charging ports &mdash; on a no-fix-no-fee basis with a 12-month warranty. See our <a href=\"/computer-repair-kinson/\">computer and laptop repair</a> page."
+            "text": "Yes. As an independent Dell specialist serving Bournemouth and Poole we repair and upgrade both — screens, batteries, SSD upgrades, keyboards and charging ports — on a no-fix-no-fee basis with a 12-month warranty. See our computer and laptop repair page."
           }
         },
         {
@@ -391,14 +397,13 @@
           "name": "Where can I buy a Dell Latitude 5420 or 5430 near me in Dorset?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Direct from us &mdash; we supply both, refurbished, the 5420 from &pound;540 and the 5430 from &pound;555, delivered and set up at your home or office, with free local collection and setup across Bournemouth, Christchurch, Poole and wider Dorset. Call 01202 775566 to check what&rsquo;s in today or to reserve one."
+            "text": "Direct from us — we supply both, refurbished, the 5420 from £540 and the 5430 from £555, delivered and set up at your home or office, with free local collection and setup across Bournemouth, Christchurch, Poole and wider Dorset. Call 01202 775566 to check what’s in today or to reserve one."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -436,8 +441,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -530,7 +535,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -666,7 +671,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -678,11 +683,11 @@
           <h1>Dell Latitude <em class="grad grad--cyan">5420 vs 5430</em> &mdash; which to buy?</h1>
           <p class="lede">For most refurbished buyers the Dell Latitude 5420 is the smarter-value pick for office work, Microsoft 365 and browsing, while the newer 5430 is worth the small premium for heavier multitasking or a longer future-proof horizon. Both are solid 14-inch business-class Latitudes &mdash; the 5430 (2022, 12th-gen Intel) simply sits one generation ahead of the 5420 (2021, 11th-gen). We supply both, professionally refurbished with a new SSD: the 5420 from &pound;540 and the 5430 from &pound;555, across Bournemouth, Poole &amp; Dorset.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -739,7 +744,7 @@
               <li><a href="/dell-remote-support/">Remote Dell support</a></li>
               <li><a href="/dell-support-plans/">Dell servicing plans</a></li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="/dell-it-support-dorset/">Get Dell help</a><a class="dpan__link" href="tel:+441202775566">Call 01202 775566</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="/dell-it-support-dorset/">Get Dell help</a><a class="dpan__link" href="tel:+441202775566">Call 01202&nbsp;775566</a></div>
           </div>
         </div>
         <p class="dpan__foot"><span>Guide prices; stock changes, so we confirm the exact machine before you buy. We bring it to you to see first.</span><a href="/dell-it-support-dorset/">All our Dell help in one place &#8594;</a></p>
@@ -776,7 +781,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">LOCAL DELL SPECIALIST</p>
         <h2 class="section-title" data-title>Buy either, refurbished, from Dorset&rsquo;s Dell specialists<span class="title-underline"></span></h2>
-<p>We&rsquo;re an independent, family-run Dell specialist in Kinson, Bournemouth &mdash; not a faceless online reseller. That means you can see the actual 5420 or 5430 before you buy (by appointment), have it set up with your email and Microsoft 365, and call us if anything needs a look.</p><ul><li>Both models stocked, professionally refurbished: the 5420 from &pound;540, the 5430 from &pound;555 (guide prices, new 1TB Samsung 990 PRO drive and set-up included).</li><li>Free local collection or setup across Bournemouth, Christchurch and Poole.</li><li>Optional <a href="/new-laptop-set-up-bournemouth/">new-laptop setup</a> and ongoing <a href="/monthly-it-support/">monthly IT support</a> if you&rsquo;d like a hand.</li></ul><p>Browse our current <a href="/dell-hardware/">refurbished Dell laptops and desktops</a>, or call <strong>01202 775566</strong> and we&rsquo;ll tell you exactly what&rsquo;s on the shelf today.</p>
+<p>We&rsquo;re an independent, family-run Dell specialist in Kinson, Bournemouth &mdash; not a faceless online reseller. That means you can see the actual 5420 or 5430 before you buy (by appointment), have it set up with your email and Microsoft 365, and call us if anything needs a look.</p><ul><li>Both models stocked, professionally refurbished: the 5420 from &pound;540, the 5430 from &pound;555 (guide prices, new 1TB Samsung 990 PRO drive and set-up included).</li><li>Free local collection or setup across Bournemouth, Christchurch and Poole.</li><li>Optional <a href="/new-laptop-set-up-bournemouth/">new-laptop setup</a> and ongoing <a href="/monthly-it-support/">monthly IT support</a> if you&rsquo;d like a hand.</li></ul><p>Browse our current <a href="/dell-hardware/">refurbished Dell laptops and desktops</a>, or call <strong>01202&nbsp;775566</strong> and we&rsquo;ll tell you exactly what&rsquo;s on the shelf today.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -787,7 +792,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="section" aria-label="Free PC health check" id="health-check-link">
       <div class="wrap" style="max-width:980px">
         <p class="eyebrow mono">BEFORE YOU BUY</p>
@@ -811,7 +816,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>How much is a refurbished Dell Latitude 5420 or 5430?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>At 365 Techies in Bournemouth start from &pound;540 (5420) and &pound;555 (5430), professionally refurbished with a brand-new Samsung Pro SSD, a clean licensed Windows install and a 5-year guarantee. The exact price depends on the specification and cosmetic grade of the unit in stock &mdash; call 01202 775566 for today&rsquo;s range.</p></div>
+          <div class="faq__ans"><p>At 365 Techies in Bournemouth start from &pound;540 (5420) and &pound;555 (5430), professionally refurbished with a brand-new Samsung Pro SSD, a clean licensed Windows install and a 5-year guarantee. The exact price depends on the specification and cosmetic grade of the unit in stock &mdash; call 01202&nbsp;775566 for today&rsquo;s range.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Will the Dell Latitude 5420 and 5430 run Windows 11?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -823,7 +828,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>Where can I buy a Dell Latitude 5420 or 5430 near me in Dorset?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Direct from us &mdash; we supply both, refurbished, the 5420 from &pound;540 and the 5430 from &pound;555, delivered and set up at your home or office, with free local collection and setup across Bournemouth, Christchurch, Poole and wider Dorset. Call 01202 775566 to check what&rsquo;s in today or to reserve one.</p></div>
+          <div class="faq__ans"><p>Direct from us &mdash; we supply both, refurbished, the 5420 from &pound;540 and the 5430 from &pound;555, delivered and set up at your home or office, with free local collection and setup across Bournemouth, Christchurch, Poole and wider Dorset. Call 01202&nbsp;775566 to check what&rsquo;s in today or to reserve one.</p></div>
         </details>
         </div>
       </div>
@@ -831,12 +836,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Not sure which Latitude fits you?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>Tell us your budget and what you&rsquo;ll use it for &mdash; we&rsquo;ll match you to the right refurbished Dell, with no upsell. Call 01202 775566 &mdash; we come to you anywhere in our service area.</p>
+        <p class="lede lede--center" data-reveal>Tell us your budget and what you&rsquo;ll use it for &mdash; we&rsquo;ll match you to the right refurbished Dell, with no upsell. Call 01202&nbsp;775566 &mdash; we come to you anywhere in our service area.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="#stock" class="button primary button--lg">See both in stock</a>
-          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1078,8 +1083,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1134,7 +1139,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

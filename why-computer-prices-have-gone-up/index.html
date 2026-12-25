@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -296,10 +302,16 @@
       "name": "Honest Computer Buying Advice, Dorset",
       "description": "Why do computers, laptops and SSDs cost more in 2026? The AI data-centre memory squeeze explained in plain English, with verified UK prices and honest advice.",
       "serviceType": "Honest Computer Buying Advice, Dorset",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -326,13 +338,13 @@
           "@type": "HowToStep",
           "position": 3,
           "name": "Choose refurbished business-grade",
-          "text": "Memory and storage now make up around a third of a new PC&rsquo;s build cost. On a refurbished business-grade Dell the chassis, screen and board are already made, so you skip paying 2026 chip prices for them."
+          "text": "Memory and storage now make up around a third of a new PC’s build cost. On a refurbished business-grade Dell the chassis, screen and board are already made, so you skip paying 2026 chip prices for them."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Protect it with a support plan",
-          "text": "A 365 support plan keeps the machine maintained, extends its working life and upgrades the guarantee to 5 years for as long as you are on the plan &mdash; from &pound;18.25/month per computer at home."
+          "text": "A 365 support plan keeps the machine maintained, extends its working life and upgrades the guarantee to 5 years for as long as you are on the plan — from £18.25/month per computer at home."
         }
       ]
     },
@@ -345,7 +357,7 @@
           "name": "Why are SSDs so expensive in 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because the flash chips inside them are in short supply. Makers have shifted factory capacity towards enterprise SSDs for AI data centres and scaled back consumer production, and industry trackers such as TrendForce report wholesale NAND flash contract prices rising 55&ndash;60% in Q1 2026 and a forecast 70&ndash;75% in Q2. At UK retail, a Samsung 990 PRO 1TB that reportedly sold for about &pound;93 in an October 2025 deal was &pound;229.99 at Scan when we checked on 16 July 2026, and &pound;208.99 on 26 September 2026."
+            "text": "Because the flash chips inside them are in short supply. Makers have shifted factory capacity towards enterprise SSDs for AI data centres and scaled back consumer production, and industry trackers such as TrendForce report wholesale NAND flash contract prices rising 55–60% in Q1 2026 and a forecast 70–75% in Q2. At UK retail, a Samsung 990 PRO 1TB that reportedly sold for about £93 in an October 2025 deal was £229.99 at Scan when we checked on 16 July 2026, and £208.99 on 26 September 2026."
           }
         },
         {
@@ -353,7 +365,7 @@
           "name": "Will computer prices come down?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Honestly: nobody knows for certain. The pace of rises is already cooling &mdash; trackers project RAM contract rises slowing to around 13&ndash;18% for Q3 2026 &mdash; and memory is a cyclical market where the 2017&ndash;18 shortage ended in a glut and sharp falls. But analysts currently expect tight supply into 2027, and that&rsquo;s a forecast, not a fact. What we can say about our end of it: the new SSD is the biggest moving part in our prices, and we review them as component costs move &mdash; in both directions."
+            "text": "Honestly: nobody knows for certain. The pace of rises is already cooling — trackers project RAM contract rises slowing to around 13–18% for Q3 2026 — and memory is a cyclical market where the 2017–18 shortage ended in a glut and sharp falls. But analysts currently expect tight supply into 2027, and that’s a forecast, not a fact. What we can say about our end of it: the new SSD is the biggest moving part in our prices, and we review them as component costs move — in both directions."
           }
         },
         {
@@ -361,7 +373,7 @@
           "name": "Is now a bad time to buy a laptop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It&rsquo;s a bad time to overpay, not a bad time to buy. New PC prices have risen &mdash; Dell reportedly by 15&ndash;20% from December 2025 &mdash; so the value has shifted towards refurbished business-grade machines, where the chassis, screen and board are already made and you&rsquo;re not paying 2026 chip prices for them. If your current machine still does the job, a RAM upgrade and a service may be the smartest buy of all."
+            "text": "It’s a bad time to overpay, not a bad time to buy. New PC prices have risen — Dell reportedly by 15–20% from December 2025 — so the value has shifted towards refurbished business-grade machines, where the chassis, screen and board are already made and you’re not paying 2026 chip prices for them. If your current machine still does the job, a RAM upgrade and a service may be the smartest buy of all."
           }
         },
         {
@@ -369,7 +381,7 @@
           "name": "Why do refurbished computers cost more than last year?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mainly because the new parts fitted to them cost more. Memory and storage prices have risen at record rates since mid-2025, and we fit a brand-new 1TB Samsung 990 PRO SSD in every machine &mdash; at today&rsquo;s verified retail price (&pound;208.99 at Scan on 26 September 2026) that drive alone is roughly &pound;210 of the price. The refurbished Dell underneath hasn&rsquo;t got dearer in the same way, which is exactly why refurbs remain better value than new."
+            "text": "Mainly because the new parts fitted to them cost more. Memory and storage prices have risen at record rates since mid-2025, and we fit a brand-new 1TB Samsung 990 PRO SSD in every machine — at today’s verified retail price (£208.99 at Scan on 26 September 2026) that drive alone is roughly £210 of the price. The refurbished Dell underneath hasn’t got dearer in the same way, which is exactly why refurbs remain better value than new."
           }
         },
         {
@@ -377,7 +389,7 @@
           "name": "Are AI companies really buying all the SSDs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not quite &mdash; that headline slightly misses the mechanism. Cloud and AI firms aren&rsquo;t buying retail drives off shelves. What&rsquo;s actually happening is that the three big memory makers &mdash; Samsung, SK hynix and Micron &mdash; have reallocated factory capacity towards High Bandwidth Memory and enterprise parts for AI data centres, so less capacity is left for consumer RAM and SSDs. The shortage starts at the chip fabs and flows down to every product that uses those chips."
+            "text": "Not quite — that headline slightly misses the mechanism. Cloud and AI firms aren’t buying retail drives off shelves. What’s actually happening is that the three big memory makers — Samsung, SK hynix and Micron — have reallocated factory capacity towards High Bandwidth Memory and enterprise parts for AI data centres, so less capacity is left for consumer RAM and SSDs. The shortage starts at the chip fabs and flows down to every product that uses those chips."
           }
         },
         {
@@ -385,7 +397,7 @@
           "name": "Should I upgrade my current PC instead of replacing it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Often, yes. Many ex-fleet business desktops shipped with a single 8GB memory stick; fitting a matched pair for dual-channel operation is a modest upgrade that noticeably improves everyday speed and integrated graphics. It costs far less than a new machine, even at today&rsquo;s RAM prices. Call 01202 775566 and we&rsquo;ll tell you honestly whether an upgrade or a refurbished replacement is better value for your case."
+            "text": "Often, yes. Many ex-fleet business desktops shipped with a single 8GB memory stick; fitting a matched pair for dual-channel operation is a modest upgrade that noticeably improves everyday speed and integrated graphics. It costs far less than a new machine, even at today’s RAM prices. Call 01202 775566 and we’ll tell you honestly whether an upgrade or a refurbished replacement is better value for your case."
           }
         },
         {
@@ -393,22 +405,21 @@
           "name": "What do I actually get when I buy a refurbished Dell from 365 Techies?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every machine is securely wiped, fully tested and graded A/B/C by looks only, then professionally set up with Windows 11 Home or Pro (your choice), your data moved across, and fitted with a brand-new 1TB Samsung 990 PRO SSD &mdash; all included in the price. You get a 12-month return-to-base guarantee as standard, or a 5-year guarantee for as long as you&rsquo;re on a 365 support plan. We deliver UK-wide."
+            "text": "Every machine is securely wiped, fully tested and graded A/B/C by looks only, then professionally set up with Windows 11 Home or Pro (your choice), your data moved across, and fitted with a brand-new 1TB Samsung 990 PRO SSD — all included in the price. You get a 12-month return-to-base guarantee as standard, or a 5-year guarantee for as long as you’re on a 365 support plan. We deliver UK-wide."
           }
         },
         {
           "@type": "Question",
-          "name": "What&rsquo;s the &pound;49 Setup Pack and is it worth it in 2026?",
+          "name": "What’s the £49 Setup Pack and is it worth it in 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It&rsquo;s an optional extra: a tailored home or business setup, 30 days of remote support, and a full service after your first 30 days. With machines costing more to replace, wringing the full working life out of the one you buy matters more than ever &mdash; the comparison table on our sales pages sets the &pound;49 pack alongside the monthly support plans so you can see which suits you."
+            "text": "It’s an optional extra: a tailored home or business setup, 30 days of remote support, and a full service after your first 30 days. With machines costing more to replace, wringing the full working life out of the one you buy matters more than ever — the comparison table on our sales pages sets the £49 pack alongside the monthly support plans so you can see which suits you."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -446,8 +457,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -540,7 +551,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -676,7 +687,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -688,11 +699,11 @@
           <h1>Why computer prices have gone up &mdash; <em class="grad grad--cyan">the honest answer</em></h1>
           <p class="lede">If a laptop, desktop or SSD looks dearer than it did a year ago, you&rsquo;re not imagining it. Here&rsquo;s the plain-English explanation &mdash; what&rsquo;s actually driving it, what it means at a UK till, and how it affects our own refurbished Dell prices. <strong>Family-run in Bournemouth since 1995</strong>, and we&rsquo;d rather explain it straight than dress it up.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -743,7 +754,7 @@
               <li><a href="/dell-remote-support/">Remote Dell support</a></li>
               <li><a href="/dell-support-plans/">Dell servicing plans</a></li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="/dell-it-support-dorset/">Get Dell help</a><a class="dpan__link" href="tel:+441202775566">Call 01202 775566</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="/dell-it-support-dorset/">Get Dell help</a><a class="dpan__link" href="tel:+441202775566">Call 01202&nbsp;775566</a></div>
           </div>
         </div>
         <p class="dpan__foot"><span>Guide prices; stock changes, so we confirm the exact machine before you buy. We bring it to you to see first.</span><a href="/dell-it-support-dorset/">All our Dell help in one place &#8594;</a></p>
@@ -796,7 +807,7 @@
 <p>Ready to see what the squeeze-beating option looks like? Browse our <a href="/dell-hardware/">refurbished Dell hardware</a>, compare the <a href="/refurbished-dell-latitude-5000/">Latitude 5000 laptops</a> and <a href="/refurbished-dell-optiplex-3000/">OptiPlex 3000 desktops</a>, keep your machine going longer with a <a href="/home-it-support-plans/">home IT support plan</a>, or talk to us about <a href="/custom-pc-builds/">custom PC builds</a> priced honestly at today&rsquo;s component costs.</p>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="section" aria-label="Free PC health check" id="health-check-link">
       <div class="wrap" style="max-width:980px">
         <p class="eyebrow mono">BEFORE YOU REPLACE IT</p>
@@ -832,7 +843,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>Should I upgrade my current PC instead of replacing it?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Often, yes. Many ex-fleet business desktops shipped with a single 8GB memory stick; fitting a matched pair for dual-channel operation is a modest upgrade that noticeably improves everyday speed and integrated graphics. It costs far less than a new machine, even at today&rsquo;s RAM prices. Call 01202 775566 and we&rsquo;ll tell you honestly whether an upgrade or a refurbished replacement is better value for your case.</p></div>
+          <div class="faq__ans"><p>Often, yes. Many ex-fleet business desktops shipped with a single 8GB memory stick; fitting a matched pair for dual-channel operation is a modest upgrade that noticeably improves everyday speed and integrated graphics. It costs far less than a new machine, even at today&rsquo;s RAM prices. Call 01202&nbsp;775566 and we&rsquo;ll tell you honestly whether an upgrade or a refurbished replacement is better value for your case.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>What do I actually get when I buy a refurbished Dell from 365 Techies?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -848,12 +859,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Want a straight answer on your next computer?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>Call <strong>01202 775566</strong> or text <strong>07520 615332</strong> &mdash; we&rsquo;ll tell you honestly whether to upgrade, wait, or buy refurbished. Kinson, Bournemouth. Mon&ndash;Fri 9&ndash;5. No call-out fee.</p>
+        <p class="lede lede--center" data-reveal>Call <strong>01202&nbsp;775566</strong> or text <strong>07520&nbsp;615332</strong> &mdash; we&rsquo;ll tell you honestly whether to upgrade, wait, or buy refurbished. Kinson, Bournemouth. Mon&ndash;Fri 9&ndash;5. No call-out fee.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="/dell-hardware/" class="button primary button--lg">See Refurbished Dell</a>
-          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1095,8 +1106,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1151,7 +1162,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

@@ -8,6 +8,8 @@ import io
 import os as _os_pcm
 import json as _json_pcm
 import build_pages as bp
+import spec_panel   # the hardware checker's result panel (24 Dec 2026)
+import app_look   # which look of 365 PC Manager the pictures show, and the new version's section (24 Dec 2026)
 import yt_watch   # 19 Oct 2026: the PC Manager tour button under the /free-pc-health-check/ reel
 from build_pages import (FIX_FLOW_STYLE, FIX_FLOW_SCRIPT, _fix_flow_section, _ff_plan_card, _ff_fixed_ending, _ff_stuck_ending, _ff_steps_html, _ff_plain, _ff_first_sentences, _FIX_FLOW_BIZ_RE)
 import build_local  # registers the 12 local/customer pages on import
@@ -87,7 +89,7 @@ VRM_EMBED_URL = ""
 SPECIALIST = [
  dict(slug="windows-11-support", crumb_name="Windows 11 Support",
    eyebrow="// WINDOWS 11", h1='Windows 11 <em class="grad grad--cyan">support</em>',
-   lede="Help with Windows 11 upgrades, compatibility checks, updates, slow performance and new PC setup — for home users and businesses across Bournemouth, Poole and Dorset.",
+   lede="Help with Windows 11 upgrades, compatibility checks, updates, slow performance and new PC setup, for home users and businesses. Remotely anywhere in the UK, or in person across Bournemouth, Poole and Dorset.",
    intro_head="Windows 11, without the headaches",
    intro_paras="<p>Thinking about upgrading, or already on Windows 11 and something&rsquo;s not right? We handle the upgrade properly — checking compatibility, backing up your files and making sure everything still works afterwards.</p><p><strong>No lost files, no nasty surprises</strong> — just a clean, fast, secure Windows 11 setup and someone to call when it misbehaves.</p>",
    feats=["Windows 11 upgrades","Compatibility checks","Slow Windows fixes","Driver problems","Windows updates","New PC setup","File transfer","Microsoft account setup","Security settings"],
@@ -167,7 +169,7 @@ SPECIALIST = [
    step_items=[("We check","We confirm your PC is Windows 11-ready and advise honestly whether it&rsquo;s worth it."),("We upgrade","We back up your files and upgrade cleanly &mdash; no lost data, no nasty surprises."),("We support","We keep Windows 11 updated, fast and secure on your support plan.")]),
  dict(slug="email-support", scene="email", crumb_name="Email Support", notice=bp.apple_notice_for("email-support"),
    eyebrow="// EMAIL", h1='Email <em class="grad grad--cyan">support</em>',
-   lede="Home and business email help for BT, Sky, TalkTalk, Plusnet and Virgin Media addresses, Outlook and Microsoft 365. We fix email that won't send or arrive, sort passwords, set up phones and tablets, and move your email somewhere safe when your provider closes it.",
+   lede="Home and business email help for BT, Sky, TalkTalk, Plusnet and Virgin Media addresses, Outlook and Microsoft 365. We fix email that won't send or arrive, sort passwords, set up phones and tablets, and move your email somewhere safe when your provider closes it. Remotely, anywhere in the UK, usually &pound;60.",
    intro_head="Email that just works",
    intro_paras="<p>Email problems are one of the most common — and most stressful — tech headaches. When messages won&rsquo;t send, won&rsquo;t arrive, or your password stops working, it can bring everything to a halt.</p><p><strong>We fix it fast</strong>, set things up properly across your computer and phone, and help you spot the dodgy messages before they cause trouble.</p>",
    feats=["Outlook problems","Email not sending","Email not receiving","Password problems","Microsoft 365 email","Business email setup","Email migration","Spam &amp; junk filtering","Phishing email advice","Phone email setup"],
@@ -238,12 +240,12 @@ SPECIALIST = [
    tools=["isitdown","emailsec","emailsig","scamlink"]),
  dict(slug="new-computer-setup", scene="newpc", crumb_name="New Computer Setup",
    eyebrow="// NEW DEVICE SETUP", h1='New computer <em class="grad grad--cyan">setup</em>',
-   lede="We set up your new computer or laptop properly — transferring files, email and settings, installing software, and getting security and backups in place from day one.",
+   lede="We set up your new computer or laptop properly: files, email and settings moved across, software installed, security and backups in place from day one. Remotely anywhere in the UK, or in person across Dorset.",
    intro_head="Out of the box and ready to go",
    intro_paras="<p>A new computer should be a fresh start, not a weekend of frustration. We take the new machine, transfer everything from the old one, remove the bloatware and set it up exactly how you like it &mdash; most setups are done <strong>remotely, at a time that suits you</strong>, and the transfer itself usually takes around an hour and a half.</p><p><strong>Files, email, printers, Wi-Fi, software, security and backups</strong> — all sorted, so you can just sit down and use it. We set it up properly so it&rsquo;s genuinely easy to use, and every new computer setup includes <strong>30 days of remote support</strong> &mdash; plus honest advice and a friendly look at any other IT niggles while we&rsquo;re there.</p>",
    feats=["New PC &amp; laptop setup","Data &amp; file transfer","Email &amp; Microsoft 365","Software installation","Printer &amp; Wi-Fi setup","Security &amp; backups","30 days support included","Old computer wipe"],
    tile_items=[("monitor","Setup &amp; transfer","Move files, photos, email and settings from your old PC."),("mail","Email &amp; apps","Email, Microsoft 365 and your software, installed and ready."),("wifi","Printers &amp; Wi-Fi","Everything reconnected and working."),("shield","Security &amp; backups","Protection and backups in place from day one."),("lock","Safe disposal","Securely wipe your old computer before you sell or recycle it."),("briefcase","Buying advice","Not bought yet? We'll help you choose the right machine.")],
-   faqs=[("Can you transfer everything from my old computer?","Yes — files, photos, email, bookmarks and most settings move across so it feels like home."),("How does a remote new-computer setup work — what do I need ready?","Simple: both computers online, and ideally a backup drive or USB stick plugged into the old one so we can create a full backup before anything moves. If either machine is a laptop, keep it plugged into the mains so it can&rsquo;t switch off mid-transfer. We connect securely, you watch everything on screen, and we do the rest."),("How long does a new computer setup take?","The transfer itself usually takes around an hour and a half, depending on how much data you have and what needs setting up — email accounts, applications, printers, Microsoft 365 and so on. We&rsquo;ll give you an honest idea before we start."),("What if I don&rsquo;t know my passwords?","Don&rsquo;t worry — most people don&rsquo;t! We&rsquo;ll help you find or safely recover them as part of the setup, all done securely."),("My old computer is ancient — is that a problem?","Not at all. It doesn&rsquo;t matter how old your old computer is, as long as it can get online. If it&rsquo;s broken and won&rsquo;t start, we&rsquo;ll arrange a collection at a time that suits you, do the transfer here, then return your computers with home setup included."),("Is any support included afterwards?","Yes — every new computer setup includes <strong>30 days of remote support</strong>, so if anything puzzles you in the first month, just call. We&rsquo;ll also happily check whether there&rsquo;s anything else IT-wise we can help with while we&rsquo;re set up."),("Can you help me choose a new computer?","Absolutely — tell us what you do and your budget, and we'll recommend the right machine."),("Can you wipe my old computer?","Yes, we securely erase your old device so your data can't be recovered before you sell or recycle it. See our <a href=\"/secure-it-disposal/\">secure IT disposal &amp; data destruction</a> service."),("Can you set up a laptop ready to use for an elderly parent?","Yes &mdash; it&rsquo;s one of our favourite jobs. Large text, email, video calls, printer and security all configured, so it&rsquo;s genuinely ready to switch on. See <a href=\"/laptop-set-up-for-elderly-parent/\">laptop set up ready to use for an elderly parent</a>.")],
+   faqs=[("Can you transfer everything from my old computer?","Yes — files, photos, email, bookmarks and most settings move across so it feels like home. Here&rsquo;s <a href=\"/data-migration/\">how we move your files safely</a>."),("How does a remote new-computer setup work — what do I need ready?","Simple: both computers online, and ideally a backup drive or USB stick plugged into the old one so we can create a full backup before anything moves. If either machine is a laptop, keep it plugged into the mains so it can&rsquo;t switch off mid-transfer. We connect securely, you watch everything on screen, and we do the rest."),("How long does a new computer setup take?","The transfer itself usually takes around an hour and a half, depending on how much data you have and what needs setting up — email accounts, applications, printers, Microsoft 365 and so on. We&rsquo;ll give you an honest idea before we start."),("What if I don&rsquo;t know my passwords?","Don&rsquo;t worry — most people don&rsquo;t! We&rsquo;ll help you find or safely recover them as part of the setup, all done securely."),("My old computer is ancient — is that a problem?","Not at all. It doesn&rsquo;t matter how old your old computer is, as long as it can get online. If it&rsquo;s broken and won&rsquo;t start, we&rsquo;ll arrange a collection at a time that suits you, do the transfer here, then return your computers with home setup included."),("Is any support included afterwards?","Yes — every new computer setup includes <strong>30 days of remote support</strong>, so if anything puzzles you in the first month, just call. We&rsquo;ll also happily check whether there&rsquo;s anything else IT-wise we can help with while we&rsquo;re set up."),("Can you help me choose a new computer?","Absolutely — tell us what you do and your budget, and we'll recommend the right machine."),("Can you wipe my old computer?","Yes, we securely erase your old device so your data can't be recovered before you sell or recycle it. See our <a href=\"/secure-it-disposal/\">secure IT disposal &amp; data destruction</a> service."),("Can you set up a laptop ready to use for an elderly parent?","Yes &mdash; it&rsquo;s one of our favourite jobs. Large text, email, video calls, printer and security all configured, so it&rsquo;s genuinely ready to switch on. See <a href=\"/laptop-set-up-for-elderly-parent/\">laptop set up ready to use for an elderly parent</a>.")],
    chips=["Files transferred","30 days support included","Ready to use"],
    split_title="Set up right, home or work",
    split=[("New computer at home","We turn a boxed-up new PC into a ready-to-go machine &mdash; files, photos, email and printers all moved across and working, with the bloatware gone.",["Files, photos &amp; email moved","Printers &amp; Wi-Fi reconnected","Bloatware removed","Security &amp; backups in place"]),("New computers for business","New starter or whole-team rollout &mdash; standardised, secured and onboarded, with data moved and accounts set up, ready for day one.",["Standardised business setup","Microsoft 365 &amp; accounts ready","Data migrated securely","Onboarded &amp; supported"])],
@@ -251,7 +253,7 @@ SPECIALIST = [
    step_items=[("We back up &amp; transfer","Full backup of the old machine first, then files, photos, email and settings move across &mdash; usually about an hour and a half."),("We set up","We install your software, reconnect printers, Wi-Fi and Microsoft 365, and remove the bloat &mdash; set up properly so it&rsquo;s easy to use."),("We stay with you","30 days of remote support included &mdash; plus protection, backups, and a secure wipe of your old device if you like.")]),
  dict(slug="printer-support", scene="printer", crumb_name="Printer Support",
    eyebrow="// PRINTERS", h1='Printer <em class="grad grad--cyan">support</em>',
-   lede="Get your printer working — Wi-Fi printing, offline errors, driver installs, scanning and network printing for homes and businesses across Dorset.",
+   lede="Get your printer working: Wi-Fi printing, offline errors, driver installs, scanning and network printing. Remotely for homes and businesses anywhere in the UK, or in person across Dorset.",
    intro_head="Make peace with your printer",
    intro_paras="<p>Printers have a special talent for failing right when you need them. &lsquo;Offline&rsquo; errors, dropped Wi-Fi connections and missing drivers are everyday frustrations we fix all the time.</p><p><strong>We get your printer and scanner working reliably</strong> across every device in the home or office — and keep them that way. Two problems we cover in detail: <a href=\"/printer-says-wifi-password-incorrect/\">the printer says your WiFi password is incorrect</a> and <a href=\"/printer-wont-connect-to-mesh-wifi/\">the printer won&rsquo;t connect to mesh WiFi</a>.</p>",
    feats=["Printer setup","Wi-Fi printing","Printer offline fixes","Driver installation","Scanning setup","Ink &amp; toner advice","Network printing","Multi-device printing"],
@@ -830,10 +832,7 @@ def pcm_landing():
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Made in Dorset &middot; {"signed by 365 Techies Ltd" if PCM_LIVE else "coming soon"}</span></a>
           <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed __LASTMOD_HUMAN__</p>
         </div>
-        <a class="pcm-heroshot" href="#pcmtour" aria-label="See more pictures of 365 PC Manager">
-          <img src="/images/pcm-window-home-v48.webp" width="1012" height="736" fetchpriority="high" decoding="async" alt="365 PC Manager on our office PC: a 100% health score on the Home screen, your PC&rsquo;s service with Check everything, and the menu down the left">
-          <span class="pcm-heroshot__cap">The real app, on our office PC. <u>See more pictures</u> <i aria-hidden="true">&darr;</i></span>
-        </a>
+        {app_look.hero()}
       </div>
     </section>
     <section class="dh pcm-intents-sec" aria-label="What would you like to do?">
@@ -1339,7 +1338,7 @@ def pcm_landing():
         _nb = "nothing you have to buy" if UK_KEY_OFFERED else "nothing to buy in the UK"
         _pcm_hero = _pcm_hero.replace("no scare tactics, nothing to buy</strong>", "no scare tactics, " + _nb + "</strong>")
         _pcm_proof = _pcm_proof.replace("fake errors, and nothing to buy</span>", "fake errors, " + _nb + "</span>")
-    content = "\n".join([_pcm_hero, _pcm_proof, _pcm_abroad] + [_blocks[i] for i in _order] + [_pcm_fold])
+    content = "\n".join([_pcm_hero, _pcm_proof] + ([app_look.section()] if app_look.NEXT else []) + [_pcm_abroad] + [_blocks[i] for i in _order] + [_pcm_fold])
     if UK_KEY_OFFERED and UK_KEY_ON_SITE:
         content = _uk_swap(content, [("But the free app stands on its own, and we&rsquo;re happy either way.</p>",
             "Rather service it yourself, without a plan? An optional key (" + UK_KEY_PRICE + " for 12 months on up to 3 PCs, no renewal) unlocks the full service for you to run whenever you like. But the free app stands on its own, and we&rsquo;re happy either way.</p>")], "app page")
@@ -1387,6 +1386,8 @@ def _wifi_app_section():
             '        <h2 class="section-title" data-title>Your Wi-Fi&rsquo;s name, band and standard<span class="title-underline"></span></h2>\n'
             '        ' + box + '\n      </div>\n    </section>')
 
+# RETIRED 24 Dec 2026: nothing calls this any more. wifi_test(), just below it, makes the page now (wifi_panel.py and
+# js/wifi-test.js). Kept only until the new page has been live for a while; then this whole function can go.
 def wifi_optimizer():
     slug = "wifi-signal-test"
     desc = ("Free room-by-room WiFi survey for homes, businesses and life on the move: live signal game, a real speed test in every room, "
@@ -4731,7 +4732,102 @@ def wifi_optimizer():
     add(slug=slug, title="WiFi Signal Test - Room-by-Room Survey & Best Spot Finder | 365 Techies",
         desc=desc, og_title="365 WiFi Optimizer - Live WiFi Signal Test | 365 Techies", schema=schema,
         content=content + "\n" + faq_html(faqs))
-wifi_optimizer()
+
+# 24 Dec 2026: the page above, made again. What you see is wifi_panel.py (the live score, the lifelike house, the full-screen
+# room test); the measuring is js/wifi-test.js, out of the page and into a file the browser keeps. This only puts it in order.
+def wifi_test():
+    import wifi_panel as wp
+    slug = "wifi-signal-test"
+    desc = ("Free room-by-room WiFi survey for homes, businesses and life on the move: live signal game, a real speed test in every room, "
+            "star-rated results and a branded PDF report, multi-site dashboards, and a mobile signal map for working from anywhere. "
+            "Everything stays on your device unless you choose to send it to us.")
+    faqs = [
+      ("Can this show my WiFi name or whether I have WiFi 6?", "Honestly, no &mdash; and neither can any other website. Browsers deliberately don&rsquo;t let a web page see your network name, the WiFi standard (WiFi 5/6/7), the band or the channel, because your network name can identify where you live. Only an app installed on the device can read those &mdash; on a Windows PC or laptop, our free app&rsquo;s <a href=\"#in-the-app\">Network check</a> shows the network name, the signal, the band, the Wi-Fi standard and the link speed (<a href=\"/wifi-analyzer-for-windows/\">or read them in Windows itself</a>). What this tool measures instead is arguably more useful: whether the internet <em>actually works well</em> where you&rsquo;re standing. Hunting for an <a href=\"/wifi-heatmap-online/\">online WiFi heatmap</a>? Here is what a browser genuinely can and cannot map."),
+      ("So what is it actually measuring?", "Real, live network behaviour from your device: <strong>delay</strong>, or latency (how long a tiny request takes to reach our server and come back), <strong>wobble</strong>, or jitter (how much that changes from one moment to the next &mdash; the real giveaway for a weak or congested signal) and <strong>dropouts</strong> (requests that fail). We combine those into a 0&ndash;100 score. Nothing is guessed or made up."),
+      ("Why not just use the bars on my phone?", "The bars only tell you the strength of the radio signal &mdash; not whether the connection is usable. You can have full bars and still have unusable internet (congestion, interference, a struggling router, or a slow line). This measures what actually matters: can you really use the internet from this spot."),
+      ("Does it work on mobile data too?", "Yes. It measures the connection your device is actually using, so it works the same on 4G/5G &mdash; handy for finding the best spot for a signal in a rural house, a caravan or a workshop."),
+      ("Is it free, and do you keep my data?", "Completely free, no sign-up. Your whole survey &mdash; rooms, readings and the broadband details you type &mdash; is saved in your own browser only, and we never receive any of it <strong>unless you press the send button</strong>, which asks for your consent first. Our latency beacon stores nothing about you; it just replies with a single character (like any web request, our host keeps standard server logs). Two parts do involve a third party, and we&rsquo;d rather say so: the provider/area lookup and the speed test run against <strong>Cloudflare&rsquo;s</strong> network, so they see your IP address."),
+      ("Will my survey still be here if I come back later?", "Yes &mdash; it saves itself on this device as you go, and when you return you&rsquo;ll get a &ldquo;welcome back&rdquo; with the option to carry on where you stopped. Two honest limits: it lives in this browser, so clearing your browsing data deletes it, and it can&rsquo;t follow you to another device by itself. <strong>Save a survey file</strong> gives you a copy you can keep, and <strong>Open a survey file</strong> loads it on any other device. In private browsing it may not survive closing the window at all &mdash; the tool will warn you."),
+      ("It says my signal is poor &mdash; what now?", "Look at the advice under the test: it uses your real readings to suggest what actually helps, and it will tell you honestly when something <em>won&rsquo;t</em> help (a new router often doesn&rsquo;t fix a range problem, for example). If you&rsquo;d rather someone just sorted it, we cover Bournemouth, Christchurch, Poole and the rest of Dorset &mdash; <a href=\"/wifi-support/\">WiFi support</a>."),
+    ]
+    fixes = tiles([("home","Move the router, not the money","The single most effective free fix. Routers belong out in the open, high up and central &mdash; not in a cupboard, behind a TV, on the floor or next to the microwave."),
+             ("bolt","Use the 5GHz network","Most routers broadcast two networks. 5GHz is much faster but travels less far; 2.4GHz reaches further but is slower and more congested. Near the router, pick 5GHz."),
+             ("monitor","Mesh beats a booster","If the problem is <em>range</em> (fine near the router, poor in the back bedroom), a mesh system genuinely fixes it. Cheap plug-in &ldquo;boosters&rdquo; often just repeat a weak signal &mdash; slower, not better."),
+             ("wrench","A new router won&rsquo;t fix range","If your speed is fine by the router and dies at the far end of the house, a faster router changes nothing. Be wary of anyone selling you one to fix that."),
+             ("shield","WiFi 6 helps crowds, not distance","WiFi 6/7 mainly helps when lots of devices compete at once. If you have a black-spot, it&rsquo;s the wrong purchase &mdash; sort coverage first."),
+             ("check","If the line is slow, WiFi can&rsquo;t save it","If speed is low even standing next to the router, the problem is the broadband line or package, not the WiFi. That&rsquo;s a different fix &mdash; and worth knowing before you spend.")])
+    content = "\n".join([
+      hero(bc("WiFi Signal Test"), "// FREE TOOL",
+           'Test your WiFi <em class="grad grad--cyan">room by room</em> &mdash; home, business or anywhere',
+           "Press the room you&rsquo;re in and find out how good the WiFi really is there: a live score, a real download <em>and</em> upload test, and honest advice.",
+           cta1=("Start the live test", "#finder"), cta2=("Call 01202 775566", "tel:+441202775566")),
+      wp.tool(),
+      '''    <section class="section section--alt" aria-label="What actually fixes weak WiFi">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title section-title--center" data-title>The honest fixes, in order of what usually works<span class="title-underline title-underline--center"></span></h2>
+        </div>
+        <div class="tile-grid" data-stagger>
+''' + fixes + '''
+        </div>
+      </div>
+    </section>''',
+      # the app's own download, on the one thing this page can't do (FAQ 1): NetCheck.cs + Ui.cs (v36.5)
+      _wifi_app_section(),
+      wp.more(),
+      bp.keep_band(KEEP_BANDS["wifi-signal-test"]),
+      wp.hunter(),
+      wp.connection(),
+      '''    <section class="section" aria-label="What your reading means">
+      <div class="wrap prose" data-reveal>
+        <div class="section-head">
+          <h2 class="section-title section-title--center" data-title>What your reading actually means<span class="title-underline title-underline--center"></span></h2>
+        </div>
+        <p>Signal strength is measured in dBm, and it is a negative number &mdash; closer to zero is better. Engineers design to a target of
+        <strong>&minus;67&nbsp;dBm at the edge of coverage</strong>, so that is a sensible bar for any room you actually work or watch television in.</p>
+        <ul>
+          <li><strong>&minus;30 to &minus;55&nbsp;dBm</strong> &mdash; excellent. You are close to the router with little in the way.</li>
+          <li><strong>&minus;55 to &minus;67&nbsp;dBm</strong> &mdash; fine for video calls, streaming and everything normal.</li>
+          <li><strong>&minus;67 to &minus;75&nbsp;dBm</strong> &mdash; marginal. It will connect, and it will disappoint.</li>
+          <li><strong>Worse than &minus;75&nbsp;dBm</strong> &mdash; effectively unusable. This is the &ldquo;full bars, nothing loads&rdquo; zone.</li>
+        </ul>
+        <h3>How to run this properly</h3>
+        <p>Test in the same spot in the same minute, and <strong>run a wired test first</strong> &mdash; that is your ceiling, and nothing wireless beats it.
+        Record three numbers each time: download, upload and ping. On Windows, <code>netsh wlan show interfaces</code> tells you the band, channel and signal;
+        on a Mac, hold Option and click the WiFi icon. iPhones hide signal strength unless you switch on the Wi-Fi Scanner in Apple&rsquo;s free AirPort Utility app (in Settings, under AirPort Utility), so an Android handset is easier if you are walking a survey.</p>
+        <h3>The test that matters more than speed</h3>
+        <p>Start a large download and watch your ping while it runs. If an idle ping of around 15&nbsp;ms climbs to 250&nbsp;ms under load, that is
+        <strong>bufferbloat</strong> &mdash; and it is why calls break up the moment somebody else in the house uses the internet. It is invisible to a
+        normal speed test, and it explains a lot of complaints that more megabits would not fix.</p>
+        <h3>Where to go next</h3>
+        <ul>
+          <li><strong>The reading is fine but it is still slow</strong> &rarr; <a href="/wifi-troubleshooting/">the fault-finding guide</a></li>
+          <li><strong>The reading is poor in one room</strong> &rarr; <a href="/mesh-wifi-systems-uk/">which mesh system actually suits a UK home</a></li>
+          <li><strong>The reading collapses through one wall</strong> &rarr; <a href="/wifi-uk-buildings-heat/">what British walls and insulation cost you</a></li>
+          <li><strong>You are setting a new system up</strong> &rarr; <a href="/mesh-wifi-setup-guide/">the step-by-step setup guide, ISP by ISP</a></li>
+          <li><strong>This is for an office</strong> &rarr; <a href="/business-wifi-installation/">business WiFi in Dorset</a></li>
+        </ul>
+      </div>
+    </section>''',
+      faq_html(faqs),
+      cta("Want it just sorted?", "We fix WiFi black-spots, fit mesh systems properly and sort broadband for homes and businesses across Bournemouth, Christchurch, Poole and the rest of Dorset &mdash; honestly, and only where it&rsquo;ll actually help.",
+          primary=("WiFi support", "/wifi-support/"), secondary=("Call 01202 775566", "tel:+441202775566")),
+      f'    <script defer src="/js/wifi-test.min.js?v={bp.WIFIV}"></script>',
+    ])
+    def schema(s, _desc=desc, _faqs=faqs):
+        app = {"@type": "WebApplication", "@id": f"{SITE}/{s}/#app",
+               "name": "365 WiFi Optimizer", "applicationCategory": "UtilitiesApplication",
+               "operatingSystem": "Web (all browsers)",
+               "description": "Free room-by-room WiFi survey with a live signal score, per-room download and upload speed tests, star ratings, a branded PDF report, Home/Business/Anywhere modes, multi-site dashboards and a mobile signal map (Signal Hunter). Saved on your device; sent to us only if you choose.",
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
+               "provider": {"@id": SITE + "/#business"}, "url": f"{SITE}/{s}/"}
+        return graph([crumb(s, "WiFi Signal Test"),
+                      webpage(s, "WiFi Signal Test - Find the Best Spot", _desc),
+                      app,
+                      faqpage(s, _faqs)])
+    add(slug=slug, title="WiFi Signal Test - Room-by-Room Survey & Best Spot Finder | 365 Techies",
+        desc=desc, og_title="365 WiFi Optimizer - Live WiFi Signal Test | 365 Techies", schema=schema, content=content)
+wifi_test()
 
 # ===================================================== PLAN FINDER (quiz)
 PLAN_FINDER_WIDGET = '''    <section class="section section--alt" aria-label="Plan finder quiz">
@@ -5343,30 +5439,36 @@ SPEEDTEST_WIDGET = r'''    <section class="section" aria-label="Live broadband s
           <h2 class="section-title section-title--center" data-title>Test your broadband speed, live<span class="title-underline title-underline--center"></span></h2>
           <p class="lede lede--center" data-reveal>Your real download, upload, ping, jitter and latency-under-load &mdash; measured live against Cloudflare&rsquo;s global network, with your connection and provider detected automatically. Free, instant, no sign-up.</p>
         </div>
-        <div id="spd" data-reveal>
+        <div class="tp-wrap"><div class="tp mt" id="spd">
+          <div class="spd-main">
+            <div class="spd-gauge">
+              <svg viewBox="0 0 220 128" class="spd-svg" aria-hidden="true">
+                <defs><linearGradient id="spd-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38b2ff"/><stop offset="1" stop-color="#46e08a"/></linearGradient></defs>
+                <path class="spd-track" d="M20 115 A 90 90 0 0 1 200 115"/>
+                <path class="spd-arc" id="spd-arc" d="M20 115 A 90 90 0 0 1 200 115"/>
+                <g class="spd-ticks"><path d="M34 115h5M72 49.2l2.5 4.3M148 49.2l-2.5 4.3M186 115h-5"/><text x="47" y="117.5">1</text><text x="80" y="64" text-anchor="middle">10</text><text x="140" y="64" text-anchor="middle">100</text><text x="177" y="117.5" text-anchor="end">1000</text></g>
+              </svg>
+              <div class="spd-readout"><span class="spd-num" id="spd-num">0</span><span class="spd-unit">Mbps</span><span class="spd-lab" id="spd-lab">Ready</span></div>
+            </div>
+            <div class="spd-side">
+              <h2 class="mt__h">How fast is it right now?</h2>
+              <p class="mt__p spd-phase" id="spd-phase" role="status">It takes about 20 seconds: download, upload, then what your line can cope with.</p>
+              <div class="tp__acts"><button type="button" class="tp__btn tp__btn--w is-wide spd-start" id="spd-start">Start speed test</button></div>
+              <p class="mt__fine spd-hint">A fast line can use a few hundred megabytes, so stay on Wi-Fi if your phone has a data limit. Nothing is stored or sent to us.</p>
+            </div>
+          </div>
           <div class="spd-meta" id="spd-meta" hidden>
             <div class="spd-meta-item"><span class="spd-meta-l">Provider</span><span class="spd-meta-v" id="spd-isp">&hellip;</span></div>
             <div class="spd-meta-item"><span class="spd-meta-l">Location</span><span class="spd-meta-v" id="spd-loc">&hellip;</span></div>
-            <div class="spd-meta-item"><span class="spd-meta-l">Your IP</span><span class="spd-meta-v" id="spd-ip">&hellip;</span></div>
-            <div class="spd-meta-item"><span class="spd-meta-l">Test server</span><span class="spd-meta-v" id="spd-server">&hellip;</span></div>
+            <div class="spd-meta-item"><span class="spd-meta-l">Your internet address (IP)</span><span class="spd-meta-v" id="spd-ip">&hellip;</span></div>
+            <div class="spd-meta-item"><span class="spd-meta-l">Tested against</span><span class="spd-meta-v" id="spd-server">&hellip;</span></div>
           </div>
-          <div class="spd-gauge">
-            <svg viewBox="0 0 220 128" class="spd-svg" aria-hidden="true">
-              <defs><linearGradient id="spd-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d97e3"/><stop offset="1" stop-color="#00ce1b"/></linearGradient></defs>
-              <path class="spd-track" d="M20 115 A 90 90 0 0 1 200 115"/>
-              <path class="spd-arc" id="spd-arc" d="M20 115 A 90 90 0 0 1 200 115"/>
-            </svg>
-            <div class="spd-readout"><span class="spd-num" id="spd-num">0</span><span class="spd-unit">Mbps</span><span class="spd-lab" id="spd-lab">ready</span></div>
-          </div>
-          <p class="spd-phase" id="spd-phase">Press start when you&rsquo;re ready.</p>
-          <div style="text-align:center"><button type="button" class="button primary spd-start" id="spd-start">Start speed test</button></div>
-          <p class="spd-hint">Uses data, like any speed test &mdash; best on Wi-Fi. Nothing is stored or sent to us.</p>
           <div class="spd-results" id="spd-results" hidden>
             <div class="spd-cards">
               <div class="spd-card spd-card--dl"><p class="spd-c-v" id="spd-dl">&mdash;</p><p class="spd-c-l">Download Mbps</p></div>
               <div class="spd-card spd-card--ul"><p class="spd-c-v" id="spd-ul">&mdash;</p><p class="spd-c-l">Upload Mbps</p></div>
-              <div class="spd-card"><p class="spd-c-v" id="spd-ping">&mdash;</p><p class="spd-c-l">Ping ms</p></div>
-              <div class="spd-card"><p class="spd-c-v" id="spd-jit">&mdash;</p><p class="spd-c-l">Jitter ms</p></div>
+              <div class="spd-card"><p class="spd-c-v" id="spd-ping">&mdash;</p><p class="spd-c-l">Delay (ping), ms</p></div>
+              <div class="spd-card"><p class="spd-c-v" id="spd-jit">&mdash;</p><p class="spd-c-l">Wobble (jitter), ms</p></div>
             </div>
             <div class="spd-load" id="spd-load" hidden><span class="spd-load-dot" id="spd-load-dot"></span><span id="spd-load-txt"></span></div>
             <div id="spd-verdict"></div>
@@ -5382,61 +5484,46 @@ SPEEDTEST_WIDGET = r'''    <section class="section" aria-label="Live broadband s
             <div class="spd-fix">
               <h3>Slower than you pay for?</h3>
               <p>If your speed is well below your package &mdash; or keeps dropping &mdash; it&rsquo;s often the Wi-Fi, not the line. We fix Wi-Fi black-spots, set up mesh, and sort broadband for homes and businesses across Dorset (including <a href="/starlink-internet/">Starlink</a> where fibre won&rsquo;t reach).</p>
-              <div class="spd-fix-cta"><a class="button primary" href="/contact/">Get faster internet &#8594;</a><a class="button spd-ghost" href="/wifi-support/">Wi-Fi support</a></div>
+              <div class="spd-fix-cta"><a class="tp__btn tp__btn--w" href="/contact/">Get faster internet</a><a class="tp__btn" href="/wifi-support/">Wi-Fi support</a></div>
             </div>
           </div>
-        </div>
+        </div></div>
       </div>
-      <style>
-      #spd{max-width:600px;margin:0 auto}
-      #spd .spd-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:0 auto 1.4rem;max-width:520px}
-      #spd .spd-meta-item{padding:.6rem .8rem;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
-      #spd .spd-meta-l{display:block;font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted,#9aa6c2)}
-      #spd .spd-meta-v{display:block;font-size:.92rem;font-weight:600;color:#eaf0ff;margin-top:.15rem;overflow-wrap:anywhere}
-      #spd .spd-gauge{position:relative;max-width:360px;margin:0 auto}
+      <style data-no-theme>
+      #spd{--spd-l:rgba(160,205,255,.24);--spd-b:rgba(160,205,255,.08)}#spd h3{color:#fff;font:600 1.35rem/1.25 var(--font-display);letter-spacing:-.01em}
+      #spd .spd-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem clamp(1.6rem,5cqw,4rem);align-items:center}
+      #spd .spd-gauge{position:relative;width:100%;max-width:470px;margin:0 auto}
       #spd .spd-svg{width:100%;display:block;overflow:visible}
-      #spd .spd-track{fill:none;stroke:rgba(255,255,255,.1);stroke-width:14;stroke-linecap:round}
-      #spd .spd-arc{fill:none;stroke:url(#spd-grad);stroke-width:14;stroke-linecap:round;stroke-dasharray:282.743;stroke-dashoffset:282.743;transition:stroke-dashoffset .12s linear}
-      #spd .spd-readout{position:absolute;left:0;right:0;bottom:2px;text-align:center}
-      #spd .spd-num{font-size:3.2rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:#fff}
-      #spd .spd-unit{font-size:1.05rem;color:var(--muted,#9aa6c2);margin-left:.25rem}
-      #spd .spd-lab{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted,#9aa6c2);margin-top:.35rem}
-      #spd .spd-phase{text-align:center;color:var(--muted,#9aa6c2);font-size:.92rem;margin:1rem 0 1.2rem;min-height:1.2em;line-height:1.5}
-      #spd .spd-hint{text-align:center;font-size:.76rem;color:var(--muted,#9aa6c2);margin:.7rem 0 0}
-      #spd .spd-results{margin-top:1.8rem}
-      #spd .spd-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
-      #spd .spd-card{padding:1rem .5rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);text-align:center}
-      #spd .spd-card--dl{border-color:rgba(29,151,227,.4);background:rgba(29,151,227,.08)}
-      #spd .spd-card--ul{border-color:rgba(0,206,27,.35);background:rgba(0,206,27,.07)}
-      #spd .spd-c-v{margin:0;font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
-      #spd .spd-c-l{margin:.2rem 0 0;font-size:.64rem;color:var(--muted,#9aa6c2);text-transform:uppercase;letter-spacing:.04em}
-      #spd .spd-load{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:1rem auto 0;font-size:.86rem;color:var(--muted,#9aa6c2)}
-      #spd .spd-load-dot{width:9px;height:9px;border-radius:50%;background:#2ecc71;flex:none}
-      #spd .spd-verdict-box{text-align:center;padding:1.3rem;border-radius:14px;border:1px solid rgba(255,255,255,.12);margin:1.2rem 0}
-      #spd .spd-v-g{margin:0 0 .3rem;font-size:1.4rem;font-weight:800}
-      #spd .spd-v-m{margin:0 auto;max-width:46ch;color:var(--muted,#9aa6c2);font-size:.92rem;line-height:1.55}
-      #spd .spd-good{border-color:rgba(46,204,113,.4);background:rgba(46,204,113,.08)}
-      #spd .spd-good .spd-v-g{color:#2ecc71}
-      #spd .spd-avg{border-color:rgba(241,196,15,.4);background:rgba(241,196,15,.08)}
-      #spd .spd-avg .spd-v-g{color:#f1c40f}
-      #spd .spd-poor{border-color:rgba(231,76,60,.4);background:rgba(231,76,60,.1)}
-      #spd .spd-poor .spd-v-g{color:#e74c3c}
-      #spd .spd-aim{margin:1.2rem 0}
-      #spd .spd-aim h3{text-align:center;font-size:1.05rem;margin:0 0 .9rem}
-      #spd .spd-aim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
-      #spd .spd-aim-row{display:flex;align-items:center;gap:.55rem;padding:.6rem .8rem;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);font-size:.88rem}
-      #spd .spd-aim-ic{width:20px;height:20px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800}
-      #spd .spd-y .spd-aim-ic{background:rgba(46,204,113,.2);color:#2ecc71}
-      #spd .spd-m .spd-aim-ic{background:rgba(241,196,15,.2);color:#f1c40f}
-      #spd .spd-n .spd-aim-ic{background:rgba(231,76,60,.2);color:#e74c3c}
-      #spd .spd-actions{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin:1.2rem 0}
-      #spd .spd-fix{margin-top:.5rem;padding:1.6rem;border-radius:16px;border:1px solid rgba(55,194,194,.35);background:rgba(55,194,194,.07);text-align:center}
-      #spd .spd-fix h3{margin:0 0 .5rem;font-size:1.15rem}
-      #spd .spd-fix p{margin:0 auto 1.1rem;max-width:52ch;color:var(--muted,#9aa6c2);font-size:.92rem;line-height:1.6}
-      #spd .spd-fix p a{color:var(--cyan,#37c2c2)}
-      #spd .spd-fix-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
-      #spd .spd-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}
-      @media(max-width:520px){#spd .spd-cards{grid-template-columns:repeat(2,1fr)}}
+      #spd .spd-track{fill:none;stroke:rgba(160,205,255,.16);stroke-width:14;stroke-linecap:round}
+      #spd .spd-arc{fill:none;stroke:url(#spd-grad);stroke-width:14;stroke-linecap:round;stroke-dasharray:282.743;stroke-dashoffset:282.743;transition:stroke-dashoffset .12s linear;filter:drop-shadow(0 0 5px rgba(70,200,255,.45))}
+      #spd .spd-ticks path{stroke:rgba(160,205,255,.5);stroke-width:1.4;stroke-linecap:round}#spd .spd-ticks text{fill:#9fb6d8;font:600 7.6px var(--font-body)}
+      #spd .spd-readout{position:absolute;left:0;right:0;bottom:0;text-align:center}
+      #spd .spd-num{font:600 clamp(3rem,8.4cqw,4.7rem)/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
+      #spd .spd-unit{font-size:1.1rem;color:#b9cbe6;margin-left:.35rem}
+      #spd .spd-lab{display:block;font-size:1rem;font-weight:600;color:#8fd0ff;margin-top:.3rem}
+      #spd .spd-phase{min-height:3em}#spd .spd-start:disabled{opacity:.6;cursor:default}
+      #spd .spd-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-top:1.6rem}#spd .spd-meta[hidden]{display:none}
+      #spd :is(.spd-meta-item,.spd-card,.spd-aim-row){border:1px solid var(--spd-l);background:var(--spd-b);border-radius:18px}
+      #spd .spd-meta-item{padding:.75rem 1rem}#spd .spd-meta-l{display:block;font-size:.9rem;color:#a9bddb}#spd .spd-meta-v{display:block;font-size:1rem;font-weight:600;color:#fff;margin-top:.1rem;overflow-wrap:anywhere}
+      #spd .spd-results{margin-top:1.6rem}
+      #spd .spd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+      #spd .spd-card{padding:1.1rem .6rem;text-align:center}#spd .spd-card--dl{border-color:rgba(56,178,255,.6)}#spd .spd-card--ul{border-color:rgba(70,224,138,.55)}
+      #spd .spd-c-v{margin:0;color:#fff;font:600 2rem/1.1 var(--font-display);font-variant-numeric:tabular-nums}#spd .spd-c-l{margin:.25rem 0 0;font-size:.95rem;color:#b9cbe6}
+      #spd .spd-load{display:flex;align-items:center;justify-content:center;gap:.6rem;margin:1.1rem auto 0;font-size:1rem;color:#b9cbe6}#spd .spd-load[hidden]{display:none}#spd .spd-load b{color:#fff}
+      #spd .spd-load-dot{width:12px;height:12px;border-radius:50%;background:#46e08a;flex:none}
+      #spd .spd-verdict-box{text-align:center;padding:1.5rem;border-radius:24px;border:1.5px solid var(--spd-l);margin:1.2rem 0;background:var(--spd-b)}
+      #spd .spd-v-g{margin:0 0 .3rem;font:600 1.9rem/1.2 var(--font-display)}#spd .spd-v-m{margin:0 auto;max-width:46ch;color:#dfe9f7;font-size:1.05rem;line-height:1.5}
+      #spd .spd-good{border-color:rgba(70,224,138,.55)}#spd .spd-good .spd-v-g{color:#46e08a}#spd .spd-avg{border-color:rgba(255,197,77,.6)}#spd .spd-avg .spd-v-g{color:#ffc54d}#spd .spd-poor{border-color:rgba(255,131,114,.7)}#spd .spd-poor .spd-v-g{color:#ff8372}
+      #spd .spd-aim{margin:1.6rem 0 1.2rem}#spd .spd-aim h3{text-align:center;margin:0 0 .9rem}
+      #spd .spd-aim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.7rem}
+      #spd .spd-aim-row{display:flex;align-items:center;gap:.7rem;padding:.75rem 1rem;font-size:1.02rem;color:#fff}
+      #spd .spd-aim-ic{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:800;color:#06142d}
+      #spd .spd-y .spd-aim-ic{background:#46e08a}#spd .spd-m .spd-aim-ic{background:#ffc54d}#spd .spd-n .spd-aim-ic{background:#ff8372}
+      #spd .spd-actions{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin:1.4rem 0}
+      #spd .spd-ghost{min-height:52px;background:transparent;border:1.5px solid rgba(190,220,255,.6);color:#fff}#spd .spd-ghost:hover{background:rgba(190,220,255,.16)}
+      #spd .spd-fix{margin-top:.5rem;padding:clamp(1.3rem,3cqw,2rem);border-radius:24px;background:rgba(3,10,26,.5);text-align:center}#spd .spd-fix h3{margin:0 0 .5rem}
+      #spd .spd-fix p{margin:0 auto 1.2rem;max-width:56ch;color:#c9d8ee;font-size:1.03rem;line-height:1.55}#spd .spd-fix-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+      @container (max-width:760px){#spd .spd-main{grid-template-columns:minmax(0,1fr)}#spd .spd-gauge{max-width:270px}#spd .spd-num{font-size:2.6rem}#spd .spd-side{display:grid;text-align:center}#spd .spd-side .mt__h{display:none}#spd .spd-phase{min-height:0;margin:.9rem auto 0}#spd .spd-side .tp__acts{order:-1;display:grid;grid-template-columns:1fr;margin:0}#spd .spd-cards,#spd .spd-meta{grid-template-columns:1fr 1fr}}
       </style>
       <script>
       (function(){
@@ -5508,7 +5595,7 @@ SPEEDTEST_WIDGET = r'''    <section class="section" aria-label="Live broadband s
         }
 
         // ---------- verdict + AIM ----------
-        function grade(inc){ if(inc<30) return {g:'A',t:'excellent &mdash; stays responsive under load'}; if(inc<60) return {g:'B',t:'good &mdash; barely rises under load'}; if(inc<125) return {g:'C',t:'some bufferbloat &mdash; calls/games may lag when the line is busy'}; return {g:'D',t:'heavy bufferbloat &mdash; expect lag when someone is downloading'}; }
+        function grade(inc){ if(inc<30) return {g:'A',t:'It stays quick however busy it gets.'}; if(inc<60) return {g:'B',t:'It barely slows down when it&rsquo;s busy.'}; if(inc<125) return {g:'C',t:'Calls and games may stutter while someone is downloading.'}; return {g:'D',t:'Expect calls and games to lag while someone is downloading.'}; }
         function aimRow(label, st){ var ic=st==='y'?'&#10003;':(st==='m'?'~':'&#10005;'); var cl=st==='y'?'spd-y':(st==='m'?'spd-m':'spd-n'); return '<div class="spd-aim-row '+cl+'"><span class="spd-aim-ic">'+ic+'</span>'+label+'</div>'; }
 
         function finish(dl,ul,pg,jit,bloat){
@@ -5516,7 +5603,7 @@ SPEEDTEST_WIDGET = r'''    <section class="section" aria-label="Live broadband s
           dlEl.textContent=fmt(dl); ulEl.textContent=fmt(ul); pingEl.textContent=String(Math.round(pg)); jitEl.textContent=String(Math.round(jit));
           RESULT={dl:dl,ul:ul,ping:pg,jit:jit,bloat:bloat};
           // latency under load
-          if(bloat!=null){ var gr=grade(bloat); $('#spd-load-txt').innerHTML='Latency under load: <b>+'+Math.round(bloat)+' ms</b> &mdash; grade '+gr.g+' ('+gr.t+')';
+          if(bloat!=null){ var gr=grade(bloat); $('#spd-load-txt').innerHTML='Extra delay when the line is busy: <b>'+Math.round(bloat)+' ms</b>, grade '+gr.g+'. '+gr.t;
             $('#spd-load-dot').style.background=bloat<60?'#2ecc71':(bloat<125?'#f1c40f':'#e74c3c'); $('#spd-load').hidden=false; }
           // verdict
           var v; if(dl>=100) v={g:'Excellent',c:'good',m:'Plenty fast for a busy household &mdash; multiple 4K streams, video calls and gaming all at once.'};
@@ -5687,7 +5774,7 @@ def broadband_advisor():
     content = "\n".join([
       hero(bc("Broadband Speed Checker"), "// LIVE SPEED TEST &middot; FREE",
            'Check your <em class="grad grad--cyan">broadband speed</em>, live',
-           "Run a real speed test right here &mdash; your actual download, upload and ping, measured live &mdash; then see the speed your household really needs and what to do if you&rsquo;re falling short.",
+           "A real speed test: your download, upload and ping, measured live. Then see the speed your household needs, and what to do if you&rsquo;re falling short.",
            cta1=("Run the Speed Test", "#speedtool"), cta2=("Starlink for Rural Areas", "/starlink-internet/"),
            chips=["Real live test", "Download &middot; Upload &middot; Ping", "No sign-up"]),
       SPEEDTEST_WIDGET,
@@ -8916,7 +9003,7 @@ def web_design():
           </div>
           <div class="tile" data-reveal>
             <h3>colinclarkbuilders.co.uk</h3>
-            <p style="color:var(--muted);margin:0 0 1.1rem">We design, host and look after the website for <a href="https://www.colinclarkbuilders.co.uk/" target="_blank" rel="noopener">Colin Clark Builders</a> &mdash; East Dorset&rsquo;s heritage-property building specialists &mdash; right alongside their IT support. The same local team since 2014: one number for the website, the email and the computers. In July 2026 we rebuilt this very site from WordPress and measured both versions back to back on the old site&rsquo;s last day &mdash; <a href="/website-rebuild-seo-case-study/">read the numbers</a>, then test the result yourself below.</p>
+            <p style="color:var(--muted);margin:0 0 1.1rem">We design, host and look after the website for <a href="https://www.colinclarkbuilders.co.uk/" target="_blank" rel="noopener">Colin Clark Builders</a> &mdash; East Dorset&rsquo;s heritage-property building specialists &mdash; right alongside their IT support. The same local team since 2014: one number for the website, the email and the computers (<a href="/case-study-colin-clark-builders/">the whole story</a>). In July 2026 we rebuilt this very site from WordPress and measured both versions back to back on the old site&rsquo;s last day &mdash; <a href="/website-rebuild-seo-case-study/">read the numbers</a>, then test the result yourself below.</p>
             <p><button type="button" class="button secondary" data-wc-prefill="https://www.colinclarkbuilders.co.uk/">Check this site live &#8594;</button></p>
           </div>
         </div>
@@ -9688,7 +9775,7 @@ def dell_video_node(s, name, desc):
             "embedUrl": "https://www.youtube-nocookie.com/embed/" + DELL_REEL_WIDE_ID,
             "contentUrl": "https://www.youtube.com/watch?v=" + DELL_REEL_WIDE_ID,
             "publisher": {"@type": "Organization", "name": "365 Techies",
-                          "logo": {"@type": "ImageObject", "url": SITE + "/logo.jpg"}}}
+                          "logo": {"@type": "ImageObject", "url": SITE + "/images/logo-365-techies.png"}}}
 
 # ====================== NEW DELL UK PRICE COMPARISON (2026-07-16) ======================
 # Current brand-new Dell UK business range with live-checked from-prices, shown UNDER the
@@ -12943,7 +13030,7 @@ def webcam_mic_test():
       ("Is this safe? Can you see my camera?", "No &mdash; and that&rsquo;s the point. The video and audio never leave your device: the test runs entirely in your browser with no recording and no uploading. When you leave the page (or click stop), everything stops."),
       ("It works here but not in Teams or Zoom &mdash; why?", "Then your hardware is fine and it&rsquo;s a settings problem: usually the meeting app has permission blocked, or it&rsquo;s pointing at the wrong device (very common with laptops + webcams). Check the app&rsquo;s device settings &mdash; or we&rsquo;ll fix it remotely in minutes."),
       ("My camera shows a black screen", "Close every other app that might be using it (Teams, Zoom, Skype run in the background), check the physical privacy shutter some webcams have, then try again. Still black? The Windows privacy settings may be blocking it &mdash; Settings &#8594; Privacy &amp; security &#8594; Camera. Step by step: <a href=\"/camera-or-microphone-not-working/\">camera or microphone not working</a>."),
-      ("The mic meter barely moves", "Get closer and speak normally &mdash; if it still barely registers, check Windows Settings &#8594; System &#8594; Sound &#8594; Input: right device selected and input volume up. Headset mics often have a physical mute switch too."),
+      ("The mic bars barely move", "Get closer and speak normally &mdash; if it still barely registers, check Windows Settings &#8594; System &#8594; Sound &#8594; Input: right device selected and input volume up. Headset mics often have a physical mute switch too."),
       ("Can you set up my video calling properly?", "Yes &mdash; cameras, mics, lighting, Teams and Zoom, all working reliably. It&rsquo;s bread and butter for our <a href=\"/it-support-for-home-workers/\">home worker support</a>."),
     ]
     content = "\n".join([
@@ -13995,26 +14082,39 @@ heatwave_guide()
 # in the visitor's own browser — two vantage points = an honest "them or you?" answer.
 ISITDOWN_TOOL = r'''    <section class="section" aria-label="Is it down checker" id="downtool">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>// LIVE RIGHT NOW</p>
-          <h2 class="section-title section-title--center" data-title>First: is <em>your</em> connection OK?<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Before blaming Facebook, let&rsquo;s rule you out. Your browser contacts three independent sites and checks DNS &mdash; live, right now, from <strong>your</strong> connection.</p>
-        </div>
         <div id="iid" data-reveal>
-          <div class="iid-conn checking" id="iid-conn" role="status">
-            <div class="iid-conn-dot"><span class="iid-bigdot pending" id="iid-conn-d"></span></div>
-            <div class="iid-conn-txt">
-              <p class="iid-conn-title" id="iid-conn-title">Testing your connection&hellip;</p>
-              <p class="iid-conn-sub" id="iid-conn-sub">Contacting Google, the BBC and Cloudflare, and checking DNS.</p>
+          <div class="tp mt iid-panel">
+            <h2 class="iid-first">First: is it your own connection?</h2>
+            <div class="iid-conn checking" id="iid-conn" role="status">
+              <div class="iid-conn-dot"><span class="iid-bigdot pending" id="iid-conn-d"></span></div>
+              <div class="iid-conn-txt">
+                <p class="iid-conn-title" id="iid-conn-title">Testing your connection&hellip;</p>
+                <p class="iid-conn-sub" id="iid-conn-sub">Contacting Google, the BBC and Cloudflare.</p>
+              </div>
+              <button type="button" class="tp__btn tp__btn--w iid-again" id="iid-again">Check again</button>
             </div>
-            <button type="button" class="button iid-ghost iid-again" id="iid-again">Check again</button>
           </div>
+          <style data-no-theme>
+          #iid .iid-panel{padding:clamp(1.2rem,2.6vw,2rem) clamp(1.3rem,3vw,2.4rem);color:#dfe9f7;box-shadow:0 30px 60px -22px rgba(6,20,52,.55),inset 0 0 0 1.5px var(--iid-e,transparent)}
+          #iid .iid-panel:has(.iid-conn.ok){--iid-e:rgba(70,224,138,.55)}#iid .iid-panel:has(.iid-conn.warn){--iid-e:rgba(255,197,77,.7)}#iid .iid-panel:has(.iid-conn.down){--iid-e:rgba(255,131,114,.8)}
+          #iid .iid-first{margin:0 0 .7rem;color:#8fd0ff;font:600 1.05rem/1.3 var(--font-body);letter-spacing:0}
+          #iid .iid-conn{display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap}
+          #iid .iid-bigdot{width:30px;height:30px;border-radius:50%;display:block;position:relative;margin:0 .3rem}
+          #iid .iid-bigdot.pending{background:rgba(190,220,255,.45);animation:iid-breathe 1.2s ease-in-out infinite alternate}
+          #iid .iid-bigdot.ok{background:#46e08a;color:#46e08a}#iid .iid-bigdot.warn{background:#ffc54d;color:#ffc54d}#iid .iid-bigdot.down{background:#ff8372;color:#ff8372}
+          #iid .iid-bigdot:not(.pending)::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid currentColor;animation:iid-ping 2.2s ease-out infinite}
+          #iid .iid-conn-txt{flex:1 1 320px;min-width:0}
+          #iid .iid-conn-title{margin:0;color:#fff;font:600 clamp(1.45rem,2.6vw,2rem)/1.15 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+          #iid .iid-conn-sub{margin:.45rem 0 0;color:#b9cbe6;font-size:1.03rem;line-height:1.5;text-wrap:pretty}#iid .iid-conn-sub a{color:#8fd0ff}#iid .iid-conn-sub b,#iid .iid-conn-sub strong{color:#fff}
+          @media(max-width:560px){#iid .iid-panel{padding:1.1rem 1.15rem 1.25rem}#iid .iid-first{min-height:44px;margin:0 8.6rem .6rem 0;display:flex;align-items:center;line-height:1.2}#iid .iid-conn{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.6rem .9rem}#iid .iid-bigdot{width:22px;height:22px;margin:.35rem .1rem 0 .2rem}#iid .iid-again{position:absolute;top:1.1rem;right:1.15rem;min-height:44px;padding:.3rem 1.05rem;font-size:1rem}}
+          #iid{container-type:inline-size}@container (max-width:18.5rem){#iid .iid-first{min-height:0;margin-right:0}#iid .iid-again{position:static;grid-column:1/-1}}
+          </style>
 
           <div class="iid-sumwrap">
             <div class="iid-summary" id="iid-summary" role="status"><span class="iid-dot pending"></span><span id="iid-sum-txt">Checking the official status feeds&hellip;</span></div>
             <p class="iid-updated mono" id="iid-updated"></p>
           </div>
-          <div class="iid-feednote" id="iid-feednote" hidden>Our live-feed relay didn&rsquo;t answer just now, so the &ldquo;official feed&rdquo; column is paused &mdash; the checks from <strong>your</strong> connection below still work, and every card links to the official status page.</div>
+          <div class="iid-feednote" id="iid-feednote" hidden></div>
 
           <div class="iid-controls">
             <div class="iid-cats" id="iid-cats" role="group" aria-label="Filter by category">
@@ -14040,7 +14140,7 @@ ISITDOWN_TOOL = r'''    <section class="section" aria-label="Is it down checker"
           </div>
 
           <div class="iid-grid" id="iid-grid"></div>
-          <div class="iid-empty" id="iid-empty" hidden>Nothing matches those filters &mdash; if you ticked &ldquo;Problems only&rdquo;, that&rsquo;s good news: nothing is flagged (or the checks are still running).</div>
+          <div class="iid-empty" id="iid-empty" hidden></div>
           <p class="iid-caveat">Each card shows two honest signals: the service&rsquo;s <strong>official feed</strong> (or the nearest public signal &mdash; it&rsquo;s labelled) and whether the service <strong>answers from your connection</strong>. Browser ad&#8209;blockers can block the social-network checks &mdash; a red &ldquo;you&rdquo; dot with a green feed usually means exactly that. The reachability checks talk to each service directly from your browser; nothing about you is sent to us.</p>
         </div>
       </div>
@@ -14054,54 +14154,40 @@ ISITDOWN_TOOL = r'''    <section class="section" aria-label="Is it down checker"
       #iid .iid-dot.pending{background:rgba(255,255,255,.22);color:transparent}
       #iid .iid-dot.ok::after,#iid .iid-dot.warn::after,#iid .iid-dot.down::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid currentColor;animation:iid-ping 2.6s ease-out infinite}
       @keyframes iid-ping{0%{transform:scale(.55);opacity:.85}70%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}
-      #iid .iid-conn{display:flex;align-items:center;gap:1.1rem;padding:1.3rem 1.4rem;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);flex-wrap:wrap}
-      #iid .iid-bigdot{width:22px;height:22px;border-radius:50%;display:block;position:relative}
-      #iid .iid-bigdot.pending{background:rgba(255,255,255,.2);animation:iid-breathe 1.2s ease-in-out infinite alternate}
       @keyframes iid-breathe{from{opacity:.35}to{opacity:1}}
-      #iid .iid-bigdot.ok{background:#2ecc71;color:#2ecc71}#iid .iid-bigdot.warn{background:#f1c40f;color:#f1c40f}#iid .iid-bigdot.down{background:#e74c3c;color:#e74c3c}
-      #iid .iid-bigdot.ok::after,#iid .iid-bigdot.warn::after,#iid .iid-bigdot.down::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid currentColor;animation:iid-ping 2.2s ease-out infinite}
-      #iid .iid-conn.ok{border-color:rgba(46,204,113,.45);background:rgba(46,204,113,.07)}
-      #iid .iid-conn.warn{border-color:rgba(241,196,15,.45);background:rgba(241,196,15,.07)}
-      #iid .iid-conn.down{border-color:rgba(231,76,60,.5);background:rgba(231,76,60,.09)}
-      #iid .iid-conn-txt{flex:1 1 320px;min-width:0}
-      #iid .iid-conn-title{margin:0;font-size:1.15rem;font-weight:800}
-      #iid .iid-conn-sub{margin:.25rem 0 0;font-size:.9rem;line-height:1.55;color:var(--muted,#9aa6c2)}
-      #iid .iid-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}
-      #iid .iid-again{flex:none}
-      #iid .iid-sumwrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:1.5rem 0 .4rem;flex-wrap:wrap}
-      #iid .iid-summary{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1rem}
-      #iid .iid-updated{font-size:.68rem;color:var(--muted,#9aa6c2);margin:0}
-      #iid .iid-feednote{margin:.6rem 0;padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(241,196,15,.4);background:rgba(241,196,15,.08);font-size:.85rem;line-height:1.55}
-      #iid .iid-controls{display:flex;justify-content:space-between;gap:.8rem;margin:.8rem 0;flex-wrap:wrap}
-      #iid .iid-cats{display:flex;gap:.4rem;flex-wrap:wrap}
-      #iid .iid-cat{padding:.4rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;font-size:.78rem;cursor:pointer}
+      #iid .iid-sumwrap{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem 1rem;margin:1.6rem 0 .5rem;flex-wrap:wrap}
+      #iid .iid-summary{display:flex;align-items:center;gap:.65rem;font-weight:700;font-size:1.12rem;line-height:1.35}
+      #iid .iid-updated{font-size:.9rem;letter-spacing:0;color:var(--muted,#9aa6c2);margin:0}
+      #iid .iid-feednote{margin:.6rem 0;padding:.9rem 1.1rem;border-radius:14px;border:1px solid rgba(241,196,15,.4);background:rgba(241,196,15,.08);font-size:.98rem;line-height:1.5}
+      #iid .iid-controls{display:grid;gap:.9rem;margin:1rem 0}
+      #iid .iid-tools{order:-1;display:flex;gap:.7rem 1.2rem;align-items:center;flex-wrap:wrap}
+      #iid .iid-cats{display:flex;gap:.5rem;flex-wrap:wrap}
+      #iid .iid-cat{min-height:44px;padding:.4rem 1.05rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:600 .95rem/1.2 var(--font-body);cursor:pointer}
       #iid .iid-cat.on{border-color:var(--cyan,#37c2c2);background:rgba(55,194,194,.12)}
-      #iid .iid-tools{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
-      #iid #iid-search{padding:.45rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:inherit;font:inherit;font-size:.82rem;width:180px}
-      #iid #iid-search:focus{outline:none;border-color:var(--cyan,#37c2c2)}
-      #iid .iid-prob{font-size:.8rem;color:var(--muted,#9aa6c2);display:flex;align-items:center;gap:.35rem;cursor:pointer}
-      #iid .iid-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.66rem;color:var(--muted,#9aa6c2);margin:.2rem 0 1rem}
-      #iid .iid-legend span{display:flex;align-items:center;gap:.35rem}
-      #iid .iid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.7rem}
-      #iid .iid-card{padding:.95rem 1rem;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:.5rem;transition:border-color .3s}
-      #iid .iid-card.has-issue{border-color:rgba(231,76,60,.45)}
+      #iid #iid-search{flex:1 1 320px;max-width:520px;min-height:56px;padding:.5rem 1.3rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:var(--bg-2);color:var(--ink);font:inherit;font-size:1.08rem}
+      #iid #iid-search:focus{outline:3px solid var(--cyan,#37c2c2);outline-offset:2px}
+      #iid .iid-prob{min-height:44px;font-size:1rem;color:var(--ink,#eaf4ff);display:flex;align-items:center;gap:.5rem;cursor:pointer}
+      #iid .iid-legend{display:flex;gap:.4rem 1.2rem;flex-wrap:wrap;font-size:.92rem;letter-spacing:0;color:var(--muted,#9aa6c2);margin:.2rem 0 1rem}
+      #iid .iid-legend span{display:flex;align-items:center;gap:.4rem}
+      #iid .iid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:.9rem}
+      #iid .iid-card{padding:1.1rem 1.2rem;border-radius:20px;border:1px solid var(--line,rgba(255,255,255,.1));background:var(--glass,rgba(255,255,255,.03));box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.5rem;transition:border-color .3s}
+      #iid .iid-card.has-issue{border-color:rgba(231,76,60,.6)}
       #iid .iid-card.hide{display:none}
       #iid .iid-c-top{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
-      #iid .iid-c-top b{font-size:.95rem}
-      #iid .iid-kind{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#9aa6c2);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.12rem .5rem;white-space:nowrap;cursor:help}
-      #iid .iid-srv,#iid .iid-you{display:flex;align-items:center;gap:.5rem;font-size:.82rem;line-height:1.4}
-      #iid .iid-you{font-size:.74rem;color:var(--muted,#9aa6c2)}
+      #iid .iid-c-top b{font-size:1.1rem;color:var(--ink,#eaf4ff)}
+      #iid .iid-kind{font-size:.82rem;color:var(--muted,#9aa6c2);white-space:nowrap;cursor:help}
+      #iid .iid-srv,#iid .iid-you{display:flex;align-items:center;gap:.55rem;font-size:1rem;line-height:1.4}
+      #iid .iid-you{font-size:.95rem;color:var(--muted,#9aa6c2)}
       #iid .iid-s-txt b{font-weight:700}
       #iid .iid-links{margin-top:auto}
-      #iid .iid-links a{font-size:.72rem;color:var(--cyan,#37c2c2);text-decoration:none;display:inline-block;padding:.3rem 0}
-#iid-problems{width:20px;height:20px}
-      #iid .iid-links a:hover{text-decoration:underline}
-      #iid .iid-note{margin:0;font-size:.68rem;color:var(--muted,#9aa6c2);font-style:italic}
-      #iid .iid-caveat{margin:1.2rem auto 0;max-width:76ch;font-size:.76rem;line-height:1.6;color:var(--muted,#9aa6c2)}
-      #iid .iid-empty{padding:1.6rem;text-align:center;border:1px dashed rgba(255,255,255,.18);border-radius:14px;color:var(--muted,#9aa6c2);font-size:.9rem}
+      #iid .iid-links a{font-size:.95rem;color:var(--cyan-soft,#37c2c2);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:.35rem 0}
+      #iid-problems{width:22px;height:22px;margin:0;accent-color:#0a7a22}
+      #iid .iid-note{margin:0;font-size:.92rem;color:var(--muted,#9aa6c2)}
+      #iid .iid-caveat{margin:1.4rem auto 0;max-width:76ch;font-size:.98rem;line-height:1.55;color:var(--muted,#9aa6c2)}
+      #iid .iid-empty{padding:1.6rem;text-align:center;border:1px dashed rgba(255,255,255,.18);border-radius:14px;color:var(--muted,#9aa6c2);font-size:1rem}
       #iid .iid-skel{color:transparent!important;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.13),rgba(255,255,255,.05));background-size:200% 100%;animation:iid-sh 1.4s linear infinite}
       @keyframes iid-sh{from{background-position:200% 0}to{background-position:-200% 0}}
-      @media(max-width:560px){#iid .iid-conn{padding:1.1rem}#iid .iid-again{width:100%}#iid #iid-search{width:100%;flex:1 1 100%}}
+      @media(max-width:560px){#iid #iid-search{max-width:none;flex:1 1 100%}}
       @media(prefers-reduced-motion:reduce){#iid *,#iid *::after{animation:none!important;transition:none!important}}
       </style>
       <script>
@@ -14111,7 +14197,7 @@ ISITDOWN_TOOL = r'''    <section class="section" aria-label="Is it down checker"
         function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
         var KIND={live:['Official feed','A real status feed published by the service itself — we read it every couple of minutes.'],
                   signal:['Platform signal','Meta publishes status for its business systems only. Big consumer outages usually show up there too — but it is a signal, not an official consumer feed.'],
-                  probe:['Reachability','No official public status feed exists for this service, so we test whether it answers — from our monitoring server and from your browser.'],
+                  probe:['Our own check','No official public status feed exists for this service, so we test whether it answers — from our monitoring server and from your browser.'],
                   bank:['Website check','Banks publish status pages for people to read, not live feeds. We test whether the bank’s website answers, from our server and from your browser. The app or online banking can still fail while the website answers, so check the bank’s own status page too.']};
         /* id, name, category, kind, host probed from YOUR browser, official status page, note */
         var SVC=[
@@ -14226,6 +14312,7 @@ ISITDOWN_TOOL = r'''    <section class="section" aria-label="Is it down checker"
           var g=++feedGen;
           function failed(){
             if(g!==feedGen)return;
+            $('#iid-feednote').innerHTML='Our live-feed relay didn&rsquo;t answer just now, so the &ldquo;official feed&rdquo; column is paused &mdash; the checks from <strong>your</strong> connection below still work, and every card links to the official status page.';
             $('#iid-feednote').hidden=false;
             SVC.forEach(function(sv){ state[sv[0]].srv={s:'unknown',d:''}; paintSrv(sv); });
             $('#iid-summary .iid-dot').className='iid-dot unknown';
@@ -14270,6 +14357,7 @@ ISITDOWN_TOOL = r'''    <section class="section" aria-label="Is it down checker"
             if(vis)shown++;
             c.classList.toggle('hide',!vis);
           });
+          if(!shown)$('#iid-empty').innerHTML='Nothing matches those filters &mdash; if you ticked &ldquo;Problems only&rdquo;, that&rsquo;s good news: nothing is flagged (or the checks are still running).';
           $('#iid-empty').hidden=shown>0;
         }
         Array.prototype.forEach.call(root.querySelectorAll('.iid-cat'),function(b){
@@ -14290,7 +14378,7 @@ ISITDOWN_TOOL = r'''    <section class="section" aria-label="Is it down checker"
           var box=$('#iid-conn'),bd=$('#iid-conn-d'),ti=$('#iid-conn-title'),su=$('#iid-conn-sub');
           box.className='iid-conn checking';bd.className='iid-bigdot pending';
           ti.textContent='Testing your connection…';
-          su.textContent='Contacting Google, the BBC and Cloudflare, and checking DNS.';
+          su.textContent='Contacting Google, the BBC and Cloudflare.';
           var anchors=['www.google.com','www.bbc.co.uk','www.cloudflare.com'];
           var okc=0,fail=0,best=null,results=0,dnsOK=null;
           function now(){return (window.performance&&performance.now)?performance.now():(new Date()).getTime();}
@@ -14317,13 +14405,13 @@ ISITDOWN_TOOL = r'''    <section class="section" aria-label="Is it down checker"
             if(okc===0&&!navigator.onLine){c='down';v='You’re offline';
               s='Your device isn’t connected to any network. Check Wi‑Fi is switched on and you’re joined to the right network — then see the step-by-step help further down this page.';}
             else if(okc===0&&!dnsOK){c='down';v='Your internet connection looks down';
-              s='None of our three independent test sites answered, and DNS isn’t responding either. This is almost certainly your connection, not the websites — the “Internet completely dead?” steps below will get you going.';}
+              s='None of our three test sites answered, so it’s almost certainly your connection, not the websites. The “Internet completely dead?” steps below will get you going.';}
             else if(okc===0){c='down';v='Websites aren’t loading from your connection';
-              s='DNS answers but real websites don’t — that often means a router, firewall or provider fault. Try the router restart steps below, and check your provider’s status page further down.';}
+              s='The line answers but websites don’t. That often means a router, firewall or provider fault. Try the router restart steps below, and check your provider’s status page further down.';}
             else if(fail>0||!dnsOK){c='warn';v='Your connection is partly working';
-              s=okc+' of 3 test sites answered'+(dnsOK?'':' and DNS looks shaky')+'. That can mean a flaky line, weak Wi‑Fi or an overloaded router — if a specific service is failing, check its card below before blaming your broadband.';}
+              s=okc+' of 3 test sites answered'+(dnsOK?'':', and looking up addresses is failing')+'. That can mean a flaky line, weak Wi‑Fi or an overloaded router. If one service is failing, check its card below before blaming your broadband.';}
             else{c='ok';v='Your connection is fine';
-              s='Google, the BBC and Cloudflare all answered — quickest reply in about '+Math.round(best)+' ms. If something isn’t working, the problem is almost certainly at <b>their</b> end: find it in the live grid below.';}
+              s='Google, the BBC and Cloudflare all answered. If something won’t open, the problem is almost certainly at <b>their</b> end: look for it below.';}
             box.className='iid-conn '+c;bd.className='iid-bigdot '+c;
             ti.textContent=v;su.innerHTML=s;
             setTimeout(runProbes,120);
@@ -14550,7 +14638,7 @@ def is_it_down():
     content = "\n".join([
       hero(bc("Is It Down?"), "// IS IT DOWN, OR IS IT JUST YOU?",
            'Is it down, or is it <em class="grad grad--cyan">just you?</em>',
-           "Live status for 30+ big services &mdash; Facebook, WhatsApp, Microsoft 365, Gmail, PlayStation, the big UK banks and more &mdash; plus an instant test of your own connection, the main UK providers&rsquo; outage lines, and honest advice on what to do next.",
+           "Live status for 30+ big services: Facebook, WhatsApp, Microsoft 365, Gmail, PlayStation, the big UK banks and more. We test your own connection first, so you know whose fault it is.",
            cta1=("Check now &mdash; free", "#downtool"), cta2=("Broadband provider lines", "#iid-isps"),
            chips=["Live official feeds", "Tests YOUR connection", "UK provider numbers"]),
       ISITDOWN_TOOL,
@@ -14572,112 +14660,8 @@ is_it_down()
 # Everything is read live in the visitor's browser and never leaves their device.
 # Honesty rule: browsers deliberately hide some hardware detail (exact RAM, serials,
 # temperatures) — the page says so plainly rather than pretending to be HWiNFO.
-SPECCHECK_TOOL = r'''    <section class="section" aria-label="PC spec checker" id="spectool">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>// YOUR MACHINE, REVEALED</p>
-          <h2 class="section-title section-title--center" data-title>Scanning your computer&hellip; live<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Your browser is reading this machine <strong>right now</strong>. Nothing is sent to us, and it all disappears when you leave.</p>
-        </div>
-        <div id="spc" data-reveal>
-          <ol class="spc-steps" id="spc-steps" aria-label="Scan, benchmark, share">
-            <li class="spc-step is-on" data-step="scan"><span class="spc-step__n">01</span><span class="spc-step__t">Scan</span><span class="spc-step__s">what is inside</span></li>
-            <li class="spc-step" data-step="bench"><span class="spc-step__n">02</span><span class="spc-step__t">Benchmark</span><span class="spc-step__s">how fast it really is</span></li>
-            <li class="spc-step" data-step="share"><span class="spc-step__n">03</span><span class="spc-step__t">Share</span><span class="spc-step__s">score card &amp; spec sheet</span></li>
-          </ol>
-          <div class="spc-hero" id="spc-hero">
-            <p class="spc-scanline mono" id="spc-scanline">Warming up the scanner&hellip;</p>
-            <p class="spc-verdict" id="spc-verdict" hidden></p>
-            <p class="sr-only" id="spc-live" aria-live="polite"></p>
-            <div class="spc-rep" id="spc-report" data-setup="__PCMSETUP__" hidden></div>
-            <div class="spc-actions" id="spc-actions" hidden>
-              <button type="button" class="button secondary" id="spc-bench">Benchmark this machine &#9889;</button>
-              <button type="button" class="button secondary" id="spc-dl">Download my spec sheet</button>
-              <button type="button" class="button spc-ghost" id="spc-copy">Copy as text</button>
-              <button type="button" class="button spc-ghost" id="spc-again">Scan again</button>
-              <button type="button" class="button spc-ghost" data-ttshare data-share-title="Free PC Hardware Checker" data-share-text="See your computer's full spec in one click - free, in your browser:">Share this free tool</button>
-            </div>
-          </div>
-          <div class="spc-grid" id="spc-grid"></div>
-          <p class="spc-caveat">Browsers deliberately hide some detail &mdash; exact RAM sticks, serial numbers, temperatures and fan speeds are invisible to websites, <strong>and that&rsquo;s good privacy design</strong>. Where a reading is rounded or approximate we say so. For an engineer-grade inspection (the full HWiNFO-style readout), that&rsquo;s exactly what happens on a <a href="/computer-tune-up/">service</a> or <a href="/it-health-check-tool/">health check</a>.</p>
-        </div>
-      </div>
-      <style>
-      #spc{max-width:1080px;margin:0 auto;scroll-margin-top:calc(var(--header-h,72px) + var(--ticker-h,0px) + 2.5rem)}
-      #spc .spc-steps{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
-      #spc .spc-step{display:flex;flex-direction:column;gap:.15rem;padding:.7rem .9rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);opacity:.72;transition:opacity .3s,border-color .3s}
-      #spc .spc-step.is-on{opacity:1;border-color:rgba(108,196,245,.55);background:rgba(29,151,227,.08)}
-      #spc .spc-step.is-done{opacity:.9;border-color:rgba(46,204,113,.45)}
-      #spc .spc-step.is-done .spc-step__n{color:#2ecc71}
-      #spc .spc-step.is-done .spc-step__n::after{content:" ✓"}
-      #spc .spc-step__n{font-family:var(--font-mono,monospace);font-size:.7rem;letter-spacing:.08em;color:var(--cyan-soft,#6cc4f5)}
-      #spc .spc-step__t{font-weight:700;font-size:.95rem}
-      #spc .spc-step__s{font-size:.72rem;color:var(--muted,#9fb5d3)}
-      @media(max-width:560px){#spc .spc-step__s{display:none}#spc .spc-step{padding:.55rem .6rem}}
-      #spc .spc-hero{padding:1.4rem 1.5rem;border-radius:16px;border:1px solid rgba(55,194,194,.35);background:rgba(55,194,194,.06);margin-bottom:1.1rem}
-      #spc .spc-scanline{font-size:.72rem;color:var(--cyan,#37c2c2);margin:0;min-height:1.2em}
-      #spc .spc-scanline::after{content:"";display:inline-block;width:.55em;height:1em;background:var(--cyan,#37c2c2);margin-left:.3em;vertical-align:text-bottom;animation:spc-blink 1s steps(1) infinite}
-      @keyframes spc-blink{50%{opacity:0}}
-      #spc .spc-verdict{margin:.5rem 0 0;font-size:1.25rem;font-weight:800;line-height:1.5}
-      #spc .spc-verdict em{font-style:normal;color:var(--cyan,#37c2c2)}
-      /* what the scan means: grades on the left, one next step on the right (stacked on phones) */
-      #spc .spc-rep{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;margin-top:1rem;align-items:start}
-      #spc .spc-rep[hidden]{display:none}
-      #spc .spc-rep__eye{margin:0 0 .35rem;font-size:.68rem;letter-spacing:.08em;color:var(--cyan-soft,#6cc4f5)}
-      #spc .spc-rep__sum{margin:0 0 .7rem;font-size:1.02rem;font-weight:700;line-height:1.4}
-      #spc .spc-rep__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
-      #spc .spc-g{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.8rem;align-items:start;padding:.65rem .8rem;border-radius:11px;background:rgba(7,13,34,.45);border:1px solid rgba(255,255,255,.07)}
-      #spc .spc-g__tag{justify-self:start;font-family:var(--font-mono,monospace);font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.28rem .5rem;border-radius:999px;border:1px solid;white-space:nowrap;margin-top:.08rem}
-      #spc .spc-g__body b{display:block;font-size:.92rem;line-height:1.35}
-      #spc .spc-g__body span{display:block;margin-top:.15rem;font-size:.84rem;line-height:1.55;color:var(--ink-2,#dfe9f7)}
-      #spc .spc-g__body a,#spc .spc-nx a:not(.button){color:var(--cyan,#37c2c2)}
-      #spc .spc-g--bad{border-color:rgba(231,76,60,.45);background:rgba(231,76,60,.08)}
-      #spc .spc-g--bad .spc-g__tag{color:#ff8b7c;border-color:rgba(231,76,60,.6);background:rgba(231,76,60,.14)}
-      #spc .spc-g--warn .spc-g__tag{color:#f5d45e;border-color:rgba(241,196,15,.5);background:rgba(241,196,15,.1)}
-      #spc .spc-g--good .spc-g__tag,#spc .spc-g--ok .spc-g__tag{color:#5fe39a;border-color:rgba(46,204,113,.45);background:rgba(46,204,113,.09)}
-      #spc .spc-g--info .spc-g__tag,#spc .spc-g--hid .spc-g__tag{color:var(--cyan-soft,#6cc4f5);border-color:rgba(108,196,245,.45);background:rgba(29,151,227,.1)}
-      #spc .spc-g--hid{border-style:dashed}
-      #spc .spc-rep__next{display:flex;flex-direction:column;gap:.7rem}
-      #spc .spc-nx{padding:1rem 1.05rem;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:rgba(7,13,34,.55)}
-      #spc .spc-nx--app{border-color:rgba(108,196,245,.45);background:linear-gradient(160deg,rgba(29,151,227,.16),rgba(7,13,34,.55) 70%)}
-      #spc .spc-nx b{display:block;font-size:1.02rem;line-height:1.3}
-      #spc .spc-nx p{margin:.35rem 0 0;font-size:.85rem;line-height:1.55;color:var(--ink-2,#dfe9f7)}
-      #spc .spc-nx__row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin-top:.75rem}
-      #spc .spc-nx__row .button{margin:0}
-      #spc .spc-nx__link{font-weight:700;font-variant-numeric:tabular-nums}
-      #spc .spc-nx__hint{font-size:.76rem;color:var(--muted,#9fb5d3);display:inline-flex;align-items:center;gap:.4rem}
-      #spc .spc-dot{width:.5rem;height:.5rem;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.2)}
-      #spc .spc-nx__plan{margin:0;font-size:.8rem;line-height:1.55;color:var(--muted,#9fb5d3)}
-      #spc .spc-nx__list{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.25rem;font-size:.85rem;line-height:1.5;color:var(--ink-2,#dfe9f7)}
-      #spc .spc-nx__list li{position:relative;padding-left:1.3rem}
-      #spc .spc-nx__list li::before{content:"\2713";position:absolute;left:0;top:0;font-weight:700;color:var(--cyan-soft,#6cc4f5)}
-      #spc .spc-nx__shot{display:block;margin-top:.85rem;border-radius:10px;overflow:hidden}
-      #spc .spc-nx__shot img{display:block;width:100%;height:auto}
-      #spc .spc-nx p.spc-nx__cap{margin:.3rem 0 0;font-size:.66rem;letter-spacing:.05em;color:var(--muted,#9fb5d3)}
-      @media(max-width:860px){#spc .spc-rep{grid-template-columns:1fr}}
-      @media(max-width:560px){#spc .spc-g{grid-template-columns:1fr;gap:.4rem}#spc .spc-nx__row .button{width:100%;text-align:center}}
-      #spc .spc-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
-      #spc .spc-actions[hidden]{display:none}
-      #spc .spc-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}
-      #spc .spc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem}
-      #spc .spc-card{padding:1.05rem 1.15rem;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
-      #spc .spc-card.in{opacity:1;transform:none}
-      #spc .spc-card h3{margin:0 0 .6rem;font-size:.95rem;display:flex;align-items:center;gap:.5rem}
-      #spc .spc-card h3 .spc-ico{font-size:1.1rem}
-      #spc .spc-rows{display:flex;flex-direction:column;gap:.4rem}
-      #spc .spc-row{display:flex;justify-content:space-between;gap:.8rem;font-size:.82rem;line-height:1.45;padding:.35rem 0;border-bottom:1px dashed rgba(255,255,255,.07)}
-      #spc .spc-row:last-child{border-bottom:0}
-      #spc .spc-row b{color:var(--muted,#9aa6c2);font-weight:500;flex:none}
-      #spc .spc-row span{text-align:right;word-break:break-word;font-weight:600}
-      #spc .spc-row .spc-approx{display:block;font-weight:400;font-size:.75rem;color:var(--muted,#9aa6c2)}
-      #spc .spc-batt{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:.45rem 0 .2rem}
-      #spc .spc-battfill{height:100%;width:0;border-radius:999px;background:#2ecc71;transition:width 1.2s cubic-bezier(.2,.7,.3,1)}
-      #spc .spc-caveat{margin:1.2rem auto 0;max-width:76ch;font-size:.76rem;line-height:1.6;color:var(--muted,#9aa6c2)}
-      @media(max-width:560px){#spc .spc-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}#spc .spc-actions .button{width:100%;margin:0;padding-left:.5rem;padding-right:.5rem;font-size:.88rem}#spc .spc-actions .button:first-child,#spc .spc-actions .button:last-child{grid-column:1/-1}}
-      @media(prefers-reduced-motion:reduce){#spc *,#spc *::after{animation:none!important;transition:none!important}#spc .spc-card{opacity:1;transform:none}}
-      </style>
-      <script src="/js/spec-checker.min.js?v=__SPECV__" defer></script>
-    </section>'''
+# The panel, its look and its words are spec_panel.py; the readings are js/spec-panel.js (24 Dec 2026).
+SPECCHECK_TOOL = spec_panel.tool()
 SPECCHECK_TOOL = SPECCHECK_TOOL.replace("__SPECV__", bp.SPECV).replace("__PCMSETUP__", PCM_SETUP_V30)   # the result's one-click app download
 
 # The page's own next step (owner, 2026-09-12: it is the site's best organic page and never
@@ -15162,7 +15146,7 @@ SPECCHECK_APP_BAND = '''    <section class="section section--alt" aria-label="Ke
 # 25 Sep 2026: the Windows 11 block stands on its own so the page runs scan > keep it fast and safe > benchmark > Windows 11.
 _W11_MARK = '    <section class="section" aria-label="Can this PC run Windows 11" id="windows-11">'
 SPECCHECK_APP_BAND, SPECCHECK_W11_BAND = SPECCHECK_APP_BAND.split(_W11_MARK, 1)
-SPECCHECK_W11_BAND = _W11_MARK.replace('class="section"', 'class="section section--alt"') + SPECCHECK_W11_BAND   # alt: it now follows the plain benchmark band
+SPECCHECK_W11_BAND = _W11_MARK + SPECCHECK_W11_BAND   # plain: it follows the shaded app band (24 Dec 2026)
 SPECCHECK_APP_BAND = SPECCHECK_APP_BAND.replace("__PCMSETUP__", PCM_SETUP_V30)   # one-click download of the signed installer
 SPECCHECK_W11_BAND = SPECCHECK_W11_BAND.replace("__PCMSETUP__", PCM_SETUP_V30)
 
@@ -15207,8 +15191,8 @@ def computer_spec_checker():
       + yt_watch.button(yt_watch.SPEC_SHORT, "Watch it in 31 seconds", shape="tall")
       + yt_watch.button(yt_watch.PC_SPECS_FILM, "The full guide: 3 free ways to check your specs (under 2 minutes)")
       + '</div>\n      </div>\n    </section>',
+      PCBENCH_TOOL,   # the panel's own next step ("How fast is it?"), so it comes before the case for keeping it that way
       SPECCHECK_APP_BAND,
-      PCBENCH_TOOL,
       SPECCHECK_W11_BAND,
       SPECCHECK_NEXT_BAND,
       SPECCHECK_SIGNAL_BAND,
@@ -15273,7 +15257,7 @@ def pc_benchmark():
     content = "\n".join([
       hero(bc("PC Benchmark"), "// FREE PC BENCHMARK",
            'PC benchmark: how fast is your computer, <em class="grad grad--cyan">really?</em>',
-           "Six real tests &mdash; processor, encryption, memory, graphics and storage &mdash; run live in your browser with a clear score out of 100, a comparison scale, and a score card you can download and share. Run it again after a tune-up and watch the score jump.",
+           "Six quick tests in your browser: processor, encryption, memory, graphics and storage. You get a score out of 100, what each part means, and a plain answer. Nothing to install.",
            cta1=("Start the Benchmark", "#benchtool"), cta2=("Book a Tune-Up", "/contact/"),
            chips=["6 real tests","Live readouts","Share your score"]),
       PCBENCH_TOOL,
@@ -15304,74 +15288,74 @@ def pc_benchmark():
 pc_benchmark()
 
 GPUBENCH_TOOL = r'''    <section class="section" id="gputool" aria-label="Graphics card benchmark">
-      <div class="wrap gpb" style="max-width:1000px;margin:0 auto">
-        <style>
-        .gpb{--gpb-accent:var(--cyan,#37c2c2);}
-        .gpb *{box-sizing:border-box}
-        .gpb-shell{background:var(--panel,#121a30);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:18px;padding:clamp(1rem,3vw,1.6rem);}
-        .gpb-gpu{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;font-size:.9rem;color:var(--muted,#9aa6c2);margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line,rgba(125,170,220,.18));}
-        .gpb-gpu b{color:var(--ink,#eaf0ff);font-weight:600}
-        .gpb-gpu .gpb-chip{background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:999px;padding:.2rem .7rem;font-family:ui-monospace,Consolas,monospace;font-size:.78rem}
-        .gpb-stage{position:relative;border-radius:14px;overflow:hidden;background:#05070f;aspect-ratio:16/9;border:1px solid var(--line,rgba(125,170,220,.18));}
-        .gpb-stage canvas{display:block;width:100%;height:100%}
-        .gpb-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;}
-        .gpb-hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;}
-        .gpb-fps{font-size:clamp(1.6rem,6vw,2.8rem);font-weight:700;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)}
-        .gpb-fps small{display:block;font-size:.62rem;font-weight:500;letter-spacing:.14em;color:var(--gpb-accent);text-shadow:none;margin-top:.25rem}
-        .gpb-phase{text-align:right;font-size:.72rem;color:#cfe0ff;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-        .gpb-phase .gpb-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gpb-accent);margin-left:.4rem;animation:gpbpulse 1s infinite}
+      <div class="wrap gpb">
+        <style data-no-theme>
+        .gpb{--gpb-accent:#4cc3ff}.gpb *{box-sizing:border-box}.gpb [hidden]{display:none!important}
+        .gpb-shell{--gl:rgba(160,205,255,.26);--gb:rgba(160,205,255,.08);color:#dfe9f7}
+        .gpb-gpu{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;font-size:1.05rem;color:#b9cbe6;margin-bottom:1rem}.gpb-gpu b{color:#fff;font-weight:700}
+        .gpb-stage{position:relative;border-radius:24px;overflow:hidden;background:#05070f;height:clamp(290px,48vh,560px);box-shadow:0 0 0 1px var(--gl)}
+        .gpb-stage canvas{display:block;width:100%;height:100%;object-fit:cover}
+        .gpb-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:1rem 1.2rem;background:linear-gradient(180deg,rgba(3,8,20,.62),rgba(3,8,20,0) 34%,rgba(3,8,20,0) 66%,rgba(3,8,20,.7))}
+        .gpb-hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+        .gpb-fps{font:600 clamp(2.2rem,6vw,3.6rem)/1 var(--font-display);font-variant-numeric:tabular-nums;color:#fff}
+        .gpb-fps small{display:block;font:600 .95rem/1.3 var(--font-body);color:#cfe2fb;margin-top:.2rem}
+        .gpb-phase{text-align:right;font-size:1rem;font-weight:600;color:#fff}
+        .gpb-phase .gpb-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#46e08a;margin-left:.5rem;animation:gpbpulse 1s infinite}
         @keyframes gpbpulse{50%{opacity:.25}}
-        .gpb-graph{height:34px;display:flex;align-items:flex-end;gap:1px}
-        .gpb-graph i{flex:1;background:linear-gradient(var(--gpb-accent),rgba(55,194,194,.25));min-height:1px;border-radius:1px 1px 0 0;opacity:.85}
-        .gpb-prog{height:4px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;margin-top:.5rem}
-        .gpb-prog i{display:block;height:100%;width:0;background:var(--gpb-accent);transition:width .2s linear}
-        .gpb-idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;gap:.7rem}
-        .gpb-idle p{color:var(--muted,#9aa6c2);max-width:34ch;margin:0;font-size:.9rem}
-        .gpb-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1.1rem}
-        .gpb-field label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#9aa6c2);margin-bottom:.35rem}
-        .gpb-seg{display:flex;background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:10px;padding:3px;gap:3px}
-        .gpb-seg button{flex:1;border:0;background:transparent;color:var(--muted,#9aa6c2);padding:.45rem .3rem;border-radius:7px;font:inherit;font-size:.82rem;cursor:pointer}
-        .gpb-seg button[aria-pressed="true"]{background:var(--gpb-accent);color:#04121a;font-weight:600}
-        .gpb-adv{margin-top:1rem;border:1px solid var(--line,rgba(125,170,220,.18));border-radius:12px;overflow:hidden}
-        .gpb-adv>summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;background:var(--panel2,#0e1526)}
+        .gpb-graph{height:44px;display:flex;align-items:flex-end;gap:2px}
+        .gpb-graph i{flex:1;background:linear-gradient(var(--gpb-accent),rgba(76,195,255,.3));min-height:1px;border-radius:2px 2px 0 0}
+        .gpb-prog{height:7px;background:rgba(255,255,255,.22);border-radius:9px;overflow:hidden;margin-top:.5rem}
+        .gpb-prog i{display:block;height:100%;width:0;border-radius:9px;background:#46e08a;transition:width .2s linear}
+        .gpb-idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;gap:.8rem;background:radial-gradient(70% 90% at 50% 50%,rgba(3,8,20,.8),rgba(3,8,20,.42))}
+        .gpb-idle p{color:#dfe9f7;max-width:34ch;margin:0;font-size:1.05rem;line-height:1.45;text-wrap:balance}
+        .gpb-idle .gpb-t{color:#fff;font:600 clamp(1.35rem,3.4cqw,2.3rem)/1.12 var(--font-display);letter-spacing:-.02em;max-width:18em}
+        .gpb-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem 1.2rem;margin-top:1.3rem}
+        .gpb-field label{display:block;font-size:1rem;font-weight:600;color:#fff;margin-bottom:.45rem}
+        .gpb-seg{display:flex;background:rgba(3,10,26,.55);border:1px solid var(--gl);border-radius:18px;padding:5px;gap:4px}
+        .gpb-seg button{flex:1;min-height:46px;border:0;background:transparent;color:#c9d8ee;padding:.4rem .3rem;border-radius:13px;font:600 1rem/1.2 var(--font-body);cursor:pointer}
+        .gpb-seg button[aria-pressed="true"]{background:#fff;color:#0b2a55}
+        .gpb-adv{margin-top:1.1rem;border:1px solid var(--gl);border-radius:18px;overflow:hidden}
+        .gpb-adv>summary{cursor:pointer;min-height:52px;padding:.7rem 1.1rem;font-weight:600;font-size:1rem;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center;background:var(--gb)}
         .gpb-adv>summary::-webkit-details-marker{display:none}
-        .gpb-adv>summary::after{content:"+";color:var(--gpb-accent);font-size:1.1rem}
+        .gpb-adv>summary::after{content:"+";color:var(--gpb-accent);font-size:1.5rem;line-height:1}
         .gpb-adv[open]>summary::after{content:"\2212"}
-        .gpb-advbody{padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
-        .gpb-toggles{display:flex;flex-wrap:wrap;gap:.5rem}
-        .gpb-toggle{display:inline-flex;align-items:center;gap:.4rem;background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:999px;padding:.35rem .8rem;font-size:.82rem;cursor:pointer;user-select:none}
-        .gpb-toggle input{accent-color:var(--gpb-accent)}
-        .gpb-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem;align-items:center}
-        .gpb-btn{border:0;border-radius:11px;padding:.8rem 1.5rem;font:inherit;font-weight:700;cursor:pointer;background:var(--gpb-accent);color:#04121a}
+        .gpb-advbody{padding:1.1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem}
+        .gpb-toggles{display:flex;flex-wrap:wrap;gap:.6rem}
+        .gpb-field .gpb-toggle{display:inline-flex;align-items:center;gap:.55rem;min-height:46px;margin:0;background:var(--gb);border:1px solid var(--gl);border-radius:999px;padding:.35rem 1.05rem;font-size:1rem;cursor:pointer;user-select:none}
+        .gpb-toggle input{width:20px;height:20px;margin:0;accent-color:#46e08a}
+        .gpb-actions{display:flex;flex-wrap:wrap;gap:.8rem 1.1rem;margin-top:1.3rem;align-items:center}
+        .gpb-btn{min-height:52px;border:1.5px solid #fff;border-radius:99px;padding:.6rem 1.5rem;font:700 1.03rem/1.2 var(--font-body);cursor:pointer;background:#fff;color:#0b2a55}
+        .gpb-btn:hover{background:#e3f0ff}.gpb-btn:focus-visible,.gpb-seg button:focus-visible,.gpb-adv>summary:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
         .gpb-btn:disabled{opacity:.5;cursor:not-allowed}
-        .gpb-btn.ghost{background:transparent;color:var(--ink,#eaf0ff);border:1px solid var(--line,rgba(125,170,220,.18))}
-        .gpb-note{font-size:.78rem;color:var(--muted,#9aa6c2)}
-        .gpb-results{margin-top:1.2rem;display:none;gap:1rem;grid-template-columns:1fr;animation:gpbfade .5s}
+        .gpb-btn.ghost{background:transparent;color:#fff;border-color:rgba(190,220,255,.6)}.gpb-btn.ghost:hover{background:rgba(190,220,255,.16)}
+        .gpb-note{font-size:1rem;color:#b9cbe6}
+        .gpb-results{margin-top:1.4rem;display:none;gap:1rem;grid-template-columns:1fr;animation:gpbfade .5s;scroll-margin-top:calc(var(--header-h) + var(--ticker-h) + 1rem)}
         @keyframes gpbfade{from{opacity:0;transform:translateY(8px)}}
-        .gpb-scorecard{background:linear-gradient(150deg,var(--panel2,#0e1526),var(--panel,#121a30));border:1px solid var(--line,rgba(125,170,220,.18));border-radius:16px;padding:1.4rem;text-align:center}
-        .gpb-score{font-size:clamp(2.6rem,11vw,4.4rem);font-weight:800;line-height:1;background:linear-gradient(120deg,var(--gpb-accent),#8fd4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-        .gpb-score small{display:block;font-size:.7rem;letter-spacing:.16em;color:var(--muted,#9aa6c2);-webkit-text-fill-color:var(--muted,#9aa6c2);margin-bottom:.3rem}
-        .gpb-tier{display:inline-block;margin-top:.6rem;padding:.35rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem;border:1px solid currentColor}
-        .gpb-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.7rem;margin-top:1.2rem}
-        .gpb-metric{background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:11px;padding:.7rem}
-        .gpb-metric b{display:block;font-size:1.3rem;color:var(--ink,#eaf0ff)}
-        .gpb-metric span{font-size:.7rem;color:var(--muted,#9aa6c2);letter-spacing:.06em}
-        .gpb-verdict{background:var(--panel,#121a30);border:1px solid var(--line,rgba(125,170,220,.18));border-left:3px solid var(--gpb-accent);border-radius:12px;padding:1rem 1.2rem;font-size:.92rem;line-height:1.6}
-        .gpb-verdict h4{margin:0 0 .4rem}
-        .gpb-best{font-size:.8rem;color:var(--muted,#9aa6c2);margin-top:.5rem}
+        .gpb-scorecard{background:rgba(3,10,26,.5);border:1px solid var(--gl);border-radius:24px;padding:clamp(1.3rem,3cqw,2rem);text-align:center}
+        .gpb-score{color:#fff;font:600 clamp(3.2rem,11cqw,5.6rem)/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+        .gpb-score small{display:block;font:600 1.05rem/1.4 var(--font-body);letter-spacing:0;color:#b9cbe6;margin-bottom:.2rem}
+        .gpb-tier{display:inline-block;margin-top:.8rem;padding:.45rem 1.2rem;border-radius:999px;font-weight:700;font-size:1.05rem;border:1.5px solid currentColor}
+        .gpb-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin-top:1.3rem}
+        .gpb-metric{background:var(--gb);border:1px solid var(--gl);border-radius:18px;padding:.85rem}
+        .gpb-metric b{display:block;font:600 1.6rem/1.2 var(--font-display);color:#fff}
+        .gpb-metric span{font-size:.95rem;color:#b9cbe6}
+        .gpb-verdict{background:var(--gb);border:1px solid var(--gl);border-radius:24px;padding:clamp(1.2rem,3cqw,1.8rem);font-size:1.05rem;line-height:1.55;color:#dfe9f7}
+        .gpb-verdict h3{margin:0 0 .5rem;color:#fff;font:600 1.45rem/1.2 var(--font-display)}.gpb-verdict p{margin:0 0 .8rem}.gpb-verdict b{color:#fff}
+        .gpb-best{font-size:1rem;color:#b9cbe6;margin-top:.7rem}
+        @container (max-width:560px){.gpb-stage{height:auto;aspect-ratio:4/3}.gpb-idle .gpb-x{display:none}.gpb-results .gpb-actions{display:grid;grid-template-columns:1fr}}
         @media(prefers-reduced-motion:reduce){.gpb-phase .gpb-dot{animation:none}}
         </style>
 
-        <div class="gpb-shell">
+        <div class="tp-wrap"><div class="tp gpb-shell">
           <div class="gpb-gpu" id="gpbGpu">
-            <span>Detecting graphics&hellip;</span>
+            <span>Looking at your graphics card&hellip;</span>
           </div>
 
           <div class="gpb-stage">
             <canvas id="gpbCanvas" aria-label="Live 3D benchmark render"></canvas>
             <div class="gpb-hud" id="gpbHud" hidden>
               <div class="gpb-hud-top">
-                <div class="gpb-fps"><span id="gpbFps">0</span><small>FPS</small></div>
+                <div class="gpb-fps"><span id="gpbFps">0</span><small>frames a second</small></div>
                 <div class="gpb-phase"><span id="gpbPhase">Warming up</span><span class="gpb-dot"></span></div>
               </div>
               <div>
@@ -15380,14 +15364,15 @@ GPUBENCH_TOOL = r'''    <section class="section" id="gputool" aria-label="Graphi
               </div>
             </div>
             <div class="gpb-idle" id="gpbIdle">
-              <p><strong style="color:var(--ink,#eaf0ff);font-size:1.05rem">Live 3D graphics benchmark</strong></p>
-              <p>Renders a demanding real-time 3D scene and measures how many frames your graphics can push. Pick a test below and press start &mdash; watch it run live.</p>
+              <h2 class="gpb-t">See how hard your graphics can work</h2>
+              <p class="gpb-x">It draws a heavy 3D scene, live, and counts how many frames a second your graphics card can manage.</p>
+              <button type="button" class="gpb-btn" id="gpbStart2">Start the test</button>
             </div>
           </div>
 
           <div class="gpb-controls">
             <div class="gpb-field">
-              <label>Test</label>
+              <label>How hard a test?</label>
               <div class="gpb-seg" id="gpbPreset" role="group" aria-label="Test intensity">
                 <button data-preset="quick" aria-pressed="false">Quick</button>
                 <button data-preset="standard" aria-pressed="true">Standard</button>
@@ -15395,7 +15380,7 @@ GPUBENCH_TOOL = r'''    <section class="section" id="gputool" aria-label="Graphi
               </div>
             </div>
             <div class="gpb-field">
-              <label>Render scale <span id="gpbScaleV" style="color:var(--gpb-accent)"></span></label>
+              <label>Picture size (bigger is harder) <span id="gpbScaleV" style="color:var(--gpb-accent)"></span></label>
               <div class="gpb-seg" id="gpbScale" role="group" aria-label="Render scale">
                 <button data-scale="0.75" aria-pressed="false">75%</button>
                 <button data-scale="1" aria-pressed="true">100%</button>
@@ -15429,31 +15414,31 @@ GPUBENCH_TOOL = r'''    <section class="section" id="gputool" aria-label="Graphi
           </details>
 
           <div class="gpb-actions">
-            <button class="gpb-btn" id="gpbStart">Start benchmark</button>
-            <button class="gpb-btn ghost" id="gpbStop" hidden>Stop</button>
+            <button type="button" class="gpb-btn" id="gpbStart">Start the test</button>
+            <button type="button" class="gpb-btn ghost" id="gpbStop" hidden>Stop</button>
             <span class="gpb-note" id="gpbHint">Standard runs a 12-second test at 100% scale.</span>
           </div>
 
           <div class="gpb-results" id="gpbResults">
             <div class="gpb-scorecard">
-              <div class="gpb-score"><small>GRAPHICS SCORE</small><span id="gpbScore">0</span></div>
+              <div class="gpb-score"><small>Your graphics score</small><span id="gpbScore">0</span></div>
               <span class="gpb-tier" id="gpbTier">&mdash;</span>
               <div class="gpb-metrics">
-                <div class="gpb-metric"><b id="gpbAvg">0</b><span>AVG FPS</span></div>
-                <div class="gpb-metric"><b id="gpbLow">0</b><span>1% LOW FPS</span></div>
-                <div class="gpb-metric"><b id="gpbPeak">0</b><span>PEAK FPS</span></div>
-                <div class="gpb-metric"><b id="gpbFrames">0</b><span>FRAMES</span></div>
+                <div class="gpb-metric"><b id="gpbAvg">0</b><span>Average frames a second</span></div>
+                <div class="gpb-metric"><b id="gpbLow">0</b><span>Slowest moments (1% low)</span></div>
+                <div class="gpb-metric"><b id="gpbPeak">0</b><span>Fastest moment</span></div>
+                <div class="gpb-metric"><b id="gpbFrames">0</b><span>Frames drawn</span></div>
               </div>
               <div class="gpb-best" id="gpbBest"></div>
-              <div class="gpb-actions" style="justify-content:center;margin-top:1rem">
-                <button class="gpb-btn ghost" id="gpbSave">Download score card</button>
-                <button class="gpb-btn ghost" id="gpbCopy">Copy results</button>
-                <button type="button" class="gpb-btn ghost" data-ttshare data-share-title="Free GPU Benchmark" data-share-text="Test your graphics card in your browser - free, no download:">Share this free tool</button>
+              <div class="gpb-actions" style="justify-content:center;margin-top:1.2rem">
+                <button type="button" class="gpb-btn ghost" id="gpbSave">Save score card</button>
+                <button type="button" class="gpb-btn ghost" id="gpbCopy">Copy results</button>
+                <button type="button" class="gpb-btn ghost" data-ttshare data-share-title="Free GPU Benchmark" data-share-text="Test your graphics card in your browser - free, no download:">Share this test</button>
               </div>
             </div>
             <div class="gpb-verdict" id="gpbVerdict"></div>
           </div>
-        </div>
+        </div></div>
       </div>
 
       <script>
@@ -15569,27 +15554,39 @@ GPUBENCH_TOOL = r'''    <section class="section" id="gputool" aria-label="Graphi
         function refreshHint(){ $('gpbHint').textContent=(opt.preset!=='custom'?opt.preset.charAt(0).toUpperCase()+opt.preset.slice(1):'Custom')+' runs a '+opt.dur+'-second test at '+Math.round(opt.scale*100)+'% scale.'; }
 
         // ---------- benchmark run ----------
-        var running=false, raf=0, frames=[], startT=0, warmMs=800, phase='', internalPx=0, effSteps=0, bestGraph=[];
+        var running=false, raf=0, frames=[], startT=0, warmMs=1200, phase='', passes=1, sumMs=0, sumN=0, bestGraph=[];
         function setInternalSize(){
           // Fixed 1280x720 reference workload x render scale — makes scores comparable
           // across devices/screen sizes (a benchmark must test a fixed load), and is immune
           // to layout width. The canvas element is stretched to the stage by CSS.
           var base=1280, w=Math.round(base*opt.scale), h=Math.round(base*9/16*opt.scale);
           var maxW=2560; if(w>maxW){ h=Math.round(h*maxW/w); w=maxW; }
-          canvas.width=w; canvas.height=h; internalPx=w*h;
+          canvas.width=w; canvas.height=h;
           gl.viewport(0,0,w,h);
         }
-        function drawFrame(tSec){
+        /* One frame on screen = n drawings of the scene, and readPixels makes the card really finish them before we stop the
+           clock. n grows until a frame takes about 13 ms, so the score is what the CARD can do, not what the screen can show.
+           (Until 24 Dec 2026 it counted screen refreshes: an RTX 3090 on a 60 Hz screen came out "Entry-level" on Quick.)
+           Blending stops phone chips skipping the drawings that end up covered. */
+        var pix=new Uint8Array(4);
+        function drawFrame(tSec,n){
+          n=n||1; var a=performance.now();
+          gl.enable(gl.BLEND); gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);
           gl.uniform2f(uni.uRes,canvas.width,canvas.height);
-          gl.uniform1f(uni.uTime,tSec);
           gl.uniform1f(uni.uSteps,opt.quality);
           gl.uniform1f(uni.uShadow,opt.shadows?32:0);
           gl.uniform1f(uni.uAO,opt.ao?1:0);
           gl.uniform1f(uni.uReflect,opt.reflect?1:0);
           gl.uniform1f(uni.uGlow,opt.glow?1:0);
-          gl.drawArrays(gl.TRIANGLES,0,3);
+          for(var i=0;i<n;i++){ gl.blendColor(0,0,0,1/(i+1)); gl.uniform1f(uni.uTime,tSec+i*0.012/n); gl.drawArrays(gl.TRIANGLES,0,3); }
+          gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pix);
+          return performance.now()-a;
         }
-        function effectiveSteps(){ return opt.quality*(1+(opt.shadows?0.6:0)+(opt.ao?0.25:0)+(opt.reflect?0.9:0)); }
+        /* how heavy these settings are next to the Standard test (measured on an RTX 3090, 24 Dec 2026), so every test gives
+           the same card much the same score. REF = Standard scenes a second on that card, which therefore scores 10,000. */
+        var REF=2000;
+        function load(){ var q=opt.quality, f=q<=56?0.82+(q-32)/24*0.14:(q<=88?0.96+(q-56)/32*0.04:1+(q-88)/112*0.05);
+          return opt.scale*opt.scale*f*(opt.shadows?1:0.66)*(opt.ao?1:0.92)*(opt.reflect?2.38:1)*(opt.glow?1:0.98); }
 
         var graphEls=[];
         function buildGraph(){ var g=$('gpbGraph'); g.innerHTML=''; graphEls=[]; for(var i=0;i<48;i++){ var el=document.createElement('i'); g.appendChild(el); graphEls.push(el); } }
@@ -15597,23 +15594,21 @@ GPUBENCH_TOOL = r'''    <section class="section" id="gputool" aria-label="Graphi
 
         function start(){
           if(running) return; if(glLost){ try{ location.reload(); }catch(e){} }
-          running=true; frames=[]; bestGraph=[]; effSteps=effectiveSteps();
+          running=true; frames=[]; bestGraph=[]; sumMs=0; sumN=0; passes=1;
           $('gpbIdle').hidden=true; $('gpbHud').hidden=false; $('gpbResults').style.display='none';
           $('gpbStart').disabled=true; $('gpbStop').hidden=false;
           buildGraph(); setInternalSize();
           startT=performance.now(); phase='warm'; $('gpbPhase').textContent='Warming up';
-          var last=startT, fpsAccum=0, fpsCount=0, lastUi=startT;
+          var uiMs=0, uiN=0, lastUi=startT;
           function loop(now){
             if(!running) return;
-            var dt=now-last; last=now;
-            var tSec=(now-startT)/1000;
-            drawFrame(tSec);
-            var el=now-startT;
-            if(el>warmMs){ if(phase==='warm'){ phase='measure'; $('gpbPhase').textContent='Benchmarking'; }
-              frames.push(dt); }
+            var el=Math.max(0,now-startT), n=passes, ms=drawFrame(el/1000,n);
+            if(el>warmMs){ if(phase==='warm'){ phase='measure'; $('gpbPhase').textContent='Testing'; }
+              frames.push(n*1000/Math.max(ms,0.05)); sumMs+=ms; sumN+=n; }
+            if(ms<11) passes=Math.min(4000,Math.ceil(n*Math.min(2,13/Math.max(ms,1)))); else if(ms>20&&n>1) passes=Math.max(1,Math.floor(n*14/ms));
             // live UI ~ every 100ms
-            fpsAccum+=dt; fpsCount++;
-            if(now-lastUi>=100){ var f=1000/(fpsAccum/fpsCount); $('gpbFps').textContent=Math.round(f); pushGraph(f); fpsAccum=0; fpsCount=0; lastUi=now;
+            uiMs+=ms; uiN+=n;
+            if(now-lastUi>=100){ var f=uiN*1000/Math.max(uiMs,0.05); $('gpbFps').textContent=Math.round(f).toLocaleString(); pushGraph(f); uiMs=0; uiN=0; lastUi=now;
               $('gpbProg').style.width=Math.min(100,(el/(warmMs+opt.dur*1000))*100)+'%'; }
             if(el>=warmMs+opt.dur*1000){ finish(); return; }
             raf=requestAnimationFrame(loop);
@@ -15621,57 +15616,55 @@ GPUBENCH_TOOL = r'''    <section class="section" id="gputool" aria-label="Graphi
           raf=requestAnimationFrame(loop);
         }
         function stop(){ running=false; cancelAnimationFrame(raf); $('gpbStart').disabled=false; $('gpbStop').hidden=true; $('gpbHud').hidden=true; $('gpbIdle').hidden=false; }
+        function idle(h,p,b){ var I=$('gpbIdle'); I.hidden=false; I.querySelector('.gpb-t').textContent=h; I.querySelector('.gpb-x').textContent=p; var B=$('gpbStart2'); if(b) B.textContent=b; else B.hidden=true; }
 
         function finish(){
           running=false; cancelAnimationFrame(raf);
           $('gpbStart').disabled=false; $('gpbStop').hidden=true;
           $('gpbHud').hidden=true;
-          if(frames.length<8){ $('gpbIdle').hidden=false; $('gpbIdle').innerHTML='<p style="color:#e8c35a;font-weight:600">Not enough frames to score</p><p>Your device rendered too few frames to measure reliably. Try the <b>Quick</b> test or a lower render scale, and close other tabs.</p>'; return; }
-          var fpsArr=frames.map(function(d){ return 1000/d; });
-          var sum=0; for(var i=0;i<frames.length;i++) sum+=frames[i];
-          var avg=1000/(sum/frames.length);
-          var peak=Math.max.apply(null,fpsArr);
-          var sorted=fpsArr.slice().sort(function(a,b){ return a-b; });
-          var low1=sorted[Math.max(0,Math.floor(sorted.length*0.01))];
-          // throughput score: pixels x effective raymarch cost x avg fps
-          var work=internalPx*effSteps;
-          var score=Math.round(avg*work/1.0e6);
-          render(score,avg,low1,peak,frames.length);
+          if(frames.length<8){ idle('Too slow to score','It drew too few frames to measure fairly. Close other tabs, then try the Quick test.','Try again'); return; }
+          var avg=sumN*1000/Math.max(sumMs,0.05);
+          var sorted=frames.slice().sort(function(a,b){ return a-b; });
+          var low1=sorted[Math.max(0,Math.floor(sorted.length*0.01))], peak=sorted[sorted.length-1];
+          render(Math.max(1,Math.round(avg*load()/REF*10000)),avg,low1,peak,sumN);
         }
 
+        /* limits scaled from the RTX 3090 we ran (10,000) by the makers' published compute figures; printed on the page too */
         function tierFor(score){
-          if(score<1200) return {label:'Integrated / basic',col:'#9aa6c2'};
-          if(score<3500) return {label:'Entry-level',col:'#8fd4ff'};
-          if(score<7500) return {label:'Mainstream',col:'#37c2c2'};
-          if(score<15000) return {label:'High-end',col:'#00ce1b'};
-          return {label:'Enthusiast',col:'#e8c35a'};
+          if(score<500) return {label:'Integrated / basic',col:'#c9d8ee'};
+          if(score<1200) return {label:'Entry-level',col:'#8fd0ff'};
+          if(score<4000) return {label:'Mainstream',col:'#5fe0d6'};
+          if(score<8500) return {label:'High-end',col:'#46e08a'};
+          return {label:'Enthusiast',col:'#ffc54d'};
         }
-        function frameCapped(avg){ return opt.quality<130 && (Math.abs(avg-60)<2.5||Math.abs(avg-120)<3||Math.abs(avg-144)<3.5||Math.abs(avg-165)<4); }
         var lastResult=null;
         function render(score,avg,low1,peak,nframes){
           var tier=tierFor(score);
           $('gpbScore').textContent=score.toLocaleString();
           var tEl=$('gpbTier'); tEl.textContent=tier.label; tEl.style.color=tier.col;
-          $('gpbAvg').textContent=avg.toFixed(0); $('gpbLow').textContent=low1.toFixed(0); $('gpbPeak').textContent=peak.toFixed(0); $('gpbFrames').textContent=nframes.toLocaleString();
+          var N=function(v){ return Math.round(v).toLocaleString(); }; $('gpbAvg').textContent=N(avg); $('gpbLow').textContent=N(low1); $('gpbPeak').textContent=N(peak); $('gpbFrames').textContent=N(nframes);
           $('gpbVerdict').innerHTML=verdict(score,avg,tier);
           // best
-          var bestKey='gpb_best', prev=0; try{ prev=parseInt(localStorage.getItem(bestKey)||'0',10)||0; }catch(e){}
-          if(score>prev){ try{ localStorage.setItem(bestKey,String(score)); }catch(e){} $('gpbBest').textContent='New personal best! (previous: '+(prev?prev.toLocaleString():'none')+')'; }
-          else { $('gpbBest').textContent='Your best on this device: '+prev.toLocaleString()+(prev>score?' — try Extreme, or close other tabs.':''); }
+          var bestKey='gpb_best2', prev=0;   /* 2 = the scale from 24 Dec 2026 */ try{ prev=parseInt(localStorage.getItem(bestKey)||'0',10)||0; }catch(e){}
+          if(score>prev){ try{ localStorage.setItem(bestKey,String(score)); }catch(e){} $('gpbBest').textContent=prev?'Your best yet on this device. The last best was '+prev.toLocaleString()+'.':''; }
+          else { $('gpbBest').textContent='Your best on this device: '+prev.toLocaleString()+'.'; }
           lastResult={score:score,avg:avg,low1:low1,peak:peak,tier:tier.label,renderer:RENDERER,glver:GLVER,scale:opt.scale,quality:opt.quality};
-          $('gpbResults').style.display='grid'; $('gpbIdle').hidden=false;
+          $('gpbResults').style.display='grid'; idle('Your score is just below','Change the settings and run it again to compare.','Test again');
           window.ttToolDone&&window.ttToolDone("graphics-card-benchmark");
-          $('gpbResults').scrollIntoView({behavior:'smooth',block:'nearest'});
+          $('gpbResults').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
         }
+        /* the words follow the label above them: they used to have limits of their own, so a card could be "Entry-level" on
+           the badge and "Mainstream" in the text underneath (fixed 24 Dec 2026) */
         function verdict(score,avg,tier){
-          var s='<h4>What this means</h4>';
-          if(score<800){ s+='<p>Your graphics sit in <b>integrated / basic</b> territory &mdash; perfect for everyday work, web, email, video calls and office apps, and light photo editing. It&rsquo;ll struggle with modern 3D games, 4K video editing or heavy 3D/CAD work.</p>'; }
-          else if(score<2500){ s+='<p><b>Entry-level</b> graphics &mdash; comfortable for everyday use, older or lighter games at modest settings, and casual creative work. A dedicated card would transform gaming and creative performance.</p>'; }
-          else if(score<6000){ s+='<p><b>Mainstream</b> graphics &mdash; a solid all-rounder that handles 1080p gaming, photo and video editing and most creative apps well. A good balance of power and value.</p>'; }
-          else if(score<12000){ s+='<p><b>High-end</b> graphics &mdash; strong for 1440p gaming, 4K video editing, 3D rendering and demanding creative and engineering workloads. This is a capable machine.</p>'; }
+          var s='<h3>What this means</h3>', t=tier.label;
+          if(t==='Integrated / basic'){ s+='<p>Your graphics sit in <b>integrated / basic</b> territory &mdash; perfect for everyday work, web, email, video calls and office apps, and light photo editing. It&rsquo;ll struggle with modern 3D games, 4K video editing or heavy 3D/CAD work.</p>'; }
+          else if(t==='Entry-level'){ s+='<p><b>Entry-level</b> graphics &mdash; comfortable for everyday use, older or lighter games at modest settings, and casual creative work. A dedicated card would transform gaming and creative performance.</p>'; }
+          else if(t==='Mainstream'){ s+='<p><b>Mainstream</b> graphics &mdash; a solid all-rounder that handles 1080p gaming, photo and video editing and most creative apps well. A good balance of power and value.</p>'; }
+          else if(t==='High-end'){ s+='<p><b>High-end</b> graphics &mdash; strong for 1440p gaming, 4K video editing, 3D rendering and demanding creative and engineering workloads. This is a capable machine.</p>'; }
           else { s+='<p><b>Enthusiast</b>-class graphics &mdash; top-tier performance for 4K gaming, real-time 3D, video production and AI workloads. Not much will slow this down.</p>'; }
-          if(frameCapped(avg)){ s+='<p style="color:#e8c35a;font-size:.9rem"><b>Looks like your frame rate hit your screen&rsquo;s refresh-rate cap.</b> Your graphics card may be faster than this score shows &mdash; run the <b>Extreme</b> test to push past the cap and measure its true ceiling.</p>'; }
-          s+='<p style="color:var(--muted,#9aa6c2);font-size:.86rem;margin-bottom:0">Averaged <b>'+avg.toFixed(0)+' FPS</b> in this browser test. Remember: this is an <em>indicative</em> WebGL benchmark &mdash; browser, drivers, laptop power mode, thermals and other open tabs all affect it. It&rsquo;s a fun relative guide, not a lab-grade score like 3DMark.</p>';
+          s+='<p>For scale: the NVIDIA RTX 3090 we tested scores about <b>10,000</b>, so yours has '+(score>=20000?'about <b>'+(score/10000).toFixed(1)+' times</b> its power':score>=8600&&score<=11800?'<b>about the same</b> power':score>11800?'<b>more</b> power than that':'about <b>'+(score>=100?Math.round(score/100)+'%</b> of its power':'<b>1%</b> of its power or less'))+'.</p>';
+          if(/intel|radeon\(tm\) graphics|radeon graphics|vega \d/i.test(RENDERER)&&!/arc/i.test(RENDERER)) s+='<p><b>Got a separate graphics card as well?</b> This test ran on the basic one built into the processor. In Windows, open <b>Settings &gt; System &gt; Display &gt; Graphics</b>, choose your browser, pick <b>High performance</b>, then reopen the browser and test again.</p>';
+          s+='<p style="margin-bottom:0">It drew the scene <b>'+Math.round(avg).toLocaleString()+'</b> times a second. Your browser, drivers, laptop power mode, heat and other open tabs all make a difference, so treat it as a guide, not a lab score like 3DMark.</p>';
           return s;
         }
 
@@ -15697,19 +15690,20 @@ GPUBENCH_TOOL = r'''    <section class="section" id="gputool" aria-label="Graphi
         });
 
         $('gpbStart').addEventListener('click',start);
+        $('gpbStart2').addEventListener('click',start);
         $('gpbStop').addEventListener('click',stop);
+        /* "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)" -> "NVIDIA GeForce RTX 3090" */
+        function tidy(r){ r=String(r||'').replace(/, or similar$/,''); var m=/^ANGLE \((.*)\)$/.exec(r); if(m){ var p=m[1].split(', '); r=p.length>1?p[1]:p[0]; }
+          return r.replace(/\s*\(0x[0-9a-f]+\)/ig,'').replace(/\s*\b(Direct3D|D3D|OpenGL|Vulkan)\w*.*$/i,'').replace(/\((R|TM)\)/ig,'').replace(/^ANGLE Metal Renderer: /,'').replace(/\s+/g,' ').trim()||String(r); }
 
         // ---------- boot ----------
         function boot(){
           if(!initGL()||!buildProgram()){
-            $('gpbIdle').innerHTML='<p style="color:var(--red,#ff6b6b);font-weight:600">WebGL isn&rsquo;t available</p><p>Your browser has WebGL disabled or blocked, so the 3D benchmark can&rsquo;t run. Enable hardware acceleration, or try a different browser.</p>';
-            $('gpbStart').disabled=true; $('gpbGpu').innerHTML='<span>Graphics acceleration unavailable in this browser.</span>'; return;
+            idle('The test can’t run in this browser','3D graphics (WebGL) are switched off. Turn on “hardware acceleration” in your browser’s settings, or try another browser.','');
+            $('gpbStart').disabled=true; $('gpbGpu').innerHTML='<span>Your browser isn&rsquo;t using your graphics card.</span>'; return;
           }
-          var maxTex=0; try{ maxTex=gl.getParameter(gl.MAX_TEXTURE_SIZE); }catch(e){}
-          var g=$('gpbGpu'); g.innerHTML='';
-          var line=document.createElement('span'); line.innerHTML='Graphics: <b>'+(RENDERER?escapeHtml(RENDERER):'hidden by your browser')+'</b>'; g.appendChild(line);
-          var c1=document.createElement('span'); c1.className='gpb-chip'; c1.textContent=GLVER; g.appendChild(c1);
-          if(maxTex){ var c2=document.createElement('span'); c2.className='gpb-chip'; c2.textContent=maxTex+'px max'; g.appendChild(c2); }
+          RENDERER=tidy(RENDERER);
+          var g=$('gpbGpu'); g.innerHTML='<span>Your graphics card: <b>'+(RENDERER?escapeHtml(RENDERER):'your browser keeps the name private')+'</b></span>';
           applyPreset('standard');
           // draw one still frame so the stage isn't black
           setInternalSize(); drawFrame(0.6);
@@ -15727,20 +15721,20 @@ def graphics_card_benchmark():
             "with a graphics score, live FPS, 1% lows, advanced testing options and honest, plain-English advice. "
             "Nothing to install. From 365 Techies, Dorset &mdash; Windows specialists.")
     faqs = [
-      ("How does this graphics benchmark work?", "It renders a demanding real-time 3D scene in your browser using WebGL &mdash; the same technology games use &mdash; and measures how many frames per second your graphics card can push through it. From that it works out a graphics score, your average and 1% low frame rates, and roughly how your GPU compares. It&rsquo;s all measured live on your own machine; nothing is installed or uploaded."),
+      ("How does this graphics benchmark work?", "It draws a demanding 3D scene in your browser using WebGL &mdash; the web&rsquo;s way of using your graphics card &mdash; and counts how many times a second the card can finish it. Your screen&rsquo;s refresh rate doesn&rsquo;t hold the score back. From that you get a graphics score, your average and slowest frame rates, and how your card compares: an NVIDIA RTX 3090 scores about 10,000. It&rsquo;s all measured live on your own machine; nothing is installed or uploaded."),
       ("How accurate is it? Can I compare it to 3DMark?", "Treat it as an <em>indicative, relative</em> guide rather than a lab-grade result. Browser, graphics drivers, laptop power mode, thermals and other open tabs all affect it, and every benchmark uses its own scale &mdash; so don&rsquo;t compare the number directly with 3DMark, Unigine or Geekbench. Compare your machine against our tiers, or re-run it after a driver update or upgrade to see the change."),
       ("Is it safe? Will it harm my computer?", "Completely safe. It simply makes your graphics card work hard for a few seconds &mdash; exactly like playing a game. The fan may spin up; that&rsquo;s normal and stops the moment the test ends. Nothing is installed, downloaded or sent anywhere."),
       ("How hot should my graphics card get?", "Most cards run at about 60 to 85&deg;C under a heavy load such as a game or this benchmark, and 30 to 50&deg;C when idle. Each has its own limit where it starts slowing itself down &mdash; 93&deg;C for an RTX 3090, for example. Task Manager&rsquo;s Performance tab shows a separate card&rsquo;s temperature; <a href=\"#in-the-app\">how hot should your graphics card get?</a> below has the detail."),
       ("Why does it say my graphics card is &lsquo;hidden&rsquo;?", "Some browsers, and stricter privacy settings, mask the exact graphics-chip name to reduce tracking. The benchmark still runs perfectly and your score is unaffected &mdash; we just can&rsquo;t print the card&rsquo;s name on your score card."),
-      ("My score looks capped or lower than expected &mdash; why?", "The most common reason is your screen&rsquo;s refresh rate capping the frame rate (often 60 FPS) &mdash; run the <b>Extreme</b> test to push past it. On a laptop, plug it in and set Windows to Best Performance, because battery-saver throttles the GPU hard. Close other tabs and apps, and make sure hardware acceleration is switched on in your browser."),
+      ("Why is my score lower than I expected?", "Look at the card&rsquo;s name above the test first. Many laptops have two: a basic one built into the processor and a faster NVIDIA or AMD card, and Windows may have given your browser the basic one. In Windows, open <b>Settings &gt; System &gt; Display &gt; Graphics</b>, choose your browser, pick <b>High performance</b>, then reopen the browser. After that, plug the laptop in, set the power mode to Best performance, close other tabs and apps, and check that hardware acceleration is switched on in your browser."),
       ("Does it work on laptops, Macs and phones?", "Yes &mdash; any device with a modern browser. Laptops throttle on battery, so plug in for a fair result. Phones and tablets score much lower than desktops, which is completely normal &mdash; it&rsquo;s a fun way to see the gap. We&rsquo;re Windows specialists, so our advice is tuned with Windows PCs in mind."),
-      ("What do the advanced options do?", "<b>Render scale</b> changes the resolution the scene is drawn at (higher is harder on the GPU&rsquo;s fill rate). <b>Detail / quality</b> controls how much work each pixel does. The <b>effects</b> &mdash; soft shadows, ambient occlusion, reflections and glow &mdash; each add realistic load, just like game settings. Turn everything up for a proper stress test."),
+      ("What do the advanced options do?", "<b>Picture size</b> changes the resolution the scene is drawn at (bigger is harder work). <b>Detail / quality</b> controls how much work each pixel does. The <b>effects</b> &mdash; soft shadows, ambient occlusion, reflections and glow &mdash; each add realistic load, just like game settings. Turn everything up for a proper stress test."),
       ("My graphics card is too slow &mdash; what are my options?", "It depends what you need it for. Sometimes the fix is free (updated drivers, better cooling, the right power mode); sometimes it&rsquo;s a graphics-card upgrade or a new machine built around what you actually do. We&rsquo;ll give you an honest steer &mdash; <a href=\"/contact/\">book a chat</a>, try our <a href=\"/custom-pc-builder/\">custom PC builder</a>, or see our <a href=\"/threadripper-workstations/\">workstation builds</a>."),
     ]
     content = "\n".join([
       hero(bc("Graphics Card Benchmark"), "// LIVE GPU BENCHMARK",
            'How powerful is your <em class="grad grad--cyan">graphics card?</em>',
-           "A demanding real-time 3D scene renders live in your browser while we measure how many frames your GPU can push &mdash; with a graphics score, live FPS, advanced stress-testing options and honest advice. Nothing to install, completely safe, and fun to watch.",
+           "A heavy 3D scene, drawn live in your browser, with a graphics score at the end and what it means in plain English. Nothing to install, completely safe, and fun to watch.",
            cta1=("Start the Benchmark", "#gputool"), cta2=("Build a PC", "/custom-pc-builder/"),
            chips=["Live 3D test","Advanced options","Share your score"]),
       GPUBENCH_TOOL,
@@ -15751,7 +15745,7 @@ def graphics_card_benchmark():
           <h2 class="section-title section-title--center" data-title>Your graphics, in plain English<span class="title-underline title-underline--center"></span></h2>
         </div>
         <div class="tile-grid" data-stagger>
-{tiles([("monitor","Integrated / basic","Perfect for everyday work, web, email, video calls and office apps. Modern 3D games and 4K editing will struggle &mdash; but that&rsquo;s rarely what these machines are for."),("spark","Entry-level","Comfortable for everyday use, lighter or older games and casual creative work. A dedicated card would lift gaming and creative performance a lot."),("bolt","Mainstream","A solid all-rounder &mdash; 1080p gaming, photo and video editing and most creative apps run well. A great balance of power and value."),("check","High-end","Strong for 1440p gaming, 4K video editing, 3D rendering and demanding creative and engineering work. A genuinely capable machine."),("gift","Enthusiast","Top-tier performance for 4K gaming, real-time 3D, video production and local AI workloads. Not much will slow this down."),("shield","Score isn&rsquo;t everything","Drivers, cooling, dust, laptop power mode and thermals all matter. A graphics card that benches low is often fixable, not finished &mdash; ask us before you replace it.")])}
+{tiles([("monitor","Integrated / basic","<b>Under 500.</b> Perfect for everyday work, web, email, video calls and office apps. Modern 3D games and 4K editing will struggle &mdash; but that&rsquo;s rarely what these machines are for."),("spark","Entry-level","<b>500 to 1,200.</b> Comfortable for everyday use, lighter or older games and casual creative work. A dedicated card would lift gaming and creative performance a lot."),("bolt","Mainstream","<b>1,200 to 4,000.</b> A solid all-rounder &mdash; 1080p gaming, photo and video editing and most creative apps run well. A great balance of power and value."),("check","High-end","<b>4,000 to 8,500.</b> Strong for 1440p gaming, 4K video editing, 3D rendering and demanding creative and engineering work. A genuinely capable machine."),("gift","Enthusiast","<b>8,500 and up.</b> Top-tier performance for 4K gaming, real-time 3D, video production and local AI workloads. Not much will slow this down. An NVIDIA RTX 3090 scores about 10,000."),("shield","Score isn&rsquo;t everything","Drivers, cooling, dust, laptop power mode and thermals all matter. A graphics card that benches low is often fixable, not finished &mdash; ask us before you replace it.")])}
         </div>
       </div>
     </section>''',
@@ -17559,56 +17553,36 @@ def pricing_page():
       <div class="wrap"><div class="prhead__in">
         <nav class="breadcrumb" aria-label="Breadcrumb">{bc("Pricing")}</nav>
         <h1 class="prhead__h">Simple, honest <em class="grad grad--green">pricing</em></h1>
-        <p class="prhead__lede">We publish our prices, so there&rsquo;s no &ldquo;request a quote&rdquo; and no sales call. Rolling monthly plans with no long contracts and no hidden fees, plus one-off help when you need it.</p>
+        <p class="prhead__lede">Our prices are here for you to see, with no sales call. Monthly plans with no contract and no hidden fees, plus one-off help when you need it.</p>
         <p class="prhead__trust mono"><a href="/reviews/">&#9733; Rated 4.9 on Google</a><span>Family-run since 1995</span><span>Cancel anytime</span></p>
         <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed __LASTMOD_HUMAN__</p>
       </div></div>
     </section>"""
     cards = """    <section class="section prmain" aria-label="Prices">
       <div class="wrap">
-        <div class="prcards">
-          <article class="prcard">
-            <h2 class="prcard__name">Home Support</h2>
-            <p class="prcard__for">For homes and families</p>
-            <p class="prcard__price"><b>&pound;18.25</b></p>
-            <p class="prcard__per">a month per person, per computer</p>
-            <ul><li>Friendly remote support</li><li>A full service every 6 weeks</li><li>Security &amp; backup checks</li><li>Wi-Fi, printer &amp; email help</li></ul>
-            <a class="button secondary" href="/home-it-support-plans/">See home plans</a>
-          </article>
+        <div class="plan-grid plan-grid--4">
+""" + bp._PU.card("Home Support", "For homes and families.", bp._PU.HOME, "per person, per computer",
+                  ["Friendly remote support", "A full service every 6 weeks", "A written report each time", "Security &amp; backup checks", "Wi-Fi, printer &amp; email help"],
+                  "See home plans", "/home-it-support-plans/", note="No contract. Cancel any time.", h="h2") + """
           <!-- MOST POPULAR: Home + Microsoft 365 (owner, 28 Sep 2026). Home outsells business; within home, this one. -->
-          <article class="prcard prcard--pop">
-            <span class="prcard__tag">MOST POPULAR</span>
-            <h2 class="prcard__name">Home + Microsoft 365</h2>
-            <p class="prcard__for">Home Support with Microsoft 365 at &pound;4.85 a user</p>
-            <p class="prcard__price"><b>&pound;23.10</b></p>
-            <p class="prcard__per">a month per person, per computer</p>
-            <ul><li>Everything in Home Support</li><li>Microsoft 365: Outlook and the Office apps</li></ul>
-            <a class="button primary" href="/home-it-support-plans/">See home plans</a>
-          </article>
-          <article class="prcard">
-            <h2 class="prcard__name">Business</h2>
-            <p class="prcard__for">For sole traders and small businesses</p>
-            <p class="prcard__price"><small>from</small><b>&pound;24.38</b></p>
-            <p class="prcard__per">a month per person, per computer</p>
-            <ul><li>Remote fixes included</li><li>Ongoing maintenance</li><li>Cybersecurity &amp; backups managed</li><li>On-site help in Dorset</li><li>With Microsoft 365: <a href="/business-it-support-plans/#bundles">Business Care from &pound;""" + _swo_order.bundle_price("business-care") + """</a></li></ul>
-            <a class="button secondary" href="/business-it-support-plans/">See business plans</a>
-          </article>
-          <article class="prcard">
-            <h2 class="prcard__name">One-off help</h2>
-            <p class="prcard__for">A repair or a project, with no subscription</p>
-            <p class="prcard__price prcard__price--word"><b>Quoted first</b></p>
-            <p class="prcard__per">priced and agreed before any work starts</p>
-            <ul><li>Remote fixes usually &pound;60, agreed first</li><li>No-fix-no-fee repairs</li><li>12-month repair warranty</li><li>Never a surprise bill</li></ul>
-            <a class="button secondary" href="/contact/">Ask for a quote</a>
-            <p class="prcard__alt"><a href="/book-service/">or book a repair online</a></p>
-          </article>
+""" + bp._PU.card("Home + Microsoft 365", "Home Support with Outlook, Word and Excel.", bp._PU.HOME_M365, "per person, per computer",
+                  ["<strong>Everything in Home Support</strong>", "One Microsoft 365 licence", "Outlook email &amp; Office apps", "Microsoft 365 set up &amp; supported"],
+                  "See home plans", "/home-it-support-plans/", note="Extra licences are &pound;4.85 a month each.", top=True, h="h2") + """
+""" + bp._PU.card("Business", "For sole traders and small businesses.", "24.38", "per person, per computer",
+                  ["Remote fixes included", "A full service every 6 weeks", "Cybersecurity &amp; backups managed", "On-site help in Dorset", 'With Microsoft 365: <a href="/business-it-support-plans/#bundles">Business Care from &pound;' + _swo_order.bundle_price("business-care") + "</a>"],
+                  "See business plans", "/business-it-support-plans/", note="We confirm your price before you start.", frm=True, h="h2") + """
+""" + bp._PU.card("One-off help", "A repair or a project, with no subscription.", "Quoted first", "agreed before any work starts",
+                  ["Remote fixes usually &pound;60", "No-fix-no-fee repairs", "12-month repair warranty", "Free collection across Dorset"],
+                  "Ask for a quote", "/contact/", note='Or <a href="/book-service/">book a repair online</a>', h="h2") + """
         </div>
-        <p class="prnote">Not sure which fits? Try the 30-second <a href="/plan-finder/">Plan Finder</a>, see <a href="/monthly-it-support/">how monthly support works</a>, or call <a href="tel:+441202775566">01202 775566</a>.</p>
+        <p class="prnote">Not sure which fits? Try the 30-second <a href="/plan-finder/">Plan Finder</a>, add it up with the <a href="/cost-calculator/">cost calculator</a>, read <a href="/it-support-cost-guide/">what IT support costs and why</a>, see <a href="/monthly-it-support/">how monthly support works</a>, or call <a href="tel:+441202775566">01202 775566</a>.</p>
       </div>
 """ + _PRICING_CSS + """
     </section>"""
-    more = """    <p class="prmore">More: <a href="/why-choose-365-techies/">why choose us</a> &middot; <a href="/switching-it-provider/">switching is easy</a> &middot; <a href="/service-level-agreement/">our Service Level Agreement</a></p>"""
-    content = "\n".join([head, cards, '    <section class="section" aria-label="Compare plans">\n      <div class="wrap">\n        <p class="eyebrow eyebrow--center mono" data-reveal>// COMPARE PLANS</p>\n        <h2 class="section-title section-title--center" data-title>What&rsquo;s included, at a glance<span class="title-underline title-underline--center"></span></h2>\n        <div class="cmp-wrap" tabindex="0" role="group" aria-label="Comparison table (scrolls sideways on a small screen)" data-reveal>\n          <table class="cmp-table">\n            <thead><tr><th>Feature</th><th>Home Support</th><th>Home + Microsoft 365</th><th>Business</th></tr></thead>\n            <tbody>\n              <tr><th>Friendly remote support</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Full service every 6 weeks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td>Ongoing</td></tr>\n              <tr><th>Security &amp; backup checks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Wi-Fi, printer &amp; email help</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Microsoft 365 (Outlook &amp; Office apps)</th><td class="no">&ndash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Priced per computer</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Cybersecurity &amp; backups managed</th><td>Advice</td><td>Advice</td><td class="yes">&#10003;</td></tr>\n              <tr><th>On-site help (Dorset)</th><td>On request</td><td>On request</td><td class="yes">&#10003;</td></tr>\n              <tr class="cmp-price"><th>From</th><td>&pound;18.25<span>/mo per computer</span></td><td>&pound;23.10<span>/mo per computer</span></td><td>from &pound;24.38<span>/mo per computer</span></td></tr>\n              <tr class="cmp-cta"><td></td><td><a href="/home-it-support-plans/">Home plans</a></td><td><a href="/home-it-support-plans/">Home plans</a></td><td><a href="/business-it-support-plans/">Business plans</a></td></tr>\n            </tbody>\n          </table>\n        </div>\n        <p class="cmp-foot mono" data-reveal>Full response targets are set out in our <a href="/service-level-agreement/">Service Level Agreement</a>. Not sure which fits? Try the <a href="/plan-finder/">Plan Finder</a>.</p>\n      </div>\n    </section>\n', '    <section class="section section--alt" aria-label="What is included">\n      <div class="wrap">\n        <p class="eyebrow eyebrow--center mono" data-reveal>// NO SURPRISES</p>\n        <h2 class="section-title section-title--center" data-title>What&rsquo;s included vs charged separately<span class="title-underline title-underline--center"></span></h2>\n        <div class="incl-grid" data-stagger>\n          <div class="incl incl--yes">\n            <h3>Included in your plan</h3>\n            <ul>\n              <li>Friendly remote support</li>\n              <li>Regular maintenance &amp; health checks</li>\n              <li>Security &amp; backup setup and monitoring</li>\n              <li>Microsoft 365 support (on relevant plans)</li>\n              <li>Honest, jargon-free advice whenever you need it</li>\n              <li>No call-out fee for remote help</li>\n              <li>Your own 365 dashboard: backups, health and your next visit on one screen (<a href="/join/">try it free</a>; demos for <a href="/next-gen-home-dashboards/">homes</a> and <a href="/custom-wifi-dashboards/">businesses</a>)</li>\n            </ul>\n          </div>\n          <div class="incl incl--sep">\n            <h3>Quoted separately (so there are no surprises)</h3>\n            <ul>\n              <li>New hardware &amp; software licences</li>\n              <li>Large one-off projects &amp; migrations</li>\n              <li>On-site visits outside your plan</li>\n              <li>Third-party or specialist supplier costs</li>\n            </ul>\n          </div>\n        </div>\n        <p class="cmp-foot mono" data-reveal>We always agree any extra cost with you up front &mdash; never a surprise bill.</p>\n        <p class="lede lede--center" data-reveal style="margin-top:1.2rem">Need a <strong>website</strong> too? A new one is ' + _wp.P_NEW + ', revamping an old one is ' + _wp.REVAMP_LINE + ', and hosting, changes and Google work are ' + _wp.P_MONTHLY + ' a month. <a href="/web-care/" style="text-decoration:underline">See the website prices</a>.</p>\n      </div>\n    </section>\n', more])
+    more = """    <p class="prmore">More: <a href="/why-choose-365-techies/">why choose us</a> &middot; <a href="/switching-it-provider/">switching is easy</a> &middot; <a href="/service-level-agreement/">our Service Level Agreement</a></p>
+""" + bp.cta("Still weighing it up? Ring us", "Tell us what you&rsquo;ve got and what bothers you about it. We&rsquo;ll tell you what we&rsquo;d do, what it would cost, and whether you need us at all.",
+             ("Call 01202 775566", "tel:+441202775566"), ("Send us a message", "/contact/"), whats_next=True)
+    content = "\n".join([head, cards, '    <section class="section" aria-label="Compare plans">\n      <div class="wrap">\n        <p class="eyebrow eyebrow--center mono" data-reveal>// COMPARE PLANS</p>\n        <h2 class="section-title section-title--center" data-title>What&rsquo;s included, at a glance<span class="title-underline title-underline--center"></span></h2>\n        <div class="cmp-wrap" tabindex="0" role="group" aria-label="Comparison table (scrolls sideways on a small screen)" data-reveal>\n          <table class="cmp-table cmp-table--fit">\n            <thead><tr><th>Feature</th><th>Home Support</th><th>Home + Microsoft 365</th><th>Business</th></tr></thead>\n            <tbody>\n              <tr><th>Friendly remote support</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Full service every 6 weeks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Written report after each service</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n             <tr><th>Security &amp; backup checks</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Wi-Fi, printer &amp; email help</th><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Microsoft 365 (Outlook &amp; Office apps)</th><td class="no">&ndash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>\n              <tr><th>Cybersecurity &amp; backups managed</th><td>Advice</td><td>Advice</td><td class="yes">&#10003;</td></tr>\n              <tr><th>On-site help (Dorset)</th><td>On request</td><td>On request</td><td class="yes">&#10003;</td></tr>\n              <tr class="cmp-price"><th>From</th><td>&pound;18.25<span>/mo per computer</span></td><td>&pound;23.10<span>/mo per computer</span></td><td>from &pound;24.38<span>/mo per computer</span></td></tr>\n              <tr class="cmp-cta"><td></td><td><a href="/home-it-support-plans/">Home plans</a></td><td><a href="/home-it-support-plans/">Home plans</a></td><td><a href="/business-it-support-plans/">Business plans</a></td></tr>\n            </tbody>\n          </table>\n        </div>\n        <p class="cmp-foot mono" data-reveal>Full response targets are set out in our <a href="/service-level-agreement/">Service Level Agreement</a>. Not sure which fits? Try the <a href="/plan-finder/">Plan Finder</a>.</p>\n      </div>\n    </section>\n', '    <section class="section section--alt" aria-label="What is included">\n      <div class="wrap">\n        <p class="eyebrow eyebrow--center mono" data-reveal>// NO SURPRISES</p>\n        <h2 class="section-title section-title--center" data-title>What&rsquo;s included vs charged separately<span class="title-underline title-underline--center"></span></h2>\n        <div class="incl-grid" data-stagger>\n          <div class="incl incl--yes">\n            <h3>Included in your plan</h3>\n            <ul>\n              <li>Friendly remote support</li>\n              <li>Regular maintenance &amp; health checks</li>\n              <li>Security &amp; backup setup and monitoring</li>\n              <li>Microsoft 365 support (on relevant plans)</li>\n              <li>Honest, jargon-free advice whenever you need it</li>\n              <li>No call-out fee for remote help</li>\n              <li>Your own 365 dashboard: backups, health and your next visit on one screen (<a href="/join/">try it free</a>; demos for <a href="/next-gen-home-dashboards/">homes</a> and <a href="/custom-wifi-dashboards/">businesses</a>)</li>\n            </ul>\n          </div>\n          <div class="incl incl--sep">\n            <h3>Quoted separately (so there are no surprises)</h3>\n            <ul>\n              <li>New hardware &amp; software licences</li>\n              <li>Large one-off projects &amp; migrations</li>\n              <li>On-site visits outside your plan</li>\n              <li>Third-party or specialist supplier costs</li>\n            </ul>\n          </div>\n        </div>\n        <p class="cmp-foot mono" data-reveal>We always agree any extra cost with you up front &mdash; never a surprise bill.</p>\n        <p class="lede lede--center" data-reveal style="margin-top:1.2rem">Need a <strong>website</strong> too? A new one is ' + _wp.P_NEW + ', revamping an old one is ' + _wp.REVAMP_LINE + ', and hosting, changes and Google work are ' + _wp.P_MONTHLY + ' a month. <a href="/web-care/" style="text-decoration:underline">See the website prices</a>.</p>\n      </div>\n    </section>\n', more])
     def schema(s, _d=desc):
         return graph([crumb(s, "Pricing"), webpage(s, "Pricing", _d)])
     add(slug=slug, title="Pricing | 365 Techies", desc=desc, og_title="Pricing | 365 Techies", schema=schema, content=content)
@@ -18565,36 +18539,12 @@ info_page(
           <p class="lede lede--center" data-reveal>Every remote job is quoted up front on difficulty and time. Here&rsquo;s how a one-off fix compares with being on our monthly support.</p>
         </div>
         <div class="plan-grid">
-          <article class="plan-card">
-            <p class="plan-card__tag mono">ONE-OFF REMOTE FIX</p>
-            <h3>Pay as you go</h3>
-            <p class="plan-card__desc">No plan needed. A senior techie connects and checks the problem <strong>free</strong>, gives you a realistic quote, and agrees it with you before any chargeable work.</p>
-            <p class="plan-card__price"><span class="from mono">USUALLY</span> &pound;60<span class="per">per remote job</span></p>
-            <ul class="plan-card__features">
-              <li>Covers up to an hour &mdash; a longer job is quoted before we carry on</li>
-              <li>You watch every step; access ends the moment we&rsquo;re done</li>
-              <li><strong>30 days&rsquo; follow-up remote support</strong> on the same issue, included</li>
-              <li>A <strong>free system health check at 30 days</strong> to make sure all is well</li>
-            </ul>
-            <p class="mono" style="margin:1rem 0 0;padding:.75rem .9rem;border:1px dashed rgba(125,170,220,.32);border-radius:11px;font-size:.76rem;line-height:1.55;color:var(--muted)">Fixed price &mdash; a full <strong style="color:var(--ink)">Windows reinstall or upgrade to Windows 11</strong>, with all your data backed up, however long it takes: <strong style="color:var(--cyan)">&pound;60</strong></p>
-            <a href="/sos/" class="button secondary plan-card__cta" target="_blank" rel="noopener">Start a Remote Fix</a>
-          </article>
-          <article class="plan-card plan-card--business">
-            <p class="plan-card__badge mono">&#9733; BEST VALUE</p>
-            <p class="plan-card__tag mono">ON MONTHLY SUPPORT</p>
-            <h3>On a plan</h3>
-            <p class="plan-card__desc">Once everything&rsquo;s working, your plan keeps it that way &mdash; proactively maintained, problem- and hassle-free. A bit like servicing a car.</p>
-            <p class="plan-card__price"><span class="from mono">FROM</span> &pound;18.25<span class="per">/mo per person, per computer</span></p>
-            <ul class="plan-card__features">
-              <li><strong>Full computer health check &amp; service included</strong></li>
-              <li>A full service <strong>every 6 weeks</strong> to keep it running sweet</li>
-              <li><strong>Priority</strong> support &mdash; just call and jump the queue</li>
-              <li>Fully-managed servicing on set days &mdash; change it any time</li>
-              <li><strong>Loyalty promise:</strong> if something does go wrong, any work you need is <strong>discounted</strong></li>
-              <li><strong>Business plans:</strong> remote fixes included</li>
-            </ul>
-            <a href="/monthly-it-support/" class="button primary plan-card__cta">See Plans &amp; Prices</a>
-          </article>
+''' + bp._PU.card("Pay as you go", "No plan needed. A senior techie connects and checks the problem <strong>free</strong>, gives you a realistic quote, and agrees it with you before any chargeable work.",
+                      "60", "agreed with you before we start", ["Covers up to an hour. A longer job is quoted before we carry on", "You watch every step, and access ends the moment we&rsquo;re done", "<strong>30 days&rsquo; follow-up remote support</strong> on the same issue, included", "A <strong>free system health check at 30 days</strong> to make sure all is well"],
+                      "Start a remote fix", "/sos/", note="A Windows reinstall or an upgrade to Windows 11, with your data backed up, is a fixed &pound;60 however long it takes.", frm=True, frm_word="usually", unit="a job") + '''
+''' + bp._PU.card("On a plan", "Once everything&rsquo;s working, your plan keeps it that way, with problems headed off before they start. A bit like servicing a car.",
+                      bp._PU.HOME, "per person, per computer", ["Full computer health check &amp; service included", "A full service <strong>every 6 weeks</strong> to keep it running sweet", "<strong>Priority</strong> support: just call and jump the queue", "Servicing on set days, which you can change any time", "If something does go wrong, any work you need is <strong>discounted</strong>", "<strong>Business plans:</strong> remote fixes included"],
+                      "See plans &amp; prices", "/monthly-it-support/", note="No contract. Cancel any time.", frm=True, top=True, badge="Best value") + '''
         </div>
       </div>
     </section>
@@ -21587,6 +21537,19 @@ def _crumb3(slug, l3):
         {"@type": "ListItem", "position": 2, "name": "IT Jargon Buster", "item": SITE + "/it-jargon-buster/"},
         {"@type": "ListItem", "position": 3, "name": l3, "item": f"{SITE}/{slug}/"}]}
 
+def _as_para(x):
+    return x if x.lstrip().startswith("<p") else f"<p>{x}</p>"
+
+def _glossary_meaning(d):
+    """The first sentence of the explanation, for the line under the heading. The 20 pages all opened with the same words
+    ("RAM, explained in plain English: what it means, why it matters...") and made people scroll for what the thing IS."""
+    m = re.match(r'\s*<p>(.*?)</p>', d["plainEnglish"], re.S)
+    _one = r'(?:<[^>]+>|[^<.]|\.(?!\s|$))+\.'
+    first = re.match(rf'({_one})(?:\s|$)', m.group(1), re.S) if m else None
+    if first and "stands for" in first.group(1) and len(first.group(1)) < 80:   # BIOS: the name alone explains nothing
+        first = re.match(rf'({_one}\s+{_one})(?:\s|$)', m.group(1), re.S) or first
+    return re.sub(r'\s+', ' ', first.group(1)).strip() if first else ""
+
 def glossary_spoke_page(d):
     term = d["term"]
     slug = "it-jargon-buster/" + d["slug"]
@@ -21600,11 +21563,12 @@ def glossary_spoke_page(d):
     inner = (f'          <h2>In plain English</h2>\n{d["plainEnglish"]}\n'
              f'          <h2>Why it matters</h2>\n{d["whyItMatters"]}\n'
              f'          <h2>What to do</h2>\n{d["whatToDo"]}\n'
+             f'          <h2>{d["faqQ"]}</h2>\n{_as_para(d["faqA"])}\n'   # 24 Dec 2026: this question was only in the hidden data
              f'          <h2>How 365 Techies can help</h2>\n{d["how365Helps"]}\n'
              f'          {rel_html}')
     content = "\n".join([
       hero(bcrumb, "// JARGON BUSTER", f'What is <em class="grad grad--cyan">{term}</em>?',
-           f"{term}, explained in plain English &mdash; what it means, why it matters, and what to do about it. No jargon, from a friendly local team.",
+           _glossary_meaning(d) or f"{term}, explained in plain English &mdash; what it means, why it matters, and what to do about it. No jargon, from a friendly local team.",
            cta1=("Read our IT advice", "/it-advice/"), cta2=("Contact Us", "/contact/"),
            chips=["Plain English", "No jargon", "Friendly help"]),
       _prose(inner),
@@ -22698,6 +22662,15 @@ def _sec_block(s, i=0):
           <p class="eyebrow eyebrow--center mono" data-reveal>{s['eyebrow']}</p>
           <h2 class="section-title section-title--center" data-title>{s['h2']}<span class="title-underline title-underline--center"></span></h2>
         </div>'''
+    if kind == 'tool':
+        # 24 Dec 2026: a free test in its own full-width panel (mini_tools.py), with the page's how-to line under it. The page
+        # opens with the short task header, so the section's eyebrow and heading (which re-said the H1) are not shown again.
+        return f'''    <section id="{sid}" class="{cls}" aria-label="{s['h2']}">
+      <div class="wrap">
+{s['tool']}
+        <div class="prose toolnote" data-reveal>{s['html']}</div>
+      </div>
+    </section>'''
     if kind == 'split-checklist':
         # prose column + checklist column (the flagship split-2 shape)
         return f'''    <section id="{sid}" class="{cls}" aria-label="{s['h2']}">
@@ -22752,7 +22725,7 @@ def _sec_block(s, i=0):
 # 200+ computers under care (GoCardless fleet), no-fix-no-fee, same-day remote.
 TRUST_LINE = ('    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; '
               '<span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; '
-              '<span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>')
+              '<span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>')
 # The same strip for the rare page whose fix is not ours to make (Microsoft 365 lockout:
 # a paid investigation, Microsoft flips the switch) - set 'noFixNoFee': False on the entry.
 TRUST_LINE_PAID = TRUST_LINE.replace('<span>NO FIX, NO FEE</span> &middot; ', '')
@@ -24150,6 +24123,9 @@ def junara_v2(d, crumbs):
     jump = ('    <p style="max-width:880px;margin:.1rem auto .2rem;padding:0 1.25rem;text-align:center;font-size:.98rem">'
             '<a href="#move-for-me" style="color:var(--cyan);text-decoration:underline;text-underline-offset:2px">'
             'Rather move it to Gmail? Do it yourself free, or we do it for &pound;60 &darr;</a></p>')
+    import junara_pick as _JP   # 24 Dec 2026: the same line as three choices. Off until the owner has seen it.
+    if _JP.ON:
+        jump = _JP.strip()
     return (head + "\n" + jump + "\n" + _VL.junara_facts_html() + "\n" + _VL.virgin_choices(PCM_SETUP_V30, also_html=also, paid_first=True)
             + "\n" + _VL.virgin_trust_html()   # 6 Dec 2026: left Virgin + who we are, under the two cards
             + "\n" + _VL.junara_reminder_box()), ""
@@ -24902,11 +24878,11 @@ def custom_dashboards():
           faqpage(s, [
             ("Does this replace the VRM portal?", "No — VRM stays your system of record. Your custom dashboard reads the same data through Victron's official API and presents it your way, alongside VRM."),
             ("Do I need any new hardware?", "Usually not — if your system already reports to VRM via a GX device, we can build from a read-only API token, anywhere in the world."),
-            ("Is it safe?", "We build with a read-only VRM access token kept server-side — the dashboard can display your system but never control or change it."),
+            ("Is it safe? Can a dashboard change my system?", "We build with a read-only VRM access token kept server-side — the dashboard can display your system but never control or change it."),
             ("Can you put several installations on one screen?", "Yes — any number of sites, mixed hardware, one live page."),
             ("Can you include non-Victron equipment?", "Usually — most modern kit exposes an API or feed we can read. We confirm feasibility honestly before you commit."),
             ("Can the dashboard live on my own website?", "Yes. We host by default, but if you’d rather have it at your own address — say monitor.yourcompany.co.uk — you create a read-only VRM access token (two minutes; we send a plain-English walkthrough), add the subdomain in your hosting panel, and give us FTP or SFTP access to just that folder. The token sits in one server-side file, never appears in the page code, and you can revoke it — or our access — whenever you like. Your host just needs to run a small PHP relay, which nearly all ordinary shared hosting supports; if yours can’t, we simply host it for you instead. It’s the same architecture our own live van dashboards on this page run on."),
-            ("What does it cost?", "Every dashboard is different — you get a free demo and a fixed written quote up front, including hosting and support."),
+            ("What does a custom dashboard cost?", "Every dashboard is different — you get a free demo and a fixed written quote up front, including hosting and support."),
             ("Where do you cover?", "Worldwide — the service is remote by design; we work UK office hours and schedule calls to suit your time zone."),
           ]),
         ])

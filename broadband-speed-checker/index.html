@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -288,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-09-28"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "FAQPage",
@@ -299,7 +305,7 @@
           "name": "How do I find my current broadband speed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Just use the live speed test at the top of this page &mdash; it measures your real download, upload and ping in a few seconds, for free. The download figure (in Mbps) is the headline number."
+            "text": "Just use the live speed test at the top of this page — it measures your real download, upload and ping in a few seconds, for free. The download figure (in Mbps) is the headline number."
           }
         },
         {
@@ -307,15 +313,15 @@
           "name": "Why is the test slower than the speed I pay for?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually Wi-Fi. This test measures your <em>device&rsquo;s</em> speed right now, so distance from the router, walls, and other devices all take their toll. Testing next to the router (or on a cable) shows your true line speed &mdash; and if there&rsquo;s a big gap, better Wi-Fi is the fix."
+            "text": "Usually Wi-Fi. This test measures your device’s speed right now, so distance from the router, walls, and other devices all take their toll. Testing next to the router (or on a cable) shows your true line speed — and if there’s a big gap, better Wi-Fi is the fix."
           }
         },
         {
           "@type": "Question",
-          "name": "How does &lsquo;compare with your area&rsquo; work?",
+          "name": "How does ‘compare with your area’ work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "After a test you can add your result with just your postcode district (BH8, say &mdash; never your full postcode or address) and how you were connected. We then show how it sits against other homes or businesses in that district tested the <em>same way</em> &mdash; plugged in against plugged in, Wi-Fi against Wi-Fi &mdash; because a Wi-Fi reading mostly measures the Wi-Fi. We don&rsquo;t collect your provider and don&rsquo;t rank providers. We only show a comparison once a district has eight or more readings, so early on you may be one of the first."
+            "text": "After a test you can add your result with just your postcode district (BH8, say — never your full postcode or address) and how you were connected. We then show how it sits against other homes or businesses in that district tested the same way — plugged in against plugged in, Wi-Fi against Wi-Fi — because a Wi-Fi reading mostly measures the Wi-Fi. We don’t collect your provider and don’t rank providers. We only show a comparison once a district has eight or more readings, so early on you may be one of the first."
           }
         },
         {
@@ -323,15 +329,15 @@
           "name": "Is slow internet the same as a slow computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not always &mdash; a slow computer or weak Wi-Fi often gets blamed on the broadband. Our free <a href=\"/it-health-check-tool/\">health check</a> and a quick look can tell which it is."
+            "text": "Not always — a slow computer or weak Wi-Fi often gets blamed on the broadband. Our free health check and a quick look can tell which it is."
           }
         },
         {
           "@type": "Question",
-          "name": "What if fast fibre isn&rsquo;t available where I live?",
+          "name": "What if fast fibre isn’t available where I live?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In rural parts of Dorset and the New Forest, <a href=\"/starlink-internet/\">Starlink satellite internet</a> is often the best option &mdash; we advise on the right plan, install it and support it."
+            "text": "In rural parts of Dorset and the New Forest, Starlink satellite internet is often the best option — we advise on the right plan, install it and support it."
           }
         },
         {
@@ -413,8 +419,7 @@
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -452,8 +457,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -546,7 +551,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -682,7 +687,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -690,9 +695,9 @@
       <div class="wrap"><div class="taskhead__in">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Broadband Speed Checker</span></nav>
         <h1 class="taskhead__h">Check your <em class="grad grad--cyan">broadband speed</em>, live</h1>
-        <p class="taskhead__lede">Run a real speed test right here &mdash; your actual download, upload and ping, measured live &mdash; then see the speed your household really needs and what to do if you&rsquo;re falling short.</p>
+        <p class="taskhead__lede">A real speed test: your download, upload and ping, measured live. Then see the speed your household needs, and what to do if you&rsquo;re falling short.</p>
         <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; Rated 4.9 on Google</a></span><span>Family-run since 1995</span><span>No fix, no fee</span></p>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 28 September 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
       </div></div>
       <style>
         .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
@@ -712,30 +717,36 @@
     <section class="section" aria-label="Live broadband speed test" id="speedtool">
       <div class="wrap">
         
-        <div id="spd" data-reveal>
+        <div class="tp-wrap"><div class="tp mt" id="spd">
+          <div class="spd-main">
+            <div class="spd-gauge">
+              <svg viewBox="0 0 220 128" class="spd-svg" aria-hidden="true">
+                <defs><linearGradient id="spd-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38b2ff"/><stop offset="1" stop-color="#46e08a"/></linearGradient></defs>
+                <path class="spd-track" d="M20 115 A 90 90 0 0 1 200 115"/>
+                <path class="spd-arc" id="spd-arc" d="M20 115 A 90 90 0 0 1 200 115"/>
+                <g class="spd-ticks"><path d="M34 115h5M72 49.2l2.5 4.3M148 49.2l-2.5 4.3M186 115h-5"/><text x="47" y="117.5">1</text><text x="80" y="64" text-anchor="middle">10</text><text x="140" y="64" text-anchor="middle">100</text><text x="177" y="117.5" text-anchor="end">1000</text></g>
+              </svg>
+              <div class="spd-readout"><span class="spd-num" id="spd-num">0</span><span class="spd-unit">Mbps</span><span class="spd-lab" id="spd-lab">Ready</span></div>
+            </div>
+            <div class="spd-side">
+              <h2 class="mt__h">How fast is it right now?</h2>
+              <p class="mt__p spd-phase" id="spd-phase" role="status">It takes about 20 seconds: download, upload, then what your line can cope with.</p>
+              <div class="tp__acts"><button type="button" class="tp__btn tp__btn--w is-wide spd-start" id="spd-start">Start speed test</button></div>
+              <p class="mt__fine spd-hint">A fast line can use a few hundred megabytes, so stay on Wi-Fi if your phone has a data limit. Nothing is stored or sent to us.</p>
+            </div>
+          </div>
           <div class="spd-meta" id="spd-meta" hidden>
             <div class="spd-meta-item"><span class="spd-meta-l">Provider</span><span class="spd-meta-v" id="spd-isp">&hellip;</span></div>
             <div class="spd-meta-item"><span class="spd-meta-l">Location</span><span class="spd-meta-v" id="spd-loc">&hellip;</span></div>
-            <div class="spd-meta-item"><span class="spd-meta-l">Your IP</span><span class="spd-meta-v" id="spd-ip">&hellip;</span></div>
-            <div class="spd-meta-item"><span class="spd-meta-l">Test server</span><span class="spd-meta-v" id="spd-server">&hellip;</span></div>
+            <div class="spd-meta-item"><span class="spd-meta-l">Your internet address (IP)</span><span class="spd-meta-v" id="spd-ip">&hellip;</span></div>
+            <div class="spd-meta-item"><span class="spd-meta-l">Tested against</span><span class="spd-meta-v" id="spd-server">&hellip;</span></div>
           </div>
-          <div class="spd-gauge">
-            <svg viewBox="0 0 220 128" class="spd-svg" aria-hidden="true">
-              <defs><linearGradient id="spd-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d97e3"/><stop offset="1" stop-color="#00ce1b"/></linearGradient></defs>
-              <path class="spd-track" d="M20 115 A 90 90 0 0 1 200 115"/>
-              <path class="spd-arc" id="spd-arc" d="M20 115 A 90 90 0 0 1 200 115"/>
-            </svg>
-            <div class="spd-readout"><span class="spd-num" id="spd-num">0</span><span class="spd-unit">Mbps</span><span class="spd-lab" id="spd-lab">ready</span></div>
-          </div>
-          <p class="spd-phase" id="spd-phase">Press start when you&rsquo;re ready.</p>
-          <div style="text-align:center"><button type="button" class="button primary spd-start" id="spd-start">Start speed test</button></div>
-          <p class="spd-hint">Uses data, like any speed test &mdash; best on Wi-Fi. Nothing is stored or sent to us.</p>
           <div class="spd-results" id="spd-results" hidden>
             <div class="spd-cards">
               <div class="spd-card spd-card--dl"><p class="spd-c-v" id="spd-dl">&mdash;</p><p class="spd-c-l">Download Mbps</p></div>
               <div class="spd-card spd-card--ul"><p class="spd-c-v" id="spd-ul">&mdash;</p><p class="spd-c-l">Upload Mbps</p></div>
-              <div class="spd-card"><p class="spd-c-v" id="spd-ping">&mdash;</p><p class="spd-c-l">Ping ms</p></div>
-              <div class="spd-card"><p class="spd-c-v" id="spd-jit">&mdash;</p><p class="spd-c-l">Jitter ms</p></div>
+              <div class="spd-card"><p class="spd-c-v" id="spd-ping">&mdash;</p><p class="spd-c-l">Delay (ping), ms</p></div>
+              <div class="spd-card"><p class="spd-c-v" id="spd-jit">&mdash;</p><p class="spd-c-l">Wobble (jitter), ms</p></div>
             </div>
             <div class="spd-load" id="spd-load" hidden><span class="spd-load-dot" id="spd-load-dot"></span><span id="spd-load-txt"></span></div>
             <div id="spd-verdict"></div>
@@ -751,61 +762,46 @@
             <div class="spd-fix">
               <h3>Slower than you pay for?</h3>
               <p>If your speed is well below your package &mdash; or keeps dropping &mdash; it&rsquo;s often the Wi-Fi, not the line. We fix Wi-Fi black-spots, set up mesh, and sort broadband for homes and businesses across Dorset (including <a href="/starlink-internet/">Starlink</a> where fibre won&rsquo;t reach).</p>
-              <div class="spd-fix-cta"><a class="button primary" href="/contact/">Get faster internet &#8594;</a><a class="button spd-ghost" href="/wifi-support/">Wi-Fi support</a></div>
+              <div class="spd-fix-cta"><a class="tp__btn tp__btn--w" href="/contact/">Get faster internet</a><a class="tp__btn" href="/wifi-support/">Wi-Fi support</a></div>
             </div>
           </div>
-        </div>
+        </div></div>
       </div>
-      <style>
-      #spd{max-width:600px;margin:0 auto}
-      #spd .spd-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:0 auto 1.4rem;max-width:520px}
-      #spd .spd-meta-item{padding:.6rem .8rem;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}/*LT*/:where(html[data-theme="light"]) #spd .spd-meta-item{border:1px solid rgba(10,16,31,.1);background:rgba(10,16,31,.03)}/*TL*/
-      #spd .spd-meta-l{display:block;font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #spd .spd-meta-l{color:var(--muted,#475676)}/*TL*/
-      #spd .spd-meta-v{display:block;font-size:.92rem;font-weight:600;color:#eaf0ff;margin-top:.15rem;overflow-wrap:anywhere}/*LT*/:where(html[data-theme="light"]) #spd .spd-meta-v{color:#0e172f}/*TL*/
-      #spd .spd-gauge{position:relative;max-width:360px;margin:0 auto}
+      <style data-no-theme>
+      #spd{--spd-l:rgba(160,205,255,.24);--spd-b:rgba(160,205,255,.08)}#spd h3{color:#fff;font:600 1.35rem/1.25 var(--font-display);letter-spacing:-.01em}
+      #spd .spd-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem clamp(1.6rem,5cqw,4rem);align-items:center}
+      #spd .spd-gauge{position:relative;width:100%;max-width:470px;margin:0 auto}
       #spd .spd-svg{width:100%;display:block;overflow:visible}
-      #spd .spd-track{fill:none;stroke:rgba(255,255,255,.1);stroke-width:14;stroke-linecap:round}/*LT*/:where(html[data-theme="light"]) #spd .spd-track{stroke:rgba(10,16,31,.1)}/*TL*/
-      #spd .spd-arc{fill:none;stroke:url(#spd-grad);stroke-width:14;stroke-linecap:round;stroke-dasharray:282.743;stroke-dashoffset:282.743;transition:stroke-dashoffset .12s linear}
-      #spd .spd-readout{position:absolute;left:0;right:0;bottom:2px;text-align:center}
-      #spd .spd-num{font-size:3.2rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:#fff}/*LT*/:where(html[data-theme="light"]) #spd .spd-num{color:#152242}/*TL*/
-      #spd .spd-unit{font-size:1.05rem;color:var(--muted,#9aa6c2);margin-left:.25rem}/*LT*/:where(html[data-theme="light"]) #spd .spd-unit{color:var(--muted,#475676)}/*TL*/
-      #spd .spd-lab{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted,#9aa6c2);margin-top:.35rem}/*LT*/:where(html[data-theme="light"]) #spd .spd-lab{color:var(--muted,#475676)}/*TL*/
-      #spd .spd-phase{text-align:center;color:var(--muted,#9aa6c2);font-size:.92rem;margin:1rem 0 1.2rem;min-height:1.2em;line-height:1.5}/*LT*/:where(html[data-theme="light"]) #spd .spd-phase{color:var(--muted,#475676)}/*TL*/
-      #spd .spd-hint{text-align:center;font-size:.76rem;color:var(--muted,#9aa6c2);margin:.7rem 0 0}/*LT*/:where(html[data-theme="light"]) #spd .spd-hint{color:var(--muted,#475676)}/*TL*/
-      #spd .spd-results{margin-top:1.8rem}
-      #spd .spd-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
-      #spd .spd-card{padding:1rem .5rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);text-align:center}/*LT*/:where(html[data-theme="light"]) #spd .spd-card{border:1px solid rgba(10,16,31,.1);background:rgba(10,16,31,.03)}/*TL*/
-      #spd .spd-card--dl{border-color:rgba(29,151,227,.4);background:rgba(29,151,227,.08)}/*LT*/:where(html[data-theme="light"]) #spd .spd-card--dl{border-color:rgba(23,124,187,.4);background:rgba(23,124,187,.08)}/*TL*/
-      #spd .spd-card--ul{border-color:rgba(0,206,27,.35);background:rgba(0,206,27,.07)}/*LT*/:where(html[data-theme="light"]) #spd .spd-card--ul{border-color:rgba(0,148,19,.35);background:rgba(0,148,19,.07)}/*TL*/
-      #spd .spd-c-v{margin:0;font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
-      #spd .spd-c-l{margin:.2rem 0 0;font-size:.64rem;color:var(--muted,#9aa6c2);text-transform:uppercase;letter-spacing:.04em}/*LT*/:where(html[data-theme="light"]) #spd .spd-c-l{color:var(--muted,#475676)}/*TL*/
-      #spd .spd-load{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:1rem auto 0;font-size:.86rem;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) #spd .spd-load{color:var(--muted,#475676)}/*TL*/
-      #spd .spd-load-dot{width:9px;height:9px;border-radius:50%;background:#2ecc71;flex:none}/*LT*/:where(html[data-theme="light"]) #spd .spd-load-dot{background:#1b7943}/*TL*/
-      #spd .spd-verdict-box{text-align:center;padding:1.3rem;border-radius:14px;border:1px solid rgba(255,255,255,.12);margin:1.2rem 0}/*LT*/:where(html[data-theme="light"]) #spd .spd-verdict-box{border:1px solid rgba(10,16,31,.12)}/*TL*/
-      #spd .spd-v-g{margin:0 0 .3rem;font-size:1.4rem;font-weight:800}
-      #spd .spd-v-m{margin:0 auto;max-width:46ch;color:var(--muted,#9aa6c2);font-size:.92rem;line-height:1.55}/*LT*/:where(html[data-theme="light"]) #spd .spd-v-m{color:var(--muted,#475676)}/*TL*/
-      #spd .spd-good{border-color:rgba(46,204,113,.4);background:rgba(46,204,113,.08)}/*LT*/:where(html[data-theme="light"]) #spd .spd-good{border-color:rgba(27,121,67,.4);background:rgba(27,121,67,.08)}/*TL*/
-      #spd .spd-good .spd-v-g{color:#2ecc71}/*LT*/:where(html[data-theme="light"]) #spd .spd-good .spd-v-g{color:#1b7943}/*TL*/
-      #spd .spd-avg{border-color:rgba(241,196,15,.4);background:rgba(241,196,15,.08)}/*LT*/:where(html[data-theme="light"]) #spd .spd-avg{border-color:rgba(173,141,10,.4);background:rgba(173,141,10,.08)}/*TL*/
-      #spd .spd-avg .spd-v-g{color:#f1c40f}/*LT*/:where(html[data-theme="light"]) #spd .spd-avg .spd-v-g{color:#7d6607}/*TL*/
-      #spd .spd-poor{border-color:rgba(231,76,60,.4);background:rgba(231,76,60,.1)}/*LT*/:where(html[data-theme="light"]) #spd .spd-poor{border-color:rgba(191,39,23,.4);background:rgba(191,39,23,.1)}/*TL*/
-      #spd .spd-poor .spd-v-g{color:#e74c3c}/*LT*/:where(html[data-theme="light"]) #spd .spd-poor .spd-v-g{color:#a42114}/*TL*/
-      #spd .spd-aim{margin:1.2rem 0}
-      #spd .spd-aim h3{text-align:center;font-size:1.05rem;margin:0 0 .9rem}
-      #spd .spd-aim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
-      #spd .spd-aim-row{display:flex;align-items:center;gap:.55rem;padding:.6rem .8rem;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);font-size:.88rem}/*LT*/:where(html[data-theme="light"]) #spd .spd-aim-row{border:1px solid rgba(10,16,31,.08);background:rgba(10,16,31,.02)}/*TL*/
-      #spd .spd-aim-ic{width:20px;height:20px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800}
-      #spd .spd-y .spd-aim-ic{background:rgba(46,204,113,.2);color:#2ecc71}/*LT*/:where(html[data-theme="light"]) #spd .spd-y .spd-aim-ic{background:rgba(27,121,67,.2);color:#1b7943}/*TL*/
-      #spd .spd-m .spd-aim-ic{background:rgba(241,196,15,.2);color:#f1c40f}/*LT*/:where(html[data-theme="light"]) #spd .spd-m .spd-aim-ic{background:rgba(173,141,10,.2);color:#7d6607}/*TL*/
-      #spd .spd-n .spd-aim-ic{background:rgba(231,76,60,.2);color:#e74c3c}/*LT*/:where(html[data-theme="light"]) #spd .spd-n .spd-aim-ic{background:rgba(191,39,23,.2);color:#a42114}/*TL*/
-      #spd .spd-actions{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin:1.2rem 0}
-      #spd .spd-fix{margin-top:.5rem;padding:1.6rem;border-radius:16px;border:1px solid rgba(55,194,194,.35);background:rgba(55,194,194,.07);text-align:center}/*LT*/:where(html[data-theme="light"]) #spd .spd-fix{border:1px solid rgba(33,115,115,.35);background:rgba(33,115,115,.07)}/*TL*/
-      #spd .spd-fix h3{margin:0 0 .5rem;font-size:1.15rem}
-      #spd .spd-fix p{margin:0 auto 1.1rem;max-width:52ch;color:var(--muted,#9aa6c2);font-size:.92rem;line-height:1.6}/*LT*/:where(html[data-theme="light"]) #spd .spd-fix p{color:var(--muted,#475676)}/*TL*/
-      #spd .spd-fix p a{color:var(--cyan,#37c2c2)}/*LT*/:where(html[data-theme="light"]) #spd .spd-fix p a{color:var(--cyan,#217373)}/*TL*/
-      #spd .spd-fix-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
-      #spd .spd-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit}/*LT*/:where(html[data-theme="light"]) #spd .spd-ghost{border:1px solid rgba(10,16,31,.25)}/*TL*/
-      @media(max-width:520px){#spd .spd-cards{grid-template-columns:repeat(2,1fr)}}
+      #spd .spd-track{fill:none;stroke:rgba(160,205,255,.16);stroke-width:14;stroke-linecap:round}
+      #spd .spd-arc{fill:none;stroke:url(#spd-grad);stroke-width:14;stroke-linecap:round;stroke-dasharray:282.743;stroke-dashoffset:282.743;transition:stroke-dashoffset .12s linear;filter:drop-shadow(0 0 5px rgba(70,200,255,.45))}
+      #spd .spd-ticks path{stroke:rgba(160,205,255,.5);stroke-width:1.4;stroke-linecap:round}#spd .spd-ticks text{fill:#9fb6d8;font:600 7.6px var(--font-body)}
+      #spd .spd-readout{position:absolute;left:0;right:0;bottom:0;text-align:center}
+      #spd .spd-num{font:600 clamp(3rem,8.4cqw,4.7rem)/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
+      #spd .spd-unit{font-size:1.1rem;color:#b9cbe6;margin-left:.35rem}
+      #spd .spd-lab{display:block;font-size:1rem;font-weight:600;color:#8fd0ff;margin-top:.3rem}
+      #spd .spd-phase{min-height:3em}#spd .spd-start:disabled{opacity:.6;cursor:default}
+      #spd .spd-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-top:1.6rem}#spd .spd-meta[hidden]{display:none}
+      #spd :is(.spd-meta-item,.spd-card,.spd-aim-row){border:1px solid var(--spd-l);background:var(--spd-b);border-radius:18px}
+      #spd .spd-meta-item{padding:.75rem 1rem}#spd .spd-meta-l{display:block;font-size:.9rem;color:#a9bddb}#spd .spd-meta-v{display:block;font-size:1rem;font-weight:600;color:#fff;margin-top:.1rem;overflow-wrap:anywhere}
+      #spd .spd-results{margin-top:1.6rem}
+      #spd .spd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+      #spd .spd-card{padding:1.1rem .6rem;text-align:center}#spd .spd-card--dl{border-color:rgba(56,178,255,.6)}#spd .spd-card--ul{border-color:rgba(70,224,138,.55)}
+      #spd .spd-c-v{margin:0;color:#fff;font:600 2rem/1.1 var(--font-display);font-variant-numeric:tabular-nums}#spd .spd-c-l{margin:.25rem 0 0;font-size:.95rem;color:#b9cbe6}
+      #spd .spd-load{display:flex;align-items:center;justify-content:center;gap:.6rem;margin:1.1rem auto 0;font-size:1rem;color:#b9cbe6}#spd .spd-load[hidden]{display:none}#spd .spd-load b{color:#fff}
+      #spd .spd-load-dot{width:12px;height:12px;border-radius:50%;background:#46e08a;flex:none}
+      #spd .spd-verdict-box{text-align:center;padding:1.5rem;border-radius:24px;border:1.5px solid var(--spd-l);margin:1.2rem 0;background:var(--spd-b)}
+      #spd .spd-v-g{margin:0 0 .3rem;font:600 1.9rem/1.2 var(--font-display)}#spd .spd-v-m{margin:0 auto;max-width:46ch;color:#dfe9f7;font-size:1.05rem;line-height:1.5}
+      #spd .spd-good{border-color:rgba(70,224,138,.55)}#spd .spd-good .spd-v-g{color:#46e08a}#spd .spd-avg{border-color:rgba(255,197,77,.6)}#spd .spd-avg .spd-v-g{color:#ffc54d}#spd .spd-poor{border-color:rgba(255,131,114,.7)}#spd .spd-poor .spd-v-g{color:#ff8372}
+      #spd .spd-aim{margin:1.6rem 0 1.2rem}#spd .spd-aim h3{text-align:center;margin:0 0 .9rem}
+      #spd .spd-aim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.7rem}
+      #spd .spd-aim-row{display:flex;align-items:center;gap:.7rem;padding:.75rem 1rem;font-size:1.02rem;color:#fff}
+      #spd .spd-aim-ic{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:800;color:#06142d}
+      #spd .spd-y .spd-aim-ic{background:#46e08a}#spd .spd-m .spd-aim-ic{background:#ffc54d}#spd .spd-n .spd-aim-ic{background:#ff8372}
+      #spd .spd-actions{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin:1.4rem 0}
+      #spd .spd-ghost{min-height:52px;background:transparent;border:1.5px solid rgba(190,220,255,.6);color:#fff}#spd .spd-ghost:hover{background:rgba(190,220,255,.16)}
+      #spd .spd-fix{margin-top:.5rem;padding:clamp(1.3rem,3cqw,2rem);border-radius:24px;background:rgba(3,10,26,.5);text-align:center}#spd .spd-fix h3{margin:0 0 .5rem}
+      #spd .spd-fix p{margin:0 auto 1.2rem;max-width:56ch;color:#c9d8ee;font-size:1.03rem;line-height:1.55}#spd .spd-fix-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+      @container (max-width:760px){#spd .spd-main{grid-template-columns:minmax(0,1fr)}#spd .spd-gauge{max-width:270px}#spd .spd-num{font-size:2.6rem}#spd .spd-side{display:grid;text-align:center}#spd .spd-side .mt__h{display:none}#spd .spd-phase{min-height:0;margin:.9rem auto 0}#spd .spd-side .tp__acts{order:-1;display:grid;grid-template-columns:1fr;margin:0}#spd .spd-cards,#spd .spd-meta{grid-template-columns:1fr 1fr}}
       </style>
       <script>
       (function(){
@@ -877,7 +873,7 @@
         }
 
         // ---------- verdict + AIM ----------
-        function grade(inc){ if(inc<30) return {g:'A',t:'excellent &mdash; stays responsive under load'}; if(inc<60) return {g:'B',t:'good &mdash; barely rises under load'}; if(inc<125) return {g:'C',t:'some bufferbloat &mdash; calls/games may lag when the line is busy'}; return {g:'D',t:'heavy bufferbloat &mdash; expect lag when someone is downloading'}; }
+        function grade(inc){ if(inc<30) return {g:'A',t:'It stays quick however busy it gets.'}; if(inc<60) return {g:'B',t:'It barely slows down when it&rsquo;s busy.'}; if(inc<125) return {g:'C',t:'Calls and games may stutter while someone is downloading.'}; return {g:'D',t:'Expect calls and games to lag while someone is downloading.'}; }
         function aimRow(label, st){ var ic=st==='y'?'&#10003;':(st==='m'?'~':'&#10005;'); var cl=st==='y'?'spd-y':(st==='m'?'spd-m':'spd-n'); return '<div class="spd-aim-row '+cl+'"><span class="spd-aim-ic">'+ic+'</span>'+label+'</div>'; }
 
         function finish(dl,ul,pg,jit,bloat){
@@ -885,7 +881,7 @@
           dlEl.textContent=fmt(dl); ulEl.textContent=fmt(ul); pingEl.textContent=String(Math.round(pg)); jitEl.textContent=String(Math.round(jit));
           RESULT={dl:dl,ul:ul,ping:pg,jit:jit,bloat:bloat};
           // latency under load
-          if(bloat!=null){ var gr=grade(bloat); $('#spd-load-txt').innerHTML='Latency under load: <b>+'+Math.round(bloat)+' ms</b> &mdash; grade '+gr.g+' ('+gr.t+')';
+          if(bloat!=null){ var gr=grade(bloat); $('#spd-load-txt').innerHTML='Extra delay when the line is busy: <b>'+Math.round(bloat)+' ms</b>, grade '+gr.g+'. '+gr.t;
             $('#spd-load-dot').style.background=bloat<60?'#2ecc71':(bloat<125?'#f1c40f':'#e74c3c'); $('#spd-load').hidden=false; }
           // verdict
           var v; if(dl>=100) v={g:'Excellent',c:'good',m:'Plenty fast for a busy household &mdash; multiple 4K streams, video calls and gaming all at once.'};
@@ -1168,7 +1164,7 @@
           <a href="/book-service/" class="button primary button--lg">Book a Free Chat</a>
           <a href="/wifi-support/" class="button secondary button--lg">Wi-Fi Support</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
     <section class="section section--alt" aria-label="How this tool works">
@@ -1433,8 +1429,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1489,7 +1485,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

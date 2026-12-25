@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -348,31 +354,31 @@
           "name": "Do I need Windows 11 Pro to restrict folder access?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No. The <strong>Security</strong> tab and NTFS permissions work on both Windows 11 Home and Pro. Pro adds tools like BitLocker and Group Policy that help in bigger setups, but for locking a folder to certain staff, Home is enough. What you genuinely need is a separate, password-protected login for each person &mdash; without that, no edition can keep a folder private.</p>"
+            "text": "No. The Security tab and NTFS permissions work on both Windows 11 Home and Pro. Pro adds tools like BitLocker and Group Policy that help in bigger setups, but for locking a folder to certain staff, Home is enough. What you genuinely need is a separate, password-protected login for each person — without that, no edition can keep a folder private."
           }
         },
         {
           "@type": "Question",
-          "name": "We all share one login &mdash; why can&rsquo;t I make a folder private?",
+          "name": "We all share one login — why can’t I make a folder private?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Because Windows decides access by <strong>who is signed in</strong>. If everyone uses the same account, Windows sees one person, so any folder one of you can open, all of you can. The fix is a separate password-protected account per member of staff. Once people have their own logins, folder permissions finally have something to work with, and you can lock payroll or HR to the right people.</p>"
+            "text": "Because Windows decides access by who is signed in. If everyone uses the same account, Windows sees one person, so any folder one of you can open, all of you can. The fix is a separate password-protected account per member of staff. Once people have their own logins, folder permissions finally have something to work with, and you can lock payroll or HR to the right people."
           }
         },
         {
           "@type": "Question",
-          "name": "Should I use &lsquo;Deny&rsquo; to block someone?",
+          "name": "Should I use ‘Deny’ to block someone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Usually no. It&rsquo;s tidier to simply <strong>not give access</strong> &mdash; remove the broad &lsquo;Users&rsquo; entry and add only the people who should be in. A <strong>Deny</strong> overrides every Allow, so it&rsquo;s a common cause of &lsquo;why is this person locked out of everything?&rsquo; Reach for Deny only when you understand the knock-on effects, and prefer well-chosen Allow permissions the rest of the time.</p>"
+            "text": "Usually no. It’s tidier to simply not give access — remove the broad ‘Users’ entry and add only the people who should be in. A Deny overrides every Allow, so it’s a common cause of ‘why is this person locked out of everything?’ Reach for Deny only when you understand the knock-on effects, and prefer well-chosen Allow permissions the rest of the time."
           }
         },
         {
           "@type": "Question",
-          "name": "Will staff still see the folder even if they can&rsquo;t open it?",
+          "name": "Will staff still see the folder even if they can’t open it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Often, yes. On a standard Windows 11 shared PC, a locked folder&rsquo;s <strong>name can still appear</strong> in the list &mdash; staff just get &lsquo;access denied&rsquo; if they try to open it. Cleanly hiding folders from people who lack access is really a file-server feature (called access-based enumeration), which is one reason growing teams move to a <a href=\"/desktop-pc-used-as-office-server/\">proper server</a> or SharePoint.</p>"
+            "text": "Often, yes. On a standard Windows 11 shared PC, a locked folder’s name can still appear in the list — staff just get ‘access denied’ if they try to open it. Cleanly hiding folders from people who lack access is really a file-server feature (called access-based enumeration), which is one reason growing teams move to a proper server or SharePoint."
           }
         },
         {
@@ -380,7 +386,7 @@
           "name": "Can you just set this up for us?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes, gladly. We&rsquo;ll create a login for each member of staff, organise your folders by who needs them, apply the permissions and <strong>test every account</strong> so you can watch it work. Most of it we do remotely, usually the same day, and we can visit across Bournemouth, Christchurch, Poole and Dorset (priced before we come). See our <a href=\"/small-business-it-support/\">small-business IT support</a>, or call <a href=\"tel:+441202775566\">01202 775566</a>.</p>"
+            "text": "Yes, gladly. We’ll create a login for each member of staff, organise your folders by who needs them, apply the permissions and test every account so you can watch it work. Most of it we do remotely, usually the same day, and we can visit across Bournemouth, Christchurch, Poole and Dorset (priced before we come). See our small-business IT support, or call 01202 775566."
           }
         },
         {
@@ -388,15 +394,15 @@
           "name": "Is a shared Windows 11 PC secure enough for payroll and HR?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>For two or three people, carefully set permissions can be fine. Beyond that it gets fragile &mdash; each PC manages its own accounts and one wrong tick can expose data. If confidential files really matter to your business, a proper file server or <a href=\"/microsoft-365-support/\">Microsoft 365</a> with per-person permissions is safer and far easier to manage. We&rsquo;ll give you a straight answer for your particular setup.</p>"
+            "text": "For two or three people, carefully set permissions can be fine. Beyond that it gets fragile — each PC manages its own accounts and one wrong tick can expose data. If confidential files really matter to your business, a proper file server or Microsoft 365 with per-person permissions is safer and far easier to manage. We’ll give you a straight answer for your particular setup."
           }
         },
         {
           "@type": "Question",
-          "name": "What happens to a folder&rsquo;s permissions when a member of staff leaves?",
+          "name": "What happens to a folder’s permissions when a member of staff leaves?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>You disable or remove their Windows account, and their access goes with it &mdash; another reason per-person logins beat a shared one. It&rsquo;s worth having a tidy leaver routine so old accounts don&rsquo;t linger; we cover it in <a href=\"/what-to-do-when-an-employee-leaves/\">what to do when an employee leaves</a>. If you&rsquo;ve lost the password to a leaver&rsquo;s PC, see <a href=\"/employee-left-dont-know-computer-password/\">employee left, don&rsquo;t know the computer password</a>.</p>"
+            "text": "You disable or remove their Windows account, and their access goes with it — another reason per-person logins beat a shared one. It’s worth having a tidy leaver routine so old accounts don’t linger; we cover it in what to do when an employee leaves. If you’ve lost the password to a leaver’s PC, see employee left, don’t know the computer password."
           }
         },
         {
@@ -404,14 +410,13 @@
           "name": "Does this work over the network from other computers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes, but there are two sets of permissions: the <strong>Security (NTFS)</strong> tab and the <strong>share</strong>. When someone connects over the network, Windows applies whichever is <strong>more restrictive</strong>. The usual approach is to keep the share broad and do the fine control on the Security tab, so there is only one place to manage. Set only one and you can get puzzling, inconsistent results.</p>"
+            "text": "Yes, but there are two sets of permissions: the Security (NTFS) tab and the share. When someone connects over the network, Windows applies whichever is more restrictive. The usual approach is to keep the share broad and do the fine control on the Security tab, so there is only one place to manage. Set only one and you can get puzzling, inconsistent results."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -449,8 +454,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -543,7 +548,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -679,7 +684,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -691,11 +696,11 @@
           <h1>How to <em class="grad grad--cyan">restrict staff access</em> to folders on a Windows 11 shared drive</h1>
           <p class="lede">You want the payroll and HR folders on your office PC private &mdash; visible to you and the right person, and no one else. On a Windows 11 shared drive that&rsquo;s absolutely doable, but there&rsquo;s a catch most guides skip: it only works once every member of staff has their own login. Here&rsquo;s the honest, plain-English version &mdash; how to lock folders down, and when a shared PC has quietly outgrown the job.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="#fixflow" class="button secondary button--lg">Fix it with me</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -813,7 +818,7 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Done{mins}. Nice work.</h3><p>Test with one staff login that should NOT see the folder, as well as one that should.</p><div class="ff-plan"><b>Rather have it done for you?</b> On a 365 business plan every computer in the office gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time, with remote support for the day-to-day. From &pound;24.38 per computer a month, no lock-in.</div><div class="ff-cta"><a class="button primary" href="/business-it-support-plans/">See Business Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Still not working after all seven steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Still not working after all seven steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">How to restrict staff access to folders on a Windows 11 shared drive - the fix order (365techies.co.uk/restrict-staff-access-to-shared-folders-windows-11/)
 1. Give every member of staff their own login: On the shared PC, create a separate password-protected Windows account for each person under Settings > Accounts > Other users. Restrictions only work when Windows can tell who is signed in, so this comes first.
 2. Organise folders by who should see them: Create a clear top-level folder for each area, such as Payroll, HR and Shared, rather than scattering sensitive files among general ones. It makes the permissions far easier to set and check.
@@ -822,7 +827,7 @@
 5. Add only the people who should be in: Click Add, type each authorised person's account name, and give them Read to view only or Modify to edit. Grant the least each person needs and leave everyone else off the list.
 6. Set the network share to match: If others connect over the network, open the Sharing tab, use Advanced Sharing then Permissions, and keep it broad. Windows applies whichever of the share and Security settings is more restrictive.
 7. Test with an ordinary account: Sign in as a normal member of staff and check they can open what they should and are blocked from what they should not. Testing each account is the only way to be sure it is right.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -904,7 +909,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">WHEN TO CALL US</p>
         <h2 class="section-title" data-title>When to call us &mdash; and how we fix it<span class="title-underline"></span></h2>
-<p>If your business keeps payroll, HR or client-confidential files on a shared Windows 11 PC and you are not completely sure who can see what, this is worth getting right rather than guessing. A wrong <strong>Deny</strong> can lock the wrong person out of everything; a forgotten broad permission can leave a sensitive folder wide open. Neither is obvious until it bites.</p><p>When you call us, we&rsquo;ll set up a <strong>login for each member of staff</strong>, structure your folders by who needs them, apply the permissions, and then <strong>test each account</strong> so you can watch it working &mdash; the right people in, everyone else out. If your setup has quietly outgrown a shared PC, we&rsquo;ll tell you honestly and help you move to a server or Microsoft 365 rather than paper over it.</p><p>We&rsquo;re a family-run team near Bournemouth, working since 1995. Most of this we can do <strong>remotely across the UK</strong>, usually the same day, and we can visit if you&rsquo;re in Bournemouth, Christchurch, Poole or wider Dorset (priced before we come). It&rsquo;s <strong>no-fix-no-fee</strong>, and ongoing <a href="/small-business-it-support/">business IT support</a> starts at <strong>&pound;24.38/mo per computer</strong>. Call <a href="tel:+441202775566">01202 775566</a> and we&rsquo;ll get your folders properly locked down.</p>
+<p>If your business keeps payroll, HR or client-confidential files on a shared Windows 11 PC and you are not completely sure who can see what, this is worth getting right rather than guessing. A wrong <strong>Deny</strong> can lock the wrong person out of everything; a forgotten broad permission can leave a sensitive folder wide open. Neither is obvious until it bites.</p><p>When you call us, we&rsquo;ll set up a <strong>login for each member of staff</strong>, structure your folders by who needs them, apply the permissions, and then <strong>test each account</strong> so you can watch it working &mdash; the right people in, everyone else out. If your setup has quietly outgrown a shared PC, we&rsquo;ll tell you honestly and help you move to a server or Microsoft 365 rather than paper over it.</p><p>We&rsquo;re a family-run team near Bournemouth, working since 1995. Most of this we can do <strong>remotely across the UK</strong>, usually the same day, and we can visit if you&rsquo;re in Bournemouth, Christchurch, Poole or wider Dorset (priced before we come). It&rsquo;s <strong>no-fix-no-fee</strong>, and ongoing <a href="/small-business-it-support/">business IT support</a> starts at <strong>&pound;24.38/mo per computer</strong>. Call <a href="tel:+441202775566">01202&nbsp;775566</a> and we&rsquo;ll get your folders properly locked down.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -915,7 +920,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -939,7 +944,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Can you just set this up for us?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p><p>Yes, gladly. We&rsquo;ll create a login for each member of staff, organise your folders by who needs them, apply the permissions and <strong>test every account</strong> so you can watch it work. Most of it we do remotely, usually the same day, and we can visit across Bournemouth, Christchurch, Poole and Dorset (priced before we come). See our <a href="/small-business-it-support/">small-business IT support</a>, or call <a href="tel:+441202775566">01202 775566</a>.</p></p></div>
+          <div class="faq__ans"><p><p>Yes, gladly. We&rsquo;ll create a login for each member of staff, organise your folders by who needs them, apply the permissions and <strong>test every account</strong> so you can watch it work. Most of it we do remotely, usually the same day, and we can visit across Bournemouth, Christchurch, Poole and Dorset (priced before we come). See our <a href="/small-business-it-support/">small-business IT support</a>, or call <a href="tel:+441202775566">01202&nbsp;775566</a>.</p></p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Is a shared Windows 11 PC secure enough for payroll and HR?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -970,7 +975,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
               <li>Fixes usually &pound;60, agreed before we start</li>
               <li>We phone first, and you watch every step</li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202 775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
           </div>
           <div class="dpan__col hp-c-care">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span>Stop it happening again</p>
@@ -1231,8 +1236,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1287,7 +1292,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -273,7 +279,7 @@
       "@id": "https://365techies.co.uk/web-care/#webpage",
       "url": "https://365techies.co.uk/web-care/",
       "name": "365 Web Care",
-      "description": "A new website is &pound;495, and revamping an old one is &pound;395 if you book by 31 March 2027 (&pound;495 after that). Then it&rsquo;s &pound;80 a month for hosting, changes and Google work, with a real local person to call. Bournemouth, Christchurch, Poole and Dorset.",
+      "description": "A new website is £495, and revamping an old one is £395 if you book by 31 March 2027 (£495 after that). Then it’s £80 a month for hosting, changes and Google work, with a real local person to call. Bournemouth, Christchurch, Poole and Dorset.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -293,7 +299,7 @@
     {
       "@type": "Service",
       "@id": "https://365techies.co.uk/web-care/#service",
-      "name": "365 Web Care &mdash; Websites, Hosting &amp; Website Care",
+      "name": "365 Web Care — Websites, Hosting & Website Care",
       "description": "New websites and website revamps of up to 10 pages at a fixed price, then one monthly price for hosting, daily backups, up to an hour of changes, one improvement, a check on Google and Bing searches and a plain-English report.",
       "serviceType": "Website design, hosting and care",
       "areaServed": [
@@ -355,15 +361,15 @@
           "name": "How much does a website cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A new website is <strong>&pound;495</strong>. Revamping an old one is <strong>&pound;395 if you book by 31 March 2027 (&pound;495 after that)</strong>. Both cover up to 10 pages, and you pay half to start and half when it goes live. After that it&rsquo;s <strong>&pound;80 a month</strong> for hosting, changes and Google work. We&rsquo;re not VAT registered, so there&rsquo;s no VAT to add."
+            "text": "A new website is £495. Revamping an old one is £395 if you book by 31 March 2027 (£495 after that). Both cover up to 10 pages, and you pay half to start and half when it goes live. After that it’s £80 a month for hosting, changes and Google work. We’re not VAT registered, so there’s no VAT to add."
           }
         },
         {
           "@type": "Question",
-          "name": "What do I get for the &pound;80 a month?",
+          "name": "What do I get for the £80 a month?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Hosting with the padlock (SSL) and a backup every day, up to an hour of changes, one improvement to the site (a new page, a better page or a technical fix), a check on which searches you show up for on Google and Bing, and a report in plain English. If we don&rsquo;t do the work, you don&rsquo;t pay for that month."
+            "text": "Hosting with the padlock (SSL) and a backup every day, up to an hour of changes, one improvement to the site (a new page, a better page or a technical fix), a check on which searches you show up for on Google and Bing, and a report in plain English. If we don’t do the work, you don’t pay for that month."
           }
         },
         {
@@ -371,7 +377,7 @@
           "name": "Is there anything else to pay?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your domain name, which is registered to you and usually costs &pound;10 to &pound;25 a year, and business email if you&rsquo;d like us to set that up too. More than 10 pages, an online shop or a booking system is a bigger job, so we give you a fixed price in writing before you agree to anything."
+            "text": "Your domain name, which is registered to you and usually costs £10 to £25 a year, and business email if you’d like us to set that up too. More than 10 pages, an online shop or a booking system is a bigger job, so we give you a fixed price in writing before you agree to anything."
           }
         },
         {
@@ -379,7 +385,7 @@
           "name": "What happens in a revamp?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We build a new website of up to 10 pages to replace the old one. We keep the words and photos that still work, rewrite the rest with you, and forward the old page addresses to the new ones, so Google and anyone with a saved link still ends up in the right place. The old site stays up until you&rsquo;re happy with the new one. You&rsquo;ve booked once you&rsquo;ve paid the first half. There&rsquo;s more on <a href=\"/website-rebuild/\">how we move a site without losing its place on Google</a>."
+            "text": "We build a new website of up to 10 pages to replace the old one. We keep the words and photos that still work, rewrite the rest with you, and forward the old page addresses to the new ones, so Google and anyone with a saved link still ends up in the right place. The old site stays up until you’re happy with the new one. You’ve booked once you’ve paid the first half. There’s more on how we move a site without losing its place on Google."
           }
         },
         {
@@ -387,39 +393,39 @@
           "name": "Why is it less than a web agency usually charges?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A typical agency-built site for a small business is &pound;2,500 to &pound;10,000, going by <a href=\"/web-design-hosting/\">published UK guides</a>. Modern tools, AI included, have taken a lot of the slow work out of building one, so we charge less. A person still plans it, checks every page and answers the phone. You&rsquo;ll find cheaper monthly deals about too, so compare what gets done each month as well as the price."
+            "text": "A typical agency-built site for a small business is £2,500 to £10,000, going by published UK guides. Modern tools, AI included, have taken a lot of the slow work out of building one, so we charge less. A person still plans it, checks every page and answers the phone. You’ll find cheaper monthly deals about too, so compare what gets done each month as well as the price."
           }
         },
         {
           "@type": "Question",
-          "name": "Do I have to have the &pound;80 a month?",
+          "name": "Do I have to have the £80 a month?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It comes with every website we build, because it&rsquo;s what keeps the site online, backed up and worked on. It&rsquo;s 30-day rolling, so if you&rsquo;d rather host the site somewhere else later on, give us 30 days&rsquo; notice and we&rsquo;ll hand you the whole thing."
+            "text": "It comes with every website we build, because it’s what keeps the site online, backed up and worked on. It’s 30-day rolling, so if you’d rather host the site somewhere else later on, give us 30 days’ notice and we’ll hand you the whole thing."
           }
         },
         {
           "@type": "Question",
-          "name": "I like the website I&rsquo;ve got. Can you just look after it?",
+          "name": "I like the website I’ve got. Can you just look after it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, we only look after websites we&rsquo;ve built. We use AI tools to make changes quickly, and for that we need to have built the site ourselves. If yours needs work, a revamp is &pound;395 if you book by 31 March 2027 (&pound;495 after that), and it goes on the &pound;80 a month from there. If it&rsquo;s still doing its job, keep it: we&rsquo;ll tell you so, and the look is free. And if it&rsquo;s a WordPress site that only needs its updates doing, a WordPress maintenance firm is the better fit."
+            "text": "No, we only look after websites we’ve built. We use AI tools to make changes quickly, and for that we need to have built the site ourselves. If yours needs work, a revamp is £395 if you book by 31 March 2027 (£495 after that), and it goes on the £80 a month from there. If it’s still doing its job, keep it: we’ll tell you so, and the look is free. And if it’s a WordPress site that only needs its updates doing, a WordPress maintenance firm is the better fit."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you guarantee I&rsquo;ll be number one on Google?",
+          "name": "Can you guarantee I’ll be number one on Google?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, and please be wary of anyone who does. Nobody controls Google. What we <em>do</em> guarantee is the work: the improvement, the changes and the report, every month, or you don&rsquo;t pay for that month."
+            "text": "No, and please be wary of anyone who does. Nobody controls Google. What we do guarantee is the work: the improvement, the changes and the report, every month, or you don’t pay for that month."
           }
         },
         {
           "@type": "Question",
-          "name": "What about AI &mdash; ChatGPT, Google&rsquo;s AI answers?",
+          "name": "What about AI — ChatGPT, Google’s AI answers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We build your site so AI assistants can read it and cite it properly &mdash; clean structure, clear answers, proper markup. It&rsquo;s included, not an extra. But we won&rsquo;t sell you an &ldquo;AI traffic&rdquo; package: for a local business, AI referrals are still a very small share of visits, and anyone quoting you big numbers for it is guessing."
+            "text": "We build your site so AI assistants can read it and cite it properly — clean structure, clear answers, proper markup. It’s included, not an extra. But we won’t sell you an “AI traffic” package: for a local business, AI referrals are still a very small share of visits, and anyone quoting you big numbers for it is guessing."
           }
         },
         {
@@ -427,7 +433,7 @@
           "name": "What if I want to leave?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You take everything and go, with our help. Your domain name and your Google accounts are in <strong>your</strong> name from day one. The hosting is ours and it&rsquo;s part of the &pound;80, so when you leave we hand over an <strong>Exit Pack</strong>: every page as a file, ready for any ordinary web host, plus your content, your redirects, your Search Console access and a written summary of what we did. We&rsquo;ve <a href=\"/website-held-hostage/\">rescued enough people</a> from firms that work the other way."
+            "text": "You take everything and go, with our help. Your domain name and your Google accounts are in your name from day one. The hosting is ours and it’s part of the £80, so when you leave we hand over an Exit Pack: every page as a file, ready for any ordinary web host, plus your content, your redirects, your Search Console access and a written summary of what we did. We’ve rescued enough people from firms that work the other way."
           }
         },
         {
@@ -435,7 +441,7 @@
           "name": "How long does it take, and will I lose visitors from Google?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually three to five weeks. If it&rsquo;s replacing an old site, be ready for a dip: when addresses change, Google takes time to recrawl, and a <strong>temporary dip lasting a few weeks is normal</strong>, even done perfectly. We put that in writing before you agree, forward every old address to a new one, and watch it while it settles. Anyone who tells you there&rsquo;s no dip has either not done it or isn&rsquo;t telling you."
+            "text": "Usually three to five weeks. If it’s replacing an old site, be ready for a dip: when addresses change, Google takes time to recrawl, and a temporary dip lasting a few weeks is normal, even done perfectly. We put that in writing before you agree, forward every old address to a new one, and watch it while it settles. Anyone who tells you there’s no dip has either not done it or isn’t telling you."
           }
         },
         {
@@ -443,14 +449,13 @@
           "name": "Why would an IT company do my website?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because then there&rsquo;s one number for the website, the email and the computers, and nobody passing the blame between &ldquo;the IT lot&rdquo; and &ldquo;the website lot&rdquo;. It&rsquo;s the same family firm that&rsquo;s been here since 1995."
+            "text": "Because then there’s one number for the website, the email and the computers, and nobody passing the blame between “the IT lot” and “the website lot”. It’s the same family firm that’s been here since 1995."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -488,8 +493,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -582,7 +587,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -718,7 +723,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -730,11 +735,11 @@
           <h1>Websites at <em class="grad grad--cyan">fixed prices</em>: new or revamped, then looked after</h1>
           <p class="lede">A new website is <strong>&pound;495</strong>. If yours has got old, revamping it is <strong>&pound;395 if you book by 31 March 2027 (&pound;495 after that)</strong>. Then it&rsquo;s <strong>&pound;80 a month</strong> for hosting, changes and Google work, with a real person in Bournemouth to ring.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/?topic=web-care" class="button secondary button--lg">Ask us to look at your website</a>
           </div>
           <a class="dh-rating" href="https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI" target="_blank" rel="noopener"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; real people, no call centre</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 22 December 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 22 December 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -943,11 +948,11 @@
         <h2 data-title>Let&rsquo;s see what your website is actually doing<span class="title-underline title-underline--center"></span></h2>
         <p class="lede lede--center" data-reveal>Tell us your web address and we&rsquo;ll take a proper look, free and with no obligation. If it&rsquo;s doing fine, we&rsquo;ll tell you that too.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/contact/?topic=web-care" class="button secondary button--lg">Ask us to look at it</a>
         </div>
         <p class="next-strip mono" data-reveal>NO OBLIGATION &middot; A REAL PERSON REPLIES SAME WORKING DAY &middot; NO CALL-OUT FEE</p>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
     <section class="blog-section section--alt" aria-label="Website help" id="web-help">
@@ -1250,8 +1255,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1306,7 +1311,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/are-dell-latitude-laptops-good/#webpage",
       "url": "https://365techies.co.uk/are-dell-latitude-laptops-good/",
       "name": "Are Dell Latitude Laptops Good?",
-      "description": "Yes &mdash; and here&rsquo;s where they fall short. A 25-year Dell specialist on build, lifespan, and why a refurbished Latitude usually beats a new budget laptop. Set up and supported in Dorset.",
+      "description": "Yes — and here’s where they fall short. A 25-year Dell specialist on build, lifespan, and why a refurbished Latitude usually beats a new budget laptop. Set up and supported in Dorset.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -299,13 +305,19 @@
     {
       "@type": "Service",
       "@id": "https://365techies.co.uk/are-dell-latitude-laptops-good/#service",
-      "name": "Refurbished Dell Latitude Laptops &amp; Advice",
-      "description": "Yes &mdash; and here&rsquo;s where they fall short. A 25-year Dell specialist on build, lifespan, and why a refurbished Latitude usually beats a new budget laptop. Set up and supported in Dorset.",
-      "serviceType": "Refurbished Dell Latitude Laptops &amp; Advice",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "name": "Refurbished Dell Latitude Laptops & Advice",
+      "description": "Yes — and here’s where they fall short. A 25-year Dell specialist on build, lifespan, and why a refurbished Latitude usually beats a new budget laptop. Set up and supported in Dorset.",
+      "serviceType": "Refurbished Dell Latitude Laptops & Advice",
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -338,7 +350,7 @@
           "@type": "HowToStep",
           "position": 4,
           "name": "Ask a specialist to match the spec",
-          "text": "Tell us your budget and what you actually do &mdash; we&rsquo;ll pick the right Latitude rather than sell you more than you need. Call 01202 775566."
+          "text": "Tell us your budget and what you actually do — we’ll pick the right Latitude rather than sell you more than you need. Call 01202 775566."
         }
       ]
     },
@@ -351,7 +363,7 @@
           "name": "Are Dell Latitude laptops good for home use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Very much so. The Latitude is Dell&rsquo;s business range, so you get a tougher build, a proper keyboard and a longer working life than most consumer laptops &mdash; ideal for home email, Office, browsing and family use. In Dorset we fit them with a brand-new SSD so they feel fast from day one."
+            "text": "Very much so. The Latitude is Dell’s business range, so you get a tougher build, a proper keyboard and a longer working life than most consumer laptops — ideal for home email, Office, browsing and family use. In Dorset we fit them with a brand-new SSD so they feel fast from day one."
           }
         },
         {
@@ -359,7 +371,7 @@
           "name": "Is a refurbished Dell Latitude worth buying?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; it&rsquo;s often the best value in the used-laptop market. For the price of a new budget laptop you get a better-built business machine that should last longer. Every refurbished Latitude we sell in Dorset comes with a new Samsung Pro SSD, licensed Windows, a clear A/B/C grade and our 5-year 365 guarantee on a support plan."
+            "text": "Yes — it’s often the best value in the used-laptop market. For the price of a new budget laptop you get a better-built business machine that should last longer. Every refurbished Latitude we sell in Dorset comes with a new Samsung Pro SSD, licensed Windows, a clear A/B/C grade and our 5-year 365 guarantee on a support plan."
           }
         },
         {
@@ -367,15 +379,15 @@
           "name": "Are Dell Latitude laptops good for gaming?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, and we&rsquo;d be honest about that. Most Latitudes use integrated graphics because they&rsquo;re built for work, not play. They&rsquo;re excellent for everyday tasks and reliability, but for demanding games or heavy 3D you&rsquo;d want a dedicated gaming machine."
+            "text": "No, and we’d be honest about that. Most Latitudes use integrated graphics because they’re built for work, not play. They’re excellent for everyday tasks and reliability, but for demanding games or heavy 3D you’d want a dedicated gaming machine."
           }
         },
         {
           "@type": "Question",
-          "name": "What&rsquo;s the difference between a Dell Latitude and a Dell Inspiron?",
+          "name": "What’s the difference between a Dell Latitude and a Dell Inspiron?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Latitude is Dell&rsquo;s business line &mdash; sturdier materials, spill-resistant keyboards and durability testing, made for fleets and long service life. Inspiron is the consumer range, generally more plastic and built to a lower price. For value and longevity, a refurbished Latitude usually wins."
+            "text": "Latitude is Dell’s business line — sturdier materials, spill-resistant keyboards and durability testing, made for fleets and long service life. Inspiron is the consumer range, generally more plastic and built to a lower price. For value and longevity, a refurbished Latitude usually wins."
           }
         },
         {
@@ -383,7 +395,7 @@
           "name": "How much is a refurbished Dell Latitude in Bournemouth?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our tested, business-grade refurbished Latitudes start from &pound;510, ready to use with a new SSD and clean Windows. Call 01202 775566 &mdash; or book an appointment at our Kinson Community Centre base &mdash; and we&rsquo;ll match one to your budget and the work you do."
+            "text": "Our tested, business-grade refurbished Latitudes start from £510, ready to use with a new SSD and clean Windows. Call 01202 775566 — or book an appointment at our Kinson Community Centre base — and we’ll match one to your budget and the work you do."
           }
         },
         {
@@ -391,14 +403,13 @@
           "name": "Do Dell Latitude laptops last a long time?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They&rsquo;re built to. Latitudes are designed for years of daily business use, with tougher chassis materials and durability testing behind them. Give one a fresh SSD and a healthy battery and a good Latitude will happily keep going for years more."
+            "text": "They’re built to. Latitudes are designed for years of daily business use, with tougher chassis materials and durability testing behind them. Give one a fresh SSD and a healthy battery and a good Latitude will happily keep going for years more."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -436,8 +447,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -530,7 +541,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -666,7 +677,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -678,11 +689,11 @@
           <h1>Are <em class="grad grad--cyan">Dell Latitude laptops</em> good?</h1>
           <p class="lede">Yes &mdash; Dell Latitude laptops are genuinely good, and as a refurbished buy they&rsquo;re one of the smartest choices in the whole used-laptop market. The Latitude is Dell&rsquo;s business range, built to be deployed in their thousands and to keep running reliably for years. After 25 years working with Dell here in Dorset, that&rsquo;s exactly why we recommend them so often &mdash; honest downsides and all.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -734,7 +745,7 @@
               <li><a href="/dell-remote-support/">Remote Dell support</a></li>
               <li><a href="/dell-support-plans/">Dell servicing plans</a></li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="/dell-it-support-dorset/">Get Dell help</a><a class="dpan__link" href="tel:+441202775566">Call 01202 775566</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="/dell-it-support-dorset/">Get Dell help</a><a class="dpan__link" href="tel:+441202775566">Call 01202&nbsp;775566</a></div>
           </div>
         </div>
         <p class="dpan__foot"><span>Guide prices; stock changes, so we confirm the exact machine before you buy. We bring it to you to see first.</span><a href="/dell-it-support-dorset/">All our Dell help in one place &#8594;</a></p>
@@ -780,7 +791,7 @@
 <p>Ready to dig deeper? Decode the range in our <a href="/dell-latitude-series-explained-3000-5000-7000/">Latitude 3000, 5000 &amp; 7000 series guide</a>, see <a href="/how-long-do-dell-latitude-laptops-last/">how long Dell Latitude laptops last</a>, and browse tested <a href="/refurbished-dell-laptops-bournemouth/">refurbished Dell laptops in Bournemouth</a> from &pound;510. Not sure new or used? Compare <a href="/refurbished-vs-new-laptop/">refurbished vs new</a>, weigh up the popular <a href="/dell-latitude-5410-worth-it-2026/">Latitude 5410</a>, and remember we can fit a <a href="/dell-laptop-battery-replacement-dorset/">new Dell battery</a> if a used machine needs one.</p>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="section" aria-label="Free PC health check" id="health-check-link">
       <div class="wrap" style="max-width:980px">
         <p class="eyebrow mono">BEFORE YOU BUY</p>
@@ -812,7 +823,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>How much is a refurbished Dell Latitude in Bournemouth?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Our tested, business-grade refurbished Latitudes start from &pound;510, ready to use with a new SSD and clean Windows. Call 01202 775566 &mdash; or book an appointment at our Kinson Community Centre base &mdash; and we&rsquo;ll match one to your budget and the work you do.</p></div>
+          <div class="faq__ans"><p>Our tested, business-grade refurbished Latitudes start from &pound;510, ready to use with a new SSD and clean Windows. Call 01202&nbsp;775566 &mdash; or book an appointment at our Kinson Community Centre base &mdash; and we&rsquo;ll match one to your budget and the work you do.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Do Dell Latitude laptops last a long time?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -824,12 +835,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Not sure which Dell Latitude is right for you?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>We&rsquo;ll give you a straight answer &mdash; no jargon, no pressure. Call 365 Techies on 01202 775566 and we&rsquo;ll bring tested refurbished Latitudes to you to see from &pound;510.</p>
+        <p class="lede lede--center" data-reveal>We&rsquo;ll give you a straight answer &mdash; no jargon, no pressure. Call 365 Techies on 01202&nbsp;775566 and we&rsquo;ll bring tested refurbished Latitudes to you to see from &pound;510.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/contact/" class="button secondary button--lg">Talk to a Techie</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1071,8 +1082,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1127,7 +1138,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

@@ -199,9 +199,17 @@ def signal_block(slug, town):
             taken = {v["name"] for v in fastest}
             slowest = _pick([v for v in reversed(verified) if v["name"] not in taken], 3)
             shown = fastest + list(reversed(slowest))
+        # Two squares can share a name in the short list too (Purewell, 24 Dec 2026).
+        # Both speeds go on ONE line, so it never reads as a slip or hides a slow spot.
+        by_name = {}
+        for v in shown:
+            by_name.setdefault(v["name"], []).append(v)
         items = "".join(
-            f"<li><strong>{v['name']}</strong>: {v['dl']:g}&nbsp;Mbps median download from {v['n']} readings"
-            f"{' (a ~140&nbsp;m seafront square)' if v.get('g') == 'c' else ''}</li>" for v in shown)
+            f"<li><strong>{name}</strong>: "
+            + ", and ".join(
+                f"{v['dl']:g}&nbsp;Mbps {'in another part, ' if k else 'median download '}from {v['n']} readings"
+                f"{' (a ~140&nbsp;m seafront square)' if v.get('g') == 'c' else ''}" for k, v in enumerate(group))
+            + "</li>" for name, group in by_name.items())
         label = (f"Verified squares in {town}" if len(verified) <= 6 else
                  f"{town} has <strong>{len(verified)} verified squares</strong> &mdash; the three fastest and three slowest")
         parts.append(f"<p>{label} &mdash; each the median of people&rsquo;s own phones (8 or more inland, 5 or more on the seafront&rsquo;s finer ~140&nbsp;m squares), indoor and outdoor together, all networks pooled:</p><ul>{items}</ul>")
@@ -232,7 +240,7 @@ def signal_block(slug, town):
     import re as _re
     _scrub = html.replace("Three Legged Cross", "")        # a real village, not a network
     for w in _NETWORK_WORDS:
-        if _re.search(r"" + _re.escape(w) + r"", _scrub):
+        if _re.search(r"\b" + _re.escape(w) + r"\b", _scrub):
             raise SystemExit(f"signal_block({slug}): network name '{w}' reached the HTML - refusing to build")
     return html
 
@@ -668,7 +676,7 @@ def beach_reel_node(s):
             "embedUrl": "https://www.youtube-nocookie.com/embed/" + BEACH_REEL_WIDE_ID,
             "contentUrl": "https://www.youtube.com/watch?v=" + BEACH_REEL_WIDE_ID,
             "publisher": {"@type": "Organization", "name": "365 Techies",
-                          "logo": {"@type": "ImageObject", "url": SITE + "/logo.jpg"}}}
+                          "logo": {"@type": "ImageObject", "url": SITE + "/images/logo-365-techies.png"}}}
 
 # ======================================================= CUSTOMER-TYPE PAGES
 # ---- intent-first layout for the audience pages (26 Sep 2026): the same first screen as the homepage
@@ -879,6 +887,8 @@ def _ce_guide():
 @@CE_FUND_END@@""").replace("@@CE_FUND_END@@", _CE_FUND_END).replace("@@STORE_BADGE@@", __import__("store_badges").badge("pcm"))   # 16 Nov 2026 (owner): Microsoft Store badge
 
 CUST_OFFERS = {
+    # 24 Dec 2026: the same "service, taken apart as you scroll" as the homepage (svc_stage.py)
+    "preventative-maintenance": lambda: __import__("svc_stage").section(kicker="What happens at every service", skip=("Skip", "#faq", "to the questions")),
     "cyber-essentials": _ce_guide,   # 29 Oct 2026: the April 2026 rules guide, the free check, Cyber Essentials Ready, the fees
     "email-support": lambda: email_move_box("Email provider closing your address?", "We move your email to Gmail for you", [
         '<p class="vm-alt__h">Virgin Media, blueyonder, ntlworld, virgin.net</p>',
@@ -1084,9 +1094,9 @@ CUSTOMERS = [
    step_items=[("We get to know you","We learn how you work and what you rely on day to day."),("We set you up","We get your tech reliable, secure and backed up."),("We keep you going","Ongoing support and maintenance for one low monthly cost.")]),
  dict(slug="small-business-it-support", crumb_name="Small Business IT Support",
    eyebrow="// FOR SMALL BUSINESS", h1='Small business <em class="grad grad--green">IT support</em>',
-   lede="Monthly IT support for small businesses that need professional help without employing an in-house IT person — Microsoft 365, security, backups, staff support and more.",
+   lede="Monthly IT support for small businesses that need professional help without employing an in-house IT person: Microsoft 365, security, backups and staff support. Remotely anywhere in the UK, with visits across Dorset.",
    intro_head="Your outsourced IT department",
-   intro_paras="<p>Small businesses depend on technology every day, but most can&rsquo;t justify full-time IT staff. That&rsquo;s exactly the gap we fill.</p><p><strong>We manage Microsoft 365, security, backups and staff devices</strong> — with priority support and a real techie who knows your setup. Not sure which Microsoft 365 plan your team needs? Our <a href=\"/which-microsoft-365-plan/\">Microsoft 365 plan picker</a> compares Business Basic, Standard and Premium in plain English.</p><p>Taking someone on? Our <a href=\"/new-employee-laptop-setup/\">new employee laptop setup</a> guide covers getting a starter&rsquo;s machine ready securely.</p>",
+   intro_paras="<p>Small businesses depend on technology every day, but most can&rsquo;t justify full-time IT staff. That&rsquo;s exactly the gap we fill, as your <a href=\"/outsourced-it-department/\">outsourced IT department</a>.</p><p><strong>We manage Microsoft 365, security, backups and staff devices</strong> — with priority support and a real techie who knows your setup. Not sure which Microsoft 365 plan your team needs? Our <a href=\"/which-microsoft-365-plan/\">Microsoft 365 plan picker</a> compares Business Basic, Standard and Premium in plain English.</p><p>Taking someone on? Our <a href=\"/new-employee-laptop-setup/\">new employee laptop setup</a> guide covers getting a starter&rsquo;s machine ready securely.</p>",
    feats=["Support for every user","Microsoft 365 management","Cybersecurity &amp; patching","Daily verified backups","New starter onboarding","Leaver account checks","Printer &amp; network support","Technology planning"],
    tile_items=[("users","Staff support","Help for your whole team, on every device they use."),("cloud","Microsoft 365","Full administration of Outlook, Teams, OneDrive and SharePoint."),("shield","Cybersecurity","Monitoring, patching and protection built in."),("server","Backups","Daily, verified backups so your data is always safe."),("user","Onboarding","Smooth setup for new starters and secure leaver checks."),("bolt","Priority support","Fast, prioritised response when your business needs it.")],
    faqs=[("Do we need our own IT person?","No — we act as your outsourced IT department, covering everything a small in-house team would, for a predictable monthly cost."),("How many users can you support?","From a couple of people to a busy team — plans scale with your business."),("Do you offer on-site support?","Yes, alongside fast remote help we provide on-site visits across Bournemouth, Poole and Dorset."),("Our shared files live on an old PC in the corner &mdash; is that OK?","It works until it doesn&rsquo;t &mdash; see our honest guide to <a href=\"/desktop-pc-used-as-office-server/\">using a desktop PC as an office server</a>, including when it&rsquo;s fine and when it&rsquo;s a risk."),("Our shared folders stopped working after a Windows update &mdash; why?","Recent Windows 11 updates tightened network-sharing security and broke many small-office setups. Our guide to <a href=\"/shared-folders-not-working-after-windows-11-24h2-update/\">shared folders after the 24H2 update</a> explains the safe fixes &mdash; or we&rsquo;ll sort it remotely.")],
@@ -1097,7 +1107,7 @@ CUSTOMERS = [
    step_items=[("We review","We map your setup, users and where the risks are."),("We manage","We take over Microsoft 365, security, backups and support."),("We plan ahead","Regular check-ins and technology planning as you grow.")]),
  dict(slug="it-support-for-retired-users", crumb_name="IT Support for Retired Users", hero_cta1=("Call 01202 775566", "tel:+441202775566"), hero_cta2=("Or message us", "/contact/"),
    eyebrow="// FOR RETIRED PEOPLE", h1='IT support for <em class="grad grad--cyan">retired people</em>',
-   lede="Friendly, patient computer help for retired users — unhurried support with laptops, email, printers, online accounts, photos, video calls, security and scam awareness.",
+   lede="Friendly, patient computer help for retired people: laptops, email, printers, online accounts, photos, video calls, security and scams, all at your own pace. Remotely anywhere in the UK, or in person across Dorset.",
    intro_head="Patient help, with no silly questions",
    intro_paras="<p>Technology changes fast, and it&rsquo;s easy to feel left behind or worried about scams. We take the time to explain things clearly and never make you feel rushed.</p><p><strong>Whether it&rsquo;s a slow laptop, a tricky email or a suspicious message</strong>, we&rsquo;re a friendly phone call away — as often as you need us.</p>",
    feats=["Patient, plain-English help","Laptops &amp; computers","Email &amp; passwords","Photos &amp; video calls","Printer help","Scam &amp; fraud awareness","Security &amp; backups","Help as often as you need"],
@@ -1110,7 +1120,7 @@ CUSTOMERS = [
    step_items=[("Give us a call","Tell us what&rsquo;s puzzling you &mdash; no question is too small."),("We help, patiently","We fix it remotely and explain it clearly, never rushing you."),("We stay in touch","Help as often as you need it, from a team you know.")]),
  dict(slug="it-support-for-disabled-people", crumb_name="IT Support for Disabled People", hero_cta1=("Call 01202 775566", "tel:+441202775566"), hero_cta2=("Or message us", "/contact/"),
    eyebrow="// ACCESSIBLE IT SUPPORT", h1='Accessible IT support for <em class="grad grad--cyan">disabled people</em>',
-   lede="Patient, accessible IT support for disabled people across Dorset — we set up and support computers, tablets and phones around your needs, with accessibility features, assistive technology and friendly help whenever you need it.",
+   lede="Patient, accessible IT support for disabled people, remotely anywhere in the UK and in person across Dorset. We set up and support computers, tablets and phones around your needs, with accessibility features, assistive technology and friendly help whenever you need it.",
    intro_head="Technology that works for you",
    intro_paras="<p>Technology should adapt to you, not the other way round. Whether you need larger text, a screen reader, voice control or a simpler, clutter-free setup, we take the time to understand exactly what works for you.</p><p><strong>We set up and support your devices around your needs</strong> &mdash; patiently, in plain English, and with help available as often as you need it.</p>",
    feats=["Accessibility setup &amp; advice","Screen readers &amp; magnification","Voice control &amp; dictation","Larger text &amp; high contrast","Simplified, clutter-free setups","Assistive technology support","Patient, unhurried help","Remote &amp; on-site support"],
@@ -1559,7 +1569,7 @@ EXTRA_SERVICES = [
    steps_title="Your perfect PC in three steps",
    step_items=[("We spec it","Tell us how you&rsquo;ll use it and your budget &mdash; we design the ideal build."),("We build &amp; test","We assemble it with quality parts, install everything and stress-test it."),("We set you up","We transfer your data, deliver it ready to go, and support it ongoing.")]),
  dict(slug="preventative-maintenance", crumb_name="Preventative Maintenance", accent="green",
-   eyebrow="// PREVENTATIVE MAINTENANCE", h1='Preventative <em class="grad grad--green">maintenance</em> &amp; 6-weekly service',
+   eyebrow="// PREVENTATIVE MAINTENANCE", h1='Preventative <em class="grad grad--green">maintenance</em> &amp; <span style="white-space:nowrap">6-weekly</span> service',
    lede="Stop problems before they start. Every monthly plan includes a full computer service every six weeks &mdash; a proper tune-up, software and driver updates, security checks and a verified backup &mdash; quietly keeping your tech fast, safe and reliable.",
    intro_head="Like a regular service for your car &mdash; but for your computers",
    intro_paras="<p>Computers rarely fail out of nowhere. They slow down, fall behind on updates, fill with clutter and quietly drift out of date &mdash; until something breaks at the worst possible moment.</p><p><strong>Our preventative maintenance fixes that before it happens.</strong> Every six weeks we give your computers a full service &mdash; a performance tune-up, all your software and drivers updated, security checked and your backups verified &mdash; so problems are caught and cleared before you ever notice them. It&rsquo;s included in every monthly plan, done remotely, with nothing for you to do.</p>",

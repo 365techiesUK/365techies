@@ -59,6 +59,8 @@ _HEAD = '''
     .bwr-table th,.bwr-table td{padding:.42rem .55rem;border-bottom:1px solid var(--b365-line);text-align:left;vertical-align:top}
     .bwr-table th{font-family:var(--mono,ui-monospace,monospace);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--b365-mute);font-weight:600}
     .bwr-table td.n,.bwr-table th.n{text-align:right;white-space:nowrap}
+    .bwr-grid .bwr-table th.n{white-space:normal}
+    @media (max-width:640px){.bwr-grid .bwr-table th,.bwr-grid .bwr-table td{padding-left:.3rem;padding-right:.3rem}}
     .bwr-table td b{color:var(--b365-foam);font-weight:650}
     .bwr-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 1.2rem}
     .bwr-up{color:#ffb36b}.bwr-down{color:#8fd3ff}
@@ -165,8 +167,8 @@ def _snow_section(s):
     deep = "\n".join(f'              <tr><td>{i + 1}</td><td>{_esc(d)}</td><td class="n"><b>{int(round(v))} cm</b></td></tr>' for i, (d, v) in enumerate(sn["deepest"]))
     deep_tbl = ('          <table class="bwr-table"><caption>Deepest snow at 9 am</caption>\n            <thead><tr><th>#</th><th>Date</th><th class="n">Depth</th></tr></thead>\n'
                 f'            <tbody>\n{deep}\n            </tbody></table>')
-    dec = "\n".join(f'              <tr><th scope="row">{k}</th><td class="n"><b>{lying}</b></td><td class="n">{days:,}</td><td class="n">{"&#9888; partial" if days < years * 300 else ""}</td></tr>' for k, lying, days, years in sn["by_decade"])
-    dec_tbl = ('          <table class="bwr-table"><caption>Mornings with snow lying, by decade</caption>\n            <thead><tr><th>Decade</th><th class="n">Mornings with snow</th><th class="n">Mornings reported</th><th class="n"></th></tr></thead>\n'
+    dec = "\n".join(f'              <tr><th scope="row">{k}</th><td class="n"><b>{lying}</b></td><td class="n">{days:,}{"<br /><span class=bwr-when>&#9888; partial</span>" if days < years * 300 else ""}</td></tr>' for k, lying, days, years in sn["by_decade"])
+    dec_tbl = ('          <table class="bwr-table"><caption>Mornings with snow lying, by decade</caption>\n            <thead><tr><th>Decade</th><th class="n">Mornings with snow</th><th class="n">Mornings reported</th></tr></thead>\n'
                f'            <tbody>\n{dec}\n            </tbody></table>')
     tiles = [_tile(str(sn["lying_days"]), "Mornings with snow lying", f'{sn["from"]}&ndash;{sn["to"]}; last on {_esc(sn["last_lying"])}')]
     if th:

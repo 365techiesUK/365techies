@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -327,10 +333,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Does Starlink work on a boat at sea &mdash; and while the boat is moving?",
+          "name": "Does Starlink work on a boat at sea — and while the boat is moving?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes, within honest limits. Starlink Roam supports in-motion use and works in marinas, inland waterways and coastal water within 12 nautical miles of shore, with use on territorial waters capped at 5 consecutive days and 60 days per year. Genuinely offshore needs Ocean Mode &mdash; a per-GB add-on available only on Roam Unlimited &mdash; or business-grade Global Priority. Plans start from around &pound;55 a month at the time of writing; check starlink.com for current pricing and terms. Starlink is a trademark of SpaceX, and we are not affiliated with or endorsed by SpaceX.</p>"
+            "text": "Yes, within honest limits. Starlink Roam supports in-motion use and works in marinas, inland waterways and coastal water within 12 nautical miles of shore, with use on territorial waters capped at 5 consecutive days and 60 days per year. Genuinely offshore needs Ocean Mode — a per-GB add-on available only on Roam Unlimited — or business-grade Global Priority. Plans start from around £55 a month at the time of writing; check starlink.com for current pricing and terms. Starlink is a trademark of SpaceX, and we are not affiliated with or endorsed by SpaceX."
           }
         },
         {
@@ -338,7 +344,7 @@
           "name": "Will I lose my route if I sail offshore without internet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No. The GX device buffers its datalogs &mdash; GPS positions included &mdash; in non-volatile internal memory, which Victron says holds several days of logs; a microSD card or USB stick extends that to years (1&nbsp;GB is roughly three years at 1-minute logging). When connectivity returns it reconnects and uploads the stored logs, and the route backfills. What you lose while offline is only the live layer: the moving pin, geofence alerts and remote access. Live tracking whenever it has internet; a complete route history even when it doesn&rsquo;t.</p>"
+            "text": "No. The GX device buffers its datalogs — GPS positions included — in non-volatile internal memory, which Victron says holds several days of logs; a microSD card or USB stick extends that to years (1 GB is roughly three years at 1-minute logging). When connectivity returns it reconnects and uploads the stored logs, and the route backfills. What you lose while offline is only the live layer: the moving pin, geofence alerts and remote access. Live tracking whenever it has internet; a complete route history even when it doesn’t."
           }
         },
         {
@@ -346,7 +352,7 @@
           "name": "Can our charter office track every boat on one screen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes. VRM&rsquo;s own multi-installation map already shows every installation on an account on one map &mdash; Victron&rsquo;s manual explicitly pitches it for fleets of vehicles with a GX device and GPS, and that is Victron&rsquo;s feature to credit. What we add is the branded version: every boat on one screen designed for your office or your customers, on your own website if you like. It is the same pattern as our <a href=\"/motorhome-hire-fleet-monitoring/\">hire-fleet monitoring</a> and <a href=\"/white-label-victron-monitoring/\">white-label monitoring</a> work, applied afloat.</p>"
+            "text": "Yes. VRM’s own multi-installation map already shows every installation on an account on one map — Victron’s manual explicitly pitches it for fleets of vehicles with a GX device and GPS, and that is Victron’s feature to credit. What we add is the branded version: every boat on one screen designed for your office or your customers, on your own website if you like. It is the same pattern as our hire-fleet monitoring and white-label monitoring work, applied afloat."
           }
         },
         {
@@ -354,7 +360,7 @@
           "name": "Is this an anchor alarm?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Not in the safety-critical sense, and we&rsquo;ll say so plainly. VRM&rsquo;s built-in geofence alarms when the boat leaves a drawn area and when location data stops arriving &mdash; excellent for a marina berth or mooring. A true anchor alarm wants a tight radius and an instant local alert: Venus OS Large can run Signal K, which includes one, but that is a community-supported extra for which Victron does not provide support. No networked dashboard should ever be your only anchor watch, and we will tell you honestly whether your setup suits it.</p>"
+            "text": "Not in the safety-critical sense, and we’ll say so plainly. VRM’s built-in geofence alarms when the boat leaves a drawn area and when location data stops arriving — excellent for a marina berth or mooring. A true anchor alarm wants a tight radius and an instant local alert: Venus OS Large can run Signal K, which includes one, but that is a community-supported extra for which Victron does not provide support. No networked dashboard should ever be your only anchor watch, and we will tell you honestly whether your setup suits it."
           }
         },
         {
@@ -362,7 +368,7 @@
           "name": "How much power does Starlink use on a boat?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>More than most people budget for. A standard dish draws roughly 75&ndash;100&nbsp;W in use (around 20&nbsp;W idle); the Mini is nearer 20&ndash;40&nbsp;W active (around 15&nbsp;W idle). Left on around the clock, a standard dish works out in the region of 150&nbsp;Ah a day from a 12&nbsp;V bank &mdash; very often the single biggest electrical load aboard. That is exactly why our dashboards can show the dish&rsquo;s draw live beside your batteries and solar: you see what your internet is costing you in amp-hours, in real time.</p>"
+            "text": "More than most people budget for. A standard dish draws roughly 75–100 W in use (around 20 W idle); the Mini is nearer 20–40 W active (around 15 W idle). Left on around the clock, a standard dish works out in the region of 150 Ah a day from a 12 V bank — very often the single biggest electrical load aboard. That is exactly why our dashboards can show the dish’s draw live beside your batteries and solar: you see what your internet is costing you in amp-hours, in real time."
           }
         },
         {
@@ -370,15 +376,15 @@
           "name": "Can guests or crew see the dashboard without a VRM login?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes &mdash; that is much of the point. We build a read-only dashboard on its own URL that you can hand to crew, guests or charter customers, with your VRM token kept in one server-side file rather than in the page code. You choose what it shows, so a charter guest can see tanks and battery without seeing everything the office sees. Worth noting the privacy defaults are sane on Victron&rsquo;s side too: VRM&rsquo;s own site-share links hide the exact location by default.</p>"
+            "text": "Yes — that is much of the point. We build a read-only dashboard on its own URL that you can hand to crew, guests or charter customers, with your VRM token kept in one server-side file rather than in the page code. You choose what it shows, so a charter guest can see tanks and battery without seeing everything the office sees. Worth noting the privacy defaults are sane on Victron’s side too: VRM’s own site-share links hide the exact location by default."
           }
         },
         {
           "@type": "Question",
-          "name": "Will it work with my chartplotter&rsquo;s GPS?",
+          "name": "Will it work with my chartplotter’s GPS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Maybe &mdash; and this is the one caveat we check per boat. The Cerbo GX accepts position over NMEA&nbsp;2000 from devices presenting Device Class 60 (Navigation) and Device Function 145 (Ownship Position, GNSS). Dedicated N2K GPS sensors and antennas reliably present exactly that; whether a chartplotter re-broadcasts its position with that class and function varies by manufacturer, so it has to be verified for your specific unit. If it doesn&rsquo;t, the fallback is cheap: a USB GPS receiver for around &pound;18 does the job.</p>"
+            "text": "Maybe — and this is the one caveat we check per boat. The Cerbo GX accepts position over NMEA 2000 from devices presenting Device Class 60 (Navigation) and Device Function 145 (Ownship Position, GNSS). Dedicated N2K GPS sensors and antennas reliably present exactly that; whether a chartplotter re-broadcasts its position with that class and function varies by manufacturer, so it has to be verified for your specific unit. If it doesn’t, the fallback is cheap: a USB GPS receiver for around £18 does the job."
           }
         },
         {
@@ -386,7 +392,7 @@
           "name": "Is this a marine theft tracker my insurer will accept?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No &mdash; plainly. It has no Thatcham S5/S7 certification, insurers do not recognise it as a security device, it runs from the house battery (isolate the batteries and tracking stops), it is not concealed, and there is no backup battery. If your insurer requires a tracker, buy a dedicated, certified marine tracking unit &mdash; that is the right tool. What this system honestly offers is the VRM geofence plus its signal-loss alarm: real awareness at a marina, but monitoring rather than certified security.</p>"
+            "text": "No — plainly. It has no Thatcham S5/S7 certification, insurers do not recognise it as a security device, it runs from the house battery (isolate the batteries and tracking stops), it is not concealed, and there is no backup battery. If your insurer requires a tracker, buy a dedicated, certified marine tracking unit — that is the right tool. What this system honestly offers is the VRM geofence plus its signal-loss alarm: real awareness at a marina, but monitoring rather than certified security."
           }
         },
         {
@@ -394,14 +400,13 @@
           "name": "Do you only work in the UK?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No &mdash; delivery is remote and worldwide. The GX device and VRM don&rsquo;t care where we are, so we build, host and support boat dashboards for owners and fleets anywhere; hardware fitting on your side is straightforward or handled by your local marine electrician. Our office hours are Monday to Friday, 9&ndash;5 UK time, stated plainly so you know when a human answers. Call +44 1202 775566 or email help@365techies.co.uk and tell us where the boat lives.</p>"
+            "text": "No — delivery is remote and worldwide. The GX device and VRM don’t care where we are, so we build, host and support boat dashboards for owners and fleets anywhere; hardware fitting on your side is straightforward or handled by your local marine electrician. Our office hours are Monday to Friday, 9–5 UK time, stated plainly so you know when a human answers. Call +44 1202 775566 or email help@365techies.co.uk and tell us where the boat lives."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -439,8 +444,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -533,7 +538,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -669,7 +674,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -681,11 +686,11 @@
           <h1>Boat GPS tracking, batteries and tanks on <em class="grad grad--cyan">one live dashboard</em></h1>
           <p class="lede">Your boat almost certainly has a GPS aboard already &mdash; and if it runs Victron kit, one cable turns that into live boat GPS tracking: position, route history, batteries and tanks on a dashboard built for you. This page is the honest version of how that works at sea, from marina wifi to Starlink, including what happens when the internet disappears. We&rsquo;re an independent service, listed in Victron Energy&rsquo;s Recommended Software Integrator Program &mdash; though not a Victron dealer, distributor or reseller &mdash; and not affiliated with or endorsed by SpaceX.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get a quote</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 26 September 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 26 September 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -776,7 +781,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -829,7 +834,7 @@
           <a href="/custom-vrm-dashboards/" class="button primary button--lg">See a live custom dashboard</a>
           <a href="/contact/" class="button secondary button--lg">Get a quote</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1071,8 +1076,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1127,7 +1132,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

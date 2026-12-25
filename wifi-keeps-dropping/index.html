@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -288,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-11-13"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "FAQPage",
@@ -369,8 +375,7 @@
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -408,8 +413,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -502,7 +507,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -638,7 +643,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -650,11 +655,11 @@
           <h1>WiFi keeps <em class="grad grad--cyan">dropping</em>? Diagnose it before you replace anything</h1>
           <p class="lede">WiFi that drops for a few seconds and comes back is one of the hardest faults to pin down, because it has usually gone by the time anyone looks at it. This page is the method we use: separate a WiFi fault from a broadband fault, log the pattern so it can be proved, then decide whether it is your kit, your line or your provider — before you buy anything.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/wifi-signal-test/" class="button secondary button--lg">Run the free WiFi test</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 13 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -721,7 +726,7 @@
         <div class="section-head">
           <p class="eyebrow eyebrow--center mono" data-reveal>DIAGNOSE IT WITH ME &middot; CHECK BY CHECK</p>
           <h2 class="section-title section-title--center" data-title>Work through the checks with me, one at a time<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>The checks from this playbook, one at a time. Do each one and it shows the next. Nothing here leaves your device.<span class="ff-rev mono">Last reviewed 13 November 2026</span></p>
+          <p class="lede lede--center" data-reveal>The checks from this playbook, one at a time. Do each one and it shows the next. Nothing here leaves your device.<span class="ff-rev mono">Last reviewed 24 December 2026</span></p>
         </div>
         <div class="ff" id="ff">
           <div class="ff-top"><span class="ff-os" id="ff-os">Checking which Windows you have&hellip;</span><button type="button" class="ff-oslink" id="ff-ostoggle" hidden>Not right? Switch to Windows 10</button><span class="ff-prog" id="ff-prog" aria-live="polite">STEP 1 OF 4</span></div>
@@ -750,13 +755,13 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Checks done{mins}. Now you know which fault it is.</h3><p>The two sections after the diary tell you what the pattern means, and how to make a provider report stick if it turns out to be the line.</p><div class="ff-cta"><button type="button" class="button primary" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Stuck on a check? Send us what you have so far.</h3><p>Call, or send the drop diary through the contact page; a same-day answer is usual.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Stuck on a check? Send us what you have so far.</h3><p>Call, or send the drop diary through the contact page; a same-day answer is usual.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">WiFi Keeps Dropping? Find the Real Cause First - the checks (365techies.co.uk/wifi-keeps-dropping/)
 1. Is it one device, or everything in the house?: You genuinely cannot tell yet. Next time it goes, do not touch anything for sixty seconds.
 2. Did the broadband drop, or did the WiFi drop?: This is the whole page in one question, and it is the one that usually gets skipped. Two completely different faults produce the identical complaint — “the WiFi keeps dropping” — and until you know which one you have, everything you try afterwards is a guess.
 3. Start the drop diary: Start a note on your phone, or a sheet of paper by the router. Whichever you will actually use at half past nine on a Tuesday evening when it happens again.
 4. Do the drops run to a timetable?: Once you have a week of entries, read down the time column before you read anything else. Intermittent faults are less random than they feel — a good many of them only look random until somebody writes them down.
-Stuck? Call 365 Techies on 01202 775566 or send the details: https://365techies.co.uk/contact/</template>
+Stuck? Call 365 Techies on 01202&nbsp;775566 or send the details: https://365techies.co.uk/contact/</template>
         </div>
       </div>
       <script>
@@ -881,18 +886,62 @@ Stuck? Call 365 Techies on 01202 775566 or send the details: https://365techies.
 <p>What to ask for, in this order: a line test while you are on the phone; a check of the line&rsquo;s recent error and disconnection history, which they can see and you cannot; and, if the pattern is physical &mdash; weather-linked, or worsening over months &mdash; an engineer visit to inspect the external line and its joints rather than another remote reset. If the line has been put on a cautious profile because of repeated dropouts, ask what happens to that profile once the underlying fault is repaired.</p>
 <p>And be realistic about the record. Ask them to log the fault with a reference number every time you call, even when the call ends with nothing done. A pattern of logged calls is what eventually escalates a fault; three unlogged conversations count for nothing.</p>
 <p>On money: there is an automatic compensation scheme in the UK covering things such as total loss of service, missed engineer appointments and delayed starts. It is a voluntary industry scheme rather than a universal right &mdash; most of the large providers have signed up to it, but not every provider has. We are deliberately not printing amounts or qualifying periods here, because they change, and because intermittent drops are treated differently from a complete loss of service. Check the current position with your provider, or on Ofcom&rsquo;s own site, rather than trusting a figure on any web page including this one.</p>
-<p>If you have kept the diary, done the wired test and still cannot get anywhere, ring us on 01202 775566 and talk it through. Often the useful thing we do is not technical at all &mdash; it is telling you which of your entries is the one worth leading with. We would rather more people could win this argument themselves.</p></div></div></div></section>
+<p>If you have kept the diary, done the wired test and still cannot get anywhere, ring us on 01202&nbsp;775566 and talk it through. Often the useful thing we do is not technical at all &mdash; it is telling you which of your entries is the one worth leading with. We would rather more people could win this argument themselves.</p></div></div></div></section>
     <section class="section" aria-label="Free measurement tool"><div class="wrap" style="max-width:860px;margin:0 auto"><div class="repairs__card" data-reveal style="border-color:rgba(29,151,227,.4)"><div><p class="eyebrow mono">MEASURE IT, DO NOT GUESS</p><h2 class="repairs__title">Score every room in ten minutes, before you spend anything</h2><p class="lede">Our <a href="/wifi-signal-test/">free WiFi test</a> runs in a browser with no sign-up and scores each room in the house. It turns &ldquo;it keeps dropping upstairs&rdquo; into numbers you can put in the drop diary &mdash; and numbers are what a provider acts on when a description gets nowhere.</p></div><a href="/wifi-signal-test/" class="button primary">Run the free test</a></div></div></section>
     <section class="section section--alt" aria-label="The other playbooks"><div class="wrap wrap--narrow prose" data-reveal><h2 class="section-title" data-title>Not quite your fault? The rest of the family<span class="title-underline"></span></h2><p>Same method, different situation. These are separate pages because they are genuinely separate faults &mdash; not the same advice reworded.</p><ul class="pbfam"><li><a href="/wifi-drops-moving-between-access-points/"><strong>WiFi drops as you walk about</strong><span>Several access points and a controller: sticky clients, roaming, and why turning the power up makes it worse.</span></a></li><li><a href="/campervan-wifi-keeps-dropping/"><strong>Campervan and motorhome WiFi</strong><span>Four links can drop in a vehicle &mdash; including the 12V supply nobody checks. Diagnose before you buy.</span></a></li></ul></div></section>
+    <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
+        <h2 class="section-title section-title--center" data-title>Frequently asked<span class="title-underline title-underline--center"></span></h2>
+        <div class="faq-wrap">
+        <details class="faq" data-reveal>
+          <summary>Why does my WiFi keep dropping out?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>Because two different faults produce the same complaint. Either the wireless hop between your devices and the router is breaking, or the broadband line itself is dropping and taking the wireless with it. Separate them before anything else: leave one device plugged in with an Ethernet cable, or sat right beside the router, and see whether it survives the next drop. If it does, the fault is wireless. If it dies too, the line is your problem.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>Why does my internet keep cutting out at the same time every night?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>A drop that keeps to a schedule usually has something scheduling it. Look for a router reboot timer, a WiFi off-schedule, a parental-control window, or a plug timer. If nothing on your side explains it, the remaining suspects are a neighbour's equipment switching on at a fixed hour, or maintenance on your provider's side. Note the exact minute for several nights running before you ring anyone.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>How do I know if it's my router or my broadband provider?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>Watch a wired device and the router's broadband light through one drop. If a cabled machine keeps working and the light stays steady, the line is fine and the fault is inside your house. If everything dies at once and the broadband light flickers or changes colour, the line is resyncing, and that is your provider's territory. The router's own event log will normally show the same disconnection with a timestamp.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>Will a mesh system or WiFi booster stop my WiFi dropping?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>Only if the cause is coverage. Mesh systems and extenders fix weak signal in far corners of a house. They sit behind your broadband line, so they can do nothing about a line that keeps resyncing, and they will drop right along with everything else. If a device on a cable dies at the same instant as your wireless devices, coverage kit will not help. Prove it is coverage before spending.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>Why does my laptop keep disconnecting from WiFi when other devices are fine?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>When one device drops and the rest carry on, the device is the fault. On Windows laptops the usual cause is power saving switching the wireless adapter off to save battery, often after the lid has been closed or the battery has run low. Old or generic wireless drivers do the same thing. In Device Manager, turn off power saving for the adapter, then install the driver from the laptop maker's support site.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>Why does my phone drop WiFi and switch to mobile data?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>Both iPhone and Android fall back to mobile data when they judge a WiFi connection to be poor, which looks exactly like the WiFi dropping. On an iPhone the feature is WiFi Assist, and the switch is in Settings under Mobile Data rather than in the WiFi settings. On Android it has different names depending on the manufacturer, so search the settings for the option that switches to mobile data automatically. Turn it off while you test.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>Should I reboot my router every night to stop it dropping?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>We would not. On copper broadband, an automatic line management system watches each line for disconnections and errors, and a line that keeps dropping tends to be settled onto a more cautious, slower profile for stability. A nightly reboot is a nightly disconnection. Over weeks it can leave you worse off than you started, and it erases the very pattern you need in order to get the real fault repaired.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>How many times a day is it normal for broadband to drop?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>There is no official figure and providers judge it case by case. In our experience a healthy connection holds for days or weeks between resyncs, and drops you notice several times a day are worth reporting. What decides whether a fault gets accepted is not the number itself but the evidence behind it: dated, timed entries showing a pattern, plus a wired test proving it is not your wireless.</p></div>
+        </details>
+        <details class="faq" data-reveal>
+          <summary>Can I get money back if my broadband keeps dropping?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>There is an automatic compensation scheme in the UK covering things like total loss of service, missed engineer appointments and delayed installations. It is voluntary, so most large providers have signed up but not all have, and the qualifying rules, waiting periods and amounts change over time. Intermittent drops are also treated differently from a full loss of service. Check the current position with your provider or on Ofcom's own site rather than trusting a figure on a web page.</p></div>
+        </details>
+        </div>
+      </div>
+    </section>
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Still dropping after all that?<span class="title-underline title-underline--center"></span></h2>
         <p class="lede lede--center" data-reveal>Send us a week of your drop diary and a photo of the router&rsquo;s lights. We will tell you whether it is the line, the kit or the house &mdash; no charge for the answer, and no obligation.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/home-it-support-plans/" class="button secondary button--lg">See Home Plans &amp; Prices</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1134,8 +1183,8 @@ Stuck? Call 365 Techies on 01202 775566 or send the details: https://365techies.
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1190,7 +1239,7 @@ Stuck? Call 365 Techies on 01202 775566 or send the details: https://365techies.
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

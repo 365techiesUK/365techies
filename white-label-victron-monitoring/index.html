@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -330,7 +336,7 @@
           "name": "Does Victron VRM have a white-label or Dealer ID option?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No. VRM has no white-label mode, and the &lsquo;Dealer ID&rsquo; feature that was meant to add dealer logos and branding was never shipped &mdash; Victron staff have confirmed on the Community forum that it isn&rsquo;t live. The portal always shows Victron&rsquo;s branding on a fixed layout. A branded dashboard has to be built on top of VRM using the official API, which is the service we provide.</p>"
+            "text": "No. VRM has no white-label mode, and the ‘Dealer ID’ feature that was meant to add dealer logos and branding was never shipped — Victron staff have confirmed on the Community forum that it isn’t live. The portal always shows Victron’s branding on a fixed layout. A branded dashboard has to be built on top of VRM using the official API, which is the service we provide."
           }
         },
         {
@@ -338,7 +344,7 @@
           "name": "Can customers get a safe read-only view without seeing my whole account?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes. Native VRM does offer a read-only &lsquo;monitor only&rsquo; invite, but it still drops your customer into the full Victron-branded portal behind a Victron login, showing the whole fixed dashboard rather than the few figures they care about. Our dashboard instead pulls data through the official VRM API and only displays what you choose, in your branding &mdash; no controls to touch, and nothing about your account, other customers or pricing on show. Each customer sees their own site, your way, and nothing more.</p>"
+            "text": "Yes. Native VRM does offer a read-only ‘monitor only’ invite, but it still drops your customer into the full Victron-branded portal behind a Victron login, showing the whole fixed dashboard rather than the few figures they care about. Our dashboard instead pulls data through the official VRM API and only displays what you choose, in your branding — no controls to touch, and nothing about your account, other customers or pricing on show. Each customer sees their own site, your way, and nothing more."
           }
         },
         {
@@ -346,7 +352,7 @@
           "name": "What do you need from me, and does the customer need Victron kit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Two things. First, there must be Victron kit reporting to VRM through a GX device (Cerbo, Ekrano, Venus GX or a Pi on Venus OS) &mdash; the dashboard reads what that device logs, and non-Victron data only counts if it reaches VRM via the GX. Second, we need appropriate VRM access, normally a read-only API access token you add or generate, so you stay in control.</p>"
+            "text": "Two things. First, there must be Victron kit reporting to VRM through a GX device (Cerbo, Ekrano, Venus GX or a Pi on Venus OS) — the dashboard reads what that device logs, and non-Victron data only counts if it reaches VRM via the GX. Second, we need appropriate VRM access, normally a read-only API access token you add or generate, so you stay in control."
           }
         },
         {
@@ -354,7 +360,7 @@
           "name": "Is the data real-time?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Near-live. A VRM share link or iframe only shows the stored logging interval &mdash; 15 minutes by default &mdash; and can&rsquo;t be re-branded. But when a site is online its GX device streams the latest values every couple of seconds, and we read that near-real-time data through the official VRM API and its live MQTT feed, so customers see figures that actually move rather than a quarter-hour-old snapshot. We won&rsquo;t promise millisecond telemetry, and it depends on the site being online, but we make it as fresh as the hardware honestly allows.</p>"
+            "text": "Near-live. A VRM share link or iframe only shows the stored logging interval — 15 minutes by default — and can’t be re-branded. But when a site is online its GX device streams the latest values every couple of seconds, and we read that near-real-time data through the official VRM API and its live MQTT feed, so customers see figures that actually move rather than a quarter-hour-old snapshot. We won’t promise millisecond telemetry, and it depends on the site being online, but we make it as fresh as the hardware honestly allows."
           }
         },
         {
@@ -362,15 +368,15 @@
           "name": "Can I use my own logo, colours and web address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes. Your logo, colours, typography and your own domain or subdomain &mdash; the customer never sees a Victron or 365 Techies badge unless you choose to show one. We can match an existing brand sheet or work from your website. The aim is that it reads unmistakably as your company&rsquo;s monitoring portal, not a re-skinned third-party tool.</p>"
+            "text": "Yes. Your logo, colours, typography and your own domain or subdomain — the customer never sees a Victron or 365 Techies badge unless you choose to show one. We can match an existing brand sheet or work from your website. The aim is that it reads unmistakably as your company’s monitoring portal, not a re-skinned third-party tool."
           }
         },
         {
           "@type": "Question",
-          "name": "Do I have to give you my customers&rsquo; VRM passwords?",
+          "name": "Do I have to give you my customers’ VRM passwords?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No. We use the official VRM API with access tokens rather than shared logins, so no master passwords change hands. You add or generate the token, grant read access, and revoke it whenever you like. The connection is yours; we simply use it to display data on the dashboard we build and host for you.</p>"
+            "text": "No. We use the official VRM API with access tokens rather than shared logins, so no master passwords change hands. You add or generate the token, grant read access, and revoke it whenever you like. The connection is yours; we simply use it to display data on the dashboard we build and host for you."
           }
         },
         {
@@ -378,7 +384,7 @@
           "name": "Can I resell this to my customers under my own name?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Absolutely &mdash; it&rsquo;s built for it. Set the branded template up once and offer it to every customer you install for, each with their own view under your name. Price it into installs, bill it as a monitoring subscription, or use it to win quotes. We stay invisible behind your brand, so you own the relationship and the recurring reasons customers come back to you.</p>"
+            "text": "Absolutely — it’s built for it. Set the branded template up once and offer it to every customer you install for, each with their own view under your name. Price it into installs, bill it as a monitoring subscription, or use it to win quotes. We stay invisible behind your brand, so you own the relationship and the recurring reasons customers come back to you."
           }
         },
         {
@@ -386,7 +392,7 @@
           "name": "How do I get started and what will it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Tell us what you install and who your customers are, and we&rsquo;ll scope a clear, quote-based price &mdash; there are no fixed numbers because a single dashboard and a full reseller portal are different jobs. We&rsquo;re UK-based (Bournemouth, trading since 1995) and deliver worldwide by remote, with support to UK office hours, Monday&ndash;Friday 9&ndash;5 UK time. <a href=\"/custom-vrm-dashboards/#quote\">Get a quote</a> or call +44 1202 775566.</p>"
+            "text": "Tell us what you install and who your customers are, and we’ll scope a clear, quote-based price — there are no fixed numbers because a single dashboard and a full reseller portal are different jobs. We’re UK-based (Bournemouth, trading since 1995) and deliver worldwide by remote, with support to UK office hours, Monday–Friday 9–5 UK time. Get a quote or call +44 1202 775566."
           }
         },
         {
@@ -394,7 +400,7 @@
           "name": "What if Victron ships white-label later?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Then great &mdash; use it. But your branded dashboard would still do more than a re-skinned portal: your chosen KPIs, multiple sites on one screen, your own thresholds and wording, wall displays, and non-Victron data via the GX. Building on the official API isn&rsquo;t a workaround waiting to be replaced &mdash; it&rsquo;s a deliberately richer layer that happens to also solve the branding VRM never did.</p>"
+            "text": "Then great — use it. But your branded dashboard would still do more than a re-skinned portal: your chosen KPIs, multiple sites on one screen, your own thresholds and wording, wall displays, and non-Victron data via the GX. Building on the official API isn’t a workaround waiting to be replaced — it’s a deliberately richer layer that happens to also solve the branding VRM never did."
           }
         },
         {
@@ -402,14 +408,13 @@
           "name": "Can the white-label portal run on our own website rather than yours?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes &mdash; and for many installers it&rsquo;s the best version of white-label. We build the portal on a subdomain of your own site, such as <em>monitor.yourcompany.co.uk</em>, and you do three small things: create a VRM access token (ideally under a monitor-only VRM user, so it can only ever read data), add the subdomain in your hosting control panel, and give us FTP or SFTP access scoped to just that folder. Your token sits in one server-side file &mdash; it never appears in the page code and is never visible to visitors &mdash; and you can revoke the token or the login at any time.</p><p>The only requirement is hosting that can run a small PHP relay, which nearly all ordinary shared hosting supports. If yours can&rsquo;t, we simply host the dashboard for you instead.</p>"
+            "text": "Yes — and for many installers it’s the best version of white-label. We build the portal on a subdomain of your own site, such as monitor.yourcompany.co.uk, and you do three small things: create a VRM access token (ideally under a monitor-only VRM user, so it can only ever read data), add the subdomain in your hosting control panel, and give us FTP or SFTP access scoped to just that folder. Your token sits in one server-side file — it never appears in the page code and is never visible to visitors — and you can revoke the token or the login at any time. The only requirement is hosting that can run a small PHP relay, which nearly all ordinary shared hosting supports. If yours can’t, we simply host the dashboard for you instead."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -447,8 +452,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -541,7 +546,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -677,7 +682,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -689,11 +694,11 @@
           <h1>Hand customers <em class="grad grad--cyan">branded Victron monitoring</em> &mdash; not a stock VRM login</h1>
           <p class="lede">Your customer logs into VRM and sees Victron&rsquo;s logo, Victron&rsquo;s fixed layout and every parameter on the screen &mdash; behind a Victron login they have to create. You can grant read-only access, but there is no &lsquo;Dealer ID&rsquo;, no custom colours, and no way to hand over a clean branded view of just the figures that matter. We fix that: a monitoring dashboard in <strong>your</strong> brand, built on the official VRM API, hosted and supported by us &mdash; so you look brilliant and keep the customer relationship.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/custom-vrm-dashboards/#quote" class="button secondary button--lg">Get a quote</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 26 September 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 26 September 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -782,7 +787,7 @@
 <p>Related: <a href="/custom-vrm-dashboards/">Custom VRM dashboards (live demo)</a>, <a href="/victron-vrm-api-dashboard/">Victron VRM API dashboards</a>, <a href="/customise-victron-vrm-dashboard/">Customise your VRM dashboard</a>, <a href="/embed-victron-vrm-on-website/">Embed VRM on your website</a>, <a href="/motorhome-hire-fleet-monitoring/">Fleet monitoring for hire fleets</a>, <a href="/off-grid-victron-energy/">Off-grid Victron energy</a>. If your customers&rsquo; systems move, <a href="/victron-gps-tracking/">Victron GPS tracking</a> puts a branded live fleet map and route history on the same dashboard &mdash; boats included via <a href="/victron-boat-gps-tracking/">boat GPS tracking</a>.</p>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -839,7 +844,7 @@
           <a href="/custom-vrm-dashboards/" class="button primary button--lg">See a live custom dashboard</a>
           <a href="/custom-vrm-dashboards/#quote" class="button secondary button--lg">Get a quote</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1081,8 +1086,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1137,7 +1142,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -288,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-11-13"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "HowTo",
@@ -351,15 +357,15 @@
           "name": "How do I check my screen for dead pixels?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Clean the screen, turn the brightness up, and start the full-screen test on this page. Look for dots that stay black on white, or stay coloured on black.</p>"
+            "text": "Clean the screen, turn the brightness up, and start the full-screen test on this page. Look for dots that stay black on white, or stay coloured on black."
           }
         },
         {
           "@type": "Question",
-          "name": "What&rsquo;s the difference between a dead and a stuck pixel?",
+          "name": "What’s the difference between a dead and a stuck pixel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>A dead pixel stays black on every colour. A stuck pixel stays one colour, such as red or green. Stuck pixels sometimes clear by themselves; dead pixels usually don&rsquo;t.</p>"
+            "text": "A dead pixel stays black on every colour. A stuck pixel stays one colour, such as red or green. Stuck pixels sometimes clear by themselves; dead pixels usually don’t."
           }
         },
         {
@@ -367,7 +373,7 @@
           "name": "Can a dead pixel be fixed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Usually not. A stuck pixel may clear with normal use over a few days. Don&rsquo;t press on the screen or use flashing &ldquo;fixers&rdquo;: pressing can damage it, and fast flashing can trigger seizures in people with photosensitive epilepsy.</p>"
+            "text": "Usually not. A stuck pixel may clear with normal use over a few days. Don’t press on the screen or use flashing “fixers”: pressing can damage it, and fast flashing can trigger seizures in people with photosensitive epilepsy."
           }
         },
         {
@@ -375,7 +381,7 @@
           "name": "Is a dead pixel covered by the warranty?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>It depends on the maker&rsquo;s pixel policy. Within 30 days of buying, the Consumer Rights Act lets you reject faulty goods, so test a new screen straight away and tell the retailer.</p>"
+            "text": "It depends on the maker’s pixel policy. Within 30 days of buying, the Consumer Rights Act lets you reject faulty goods, so test a new screen straight away and tell the retailer."
           }
         },
         {
@@ -383,7 +389,7 @@
           "name": "Why is there light at the edges of the black screen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>That&rsquo;s backlight bleed. A little is normal on many LCD screens and is easiest to see in a dark room. Large, bright patches can be a fault.</p>"
+            "text": "That’s backlight bleed. A little is normal on many LCD screens and is easiest to see in a dark room. Large, bright patches can be a fault."
           }
         },
         {
@@ -391,14 +397,13 @@
           "name": "Can I test a TV with it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes: open this page in the TV&rsquo;s web browser, or connect a laptop to the TV and test full screen.</p>"
+            "text": "Yes: open this page in the TV’s web browser, or connect a laptop to the TV and test full screen."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -436,8 +441,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -530,7 +535,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -666,37 +671,115 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
-    <section class="page-hero" aria-label="Introduction">
-      <div class="page-hero__inner">
+    <section class="taskhead" aria-label="Introduction">
+      <div class="wrap"><div class="taskhead__in">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Dead Pixel Test</span></nav>
-        <p class="eyebrow mono">FREE SCREEN TEST</p>
-        <h1>Free <em class="grad grad--cyan">dead pixel</em> test</h1>
-        <p class="lede">Fill your screen with one colour at a time to spot dead or stuck pixels, light leaking in at the edges, and patchy or stripy areas. Ideal for a new laptop or monitor while you can still send it back. Nothing to install, and nothing flashes. Rated 4.9 on Google.</p>
-        <div class="page-hero__cta">
-          <a href="#s1" class="button primary button--lg">Start the test</a>
-          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
-        </div>
-        <ul class="page-hero__chips mono"><li>&#9679; One colour at a time</li><li>&#9679; Laptops, monitors and TVs</li><li>&#9679; No flashing</li></ul>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 13 November 2026</p>
+        <h1 class="taskhead__h">Free <em class="grad grad--cyan">dead pixel</em> test</h1>
+        <p class="taskhead__lede">Fill your screen with one colour at a time to spot dead or stuck pixels, light leaking in at the edges, and patchy or stripy areas. Ideal for a new laptop or monitor while you can still send it back. Nothing to install, and nothing flashes.</p>
+        <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; Rated 4.9 on Google</a></span><span>Family-run since 1995</span><span>No fix, no fee</span></p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
+      </div></div>
+      <style>
+        .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
+        .taskhead__in{max-width:1180px;margin:0 auto}
+        .taskhead .breadcrumb{margin:0 0 .9rem}
+        .taskhead__h{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.4vw,3rem);line-height:1.06;margin:0 0 .6rem}
+        .taskhead__lede{color:var(--muted);font-size:1.06rem;line-height:1.55;margin:0 0 .75rem;max-width:48rem}
+        .taskhead__lede a{color:var(--cyan-soft)}
+        .taskhead__trust{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;margin:0;font-size:.8rem;letter-spacing:.03em;color:#9fb5d3}/*LT*/:where(html[data-theme="light"]) .taskhead__trust{color:#355074}/*TL*/
+        .taskhead__trust a{color:#9fb5d3;text-decoration:none}/*LT*/:where(html[data-theme="light"]) .taskhead__trust a{color:#355074}/*TL*/
+        .taskhead .page-hero__byline{margin-top:.55rem}
+        .taskhead + .section{padding-top:2rem}
+        .taskmore{text-align:center;margin:0 auto;padding:0 var(--pad-x) 2.6rem;color:var(--muted);font-size:.95rem;line-height:1.7;max-width:62rem}
+        .taskmore a{color:var(--cyan-soft)}
+      </style>
+    </section>
+    <section id="s1" class="section" aria-label="Test your screen for dead pixels">
+      <div class="wrap">
+<style data-no-theme>
+.dp{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.4rem clamp(1.4rem,4cqw,3.2rem);align-items:center}
+.dp__pic{position:relative;align-self:center}.dp__pic img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 26px rgba(0,0,0,.5))}
+.dp__lcd{position:absolute;inset:0;clip-path:polygon(37.471% 2.193%,97.809% 6.331%,91.25% 67.935%,31.261% 56.433%);background:linear-gradient(150deg,rgba(255,255,255,.2) 38%,rgba(255,255,255,0) 58%),linear-gradient(98.8deg,#05070a 0 40.7%,#f7fafc 40.7% 48%,#e11d24 48% 55.5%,#18b84a 55.5% 63.4%,#1b47e0 63.4% 71.5%,#838a93 71.5% 80%,#05070a 80%,#f7fafc 88.8%)}
+.dp__lens{position:absolute;left:41%;top:28%;width:25%;aspect-ratio:1;border-radius:50%;border:clamp(5px,1.1cqw,11px) solid #dfe6ee;box-shadow:inset 0 0 0 2px #8494a9,inset 0 10px 22px rgba(10,24,52,.35),0 0 0 2px #7d8ca2,0 18px 26px rgba(0,0,0,.5);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),linear-gradient(#0a0e14,#0a0e14) 58% 60%/14.5% 14.5% no-repeat,linear-gradient(#cdd8e4 0 0) 0 0/16.66% 2px repeat,repeating-linear-gradient(90deg,#c3cfdc 0 1px,transparent 1px 16.66%),repeating-linear-gradient(0deg,#c3cfdc 0 1px,transparent 1px 16.66%),#fbfdff}
+.dp__lens::after{content:"";position:absolute;left:92%;top:86%;width:26%;height:74%;border-radius:40px;background:linear-gradient(90deg,#1c2a40,#5a6c86 45%,#1c2a40);transform-origin:50% 0;transform:rotate(-43deg);z-index:-1;box-shadow:0 14px 18px rgba(0,0,0,.4)}.dp__lens>i{display:none}
+.dp__step{margin:0 0 .5rem;color:var(--i);font-weight:600;font-size:1rem}
+.dpt-full{position:fixed;inset:0;z-index:2147483000;cursor:pointer}.dpt-full[hidden]{display:none!important}.dpt-full:focus{outline:none}
+.dpt-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;padding:.7rem 1.2rem;border-radius:14px;background:rgba(8,18,40,.9);color:#fff;font:600 1.05rem/1.35 var(--font-body);width:max-content;max-width:calc(100% - 32px);text-align:center;transition:opacity .5s}.dpt-hint.gone{opacity:0}
+@container (max-width:760px){.dp{grid-template-columns:minmax(0,1fr)}.dp__pic{width:min(100%,430px);margin-inline:auto;order:2}}
+@media (prefers-reduced-motion:reduce){.dpt-hint{transition:none}}
+</style><div class="tp-wrap">
+<div class="tp mt dp" id="dpt">
+  <div class="dp__pic" aria-hidden="true"><picture><source srcset="/images/stage/laptop-live-900.avif" type="image/avif"><img src="/images/stage/laptop-live-900.webp" width="900" height="645" alt="" decoding="async"></picture><i class="dp__lcd"></i><i class="dp__lens"><i></i></i></div>
+  <div class="dp__txt"><p class="dp__step" id="dpt-step">Seven colours, one at a time</p><h2 class="mt__h" id="dpt-h">Fill the screen and look for dots</h2>
+    <p class="mt__p" id="dpt-p" aria-live="polite">Wipe the screen with a soft, dry cloth first: dust looks just like a dead pixel. Then check each colour, corner to corner.</p>
+    <div class="mt__ans" id="dpt-ans"><button type="button" class="tp__btn tp__btn--w is-wide" data-a="go">Start the full-screen test</button></div>
+    <p class="mt__fine">Tap the screen, or press the space bar or an arrow key, for the next colour. Press Esc to stop. Nothing flashes.</p></div>
+</div>
+<div class="tp-under" id="dpt-under" hidden><div class="tp-card" id="dpt-res" tabindex="-1"></div><style data-no-theme>.ask{container-type:inline-size;scroll-margin-top:calc(var(--header-h) + var(--ticker-h) + 1rem);border:1px solid var(--line);border-radius:26px;background:var(--glass);box-shadow:var(--shadow-1);padding:clamp(1.3rem,3.2vw,2.2rem);text-align:left}.ask h3{margin:0 0 .45rem;font:600 clamp(1.35rem,2.4vw,1.75rem)/1.18 var(--font-display);color:var(--ink);letter-spacing:-.01em}.ask__l{margin:0 0 1.2rem;color:var(--muted);font-size:1.05rem;line-height:1.55;max-width:38em}.ask .ask__f{margin:0;padding:0;border:0;background:none;box-shadow:none;display:grid;gap:.9rem 1rem;grid-template-columns:minmax(0,1fr)}.ask__f .field{margin:0}.ask__f .field>span{color:var(--ink);font-weight:600;font-size:1rem}.ask__f .field input,.ask__f .field textarea{min-height:52px;font-size:1.05rem}.ask__f .field textarea{min-height:84px}:root[data-theme="light"] .ask__f .field input,:root[data-theme="light"] .ask__f .field textarea{background:#fff;border-color:#9fb1ca}.ask__got{margin:0;padding:.7rem 1rem;border-radius:14px;background:color-mix(in srgb,var(--cyan) 10%,transparent);color:var(--ink);font-size:1rem;line-height:1.45}.ask__got b{font-weight:700}.ask__got:empty{display:none}.ask__go{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem}.ask__go .button{min-height:54px;padding-inline:1.7rem;font-size:1.05rem}.ask__or{margin:0;color:var(--muted);font-size:1rem;line-height:1.5}.ask__or a{color:var(--cyan-soft);font-weight:600;white-space:nowrap;display:inline-block;padding:.35rem 0}.ask__txt{display:none}@media (hover:none) and (pointer:coarse){.ask__txt{display:inline}}.ask__fine{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}.ask .form-status{margin:0;min-height:0;font-size:1.02rem;font-weight:600}.ask .form-status:empty{display:none}.ask__next{display:none;list-style:none;margin:1.5rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);counter-reset:n;gap:.7rem 1.2rem;grid-template-columns:repeat(3,minmax(0,1fr));color:var(--muted);font-size:.98rem;line-height:1.45}.ask__next li{margin:0;counter-increment:n}.ask__next li::before{content:counter(n);display:grid;place-items:center;width:1.9rem;height:1.9rem;margin-bottom:.45rem;border-radius:50%;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan-soft);font-weight:700}.ask__next b{color:var(--ink)}@container (min-width:480px){.ask__next{display:grid}.ask .ask__f{grid-template-columns:1fr 1fr}.ask__wide{grid-column:1/-1}}</style><script>(function(){if(window.ttAskResult)return;window.ttAskResult=function(id,t,sees){var a=document.getElementById(id);if(!a)return;var h=a.querySelector("[name=result]"),g=a.querySelector(".ask__got"),s=a.querySelector(".ask__txt a");if(h)h.value=t;if(g){g.textContent="";var b=document.createElement("b");b.textContent="We\u2019ll see: ";g.appendChild(b);g.appendChild(document.createTextNode(sees||t))}if(s)s.href=s.href.split("?")[0]+"?&body="+encodeURIComponent("Hello, can you tell me about this? "+t)};document.addEventListener("input",function(e){var x=e.target;if(!x.hasAttribute||!x.hasAttribute("data-either"))return;var f=x.form,v=x.value.trim(),m=/@/.test(v);f.querySelector("[name=email]").value=m?v:"";f.querySelector("[name=phone]").value=m?"":v})})();</script><div class="ask" id="dpt-ask" hidden><h3>Want it looked at? Send us the result</h3><p class="ask__l">We&rsquo;ll tell you whether it&rsquo;s the screen, the cable or a setting, and what a new screen would cost, before you decide.</p><form class="contact-form ask__f" method="post" action="/api/form-relay.php" data-ga-event="tool_ask" data-success="&#10003; Sent. A techie will look at it and get back to you within one working day."><input type="hidden" name="topic" value="Screen test"><input type="hidden" name="result" value=""><input type="text" name="company_website" tabindex="-1" autocomplete="one-time-code" style="position:absolute;left:-5000px" aria-hidden="true"><label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label><label class="field"><span>Phone number or email</span><input type="text" data-either required autocapitalize="none" spellcheck="false"><input type="hidden" name="email" value=""><input type="hidden" name="phone" value=""></label><label class="field ask__wide"><span>What make of laptop or monitor is it? (optional)</span><textarea name="message" rows="2"></textarea></label><p class="ask__got ask__wide"></p><div class="ask__go ask__wide"><button type="submit" class="button primary">Send it to a techie</button><p class="ask__or">Rather talk? <a href="tel:+441202775566">01202&nbsp;775566</a>, Monday to Friday, 9 to 5.<span class="ask__txt"> Or <a href="sms:+447520615332">text it to us</a>.</span></p></div><p class="form-status ask__wide" role="status"></p><p class="ask__fine ask__wide">It&rsquo;s free to ask, and we&rsquo;ll tell you if nothing needs doing. We only use your details to answer you.</p></form><ol class="ask__next" aria-label="What happens next"><li><b>We read it.</b> A person, not a robot.</li><li><b>We get back to you</b> within one working day.</li><li><b>You decide.</b> There&rsquo;s no pressure either way.</li></ol></div></div>
+</div>
+<div class="dpt-full" id="dpt-full" role="dialog" aria-modal="true" aria-label="Screen test" tabindex="-1" hidden><p class="dpt-hint" id="dpt-hint"></p></div><script>(function(){var F=document.getElementById("dpt-full"),H=document.getElementById("dpt-hint");if(!F||!document.body)return;document.body.appendChild(F);function $(i){return document.getElementById(i)}
+var C=[["#000","Black: look for bright dots, and light leaking in at the edges"],["#fff","White: look for black or coloured dots"],["#f00","Red: look for dots of another colour"],["#0f0","Green: look for dots of another colour"],["#00f","Blue: look for dots of another colour"],["#808080","Grey: look for patches that are lighter or darker"],["linear-gradient(90deg,#000,#fff)","Black to white: look for stripes instead of a smooth fade"]],i=0,seen=0,ht;
+function show(){F.style.background=C[i][0];seen=Math.max(seen,i+1);H.textContent=(i+1)+" of "+C.length+" \u00b7 "+C[i][1]+(i===C.length-1?" \u00b7 tap to finish":i===0?" \u00b7 tap for the next":"");H.classList.remove("gone");clearTimeout(ht);ht=setTimeout(function(){H.classList.add("gone")},3500)}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function open(){i=0;seen=0;F.hidden=false;document.documentElement.style.overflow="hidden";var r=F.requestFullscreen||F.webkitRequestFullscreen;if(r){try{var p=r.call(F);if(p&&p.then)p.then(null,function(){})}catch(e){}}show();try{F.focus()}catch(e){}}
+function close(){if(fsEl()){var x=document.exitFullscreen||document.webkitExitFullscreen;try{if(x)x.call(document)}catch(e){}}F.hidden=true;document.documentElement.style.overflow="";if(seen>1)question()}
+function next(d){i+=d;if(i>=C.length){close();return}if(i<0)i=0;show()}
+var was=false;function fsc(){var on=!!fsEl();if(was&&!on&&!F.hidden)close();was=on}document.addEventListener("fullscreenchange",fsc);document.addEventListener("webkitfullscreenchange",fsc);
+F.addEventListener("click",function(){next(1)});
+document.addEventListener("keydown",function(e){if(F.hidden)return;var k=e.key;if(k==="Escape"){close();return}
+if(k===" "||k==="ArrowRight"||k==="ArrowDown"||k==="Enter"){e.preventDefault();next(1)}else if(k==="ArrowLeft"||k==="ArrowUp"){e.preventDefault();next(-1)}});
+var R={ok:["Your screen looks healthy","No dots, no patches, no lines. If it\u2019s a new screen, keep the receipt and check again after a week or two.",["Next, see whether it\u2019s <a href=\"/refresh-rate-test/\">running at its full speed</a>."]],
+black:["That\u2019s a dead pixel","A dot that stays black on every colour has stopped working. It won\u2019t spread, but it usually can\u2019t be brought back.",["<b>Wipe it gently first,</b> in case it\u2019s dust.","<b>Bought in the last 30 days?</b> Speak to the shop straight away. Many makers allow a dot or two, so ask what their rule is.","<b>Several, or they\u2019re growing?</b> The screen is failing. On a laptop we can fit a new one, with the price agreed first."]],
+colour:["That\u2019s a stuck pixel","A dot that stays red, green, blue or white is stuck, not dead.",["<b>Give it a few days.</b> Stuck pixels sometimes clear by themselves with normal use.","<b>Don\u2019t press on it,</b> and don\u2019t use a \u201cpixel fixer\u201d that flashes quickly. Pressing can damage the screen.","<b>Bought in the last 30 days?</b> Speak to the shop straight away."]],
+edge:["That\u2019s light leaking in","It\u2019s called backlight bleed, and it shows most on black in a dark room.",["<b>A little is normal</b> on many screens, and won\u2019t get worse.","<b>Large bright patches aren\u2019t.</b> If the screen is new, send it back.","<b>Turn the brightness down</b> in the evening and you\u2019ll notice it far less."]],
+stripe:["Stripes or patches","Stripes in the fade are often a setting or a cable. Patches on grey are usually the screen itself.",["<b>Try another cable or socket</b> on a separate monitor.","<b>Check it\u2019s at its own best resolution:</b> Settings, System, Display, the one marked Recommended.","<b>Dark or light patches on a laptop</b> usually mean a worn screen. We can fit a new one."]],
+line:["A line usually means a fault","A line from top to bottom or side to side is the screen\u2019s cable coming loose, or the screen itself failing.",["<b>Laptop:</b> open and close the lid gently. If the line changes, it\u2019s probably the cable.","<b>Separate monitor:</b> try it on another computer. If the line follows it, the monitor is the fault.","<b>Back up your files now</b> if it\u2019s a laptop, while you can still see them."]]};
+function answers(l){var a=$("dpt-ans");a.innerHTML="";l.forEach(function(x){var b=document.createElement("button");b.type="button";b.className="tp__btn"+(x[2]?" tp__btn--w":"")+(x[3]?" is-wide":"");b.setAttribute("data-a",x[0]);b.textContent=x[1];a.appendChild(b)})}
+function question(){$("dpt-step").textContent="Your answer";$("dpt-h").textContent="What did you see?";$("dpt-p").textContent="Pick the closest. You can run it again if you\u2019re not sure.";$("dpt-under").hidden=true;
+answers([["ok","Nothing, all clear",1,1],["black","A black dot"],["colour","A bright or coloured dot"],["edge","Light at the edges"],["stripe","Stripes or patches"],["line","A line across it"],["go","Not sure, run it again"]]);try{$("dpt").scrollIntoView({block:"nearest"});$("dpt-ans").firstChild.focus({preventScroll:true})}catch(e){}window.ttToolDone&&window.ttToolDone("dead-pixel-test")}
+$("dpt-ans").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.getAttribute("data-a");if(a==="go"){open();return}if(a==="back"){question();return}var r=R[a];
+$("dpt-step").textContent="Your result";$("dpt-h").textContent=r[0];$("dpt-p").textContent=r[1];answers([["go","Run it again",1],["back","Change my answer"]]);
+$("dpt-res").innerHTML="<h3>"+(a==="ok"?"While you\u2019re here":"What to do")+"</h3><ul>"+r[2].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"+(a==="ok"?"":"<p><a href=\"#s2\">What each fault looks like</a></p>");
+var q=$("dpt-ask");q.hidden=a==="ok";if(a!=="ok"&&window.ttAskResult)window.ttAskResult("dpt-ask","Screen test: "+{black:"a black dot (dead pixel)",colour:"a bright or coloured dot (stuck pixel)",edge:"light at the edges",stripe:"stripes or patches",line:"a line across the screen"}[a]+".",r[0]);$("dpt-under").hidden=false});
+})();</script>
+        <div class="prose toolnote" data-reveal><p><strong>How it works:</strong> clean the screen, turn the brightness up, then start the test and look closely at each colour, corner to corner. At the end, pick what you saw and it tells you what it means and what to do.</p></div>
       </div>
     </section>
-    <nav class="toc mono" aria-label="On this page" data-reveal><a href="#s1">01 &mdash; THE TEST</a><a href="#s2">02 &mdash; WHAT YOU&rsquo;RE LOOKING FOR</a><a href="#s3">03 &mdash; WHAT TO DO</a><a href="#s4">04 &mdash; THE QUICK WAY</a><a href="#s5">05 &mdash; WHEN TO CALL US</a></nav>
-    <section id="s1" class="section" aria-label="Test your screen for dead pixels">
-      <div class="wrap prose" data-reveal>
-        <p class="eyebrow mono">THE TEST</p>
-        <h2 class="section-title" data-title>Test your screen for dead pixels<span class="title-underline"></span></h2>
-<p>Wipe the screen with a soft, dry cloth first: a speck of dust looks just like a dead pixel. Turn the brightness up, then start the test and look closely at each colour, corner to corner.</p><div class="dpt" id="dpt"><div class="dpt__sw" role="group" aria-label="Colours in the test"><span style="background:#000" title="Black"></span><span style="background:#fff" title="White"></span><span style="background:#f00" title="Red"></span><span style="background:#0f0" title="Green"></span><span style="background:#00f" title="Blue"></span><span style="background:#808080" title="Grey"></span><span style="background:linear-gradient(90deg,#000,#fff)" title="Black to white"></span></div><p class="dpt__go"><button type="button" class="button primary" id="dpt-go">Start the full-screen test</button></p><p class="dpt__how">Tap the screen, or press the space bar or an arrow key, for the next colour. Press Esc, or tap the last colour, to finish. Nothing flashes.</p></div><div class="dpt-full" id="dpt-full" role="dialog" aria-modal="true" aria-label="Screen test" tabindex="-1" hidden><p class="dpt-hint" id="dpt-hint"></p></div><style>.dpt{margin:1rem 0 0;padding:1.2rem 1.25rem;border-radius:18px;border:1px solid rgba(29,151,227,.42);background:linear-gradient(135deg,rgba(29,151,227,.10),rgba(255,255,255,.02))}/*LT*/:where(html[data-theme="light"]) .dpt{border:1px solid rgba(23,124,187,.42);background:linear-gradient(135deg,rgba(23,124,187,.10),rgba(10,16,31,.02))}/*TL*/.dpt__sw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem}.dpt__sw span{display:block;aspect-ratio:4/3;border-radius:10px;border:1px solid rgba(125,170,220,.35)}/*LT*/:where(html[data-theme="light"]) .dpt__sw span{border:1px solid rgba(35,80,130,.35)}/*TL*/.dpt__go{margin:1rem 0 0;text-align:center}.dpt__go .button{font-size:1.1rem;min-height:52px}.dpt__how{margin:.8rem 0 0;font-size:.9rem;color:var(--muted);text-align:center}.dpt-full{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;cursor:pointer}.dpt-full[hidden]{display:none!important}.dpt-full:focus{outline:none}.dpt-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;padding:.55rem 1rem;border-radius:12px;background:rgba(20,22,26,.85);color:#fff;font:600 .95rem var(--font-body);max-width:calc(100% - 32px);text-align:center;transition:opacity .5s}/*LT*/:where(html[data-theme="light"]) .dpt-hint{background:rgba(245,248,252,.85);color:#152242}/*TL*/.dpt-hint.gone{opacity:0}@media (max-width:520px){.dpt{padding:1rem .8rem}.dpt__sw{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (prefers-reduced-motion:reduce){.dpt-hint{transition:none}}</style><script>(function(){var F=document.getElementById("dpt-full"),H=document.getElementById("dpt-hint");if(!F||!document.body)return;document.body.appendChild(F);var C=[["#000","Black: look for bright dots, and light leaking in at the edges"],["#fff","White: look for black or coloured dots"],["#f00","Red"],["#0f0","Green"],["#00f","Blue"],["#808080","Grey: look for patches that are lighter or darker"],["linear-gradient(90deg,#000,#fff)","Black to white: look for stripes instead of a smooth fade"]],i=0,ht;function show(){F.style.background=C[i][0];H.textContent=(i+1)+" of "+C.length+" \u00b7 "+C[i][1]+(i===C.length-1?" \u00b7 tap to finish":"");H.classList.remove("gone");clearTimeout(ht);ht=setTimeout(function(){H.classList.add("gone");},3000);}function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}function open(){i=0;F.hidden=false;document.documentElement.style.overflow="hidden";var r=F.requestFullscreen||F.webkitRequestFullscreen;if(r){try{var p=r.call(F);if(p&&p.then)p.then(null,function(){});}catch(e){}}show();try{F.focus();}catch(e){}}function close(){if(fsEl()){var x=document.exitFullscreen||document.webkitExitFullscreen;try{if(x)x.call(document);}catch(e){}}F.hidden=true;document.documentElement.style.overflow="";}function next(d){i+=d;if(i>=C.length){close();return;}if(i<0)i=0;show();}var was=false;function fsc(){var on=!!fsEl();if(was&&!on&&!F.hidden)close();was=on;}document.addEventListener("fullscreenchange",fsc);document.addEventListener("webkitfullscreenchange",fsc);document.getElementById("dpt-go").addEventListener("click",open);F.addEventListener("click",function(){next(1);});document.addEventListener("keydown",function(e){if(F.hidden)return;var k=e.key;if(k==="Escape"){close();return;}if(k===" "||k==="ArrowRight"||k==="ArrowDown"||k==="Enter"){e.preventDefault();next(1);}else if(k==="ArrowLeft"||k==="ArrowUp"){e.preventDefault();next(-1);}});})();</script>
+    <nav class="toc mono" aria-label="On this page" data-reveal><a href="#s2">02 &mdash; WHAT YOU&rsquo;RE LOOKING FOR</a><a href="#s3">03 &mdash; WHAT TO DO</a><a href="#s4">04 &mdash; THE QUICK WAY</a><a href="#s5">05 &mdash; WHEN TO CALL US</a></nav>
+    <section class="dh dh-sec toolnext" aria-label="What next">
+      <div class="toolnext__in">
+        <nav class="hp-intents" aria-label="What next?">
+          <p class="hp-intents__q">What next?</p>
+          <div class="hp-intents__grid toolnext__grid toolnext__grid--4">
+            <a class="hp-intent hp-c-fix" href="#s2"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.7 18l-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="hp-intent__t">Found a dot or a line?</span><span class="hp-intent__d">What each fault is, and what to do about it</span><span class="hp-intent__p">PLAIN ENGLISH</span></a>
+            <a class="hp-intent hp-c-care" href="/laptop-screen-repair/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.3 2.6a1 1 0 0 1-.9 1.4H3.6a1 1 0 0 1-.9-1.4L4 16"/></svg></span><span class="hp-intent__t">Laptop screen faulty?</span><span class="hp-intent__d">We replace them, with the price agreed first</span><span class="hp-intent__p">FREE COLLECTION</span></a>
+            <a class="hp-intent hp-c-biz" href="/refresh-rate-test/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/></svg></span><span class="hp-intent__t">Is it running smoothly?</span><span class="hp-intent__d">See what refresh rate it&rsquo;s really at</span><span class="hp-intent__p">FREE TEST</span></a>
+            <a class="hp-intent hp-c-buy" href="/computer-spec-checker/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3.5" width="20" height="13.5" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></span><span class="hp-intent__t">What else is in this PC?</span><span class="hp-intent__d">Its processor, memory, graphics and battery</span><span class="hp-intent__p">NO DOWNLOAD</span></a>
+          </div>
+        </nav>
+        <p class="toolnext__also">Also: <a href="tel:+441202775566">Call 01202&nbsp;775566</a></p>
       </div>
+      <style>
+        .toolnext{padding-block:1.6rem 2.4rem}
+        .toolnext__in{max-width:1180px;margin:0 auto}
+        .toolnext .hp-intents__q{font-size:1.15rem;margin:0 0 .75rem}
+        @media (min-width:900px){.dh .toolnext__grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}.dh .toolnext__grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+        .toolnext__also{margin:.95rem 0 0;color:var(--hp-soft);font-size:.95rem;line-height:1.7}
+        .toolnext__also a{color:var(--cyan-soft)}
+        .toolfirst__head{margin-bottom:1.3rem}
+        .toolfirst__head .toolfirst__h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 .45rem}
+        .toolfirst__head .toolfirst__lede{font-size:1rem;margin-top:0}
+      </style>
     </section>
     <section class="section section--alt" aria-label="At a glance">
       <div class="wrap" data-reveal>
         <div class="section-head"><h2 class="section-title section-title--center">At a glance<span class="title-underline title-underline--center"></span></h2></div>
         <div class="price-table-wrap" tabindex="0" role="group" aria-label="Price table (scrolls sideways on a small screen)"><table class="price-table price-table--facts"><tbody>
-              <tr><th scope="row">How to use it</th><td>Clean the screen, press Start, then tap for each colour and look closely.</td></tr>
+              <tr><th scope="row">How to use it</th><td>Clean the screen, press Start, tap for each colour, then pick what you saw.</td></tr>
               <tr><th scope="row">Dead pixel</th><td>A dot that stays black on every colour. It usually can&rsquo;t be fixed.</td></tr>
               <tr><th scope="row">Stuck pixel</th><td>A dot that stays one bright colour. It sometimes clears by itself.</td></tr>
               <tr><th scope="row">Light at the edges</th><td>On the black screen, in a dark room: backlight bleed. A little is normal on many screens.</td></tr>
@@ -730,7 +813,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">WHEN TO CALL US</p>
         <h2 class="section-title" data-title>When to call us<span class="title-underline"></span></h2>
-<p>Still not right? Ring <strong>01202 775566</strong> or text 07520 615332, Monday to Friday, 9 to 5. With your permission we connect to your Windows PC and sort software problems while you watch: usually the same day, remote help usually &pound;60, and no fix, no fee. If it&rsquo;s the laptop screen itself, we collect the laptop free across Bournemouth, Christchurch, Poole and Dorset, tell you the price before any work, repair it and bring it back.</p>
+<p>Still not right? Ring <strong>01202&nbsp;775566</strong> or text 07520&nbsp;615332, Monday to Friday, 9 to 5. With your permission we connect to your Windows PC and sort software problems while you watch: usually the same day, remote help usually &pound;60, and no fix, no fee. If it&rsquo;s the laptop screen itself, we collect the laptop free across Bournemouth, Christchurch, Poole and Dorset, tell you the price before any work, repair it and bring it back.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -741,7 +824,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -777,12 +860,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Found a fault on your screen?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>We can check whether it&rsquo;s the screen or a setting, and replace laptop screens, with the price agreed first. Call 01202 775566 or text 07520 615332.</p>
+        <p class="lede lede--center" data-reveal>We can check whether it&rsquo;s the screen or a setting, and replace laptop screens, with the price agreed first. Call 01202&nbsp;775566 or text 07520&nbsp;615332.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="#s1" class="button primary button--lg">Start the test</a>
-          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button secondary button--lg">Call 01202&nbsp;775566</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1024,8 +1107,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1080,7 +1163,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

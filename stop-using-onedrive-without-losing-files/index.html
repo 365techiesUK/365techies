@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/stop-using-onedrive-without-losing-files/#webpage",
       "url": "https://365techies.co.uk/stop-using-onedrive-without-losing-files/",
       "name": "Stop Using OneDrive Safely",
-      "description": "Leaving OneDrive is safe if you do four steps in the right order: real local copies first, Folder Backup off, unlink, then uninstall. Plain-English guide from a family-run Bournemouth firm &mdash; nothing gets deleted, and we&rsquo;ll do it remotely, usually &pound;60, if you&rsquo;d rather watch.",
+      "description": "Leaving OneDrive is safe if you do four steps in the right order: real local copies first, Folder Backup off, unlink, then uninstall. Plain-English guide from a family-run Bournemouth firm — nothing gets deleted, and we’ll do it remotely, usually £60, if you’d rather watch.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -299,13 +305,19 @@
     {
       "@type": "Service",
       "@id": "https://365techies.co.uk/stop-using-onedrive-without-losing-files/#service",
-      "name": "Safe OneDrive Removal &amp; Setup Help, Dorset",
-      "description": "Leaving OneDrive is safe if you do four steps in the right order: real local copies first, Folder Backup off, unlink, then uninstall. Plain-English guide from a family-run Bournemouth firm &mdash; nothing gets deleted, and we&rsquo;ll do it remotely, usually &pound;60, if you&rsquo;d rather watch.",
-      "serviceType": "Safe OneDrive Removal &amp; Setup Help, Dorset",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "name": "Safe OneDrive Removal & Setup Help, Dorset",
+      "description": "Leaving OneDrive is safe if you do four steps in the right order: real local copies first, Folder Backup off, unlink, then uninstall. Plain-English guide from a family-run Bournemouth firm — nothing gets deleted, and we’ll do it remotely, usually £60, if you’d rather watch.",
+      "serviceType": "Safe OneDrive Removal & Setup Help, Dorset",
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -320,25 +332,25 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Make every file a real local copy",
-          "text": "In File Explorer, right-click the top-level OneDrive folder and choose &ldquo;Always keep on this device&rdquo;. Wait until every file shows a green tick &mdash; cloud-outline icons are online-only placeholders holding no data on your PC. Check free disk space first, and ideally copy everything to an external drive as well."
+          "text": "In File Explorer, right-click the top-level OneDrive folder and choose “Always keep on this device”. Wait until every file shows a green tick — cloud-outline icons are online-only placeholders holding no data on your PC. Check free disk space first, and ideally copy everything to an external drive as well."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Turn off Folder Backup",
-          "text": "OneDrive Settings &gt; Sync and backup &gt; Manage backup &mdash; stop backing up Desktop, Documents and Pictures, choosing the option that keeps files on this PC. If already-backed-up files linger in the OneDrive folder, move them back into C:\\Users\\&lt;name&gt;\\Desktop and C:\\Users\\&lt;name&gt;\\Documents."
+          "text": "OneDrive Settings > Sync and backup > Manage backup — stop backing up Desktop, Documents and Pictures, choosing the option that keeps files on this PC. If already-backed-up files linger in the OneDrive folder, move them back into C:\\Users\\&lt;name&gt;\\Desktop and C:\\Users\\&lt;name&gt;\\Documents."
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Unlink this PC",
-          "text": "OneDrive Settings &gt; Account &gt; &ldquo;Unlink this PC&rdquo;. Syncing stops permanently, but nothing is deleted &mdash; local files stay on the computer and cloud copies stay at onedrive.com. The OneDrive folder becomes an ordinary folder; move its contents into your normal folders."
+          "text": "OneDrive Settings > Account > “Unlink this PC”. Syncing stops permanently, but nothing is deleted — local files stay on the computer and cloud copies stay at onedrive.com. The OneDrive folder becomes an ordinary folder; move its contents into your normal folders."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Optionally uninstall OneDrive",
-          "text": "Settings &gt; Apps &gt; Installed apps &gt; Microsoft OneDrive &gt; Uninstall. Microsoft confirms you won&rsquo;t lose files or data by uninstalling. Leave the cloud copies at onedrive.com as a safety net for a few weeks, then keep or delete them &mdash; and put a real backup in OneDrive&rsquo;s place."
+          "text": "Settings > Apps > Installed apps > Microsoft OneDrive > Uninstall. Microsoft confirms you won’t lose files or data by uninstalling. Leave the cloud copies at onedrive.com as a safety net for a few weeks, then keep or delete them — and put a real backup in OneDrive’s place."
         }
       ]
     },
@@ -351,7 +363,7 @@
           "name": "Will I lose my files if I unlink OneDrive from my PC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Unlinking stops the sync relationship and nothing more &mdash; Microsoft&rsquo;s own documentation confirms the files on your computer stay put and the copies in the cloud stay at onedrive.com. The one caveat: online-only placeholder files hold no data on the PC, which is why Step 1 of our sequence is making everything a real local copy before you unlink."
+            "text": "No. Unlinking stops the sync relationship and nothing more — Microsoft’s own documentation confirms the files on your computer stay put and the copies in the cloud stay at onedrive.com. The one caveat: online-only placeholder files hold no data on the PC, which is why Step 1 of our sequence is making everything a real local copy before you unlink."
           }
         },
         {
@@ -359,23 +371,23 @@
           "name": "Does uninstalling OneDrive delete my files?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Microsoft states plainly that you won&rsquo;t lose files or data by uninstalling OneDrive. Files already on your computer stay where they are, and anything in the cloud remains available by signing in at onedrive.com in a browser. Uninstalling only removes the app itself."
+            "text": "No. Microsoft states plainly that you won’t lose files or data by uninstalling OneDrive. Files already on your computer stay where they are, and anything in the cloud remains available by signing in at onedrive.com in a browser. Uninstalling only removes the app itself."
           }
         },
         {
           "@type": "Question",
-          "name": "What&rsquo;s the difference between pausing, unlinking and uninstalling OneDrive?",
+          "name": "What’s the difference between pausing, unlinking and uninstalling OneDrive?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pausing is a temporary, fully reversible stop &mdash; ideal as a trial run. Unlinking permanently disconnects that PC from the cloud while leaving both sets of files intact. Uninstalling removes the app entirely. None of the three deletes a single file, local or cloud."
+            "text": "Pausing is a temporary, fully reversible stop — ideal as a trial run. Unlinking permanently disconnects that PC from the cloud while leaving both sets of files intact. Uninstalling removes the app entirely. None of the three deletes a single file, local or cloud."
           }
         },
         {
           "@type": "Question",
-          "name": "Why do I have to click &ldquo;Always keep on this device&rdquo; before anything else?",
+          "name": "Why do I have to click “Always keep on this device” before anything else?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because of Files On-Demand. Files showing a cloud outline icon are placeholders &mdash; they hold no actual data on your PC and download from the cloud when opened. If you unlink or uninstall while files are still placeholders, they become unreachable from that computer. &ldquo;Always keep on this device&rdquo; downloads everything for real first, which makes every later step safe."
+            "text": "Because of Files On-Demand. Files showing a cloud outline icon are placeholders — they hold no actual data on your PC and download from the cloud when opened. If you unlink or uninstall while files are still placeholders, they become unreachable from that computer. “Always keep on this device” downloads everything for real first, which makes every later step safe."
           }
         },
         {
@@ -383,7 +395,7 @@
           "name": "Will my Desktop and Documents empty out when I turn off Folder Backup?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not if you pick the right option. When you stop backing up a folder, choose to keep files on this PC &mdash; not the OneDrive-only option. Even then, files that were already backed up can remain in the OneDrive folder rather than reappearing in your device folders, so you may need to move them back into C:\\Users\\&lt;name&gt;\\Desktop and C:\\Users\\&lt;name&gt;\\Documents manually. Our Folder Backup guide covers that move-back step by step."
+            "text": "Not if you pick the right option. When you stop backing up a folder, choose to keep files on this PC — not the OneDrive-only option. Even then, files that were already backed up can remain in the OneDrive folder rather than reappearing in your device folders, so you may need to move them back into C:\\Users\\&lt;name&gt;\\Desktop and C:\\Users\\&lt;name&gt;\\Documents manually. Our Folder Backup guide covers that move-back step by step."
           }
         },
         {
@@ -391,7 +403,7 @@
           "name": "What happens to the files already in the cloud after I leave OneDrive?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They stay exactly where they are, at onedrive.com, under your Microsoft account. Leaving OneDrive on your PC doesn&rsquo;t touch them. We suggest keeping them for a few weeks as a free safety net, then deciding: keep them indefinitely, or sign in through a browser and delete them. That deletion is the only action in the whole process that removes anything, and only you can trigger it."
+            "text": "They stay exactly where they are, at onedrive.com, under your Microsoft account. Leaving OneDrive on your PC doesn’t touch them. We suggest keeping them for a few weeks as a free safety net, then deciding: keep them indefinitely, or sign in through a browser and delete them. That deletion is the only action in the whole process that removes anything, and only you can trigger it."
           }
         },
         {
@@ -399,7 +411,7 @@
           "name": "What do I actually give up by leaving OneDrive?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Three genuinely useful things: an off-site copy of your documents if the PC dies or is stolen, version history to rewind a damaged file, and a measure of ransomware rollback. If you leave, put a real backup in their place &mdash; and bear in mind OneDrive sync was never a complete backup anyway. Our Microsoft 365 backup guide explains the difference honestly."
+            "text": "Three genuinely useful things: an off-site copy of your documents if the PC dies or is stolen, version history to rewind a damaged file, and a measure of ransomware rollback. If you leave, put a real backup in their place — and bear in mind OneDrive sync was never a complete backup anyway. Our Microsoft 365 backup guide explains the difference honestly."
           }
         },
         {
@@ -407,7 +419,7 @@
           "name": "Can I stop OneDrive taking over without removing it completely?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, and it&rsquo;s often the better answer. OneDrive can be configured to sync only the folders you choose, leave your Desktop and Documents alone, and sign into the right account. Many people who ask us to remove it really just want it tamed. That&rsquo;s a single remote session for us, usually &pound;60 &mdash; we&rsquo;ve supported Microsoft software since 1995 and taught it for over 10 years at our own Dorset Microsoft Education Resource Centre."
+            "text": "Yes, and it’s often the better answer. OneDrive can be configured to sync only the folders you choose, leave your Desktop and Documents alone, and sign into the right account. Many people who ask us to remove it really just want it tamed. That’s a single remote session for us, usually £60 — we’ve supported Microsoft software since 1995 and taught it for over 10 years at our own Dorset Microsoft Education Resource Centre."
           }
         },
         {
@@ -415,7 +427,7 @@
           "name": "Can you just do all this for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Gladly &mdash; it&rsquo;s a one-shot job and exactly what our remote support is for. Usually &pound;60 we&rsquo;ll run the whole sequence in one careful session while you watch every click, and we always call before we connect. Call 01202 775566 or text 07520 615332, Mon&ndash;Fri 9&ndash;5. If a machine ever needs hands-on work, collection is free locally &mdash; we&rsquo;re remote-first with no walk-in shop, and can meet at the Kinson Community Centre by appointment."
+            "text": "Gladly — it’s a one-shot job and exactly what our remote support is for. Usually £60 we’ll run the whole sequence in one careful session while you watch every click, and we always call before we connect. Call 01202 775566 or text 07520 615332, Mon–Fri 9–5. If a machine ever needs hands-on work, collection is free locally — we’re remote-first with no walk-in shop, and can meet at the Kinson Community Centre by appointment."
           }
         },
         {
@@ -423,14 +435,13 @@
           "name": "Should my business turn OneDrive off?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually not &mdash; for a business the honest answer is nearly always to set it up properly rather than remove it: the right folders syncing, the right accounts signed in, version history working for you. That&rsquo;s what our managed Microsoft 365 service (<a href=\"/which-microsoft-365-plan/\">priced per plan</a>) and business support plans from &pound;24.38 per computer are for &mdash; deliberate decisions across every machine, with a written Service Report so you can see what was done."
+            "text": "Usually not — for a business the honest answer is nearly always to set it up properly rather than remove it: the right folders syncing, the right accounts signed in, version history working for you. That’s what our managed Microsoft 365 service (priced per plan) and business support plans from £24.38 per computer are for — deliberate decisions across every machine, with a written Service Report so you can see what was done."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -468,8 +479,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -562,7 +573,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -698,7 +709,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -710,11 +721,11 @@
           <h1>How to stop using OneDrive &mdash; without losing a single file</h1>
           <p class="lede">You can leave OneDrive safely. None of the four steps below deletes your files &mdash; not turning off Folder Backup, not unlinking, not even uninstalling the app &mdash; <em>provided you do them in the right order</em>. The order is the part Microsoft never puts on one page, and it&rsquo;s the part people rightly worry about, because one step done too early can leave you staring at empty folders. This guide is for leaving OneDrive entirely. If you just want your Desktop and Documents back where they were after Windows moved them, that&rsquo;s a different (and smaller) job &mdash; see <a href="/onedrive-moved-my-desktop-and-documents/">OneDrive moved my Desktop and Documents</a> instead. We&rsquo;ve been setting up &mdash; and un-setting-up &mdash; Microsoft software since 1995, so here&rsquo;s the sequence we actually use on customer machines.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="#fixflow" class="button secondary button--lg">Fix it with me</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -820,13 +831,13 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Done{mins}. Nice work.</h3><p>Open File Explorer and check the OneDrive files show a green tick or a blue cloud, not a red cross.</p><div class="ff-plan"><b>Rather have it done for you?</b> On a 365 support plan every computer gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time. Home &pound;18.25 per computer a month, business from &pound;24.38, rolling monthly.</div><div class="ff-cta"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Still not working after all four steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Still not working after all four steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">How to stop using OneDrive — without losing a single file - the fix order (365techies.co.uk/stop-using-onedrive-without-losing-files/)
 1. Make every file a real local copy: In File Explorer, right-click the top-level OneDrive folder and choose “Always keep on this device”. Wait until every file shows a green tick — cloud-outline icons are online-only placeholders holding no data on your PC. Check free disk space first, and ideally copy everything to an external drive as well.
 2. Turn off Folder Backup: OneDrive Settings > Sync and backup > Manage backup — stop backing up Desktop, Documents and Pictures, choosing the option that keeps files on this PC. If already-backed-up files linger in the OneDrive folder, move them back into C:\Users\&lt;name>\Desktop and C:\Users\&lt;name>\Documents.
 3. Unlink this PC: OneDrive Settings > Account > “Unlink this PC”. Syncing stops permanently, but nothing is deleted — local files stay on the computer and cloud copies stay at onedrive.com. The OneDrive folder becomes an ordinary folder; move its contents into your normal folders.
 4. Optionally uninstall OneDrive: Settings > Apps > Installed apps > Microsoft OneDrive > Uninstall. Microsoft confirms you won’t lose files or data by uninstalling. Leave the cloud copies at onedrive.com as a safety net for a few weeks, then keep or delete them — and put a real backup in OneDrive’s place.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -924,7 +935,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
 <ul><li><a href="/onedrive-problems/">OneDrive problems &amp; fixes</a> &mdash; the full symptom-by-symptom triage hub.</li><li><a href="/onedrive-moved-my-desktop-and-documents/">OneDrive moved my Desktop and Documents</a> &mdash; undo Folder Backup without leaving OneDrive entirely.</li><li><a href="/files-missing-from-onedrive/">Files missing from OneDrive</a> &mdash; the 10-minute checklist to run before anything else if files already look gone.</li><li><a href="/onedrive-full-cant-send-email/">OneDrive full and email bouncing</a> &mdash; when a full account freezes storage and blocks your email.</li><li><a href="/microsoft-365-backup-do-you-need-it/">Do you need Microsoft 365 backup?</a> &mdash; why sync was never backup, and what to use instead.</li><li><a href="/remote-support/">Remote support, usually &pound;60</a> &mdash; we do the whole sequence while you watch.</li><li><a href="/microsoft-365-support/">Microsoft 365 support</a> &mdash; accounts, licences and setup, handled properly.</li></ul>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -964,7 +975,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Can you just do all this for me?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Gladly &mdash; it&rsquo;s a one-shot job and exactly what our remote support is for. Usually &pound;60 we&rsquo;ll run the whole sequence in one careful session while you watch every click, and we always call before we connect. Call 01202 775566 or text 07520 615332, Mon&ndash;Fri 9&ndash;5. If a machine ever needs hands-on work, collection is free locally &mdash; we&rsquo;re remote-first with no walk-in shop, and can meet at the Kinson Community Centre by appointment.</p></div>
+          <div class="faq__ans"><p>Gladly &mdash; it&rsquo;s a one-shot job and exactly what our remote support is for. Usually &pound;60 we&rsquo;ll run the whole sequence in one careful session while you watch every click, and we always call before we connect. Call 01202&nbsp;775566 or text 07520&nbsp;615332, Mon&ndash;Fri 9&ndash;5. If a machine ever needs hands-on work, collection is free locally &mdash; we&rsquo;re remote-first with no walk-in shop, and can meet at the Kinson Community Centre by appointment.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Should my business turn OneDrive off?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -978,7 +989,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="dpan__card">
         <p class="dpan__kicker">Still stuck?</p>
         <h2 class="dpan__title">Nervous about doing this yourself? Fair enough &mdash; it&rsquo;s a one-shot job.</h2>
-        <p class="dpan__lede">We&rsquo;ll do the whole sequence in one careful remote session, usually &pound;60, while you watch every click &mdash; and we always call before we connect. Call 01202 775566 or text 07520 615332, Mon&ndash;Fri 9&ndash;5. Remote-first across Bournemouth, Christchurch, Poole &amp; Dorset, with free local collection if a machine ever needs hands-on work &mdash; no walk-in shop, and no need for one.</p>
+        <p class="dpan__lede">We&rsquo;ll do the whole sequence in one careful remote session, usually &pound;60, while you watch every click &mdash; and we always call before we connect. Call 01202&nbsp;775566 or text 07520&nbsp;615332, Mon&ndash;Fri 9&ndash;5. Remote-first across Bournemouth, Christchurch, Poole &amp; Dorset, with free local collection if a machine ever needs hands-on work &mdash; no walk-in shop, and no need for one.</p>
         <div class="dpan__grid">
           <div class="dpan__col hp-c-fix">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>We&rsquo;ll fix it with you</p>
@@ -1000,7 +1011,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
             <div class="dpan__cta"><a class="dpan__btn" href="/monthly-it-support/">See plans &amp; prices</a><a class="dpan__link" href="/free-pc-health-check/">Or get our free app</a></div>
           </div>
         </div>
-        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202 775566 &#8594;</a></p>
+        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202&nbsp;775566 &#8594;</a></p>
       </div>
       <script>
       /* plan_cta: which link people take out of the fix panel (same event as the keep bands and fix-flow endings) */
@@ -1248,8 +1259,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1304,7 +1315,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

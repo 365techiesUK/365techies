@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -296,10 +302,16 @@
       "name": "Microsoft 365 Admin & Tenant Recovery",
       "description": "Locked out of Microsoft 365 - lost admin password, or Authenticator on an old phone? Real routes back in, and what a Microsoft partner can and cannot do.",
       "serviceType": "Microsoft 365 Admin & Tenant Recovery",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -311,10 +323,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "We&rsquo;ve genuinely lost every admin login &mdash; can the tenant still be recovered?",
+          "name": "We’ve genuinely lost every admin login — can the tenant still be recovered?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In most cases, yes. If no one can sign in and there is no second admin, Microsoft&rsquo;s data-protection team can restore access once you prove your business owns the tenant and domain. It is not instant and it is not guaranteed, but a legitimate owner with the right evidence &mdash; DNS control, registrar proof and domain invoices &mdash; usually gets control back. We can prepare and drive that case for you."
+            "text": "In most cases, yes. If no one can sign in and there is no second admin, Microsoft’s data-protection team can restore access once you prove your business owns the tenant and domain. It is not instant and it is not guaranteed, but a legitimate owner with the right evidence — DNS control, registrar proof and domain invoices — usually gets control back. We can prepare and drive that case for you."
           }
         },
         {
@@ -322,7 +334,7 @@
           "name": "Can you just handle all of this for us?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; that is exactly what we do. You do not need to understand tenant IDs, DNS records or Microsoft&rsquo;s support maze. We triage the lock-out, work out the right route, gather the ownership evidence, raise and chase the Microsoft case, and set everything up properly afterwards. There is a &pound;20 minimum charge for the investigation, paid before we start, and anything beyond it is quoted first. Call <strong>01202 775566</strong> and we will take it from there."
+            "text": "Yes — that is exactly what we do. You do not need to understand tenant IDs, DNS records or Microsoft’s support maze. We triage the lock-out, work out the right route, gather the ownership evidence, raise and chase the Microsoft case, and set everything up properly afterwards. There is a £20 minimum charge for the investigation, paid before we start, and anything beyond it is quoted first. Call 01202 775566 and we will take it from there."
           }
         },
         {
@@ -330,15 +342,15 @@
           "name": "Why is there a charge if Microsoft makes the actual fix?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because the part that gets you back in is the investigation: working out which of the three routes applies, what evidence Microsoft will ask for, and keeping the case moving while their queue runs for days. That takes a techie&rsquo;s time whether or not Microsoft then flips the switch, so it is a &pound;20 minimum charge, paid before we start by PayPal or bank transfer on our pay page. Anything beyond it &mdash; adding a second admin, fixing the Authenticator, a full takeover &mdash; is quoted before we do it."
+            "text": "Because the part that gets you back in is the investigation: working out which of the three routes applies, what evidence Microsoft will ask for, and keeping the case moving while their queue runs for days. That takes a techie’s time whether or not Microsoft then flips the switch, so it is a £20 minimum charge, paid before we start by PayPal or bank transfer on our pay page. Anything beyond it — adding a second admin, fixing the Authenticator, a full takeover — is quoted before we do it."
           }
         },
         {
           "@type": "Question",
-          "name": "Can&rsquo;t Microsoft just reset the admin password over the phone?",
+          "name": "Can’t Microsoft just reset the admin password over the phone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; and that is deliberate. If Microsoft handed tenant control to anyone who rang up claiming to own a business, tenants would be trivial to hijack. For a managed business tenant, they require formal ownership verification before restoring admin access. It is frustrating in a crisis, but it is the same protection that stops someone else seizing <strong>your</strong> tenant."
+            "text": "No — and that is deliberate. If Microsoft handed tenant control to anyone who rang up claiming to own a business, tenants would be trivial to hijack. For a managed business tenant, they require formal ownership verification before restoring admin access. It is frustrating in a crisis, but it is the same protection that stops someone else seizing your tenant."
           }
         },
         {
@@ -346,31 +358,31 @@
           "name": "How long does Microsoft tenant recovery take?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There is no guaranteed timescale. Ownership verification is a manual, security-sensitive process handled by a specialist team, and it is measured in days rather than minutes &mdash; sometimes longer if the queue is busy or evidence is missing. The best way to speed it up is to submit complete, correct proof of ownership the first time, which is where having us prepare the pack helps."
+            "text": "There is no guaranteed timescale. Ownership verification is a manual, security-sensitive process handled by a specialist team, and it is measured in days rather than minutes — sometimes longer if the queue is busy or evidence is missing. The best way to speed it up is to submit complete, correct proof of ownership the first time, which is where having us prepare the pack helps."
           }
         },
         {
           "@type": "Question",
-          "name": "Our old IT company set up Microsoft 365 and won&rsquo;t help &mdash; are we stuck?",
+          "name": "Our old IT company set up Microsoft 365 and won’t help — are we stuck?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It is common for a former IT provider or MSP to hold the only Global Admin, and it is a solvable situation. As the genuine business owner you can recover control through Microsoft&rsquo;s ownership-verification process, then remove their access and take proper ownership. If your provider has closed down, see our guide on <a href=\"/it-provider-gone-bust/\">what to do when an IT provider goes bust</a>."
+            "text": "No. It is common for a former IT provider or MSP to hold the only Global Admin, and it is a solvable situation. As the genuine business owner you can recover control through Microsoft’s ownership-verification process, then remove their access and take proper ownership. If your provider has closed down, see our guide on what to do when an IT provider goes bust."
           }
         },
         {
           "@type": "Question",
-          "name": "We know the password but lost the authenticator app &mdash; is that the same problem?",
+          "name": "We know the password but lost the authenticator app — is that the same problem?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not quite &mdash; and it is usually the easier one. If Microsoft accepts your password and then waits for a code or an approval that never comes (often with error 500121), your MFA is registered on a phone you no longer have. Try the other sign-in methods on the verification screen, restore Authenticator&rsquo;s backup on the new phone, or find the old phone; any other Global Admin can also reset your MFA in a minute. Only if the locked account is the sole admin does it become full tenant recovery. The &ldquo;It&rsquo;s the MFA&rdquo; section above walks it step by step."
+            "text": "Not quite — and it is usually the easier one. If Microsoft accepts your password and then waits for a code or an approval that never comes (often with error 500121), your MFA is registered on a phone you no longer have. Try the other sign-in methods on the verification screen, restore Authenticator’s backup on the new phone, or find the old phone; any other Global Admin can also reset your MFA in a minute. Only if the locked account is the sole admin does it become full tenant recovery. The “It’s the MFA” section above walks it step by step."
           }
         },
         {
           "@type": "Question",
-          "name": "Will we lose our emails and files while we&rsquo;re locked out?",
+          "name": "Will we lose our emails and files while we’re locked out?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Almost certainly not. Being locked out of the admin centre means you cannot <strong>manage</strong> the tenant &mdash; add users, reset passwords, change licences &mdash; but mailboxes, OneDrive, SharePoint and Teams keep running normally in the background. The real risk is being unable to make changes in an emergency, like an urgent leaver, which is exactly why regaining control matters."
+            "text": "Almost certainly not. Being locked out of the admin centre means you cannot manage the tenant — add users, reset passwords, change licences — but mailboxes, OneDrive, SharePoint and Teams keep running normally in the background. The real risk is being unable to make changes in an emergency, like an urgent leaver, which is exactly why regaining control matters."
           }
         },
         {
@@ -383,17 +395,16 @@
         },
         {
           "@type": "Question",
-          "name": "What&rsquo;s a break-glass account, and do we really need one?",
+          "name": "What’s a break-glass account, and do we really need one?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A break-glass account is a spare, cloud-only emergency admin you keep locked away for the day your normal logins fail. With a long unique password stored safely and its own MFA method (Microsoft recommends a FIDO2 passkey, because break-glass accounts must also pass MFA to reach the admin centre), it lets you get straight back in without a Microsoft support case. For any business relying on Microsoft 365, it is well worth having &mdash; we can set one up for you."
+            "text": "A break-glass account is a spare, cloud-only emergency admin you keep locked away for the day your normal logins fail. With a long unique password stored safely and its own MFA method (Microsoft recommends a FIDO2 passkey, because break-glass accounts must also pass MFA to reach the admin centre), it lets you get straight back in without a Microsoft support case. For any business relying on Microsoft 365, it is well worth having — we can set one up for you."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -431,8 +442,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -525,7 +536,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -661,7 +672,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -673,11 +684,11 @@
           <h1>No One Knows Your Microsoft 365 <em class="grad grad--cyan">Admin Password</em></h1>
           <p class="lede">Waking up to a Microsoft 365 tenant that no one can log in to is genuinely frightening &mdash; but it is rarely as final as it feels. Your email and files keep running, and there are real, proven ways to get control back. Here&rsquo;s how tenant recovery actually works, and how we can take the whole job off your hands.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 6 October 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 6 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -730,7 +741,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">HOW WE FIX IT</p>
         <h2 class="section-title" data-title>How We Get You Back In<span class="title-underline"></span></h2>
-<p>This is a stressful, high-stakes job, and it is easy to make it worse. Here is where <a href="/microsoft-365-support/">365 Techies</a> comes in &mdash; a family-run team in Kinson, Bournemouth, trading since 1995, working remotely across the UK and in person across Bournemouth, Christchurch, Poole and Dorset &mdash; and, since August 2026, a <strong>verified Microsoft partner</strong>. That last part matters, and it is worth being precise about what it does and does not let us do.</p><p>When you call us about a locked-out tenant, we:</p><ul><li><strong>Triage fast</strong> &mdash; establish whether anyone still has access, whether it is really a lost password or the far commoner lost <a href="/how-to-set-up-two-factor-authentication/">MFA device</a> (see the section above), and which route applies. Often that is one phone call.</li><li><strong>Identify your tenant</strong> &mdash; find the tenant ID and domain status so we know whether a takeover is even possible.</li><li><strong>Build the evidence pack</strong> &mdash; DNS records, registrar proof and ownership documents, so Microsoft&rsquo;s data-protection team has everything first time.</li><li><strong>Drive the case</strong> &mdash; sit with you while it is raised, chase it, and translate the jargon back to you in plain English.</li></ul><p><strong>What being a Microsoft partner honestly changes.</strong> If your tenant is one we look after through a <em>delegated admin relationship</em> (Microsoft calls it GDAP), we can sign into your tenant&rsquo;s admin centre as your partner, reset a colleague&rsquo;s password or MFA in a couple of minutes, read the sign-in logs to see <em>why</em> it is failing, and raise a Microsoft support case from inside your tenant on the partner queue &mdash; which is where the fast lane is. That is the difference between helping over the phone and being the administrator.</p><p><strong>What it does not change &mdash; and we would rather tell you now.</strong> A partner cannot reach into a tenant that is not linked to them, and Microsoft will not discuss or reset an admin account with a third party who has no relationship to it. That is a security guarantee, and it is one that protects your business too. Worse, the linking itself has to be <em>accepted by an admin in your tenant</em> &mdash; so if the only admin is the one who is locked out, the partner route cannot rescue you this time. In that case we work the Microsoft support route with you as the named party, and the moment you are back in, we set up the delegated relationship and a second admin so that next time it is a two-minute job from our desk instead of a week of forms.</p><p><strong>Why there is a charge when Microsoft makes the fix.</strong> The part that gets you back in is knowing which of the three doors to knock on, what evidence Microsoft will ask for, and how to keep the case moving while their queue runs for days. That is the investigation; it takes a techie&rsquo;s time, and it is what the &pound;20 covers. Our usual promise that you only pay if we fix it cannot honestly apply to a job where the fix is Microsoft&rsquo;s to make, so we say so here rather than on the phone.</p><p>Call us the moment you realise no one can get in &mdash; the sooner we start, the sooner the clock on Microsoft&rsquo;s side starts ticking. The investigation is a <strong>&pound;20 minimum charge, paid before we start</strong> &mdash; by PayPal or bank transfer on our <a href="/pay/">pay page</a> &mdash; and anything beyond it is quoted before we do it. Once you are back in control we set the tenant up properly so this can never happen again. Phone <strong>01202 775566</strong> or <a href="/contact/">get in touch</a>.</p>
+<p>This is a stressful, high-stakes job, and it is easy to make it worse. Here is where <a href="/microsoft-365-support/">365 Techies</a> comes in &mdash; a family-run team in Kinson, Bournemouth, trading since 1995, working remotely across the UK and in person across Bournemouth, Christchurch, Poole and Dorset &mdash; and, since August 2026, a <strong>verified Microsoft partner</strong>. That last part matters, and it is worth being precise about what it does and does not let us do.</p><p>When you call us about a locked-out tenant, we:</p><ul><li><strong>Triage fast</strong> &mdash; establish whether anyone still has access, whether it is really a lost password or the far commoner lost <a href="/how-to-set-up-two-factor-authentication/">MFA device</a> (see the section above), and which route applies. Often that is one phone call.</li><li><strong>Identify your tenant</strong> &mdash; find the tenant ID and domain status so we know whether a takeover is even possible.</li><li><strong>Build the evidence pack</strong> &mdash; DNS records, registrar proof and ownership documents, so Microsoft&rsquo;s data-protection team has everything first time.</li><li><strong>Drive the case</strong> &mdash; sit with you while it is raised, chase it, and translate the jargon back to you in plain English.</li></ul><p><strong>What being a Microsoft partner honestly changes.</strong> If your tenant is one we look after through a <em>delegated admin relationship</em> (Microsoft calls it GDAP), we can sign into your tenant&rsquo;s admin centre as your partner, reset a colleague&rsquo;s password or MFA in a couple of minutes, read the sign-in logs to see <em>why</em> it is failing, and raise a Microsoft support case from inside your tenant on the partner queue &mdash; which is where the fast lane is. That is the difference between helping over the phone and being the administrator.</p><p><strong>What it does not change &mdash; and we would rather tell you now.</strong> A partner cannot reach into a tenant that is not linked to them, and Microsoft will not discuss or reset an admin account with a third party who has no relationship to it. That is a security guarantee, and it is one that protects your business too. Worse, the linking itself has to be <em>accepted by an admin in your tenant</em> &mdash; so if the only admin is the one who is locked out, the partner route cannot rescue you this time. In that case we work the Microsoft support route with you as the named party, and the moment you are back in, we set up the delegated relationship and a second admin so that next time it is a two-minute job from our desk instead of a week of forms.</p><p><strong>Why there is a charge when Microsoft makes the fix.</strong> The part that gets you back in is knowing which of the three doors to knock on, what evidence Microsoft will ask for, and how to keep the case moving while their queue runs for days. That is the investigation; it takes a techie&rsquo;s time, and it is what the &pound;20 covers. Our usual promise that you only pay if we fix it cannot honestly apply to a job where the fix is Microsoft&rsquo;s to make, so we say so here rather than on the phone.</p><p>Call us the moment you realise no one can get in &mdash; the sooner we start, the sooner the clock on Microsoft&rsquo;s side starts ticking. The investigation is a <strong>&pound;20 minimum charge, paid before we start</strong> &mdash; by PayPal or bank transfer on our <a href="/pay/">pay page</a> &mdash; and anything beyond it is quoted before we do it. Once you are back in control we set the tenant up properly so this can never happen again. Phone <strong>01202&nbsp;775566</strong> or <a href="/contact/">get in touch</a>.</p>
       </div>
     </section>
     <section id="s7" class="section" aria-label="Stop This Ever Happening Again">
@@ -748,7 +759,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -760,7 +771,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>Can you just handle all of this for us?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Yes &mdash; that is exactly what we do. You do not need to understand tenant IDs, DNS records or Microsoft&rsquo;s support maze. We triage the lock-out, work out the right route, gather the ownership evidence, raise and chase the Microsoft case, and set everything up properly afterwards. There is a &pound;20 minimum charge for the investigation, paid before we start, and anything beyond it is quoted first. Call <strong>01202 775566</strong> and we will take it from there.</p></div>
+          <div class="faq__ans"><p>Yes &mdash; that is exactly what we do. You do not need to understand tenant IDs, DNS records or Microsoft&rsquo;s support maze. We triage the lock-out, work out the right route, gather the ownership evidence, raise and chase the Microsoft case, and set everything up properly afterwards. There is a &pound;20 minimum charge for the investigation, paid before we start, and anything beyond it is quoted first. Call <strong>01202&nbsp;775566</strong> and we will take it from there.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Why is there a charge if Microsoft makes the actual fix?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -802,10 +813,10 @@
         <h2 data-title>Locked out of your Microsoft 365 tenant?<span class="title-underline title-underline--center"></span></h2>
         <p class="lede lede--center" data-reveal>Don&rsquo;t risk making it worse. Call our Bournemouth team and we&rsquo;ll triage it, find the right recovery route and drive the whole case for you. A &pound;20 investigation fee, paid before we start, covers the triage and the steering &mdash; and we say up front that the fix itself sits with Microsoft.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/contact/" class="button secondary button--lg">Get in touch</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1047,8 +1058,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1103,7 +1114,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

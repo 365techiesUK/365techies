@@ -483,8 +483,7 @@ PARENTS_PAGES.append({
  'crumbName': 'Screen Time &amp; Family Link',
  'eyebrow': '// IPHONE, IPAD &amp; ANDROID &middot; CHECKED ' + CHECKED_ON.upper(),
  'h1': 'Screen Time and Family Link &mdash; the controls under <em class="grad grad--cyan">every app</em>, so set them first',
- 'lede': ('If you do one thing from this whole guide, do this one. Apple&rsquo;s <strong>Screen Time</strong> and Google&rsquo;s <strong>Family Link</strong> sit underneath every app on the phone or tablet: downtime and bedtime, per-app limits, web filtering, purchase approval, who can message during the day and at night, and (on Apple) age ratings for everything installed. '
-          'Ten minutes here does more than an hour inside individual apps &mdash; and both now default to safer settings for under-18s. Steps below are as Apple and Google print them today (Apple&rsquo;s pages reference iOS 26; Google&rsquo;s the current Family Link).'),
+ 'lede': ('Set these before anything else. Apple&rsquo;s <strong>Screen Time</strong> and Google&rsquo;s <strong>Family Link</strong> sit underneath every app: bedtime, daily limits, web filtering, purchase approval and who can message. Ten minutes here does more than an hour inside separate apps, and both now default to safer settings for under-18s.'),
  'chips': ['Checked ' + CHECKED_ON, 'iOS 26 &amp; current Family Link', 'UK ages &amp; law'],
  'primaryCta': ('Jump to the steps', '#s2'), 'secondaryCta': ('Call 01202 775566', 'tel:+441202775566'),
  'ctaHead': _CTA_HEAD, 'ctaSub': _CTA_SUB,

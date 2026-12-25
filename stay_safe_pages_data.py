@@ -138,10 +138,9 @@ NEW_PAGES.append({
     'eyebrow': '// BE READY &middot; THE DIGITAL SIDE',
     'h1': 'Be Ready: <em class="grad grad--cyan">the digital side</em> of a 3-day emergency',
     'lede': 'In late October 2026 the government launched <strong>Be Ready</strong>, asking every household to be able to '
-            'manage for 3 days without the services we rely on, &ldquo;from severe weather to cyber attacks&rdquo;. Its '
-            'checklist covers water, food and a torch. This page covers the rest: your phone, your internet, your computer, '
-            'your accounts and your files. What to do now, what to do when it happens, and how to get back to normal. '
-            'Updated 18 November 2026.',
+            'manage for 3 days without the services we rely on. Its checklist covers water, food and a torch. This page '
+            'covers the rest: your phone, internet, computer, accounts and files. What to do now, what to do when it '
+            'happens, and how to get back to normal. Updated 18 November 2026.',
     'chips': ['Built on the official Be Ready advice', 'Plain English', 'Printable checklist'],
     'primaryCta': ['Get the checklist', '#s3'], 'secondaryCta': ['Lock down your accounts', '#s4'],
     'ctaHead': 'Rather we checked it all for you?',

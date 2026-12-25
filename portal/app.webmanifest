@@ -12,6 +12,6 @@
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/logo.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+    { "src": "/images/logo-365-techies.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -273,7 +279,7 @@
       "@id": "https://365techies.co.uk/graphics-card-benchmark/#webpage",
       "url": "https://365techies.co.uk/graphics-card-benchmark/",
       "name": "Free Graphics Card Benchmark",
-      "description": "Free graphics card benchmark &mdash; a live 3D WebGL test that stress-tests your GPU right in the browser, with a graphics score, live FPS, 1% lows, advanced testing options and honest, plain-English advice. Nothing to install. From 365 Techies, Dorset &mdash; Windows specialists.",
+      "description": "Free graphics card benchmark — a live 3D WebGL test that stress-tests your GPU right in the browser, with a graphics score, live FPS, 1% lows, advanced testing options and honest, plain-English advice. Nothing to install. From 365 Techies, Dorset — Windows specialists.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -288,7 +294,7 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-11-13"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "WebApplication",
@@ -314,7 +320,7 @@
           "name": "How does this graphics benchmark work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It renders a demanding real-time 3D scene in your browser using WebGL &mdash; the same technology games use &mdash; and measures how many frames per second your graphics card can push through it. From that it works out a graphics score, your average and 1% low frame rates, and roughly how your GPU compares. It&rsquo;s all measured live on your own machine; nothing is installed or uploaded."
+            "text": "It draws a demanding 3D scene in your browser using WebGL — the web’s way of using your graphics card — and counts how many times a second the card can finish it. Your screen’s refresh rate doesn’t hold the score back. From that you get a graphics score, your average and slowest frame rates, and how your card compares: an NVIDIA RTX 3090 scores about 10,000. It’s all measured live on your own machine; nothing is installed or uploaded."
           }
         },
         {
@@ -322,7 +328,7 @@
           "name": "How accurate is it? Can I compare it to 3DMark?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Treat it as an <em>indicative, relative</em> guide rather than a lab-grade result. Browser, graphics drivers, laptop power mode, thermals and other open tabs all affect it, and every benchmark uses its own scale &mdash; so don&rsquo;t compare the number directly with 3DMark, Unigine or Geekbench. Compare your machine against our tiers, or re-run it after a driver update or upgrade to see the change."
+            "text": "Treat it as an indicative, relative guide rather than a lab-grade result. Browser, graphics drivers, laptop power mode, thermals and other open tabs all affect it, and every benchmark uses its own scale — so don’t compare the number directly with 3DMark, Unigine or Geekbench. Compare your machine against our tiers, or re-run it after a driver update or upgrade to see the change."
           }
         },
         {
@@ -330,7 +336,7 @@
           "name": "Is it safe? Will it harm my computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Completely safe. It simply makes your graphics card work hard for a few seconds &mdash; exactly like playing a game. The fan may spin up; that&rsquo;s normal and stops the moment the test ends. Nothing is installed, downloaded or sent anywhere."
+            "text": "Completely safe. It simply makes your graphics card work hard for a few seconds — exactly like playing a game. The fan may spin up; that’s normal and stops the moment the test ends. Nothing is installed, downloaded or sent anywhere."
           }
         },
         {
@@ -338,23 +344,23 @@
           "name": "How hot should my graphics card get?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most cards run at about 60 to 85&deg;C under a heavy load such as a game or this benchmark, and 30 to 50&deg;C when idle. Each has its own limit where it starts slowing itself down &mdash; 93&deg;C for an RTX 3090, for example. Task Manager&rsquo;s Performance tab shows a separate card&rsquo;s temperature; <a href=\"#in-the-app\">how hot should your graphics card get?</a> below has the detail."
+            "text": "Most cards run at about 60 to 85°C under a heavy load such as a game or this benchmark, and 30 to 50°C when idle. Each has its own limit where it starts slowing itself down — 93°C for an RTX 3090, for example. Task Manager’s Performance tab shows a separate card’s temperature; how hot should your graphics card get? below has the detail."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does it say my graphics card is &lsquo;hidden&rsquo;?",
+          "name": "Why does it say my graphics card is ‘hidden’?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Some browsers, and stricter privacy settings, mask the exact graphics-chip name to reduce tracking. The benchmark still runs perfectly and your score is unaffected &mdash; we just can&rsquo;t print the card&rsquo;s name on your score card."
+            "text": "Some browsers, and stricter privacy settings, mask the exact graphics-chip name to reduce tracking. The benchmark still runs perfectly and your score is unaffected — we just can’t print the card’s name on your score card."
           }
         },
         {
           "@type": "Question",
-          "name": "My score looks capped or lower than expected &mdash; why?",
+          "name": "Why is my score lower than I expected?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The most common reason is your screen&rsquo;s refresh rate capping the frame rate (often 60 FPS) &mdash; run the <b>Extreme</b> test to push past it. On a laptop, plug it in and set Windows to Best Performance, because battery-saver throttles the GPU hard. Close other tabs and apps, and make sure hardware acceleration is switched on in your browser."
+            "text": "Look at the card’s name above the test first. Many laptops have two: a basic one built into the processor and a faster NVIDIA or AMD card, and Windows may have given your browser the basic one. In Windows, open Settings > System > Display > Graphics, choose your browser, pick High performance, then reopen the browser. After that, plug the laptop in, set the power mode to Best performance, close other tabs and apps, and check that hardware acceleration is switched on in your browser."
           }
         },
         {
@@ -362,7 +368,7 @@
           "name": "Does it work on laptops, Macs and phones?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; any device with a modern browser. Laptops throttle on battery, so plug in for a fair result. Phones and tablets score much lower than desktops, which is completely normal &mdash; it&rsquo;s a fun way to see the gap. We&rsquo;re Windows specialists, so our advice is tuned with Windows PCs in mind."
+            "text": "Yes — any device with a modern browser. Laptops throttle on battery, so plug in for a fair result. Phones and tablets score much lower than desktops, which is completely normal — it’s a fun way to see the gap. We’re Windows specialists, so our advice is tuned with Windows PCs in mind."
           }
         },
         {
@@ -370,15 +376,15 @@
           "name": "What do the advanced options do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<b>Render scale</b> changes the resolution the scene is drawn at (higher is harder on the GPU&rsquo;s fill rate). <b>Detail / quality</b> controls how much work each pixel does. The <b>effects</b> &mdash; soft shadows, ambient occlusion, reflections and glow &mdash; each add realistic load, just like game settings. Turn everything up for a proper stress test."
+            "text": "Picture size changes the resolution the scene is drawn at (bigger is harder work). Detail / quality controls how much work each pixel does. The effects — soft shadows, ambient occlusion, reflections and glow — each add realistic load, just like game settings. Turn everything up for a proper stress test."
           }
         },
         {
           "@type": "Question",
-          "name": "My graphics card is too slow &mdash; what are my options?",
+          "name": "My graphics card is too slow — what are my options?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends what you need it for. Sometimes the fix is free (updated drivers, better cooling, the right power mode); sometimes it&rsquo;s a graphics-card upgrade or a new machine built around what you actually do. We&rsquo;ll give you an honest steer &mdash; <a href=\"/contact/\">book a chat</a>, try our <a href=\"/custom-pc-builder/\">custom PC builder</a>, or see our <a href=\"/threadripper-workstations/\">workstation builds</a>."
+            "text": "It depends what you need it for. Sometimes the fix is free (updated drivers, better cooling, the right power mode); sometimes it’s a graphics-card upgrade or a new machine built around what you actually do. We’ll give you an honest steer — book a chat, try our custom PC builder, or see our workstation builds."
           }
         },
         {
@@ -386,7 +392,7 @@
           "name": "Is there an online GPU benchmark that needs no download?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; this one runs entirely in your browser using WebGL, the same technology games use. It renders a real 3D scene, measures your frame rate, and gives a graphics score and tier, with nothing to install."
+            "text": "Yes — this one runs entirely in your browser using WebGL, the same technology games use. It renders a real 3D scene, measures your frame rate, and gives a graphics score and tier, with nothing to install."
           }
         },
         {
@@ -394,7 +400,7 @@
           "name": "How accurate is a browser GPU benchmark?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Treat it as an indicative, relative guide rather than a lab result &mdash; browser, drivers, laptop power mode and thermals all affect it. Compare against our tiers or re-run after a driver update; don&rsquo;t compare the number directly with 3DMark."
+            "text": "Treat it as an indicative, relative guide rather than a lab result — browser, drivers, laptop power mode and thermals all affect it. Compare against our tiers or re-run after a driver update; don’t compare the number directly with 3DMark."
           }
         }
       ]
@@ -408,7 +414,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Pick a test",
-          "text": "Choose Quick, Standard or Extreme &mdash; Extreme pushes powerful cards past your screen&rsquo;s frame-rate cap."
+          "text": "Choose Quick, Standard or Extreme — Extreme pushes powerful cards past your screen’s frame-rate cap."
         },
         {
           "@type": "HowToStep",
@@ -420,19 +426,18 @@
           "@type": "HowToStep",
           "position": 3,
           "name": "Read your score and tier",
-          "text": "You get a graphics score, average and 1% low FPS, and a tier from integrated to enthusiast."
+          "text": "You get a graphics score, how many times a second your card drew the scene, and a level from basic to enthusiast."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Try the advanced options",
-          "text": "Change render scale, detail and effects (shadows, reflections) for a proper stress test, then save your score card."
+          "text": "Change the picture size, detail and effects (shadows, reflections) for a harder test, then save your score card."
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -470,8 +475,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -564,7 +569,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -700,7 +705,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -708,9 +713,9 @@
       <div class="wrap"><div class="taskhead__in">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Graphics Card Benchmark</span></nav>
         <h1 class="taskhead__h">How powerful is your <em class="grad grad--cyan">graphics card?</em></h1>
-        <p class="taskhead__lede">A demanding real-time 3D scene renders live in your browser while we measure how many frames your GPU can push &mdash; with a graphics score, live FPS, advanced stress-testing options and honest advice. Nothing to install, completely safe, and fun to watch.</p>
+        <p class="taskhead__lede">A heavy 3D scene, drawn live in your browser, with a graphics score at the end and what it means in plain English. Nothing to install, completely safe, and fun to watch.</p>
         <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; Rated 4.9 on Google</a></span><span>Family-run since 1995</span><span>No fix, no fee</span></p>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 13 November 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
       </div></div>
       <style>
         .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
@@ -728,74 +733,74 @@
       </style>
     </section>
     <section class="section" id="gputool" aria-label="Graphics card benchmark">
-      <div class="wrap gpb" style="max-width:1000px;margin:0 auto">
-        <style>
-        .gpb{--gpb-accent:var(--cyan,#37c2c2);}/*LT*/:where(html[data-theme="light"]) .gpb{--gpb-accent:var(--cyan,#217373)}/*TL*/
-        .gpb *{box-sizing:border-box}
-        .gpb-shell{background:var(--panel,#121a30);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:18px;padding:clamp(1rem,3vw,1.6rem);}/*LT*/:where(html[data-theme="light"]) .gpb-shell{background:var(--panel,#f1f6fa);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-gpu{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;font-size:.9rem;color:var(--muted,#9aa6c2);margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line,rgba(125,170,220,.18));}/*LT*/:where(html[data-theme="light"]) .gpb-gpu{color:var(--muted,#475676);border-bottom:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-gpu b{color:var(--ink,#eaf0ff);font-weight:600}/*LT*/:where(html[data-theme="light"]) .gpb-gpu b{color:var(--ink,#0e172f)}/*TL*/
-        .gpb-gpu .gpb-chip{background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:999px;padding:.2rem .7rem;font-family:ui-monospace,Consolas,monospace;font-size:.78rem}/*LT*/:where(html[data-theme="light"]) .gpb-gpu .gpb-chip{background:var(--panel2,#f4f8fb);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-stage{position:relative;border-radius:14px;overflow:hidden;background:#05070f;aspect-ratio:16/9;border:1px solid var(--line,rgba(125,170,220,.18));}/*LT*/:where(html[data-theme="light"]) .gpb-stage{background:#fbfcfe;border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-stage canvas{display:block;width:100%;height:100%}
-        .gpb-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:.7rem .9rem;font-family:ui-monospace,Consolas,monospace;}
-        .gpb-hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;}
-        .gpb-fps{font-size:clamp(1.6rem,6vw,2.8rem);font-weight:700;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)}/*LT*/:where(html[data-theme="light"]) .gpb-fps{color:#152242;text-shadow:0 2px 12px rgba(24,48,92,0.24)}/*TL*/
-        .gpb-fps small{display:block;font-size:.62rem;font-weight:500;letter-spacing:.14em;color:var(--gpb-accent);text-shadow:none;margin-top:.25rem}
-        .gpb-phase{text-align:right;font-size:.72rem;color:#cfe0ff;text-shadow:0 1px 6px rgba(0,0,0,.9)}/*LT*/:where(html[data-theme="light"]) .gpb-phase{color:#132442;text-shadow:0 1px 6px rgba(24,48,92,0.27)}/*TL*/
-        .gpb-phase .gpb-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gpb-accent);margin-left:.4rem;animation:gpbpulse 1s infinite}
+      <div class="wrap gpb">
+        <style data-no-theme>
+        .gpb{--gpb-accent:#4cc3ff}.gpb *{box-sizing:border-box}.gpb [hidden]{display:none!important}
+        .gpb-shell{--gl:rgba(160,205,255,.26);--gb:rgba(160,205,255,.08);color:#dfe9f7}
+        .gpb-gpu{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;font-size:1.05rem;color:#b9cbe6;margin-bottom:1rem}.gpb-gpu b{color:#fff;font-weight:700}
+        .gpb-stage{position:relative;border-radius:24px;overflow:hidden;background:#05070f;height:clamp(290px,48vh,560px);box-shadow:0 0 0 1px var(--gl)}
+        .gpb-stage canvas{display:block;width:100%;height:100%;object-fit:cover}
+        .gpb-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:1rem 1.2rem;background:linear-gradient(180deg,rgba(3,8,20,.62),rgba(3,8,20,0) 34%,rgba(3,8,20,0) 66%,rgba(3,8,20,.7))}
+        .gpb-hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+        .gpb-fps{font:600 clamp(2.2rem,6vw,3.6rem)/1 var(--font-display);font-variant-numeric:tabular-nums;color:#fff}
+        .gpb-fps small{display:block;font:600 .95rem/1.3 var(--font-body);color:#cfe2fb;margin-top:.2rem}
+        .gpb-phase{text-align:right;font-size:1rem;font-weight:600;color:#fff}
+        .gpb-phase .gpb-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#46e08a;margin-left:.5rem;animation:gpbpulse 1s infinite}
         @keyframes gpbpulse{50%{opacity:.25}}
-        .gpb-graph{height:34px;display:flex;align-items:flex-end;gap:1px}
-        .gpb-graph i{flex:1;background:linear-gradient(var(--gpb-accent),rgba(55,194,194,.25));min-height:1px;border-radius:1px 1px 0 0;opacity:.85}/*LT*/:where(html[data-theme="light"]) .gpb-graph i{background:linear-gradient(var(--gpb-accent),rgba(33,115,115,.25))}/*TL*/
-        .gpb-prog{height:4px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;margin-top:.5rem}/*LT*/:where(html[data-theme="light"]) .gpb-prog{background:rgba(10,16,31,.14)}/*TL*/
-        .gpb-prog i{display:block;height:100%;width:0;background:var(--gpb-accent);transition:width .2s linear}
-        .gpb-idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;gap:.7rem}
-        .gpb-idle p{color:var(--muted,#9aa6c2);max-width:34ch;margin:0;font-size:.9rem}/*LT*/:where(html[data-theme="light"]) .gpb-idle p{color:var(--muted,#475676)}/*TL*/
-        .gpb-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1.1rem}
-        .gpb-field label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#9aa6c2);margin-bottom:.35rem}/*LT*/:where(html[data-theme="light"]) .gpb-field label{color:var(--muted,#475676)}/*TL*/
-        .gpb-seg{display:flex;background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:10px;padding:3px;gap:3px}/*LT*/:where(html[data-theme="light"]) .gpb-seg{background:var(--panel2,#f4f8fb);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-seg button{flex:1;border:0;background:transparent;color:var(--muted,#9aa6c2);padding:.45rem .3rem;border-radius:7px;font:inherit;font-size:.82rem;cursor:pointer}/*LT*/:where(html[data-theme="light"]) .gpb-seg button{color:var(--muted,#475676)}/*TL*/
-        .gpb-seg button[aria-pressed="true"]{background:var(--gpb-accent);color:#04121a;font-weight:600}/*LT*/:where(html[data-theme="light"]) .gpb-seg button[aria-pressed="true"]{color:#f9fbfd}/*TL*/
-        .gpb-adv{margin-top:1rem;border:1px solid var(--line,rgba(125,170,220,.18));border-radius:12px;overflow:hidden}/*LT*/:where(html[data-theme="light"]) .gpb-adv{border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-adv>summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;background:var(--panel2,#0e1526)}/*LT*/:where(html[data-theme="light"]) .gpb-adv>summary{background:var(--panel2,#f4f8fb)}/*TL*/
+        .gpb-graph{height:44px;display:flex;align-items:flex-end;gap:2px}
+        .gpb-graph i{flex:1;background:linear-gradient(var(--gpb-accent),rgba(76,195,255,.3));min-height:1px;border-radius:2px 2px 0 0}
+        .gpb-prog{height:7px;background:rgba(255,255,255,.22);border-radius:9px;overflow:hidden;margin-top:.5rem}
+        .gpb-prog i{display:block;height:100%;width:0;border-radius:9px;background:#46e08a;transition:width .2s linear}
+        .gpb-idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;gap:.8rem;background:radial-gradient(70% 90% at 50% 50%,rgba(3,8,20,.8),rgba(3,8,20,.42))}
+        .gpb-idle p{color:#dfe9f7;max-width:34ch;margin:0;font-size:1.05rem;line-height:1.45;text-wrap:balance}
+        .gpb-idle .gpb-t{color:#fff;font:600 clamp(1.35rem,3.4cqw,2.3rem)/1.12 var(--font-display);letter-spacing:-.02em;max-width:18em}
+        .gpb-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem 1.2rem;margin-top:1.3rem}
+        .gpb-field label{display:block;font-size:1rem;font-weight:600;color:#fff;margin-bottom:.45rem}
+        .gpb-seg{display:flex;background:rgba(3,10,26,.55);border:1px solid var(--gl);border-radius:18px;padding:5px;gap:4px}
+        .gpb-seg button{flex:1;min-height:46px;border:0;background:transparent;color:#c9d8ee;padding:.4rem .3rem;border-radius:13px;font:600 1rem/1.2 var(--font-body);cursor:pointer}
+        .gpb-seg button[aria-pressed="true"]{background:#fff;color:#0b2a55}
+        .gpb-adv{margin-top:1.1rem;border:1px solid var(--gl);border-radius:18px;overflow:hidden}
+        .gpb-adv>summary{cursor:pointer;min-height:52px;padding:.7rem 1.1rem;font-weight:600;font-size:1rem;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center;background:var(--gb)}
         .gpb-adv>summary::-webkit-details-marker{display:none}
-        .gpb-adv>summary::after{content:"+";color:var(--gpb-accent);font-size:1.1rem}
+        .gpb-adv>summary::after{content:"+";color:var(--gpb-accent);font-size:1.5rem;line-height:1}
         .gpb-adv[open]>summary::after{content:"\2212"}
-        .gpb-advbody{padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
-        .gpb-toggles{display:flex;flex-wrap:wrap;gap:.5rem}
-        .gpb-toggle{display:inline-flex;align-items:center;gap:.4rem;background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:999px;padding:.35rem .8rem;font-size:.82rem;cursor:pointer;user-select:none}/*LT*/:where(html[data-theme="light"]) .gpb-toggle{background:var(--panel2,#f4f8fb);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-toggle input{accent-color:var(--gpb-accent)}
-        .gpb-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem;align-items:center}
-        .gpb-btn{border:0;border-radius:11px;padding:.8rem 1.5rem;font:inherit;font-weight:700;cursor:pointer;background:var(--gpb-accent);color:#04121a}/*LT*/:where(html[data-theme="light"]) .gpb-btn{color:#f9fbfd}/*TL*/
+        .gpb-advbody{padding:1.1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem}
+        .gpb-toggles{display:flex;flex-wrap:wrap;gap:.6rem}
+        .gpb-field .gpb-toggle{display:inline-flex;align-items:center;gap:.55rem;min-height:46px;margin:0;background:var(--gb);border:1px solid var(--gl);border-radius:999px;padding:.35rem 1.05rem;font-size:1rem;cursor:pointer;user-select:none}
+        .gpb-toggle input{width:20px;height:20px;margin:0;accent-color:#46e08a}
+        .gpb-actions{display:flex;flex-wrap:wrap;gap:.8rem 1.1rem;margin-top:1.3rem;align-items:center}
+        .gpb-btn{min-height:52px;border:1.5px solid #fff;border-radius:99px;padding:.6rem 1.5rem;font:700 1.03rem/1.2 var(--font-body);cursor:pointer;background:#fff;color:#0b2a55}
+        .gpb-btn:hover{background:#e3f0ff}.gpb-btn:focus-visible,.gpb-seg button:focus-visible,.gpb-adv>summary:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
         .gpb-btn:disabled{opacity:.5;cursor:not-allowed}
-        .gpb-btn.ghost{background:transparent;color:var(--ink,#eaf0ff);border:1px solid var(--line,rgba(125,170,220,.18))}/*LT*/:where(html[data-theme="light"]) .gpb-btn.ghost{color:var(--ink,#0e172f);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-note{font-size:.78rem;color:var(--muted,#9aa6c2)}/*LT*/:where(html[data-theme="light"]) .gpb-note{color:var(--muted,#475676)}/*TL*/
-        .gpb-results{margin-top:1.2rem;display:none;gap:1rem;grid-template-columns:1fr;animation:gpbfade .5s}
+        .gpb-btn.ghost{background:transparent;color:#fff;border-color:rgba(190,220,255,.6)}.gpb-btn.ghost:hover{background:rgba(190,220,255,.16)}
+        .gpb-note{font-size:1rem;color:#b9cbe6}
+        .gpb-results{margin-top:1.4rem;display:none;gap:1rem;grid-template-columns:1fr;animation:gpbfade .5s;scroll-margin-top:calc(var(--header-h) + var(--ticker-h) + 1rem)}
         @keyframes gpbfade{from{opacity:0;transform:translateY(8px)}}
-        .gpb-scorecard{background:linear-gradient(150deg,var(--panel2,#0e1526),var(--panel,#121a30));border:1px solid var(--line,rgba(125,170,220,.18));border-radius:16px;padding:1.4rem;text-align:center}/*LT*/:where(html[data-theme="light"]) .gpb-scorecard{background:linear-gradient(150deg,var(--panel2,#f4f8fb),var(--panel,#f1f6fa));border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-score{font-size:clamp(2.6rem,11vw,4.4rem);font-weight:800;line-height:1;background:linear-gradient(120deg,var(--gpb-accent),#8fd4ff);-webkit-background-clip:text;background-clip:text;color:transparent}/*LT*/:where(html[data-theme="light"]) .gpb-score{background:linear-gradient(120deg,var(--gpb-accent),#00588f)}/*TL*/
-        .gpb-score small{display:block;font-size:.7rem;letter-spacing:.16em;color:var(--muted,#9aa6c2);-webkit-text-fill-color:var(--muted,#9aa6c2);margin-bottom:.3rem}/*LT*/:where(html[data-theme="light"]) .gpb-score small{color:var(--muted,#475676);-webkit-text-fill-color:var(--muted,#475676)}/*TL*/
-        .gpb-tier{display:inline-block;margin-top:.6rem;padding:.35rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem;border:1px solid currentColor}
-        .gpb-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.7rem;margin-top:1.2rem}
-        .gpb-metric{background:var(--panel2,#0e1526);border:1px solid var(--line,rgba(125,170,220,.18));border-radius:11px;padding:.7rem}/*LT*/:where(html[data-theme="light"]) .gpb-metric{background:var(--panel2,#f4f8fb);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-metric b{display:block;font-size:1.3rem;color:var(--ink,#eaf0ff)}/*LT*/:where(html[data-theme="light"]) .gpb-metric b{color:var(--ink,#0e172f)}/*TL*/
-        .gpb-metric span{font-size:.7rem;color:var(--muted,#9aa6c2);letter-spacing:.06em}/*LT*/:where(html[data-theme="light"]) .gpb-metric span{color:var(--muted,#475676)}/*TL*/
-        .gpb-verdict{background:var(--panel,#121a30);border:1px solid var(--line,rgba(125,170,220,.18));border-left:3px solid var(--gpb-accent);border-radius:12px;padding:1rem 1.2rem;font-size:.92rem;line-height:1.6}/*LT*/:where(html[data-theme="light"]) .gpb-verdict{background:var(--panel,#f1f6fa);border:1px solid var(--line,rgba(35,80,130,.18))}/*TL*/
-        .gpb-verdict h4{margin:0 0 .4rem}
-        .gpb-best{font-size:.8rem;color:var(--muted,#9aa6c2);margin-top:.5rem}/*LT*/:where(html[data-theme="light"]) .gpb-best{color:var(--muted,#475676)}/*TL*/
+        .gpb-scorecard{background:rgba(3,10,26,.5);border:1px solid var(--gl);border-radius:24px;padding:clamp(1.3rem,3cqw,2rem);text-align:center}
+        .gpb-score{color:#fff;font:600 clamp(3.2rem,11cqw,5.6rem)/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+        .gpb-score small{display:block;font:600 1.05rem/1.4 var(--font-body);letter-spacing:0;color:#b9cbe6;margin-bottom:.2rem}
+        .gpb-tier{display:inline-block;margin-top:.8rem;padding:.45rem 1.2rem;border-radius:999px;font-weight:700;font-size:1.05rem;border:1.5px solid currentColor}
+        .gpb-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin-top:1.3rem}
+        .gpb-metric{background:var(--gb);border:1px solid var(--gl);border-radius:18px;padding:.85rem}
+        .gpb-metric b{display:block;font:600 1.6rem/1.2 var(--font-display);color:#fff}
+        .gpb-metric span{font-size:.95rem;color:#b9cbe6}
+        .gpb-verdict{background:var(--gb);border:1px solid var(--gl);border-radius:24px;padding:clamp(1.2rem,3cqw,1.8rem);font-size:1.05rem;line-height:1.55;color:#dfe9f7}
+        .gpb-verdict h3{margin:0 0 .5rem;color:#fff;font:600 1.45rem/1.2 var(--font-display)}.gpb-verdict p{margin:0 0 .8rem}.gpb-verdict b{color:#fff}
+        .gpb-best{font-size:1rem;color:#b9cbe6;margin-top:.7rem}
+        @container (max-width:560px){.gpb-stage{height:auto;aspect-ratio:4/3}.gpb-idle .gpb-x{display:none}.gpb-results .gpb-actions{display:grid;grid-template-columns:1fr}}
         @media(prefers-reduced-motion:reduce){.gpb-phase .gpb-dot{animation:none}}
         </style>
 
-        <div class="gpb-shell">
+        <div class="tp-wrap"><div class="tp gpb-shell">
           <div class="gpb-gpu" id="gpbGpu">
-            <span>Detecting graphics&hellip;</span>
+            <span>Looking at your graphics card&hellip;</span>
           </div>
 
           <div class="gpb-stage">
             <canvas id="gpbCanvas" aria-label="Live 3D benchmark render"></canvas>
             <div class="gpb-hud" id="gpbHud" hidden>
               <div class="gpb-hud-top">
-                <div class="gpb-fps"><span id="gpbFps">0</span><small>FPS</small></div>
+                <div class="gpb-fps"><span id="gpbFps">0</span><small>frames a second</small></div>
                 <div class="gpb-phase"><span id="gpbPhase">Warming up</span><span class="gpb-dot"></span></div>
               </div>
               <div>
@@ -804,14 +809,15 @@
               </div>
             </div>
             <div class="gpb-idle" id="gpbIdle">
-              <p><strong style="color:var(--ink,#eaf0ff);font-size:1.05rem">Live 3D graphics benchmark</strong></p>
-              <p>Renders a demanding real-time 3D scene and measures how many frames your graphics can push. Pick a test below and press start &mdash; watch it run live.</p>
+              <h2 class="gpb-t">See how hard your graphics can work</h2>
+              <p class="gpb-x">It draws a heavy 3D scene, live, and counts how many frames a second your graphics card can manage.</p>
+              <button type="button" class="gpb-btn" id="gpbStart2">Start the test</button>
             </div>
           </div>
 
           <div class="gpb-controls">
             <div class="gpb-field">
-              <label>Test</label>
+              <label>How hard a test?</label>
               <div class="gpb-seg" id="gpbPreset" role="group" aria-label="Test intensity">
                 <button data-preset="quick" aria-pressed="false">Quick</button>
                 <button data-preset="standard" aria-pressed="true">Standard</button>
@@ -819,7 +825,7 @@
               </div>
             </div>
             <div class="gpb-field">
-              <label>Render scale <span id="gpbScaleV" style="color:var(--gpb-accent)"></span></label>
+              <label>Picture size (bigger is harder) <span id="gpbScaleV" style="color:var(--gpb-accent)"></span></label>
               <div class="gpb-seg" id="gpbScale" role="group" aria-label="Render scale">
                 <button data-scale="0.75" aria-pressed="false">75%</button>
                 <button data-scale="1" aria-pressed="true">100%</button>
@@ -853,31 +859,31 @@
           </details>
 
           <div class="gpb-actions">
-            <button class="gpb-btn" id="gpbStart">Start benchmark</button>
-            <button class="gpb-btn ghost" id="gpbStop" hidden>Stop</button>
+            <button type="button" class="gpb-btn" id="gpbStart">Start the test</button>
+            <button type="button" class="gpb-btn ghost" id="gpbStop" hidden>Stop</button>
             <span class="gpb-note" id="gpbHint">Standard runs a 12-second test at 100% scale.</span>
           </div>
 
           <div class="gpb-results" id="gpbResults">
             <div class="gpb-scorecard">
-              <div class="gpb-score"><small>GRAPHICS SCORE</small><span id="gpbScore">0</span></div>
+              <div class="gpb-score"><small>Your graphics score</small><span id="gpbScore">0</span></div>
               <span class="gpb-tier" id="gpbTier">&mdash;</span>
               <div class="gpb-metrics">
-                <div class="gpb-metric"><b id="gpbAvg">0</b><span>AVG FPS</span></div>
-                <div class="gpb-metric"><b id="gpbLow">0</b><span>1% LOW FPS</span></div>
-                <div class="gpb-metric"><b id="gpbPeak">0</b><span>PEAK FPS</span></div>
-                <div class="gpb-metric"><b id="gpbFrames">0</b><span>FRAMES</span></div>
+                <div class="gpb-metric"><b id="gpbAvg">0</b><span>Average frames a second</span></div>
+                <div class="gpb-metric"><b id="gpbLow">0</b><span>Slowest moments (1% low)</span></div>
+                <div class="gpb-metric"><b id="gpbPeak">0</b><span>Fastest moment</span></div>
+                <div class="gpb-metric"><b id="gpbFrames">0</b><span>Frames drawn</span></div>
               </div>
               <div class="gpb-best" id="gpbBest"></div>
-              <div class="gpb-actions" style="justify-content:center;margin-top:1rem">
-                <button class="gpb-btn ghost" id="gpbSave">Download score card</button>
-                <button class="gpb-btn ghost" id="gpbCopy">Copy results</button>
-                <button type="button" class="gpb-btn ghost" data-ttshare data-share-title="Free GPU Benchmark" data-share-text="Test your graphics card in your browser - free, no download:">Share this free tool</button>
+              <div class="gpb-actions" style="justify-content:center;margin-top:1.2rem">
+                <button type="button" class="gpb-btn ghost" id="gpbSave">Save score card</button>
+                <button type="button" class="gpb-btn ghost" id="gpbCopy">Copy results</button>
+                <button type="button" class="gpb-btn ghost" data-ttshare data-share-title="Free GPU Benchmark" data-share-text="Test your graphics card in your browser - free, no download:">Share this test</button>
               </div>
             </div>
             <div class="gpb-verdict" id="gpbVerdict"></div>
           </div>
-        </div>
+        </div></div>
       </div>
 
       <script>
@@ -993,27 +999,39 @@
         function refreshHint(){ $('gpbHint').textContent=(opt.preset!=='custom'?opt.preset.charAt(0).toUpperCase()+opt.preset.slice(1):'Custom')+' runs a '+opt.dur+'-second test at '+Math.round(opt.scale*100)+'% scale.'; }
 
         // ---------- benchmark run ----------
-        var running=false, raf=0, frames=[], startT=0, warmMs=800, phase='', internalPx=0, effSteps=0, bestGraph=[];
+        var running=false, raf=0, frames=[], startT=0, warmMs=1200, phase='', passes=1, sumMs=0, sumN=0, bestGraph=[];
         function setInternalSize(){
           // Fixed 1280x720 reference workload x render scale — makes scores comparable
           // across devices/screen sizes (a benchmark must test a fixed load), and is immune
           // to layout width. The canvas element is stretched to the stage by CSS.
           var base=1280, w=Math.round(base*opt.scale), h=Math.round(base*9/16*opt.scale);
           var maxW=2560; if(w>maxW){ h=Math.round(h*maxW/w); w=maxW; }
-          canvas.width=w; canvas.height=h; internalPx=w*h;
+          canvas.width=w; canvas.height=h;
           gl.viewport(0,0,w,h);
         }
-        function drawFrame(tSec){
+        /* One frame on screen = n drawings of the scene, and readPixels makes the card really finish them before we stop the
+           clock. n grows until a frame takes about 13 ms, so the score is what the CARD can do, not what the screen can show.
+           (Until 24 Dec 2026 it counted screen refreshes: an RTX 3090 on a 60 Hz screen came out "Entry-level" on Quick.)
+           Blending stops phone chips skipping the drawings that end up covered. */
+        var pix=new Uint8Array(4);
+        function drawFrame(tSec,n){
+          n=n||1; var a=performance.now();
+          gl.enable(gl.BLEND); gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);
           gl.uniform2f(uni.uRes,canvas.width,canvas.height);
-          gl.uniform1f(uni.uTime,tSec);
           gl.uniform1f(uni.uSteps,opt.quality);
           gl.uniform1f(uni.uShadow,opt.shadows?32:0);
           gl.uniform1f(uni.uAO,opt.ao?1:0);
           gl.uniform1f(uni.uReflect,opt.reflect?1:0);
           gl.uniform1f(uni.uGlow,opt.glow?1:0);
-          gl.drawArrays(gl.TRIANGLES,0,3);
+          for(var i=0;i<n;i++){ gl.blendColor(0,0,0,1/(i+1)); gl.uniform1f(uni.uTime,tSec+i*0.012/n); gl.drawArrays(gl.TRIANGLES,0,3); }
+          gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pix);
+          return performance.now()-a;
         }
-        function effectiveSteps(){ return opt.quality*(1+(opt.shadows?0.6:0)+(opt.ao?0.25:0)+(opt.reflect?0.9:0)); }
+        /* how heavy these settings are next to the Standard test (measured on an RTX 3090, 24 Dec 2026), so every test gives
+           the same card much the same score. REF = Standard scenes a second on that card, which therefore scores 10,000. */
+        var REF=2000;
+        function load(){ var q=opt.quality, f=q<=56?0.82+(q-32)/24*0.14:(q<=88?0.96+(q-56)/32*0.04:1+(q-88)/112*0.05);
+          return opt.scale*opt.scale*f*(opt.shadows?1:0.66)*(opt.ao?1:0.92)*(opt.reflect?2.38:1)*(opt.glow?1:0.98); }
 
         var graphEls=[];
         function buildGraph(){ var g=$('gpbGraph'); g.innerHTML=''; graphEls=[]; for(var i=0;i<48;i++){ var el=document.createElement('i'); g.appendChild(el); graphEls.push(el); } }
@@ -1021,23 +1039,21 @@
 
         function start(){
           if(running) return; if(glLost){ try{ location.reload(); }catch(e){} }
-          running=true; frames=[]; bestGraph=[]; effSteps=effectiveSteps();
+          running=true; frames=[]; bestGraph=[]; sumMs=0; sumN=0; passes=1;
           $('gpbIdle').hidden=true; $('gpbHud').hidden=false; $('gpbResults').style.display='none';
           $('gpbStart').disabled=true; $('gpbStop').hidden=false;
           buildGraph(); setInternalSize();
           startT=performance.now(); phase='warm'; $('gpbPhase').textContent='Warming up';
-          var last=startT, fpsAccum=0, fpsCount=0, lastUi=startT;
+          var uiMs=0, uiN=0, lastUi=startT;
           function loop(now){
             if(!running) return;
-            var dt=now-last; last=now;
-            var tSec=(now-startT)/1000;
-            drawFrame(tSec);
-            var el=now-startT;
-            if(el>warmMs){ if(phase==='warm'){ phase='measure'; $('gpbPhase').textContent='Benchmarking'; }
-              frames.push(dt); }
+            var el=Math.max(0,now-startT), n=passes, ms=drawFrame(el/1000,n);
+            if(el>warmMs){ if(phase==='warm'){ phase='measure'; $('gpbPhase').textContent='Testing'; }
+              frames.push(n*1000/Math.max(ms,0.05)); sumMs+=ms; sumN+=n; }
+            if(ms<11) passes=Math.min(4000,Math.ceil(n*Math.min(2,13/Math.max(ms,1)))); else if(ms>20&&n>1) passes=Math.max(1,Math.floor(n*14/ms));
             // live UI ~ every 100ms
-            fpsAccum+=dt; fpsCount++;
-            if(now-lastUi>=100){ var f=1000/(fpsAccum/fpsCount); $('gpbFps').textContent=Math.round(f); pushGraph(f); fpsAccum=0; fpsCount=0; lastUi=now;
+            uiMs+=ms; uiN+=n;
+            if(now-lastUi>=100){ var f=uiN*1000/Math.max(uiMs,0.05); $('gpbFps').textContent=Math.round(f).toLocaleString(); pushGraph(f); uiMs=0; uiN=0; lastUi=now;
               $('gpbProg').style.width=Math.min(100,(el/(warmMs+opt.dur*1000))*100)+'%'; }
             if(el>=warmMs+opt.dur*1000){ finish(); return; }
             raf=requestAnimationFrame(loop);
@@ -1045,57 +1061,55 @@
           raf=requestAnimationFrame(loop);
         }
         function stop(){ running=false; cancelAnimationFrame(raf); $('gpbStart').disabled=false; $('gpbStop').hidden=true; $('gpbHud').hidden=true; $('gpbIdle').hidden=false; }
+        function idle(h,p,b){ var I=$('gpbIdle'); I.hidden=false; I.querySelector('.gpb-t').textContent=h; I.querySelector('.gpb-x').textContent=p; var B=$('gpbStart2'); if(b) B.textContent=b; else B.hidden=true; }
 
         function finish(){
           running=false; cancelAnimationFrame(raf);
           $('gpbStart').disabled=false; $('gpbStop').hidden=true;
           $('gpbHud').hidden=true;
-          if(frames.length<8){ $('gpbIdle').hidden=false; $('gpbIdle').innerHTML='<p style="color:#e8c35a;font-weight:600">Not enough frames to score</p><p>Your device rendered too few frames to measure reliably. Try the <b>Quick</b> test or a lower render scale, and close other tabs.</p>'; return; }
-          var fpsArr=frames.map(function(d){ return 1000/d; });
-          var sum=0; for(var i=0;i<frames.length;i++) sum+=frames[i];
-          var avg=1000/(sum/frames.length);
-          var peak=Math.max.apply(null,fpsArr);
-          var sorted=fpsArr.slice().sort(function(a,b){ return a-b; });
-          var low1=sorted[Math.max(0,Math.floor(sorted.length*0.01))];
-          // throughput score: pixels x effective raymarch cost x avg fps
-          var work=internalPx*effSteps;
-          var score=Math.round(avg*work/1.0e6);
-          render(score,avg,low1,peak,frames.length);
+          if(frames.length<8){ idle('Too slow to score','It drew too few frames to measure fairly. Close other tabs, then try the Quick test.','Try again'); return; }
+          var avg=sumN*1000/Math.max(sumMs,0.05);
+          var sorted=frames.slice().sort(function(a,b){ return a-b; });
+          var low1=sorted[Math.max(0,Math.floor(sorted.length*0.01))], peak=sorted[sorted.length-1];
+          render(Math.max(1,Math.round(avg*load()/REF*10000)),avg,low1,peak,sumN);
         }
 
+        /* limits scaled from the RTX 3090 we ran (10,000) by the makers' published compute figures; printed on the page too */
         function tierFor(score){
-          if(score<1200) return {label:'Integrated / basic',col:'#9aa6c2'};
-          if(score<3500) return {label:'Entry-level',col:'#8fd4ff'};
-          if(score<7500) return {label:'Mainstream',col:'#37c2c2'};
-          if(score<15000) return {label:'High-end',col:'#00ce1b'};
-          return {label:'Enthusiast',col:'#e8c35a'};
+          if(score<500) return {label:'Integrated / basic',col:'#c9d8ee'};
+          if(score<1200) return {label:'Entry-level',col:'#8fd0ff'};
+          if(score<4000) return {label:'Mainstream',col:'#5fe0d6'};
+          if(score<8500) return {label:'High-end',col:'#46e08a'};
+          return {label:'Enthusiast',col:'#ffc54d'};
         }
-        function frameCapped(avg){ return opt.quality<130 && (Math.abs(avg-60)<2.5||Math.abs(avg-120)<3||Math.abs(avg-144)<3.5||Math.abs(avg-165)<4); }
         var lastResult=null;
         function render(score,avg,low1,peak,nframes){
           var tier=tierFor(score);
           $('gpbScore').textContent=score.toLocaleString();
           var tEl=$('gpbTier'); tEl.textContent=tier.label; tEl.style.color=tier.col;
-          $('gpbAvg').textContent=avg.toFixed(0); $('gpbLow').textContent=low1.toFixed(0); $('gpbPeak').textContent=peak.toFixed(0); $('gpbFrames').textContent=nframes.toLocaleString();
+          var N=function(v){ return Math.round(v).toLocaleString(); }; $('gpbAvg').textContent=N(avg); $('gpbLow').textContent=N(low1); $('gpbPeak').textContent=N(peak); $('gpbFrames').textContent=N(nframes);
           $('gpbVerdict').innerHTML=verdict(score,avg,tier);
           // best
-          var bestKey='gpb_best', prev=0; try{ prev=parseInt(localStorage.getItem(bestKey)||'0',10)||0; }catch(e){}
-          if(score>prev){ try{ localStorage.setItem(bestKey,String(score)); }catch(e){} $('gpbBest').textContent='New personal best! (previous: '+(prev?prev.toLocaleString():'none')+')'; }
-          else { $('gpbBest').textContent='Your best on this device: '+prev.toLocaleString()+(prev>score?' — try Extreme, or close other tabs.':''); }
+          var bestKey='gpb_best2', prev=0;   /* 2 = the scale from 24 Dec 2026 */ try{ prev=parseInt(localStorage.getItem(bestKey)||'0',10)||0; }catch(e){}
+          if(score>prev){ try{ localStorage.setItem(bestKey,String(score)); }catch(e){} $('gpbBest').textContent=prev?'Your best yet on this device. The last best was '+prev.toLocaleString()+'.':''; }
+          else { $('gpbBest').textContent='Your best on this device: '+prev.toLocaleString()+'.'; }
           lastResult={score:score,avg:avg,low1:low1,peak:peak,tier:tier.label,renderer:RENDERER,glver:GLVER,scale:opt.scale,quality:opt.quality};
-          $('gpbResults').style.display='grid'; $('gpbIdle').hidden=false;
+          $('gpbResults').style.display='grid'; idle('Your score is just below','Change the settings and run it again to compare.','Test again');
           window.ttToolDone&&window.ttToolDone("graphics-card-benchmark");
-          $('gpbResults').scrollIntoView({behavior:'smooth',block:'nearest'});
+          $('gpbResults').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
         }
+        /* the words follow the label above them: they used to have limits of their own, so a card could be "Entry-level" on
+           the badge and "Mainstream" in the text underneath (fixed 24 Dec 2026) */
         function verdict(score,avg,tier){
-          var s='<h4>What this means</h4>';
-          if(score<800){ s+='<p>Your graphics sit in <b>integrated / basic</b> territory &mdash; perfect for everyday work, web, email, video calls and office apps, and light photo editing. It&rsquo;ll struggle with modern 3D games, 4K video editing or heavy 3D/CAD work.</p>'; }
-          else if(score<2500){ s+='<p><b>Entry-level</b> graphics &mdash; comfortable for everyday use, older or lighter games at modest settings, and casual creative work. A dedicated card would transform gaming and creative performance.</p>'; }
-          else if(score<6000){ s+='<p><b>Mainstream</b> graphics &mdash; a solid all-rounder that handles 1080p gaming, photo and video editing and most creative apps well. A good balance of power and value.</p>'; }
-          else if(score<12000){ s+='<p><b>High-end</b> graphics &mdash; strong for 1440p gaming, 4K video editing, 3D rendering and demanding creative and engineering workloads. This is a capable machine.</p>'; }
+          var s='<h3>What this means</h3>', t=tier.label;
+          if(t==='Integrated / basic'){ s+='<p>Your graphics sit in <b>integrated / basic</b> territory &mdash; perfect for everyday work, web, email, video calls and office apps, and light photo editing. It&rsquo;ll struggle with modern 3D games, 4K video editing or heavy 3D/CAD work.</p>'; }
+          else if(t==='Entry-level'){ s+='<p><b>Entry-level</b> graphics &mdash; comfortable for everyday use, older or lighter games at modest settings, and casual creative work. A dedicated card would transform gaming and creative performance.</p>'; }
+          else if(t==='Mainstream'){ s+='<p><b>Mainstream</b> graphics &mdash; a solid all-rounder that handles 1080p gaming, photo and video editing and most creative apps well. A good balance of power and value.</p>'; }
+          else if(t==='High-end'){ s+='<p><b>High-end</b> graphics &mdash; strong for 1440p gaming, 4K video editing, 3D rendering and demanding creative and engineering workloads. This is a capable machine.</p>'; }
           else { s+='<p><b>Enthusiast</b>-class graphics &mdash; top-tier performance for 4K gaming, real-time 3D, video production and AI workloads. Not much will slow this down.</p>'; }
-          if(frameCapped(avg)){ s+='<p style="color:#e8c35a;font-size:.9rem"><b>Looks like your frame rate hit your screen&rsquo;s refresh-rate cap.</b> Your graphics card may be faster than this score shows &mdash; run the <b>Extreme</b> test to push past the cap and measure its true ceiling.</p>'; }
-          s+='<p style="color:var(--muted,#9aa6c2);font-size:.86rem;margin-bottom:0">Averaged <b>'+avg.toFixed(0)+' FPS</b> in this browser test. Remember: this is an <em>indicative</em> WebGL benchmark &mdash; browser, drivers, laptop power mode, thermals and other open tabs all affect it. It&rsquo;s a fun relative guide, not a lab-grade score like 3DMark.</p>';
+          s+='<p>For scale: the NVIDIA RTX 3090 we tested scores about <b>10,000</b>, so yours has '+(score>=20000?'about <b>'+(score/10000).toFixed(1)+' times</b> its power':score>=8600&&score<=11800?'<b>about the same</b> power':score>11800?'<b>more</b> power than that':'about <b>'+(score>=100?Math.round(score/100)+'%</b> of its power':'<b>1%</b> of its power or less'))+'.</p>';
+          if(/intel|radeon\(tm\) graphics|radeon graphics|vega \d/i.test(RENDERER)&&!/arc/i.test(RENDERER)) s+='<p><b>Got a separate graphics card as well?</b> This test ran on the basic one built into the processor. In Windows, open <b>Settings &gt; System &gt; Display &gt; Graphics</b>, choose your browser, pick <b>High performance</b>, then reopen the browser and test again.</p>';
+          s+='<p style="margin-bottom:0">It drew the scene <b>'+Math.round(avg).toLocaleString()+'</b> times a second. Your browser, drivers, laptop power mode, heat and other open tabs all make a difference, so treat it as a guide, not a lab score like 3DMark.</p>';
           return s;
         }
 
@@ -1121,19 +1135,20 @@
         });
 
         $('gpbStart').addEventListener('click',start);
+        $('gpbStart2').addEventListener('click',start);
         $('gpbStop').addEventListener('click',stop);
+        /* "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)" -> "NVIDIA GeForce RTX 3090" */
+        function tidy(r){ r=String(r||'').replace(/, or similar$/,''); var m=/^ANGLE \((.*)\)$/.exec(r); if(m){ var p=m[1].split(', '); r=p.length>1?p[1]:p[0]; }
+          return r.replace(/\s*\(0x[0-9a-f]+\)/ig,'').replace(/\s*\b(Direct3D|D3D|OpenGL|Vulkan)\w*.*$/i,'').replace(/\((R|TM)\)/ig,'').replace(/^ANGLE Metal Renderer: /,'').replace(/\s+/g,' ').trim()||String(r); }
 
         // ---------- boot ----------
         function boot(){
           if(!initGL()||!buildProgram()){
-            $('gpbIdle').innerHTML='<p style="color:var(--red,#ff6b6b);font-weight:600">WebGL isn&rsquo;t available</p><p>Your browser has WebGL disabled or blocked, so the 3D benchmark can&rsquo;t run. Enable hardware acceleration, or try a different browser.</p>';
-            $('gpbStart').disabled=true; $('gpbGpu').innerHTML='<span>Graphics acceleration unavailable in this browser.</span>'; return;
+            idle('The test can’t run in this browser','3D graphics (WebGL) are switched off. Turn on “hardware acceleration” in your browser’s settings, or try another browser.','');
+            $('gpbStart').disabled=true; $('gpbGpu').innerHTML='<span>Your browser isn&rsquo;t using your graphics card.</span>'; return;
           }
-          var maxTex=0; try{ maxTex=gl.getParameter(gl.MAX_TEXTURE_SIZE); }catch(e){}
-          var g=$('gpbGpu'); g.innerHTML='';
-          var line=document.createElement('span'); line.innerHTML='Graphics: <b>'+(RENDERER?escapeHtml(RENDERER):'hidden by your browser')+'</b>'; g.appendChild(line);
-          var c1=document.createElement('span'); c1.className='gpb-chip'; c1.textContent=GLVER; g.appendChild(c1);
-          if(maxTex){ var c2=document.createElement('span'); c2.className='gpb-chip'; c2.textContent=maxTex+'px max'; g.appendChild(c2); }
+          RENDERER=tidy(RENDERER);
+          var g=$('gpbGpu'); g.innerHTML='<span>Your graphics card: <b>'+(RENDERER?escapeHtml(RENDERER):'your browser keeps the name private')+'</b></span>';
           applyPreset('standard');
           // draw one still frame so the stage isn't black
           setInternalSize(); drawFrame(0.6);
@@ -1149,7 +1164,7 @@
         <nav class="hp-intents" aria-label="What next?">
           <p class="hp-intents__q">What next?</p>
           <div class="hp-intents__grid toolnext__grid toolnext__grid--3">
-            <a class="hp-intent hp-c-care" href="#faq"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.7 18l-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="hp-intent__t">Score capped or low?</span><span class="hp-intent__d">Refresh rate, power mode and other easy fixes</span><span class="hp-intent__p">OFTEN FIXABLE</span></a>
+            <a class="hp-intent hp-c-care" href="#faq"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.7 18l-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="hp-intent__t">Score lower than you hoped?</span><span class="hp-intent__d">The wrong card, power mode and other easy fixes</span><span class="hp-intent__p">OFTEN FIXABLE</span></a>
             <a class="hp-intent hp-c-biz" href="/pc-benchmark/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3.5" width="20" height="13.5" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></span><span class="hp-intent__t">Where&rsquo;s the real bottleneck?</span><span class="hp-intent__d">Six tests: processor, memory, storage and graphics</span><span class="hp-intent__p">FULL PC BENCHMARK</span></a>
             <a class="hp-intent hp-c-buy" href="/gaming-pc-tune-up/"><span class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span class="hp-intent__t">Gaming PC gone slow?</span><span class="hp-intent__d">Tuned up remotely before you spend on new parts</span><span class="hp-intent__p">REMOTE TUNE-UP</span></a>
           </div>
@@ -1175,11 +1190,11 @@
           <h2 class="section-title section-title--center" data-title>Your graphics, in plain English<span class="title-underline title-underline--center"></span></h2>
         </div>
         <div class="tile-grid" data-stagger>
-        <div class="tile"><svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Integrated / basic</h3><p>Perfect for everyday work, web, email, video calls and office apps. Modern 3D games and 4K editing will struggle &mdash; but that&rsquo;s rarely what these machines are for.</p></div>
-        <div class="tile"><svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><h3>Entry-level</h3><p>Comfortable for everyday use, lighter or older games and casual creative work. A dedicated card would lift gaming and creative performance a lot.</p></div>
-        <div class="tile"><svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Mainstream</h3><p>A solid all-rounder &mdash; 1080p gaming, photo and video editing and most creative apps run well. A great balance of power and value.</p></div>
-        <div class="tile"><svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><h3>High-end</h3><p>Strong for 1440p gaming, 4K video editing, 3D rendering and demanding creative and engineering work. A genuinely capable machine.</p></div>
-        <div class="tile"><svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12"/><path d="M8.5 9a2.5 2.5 0 1 1 3.5-2.3C12 8 10 9 8.5 9zM15.5 9a2.5 2.5 0 1 0-3.5-2.3C12 8 14 9 15.5 9z"/></svg><h3>Enthusiast</h3><p>Top-tier performance for 4K gaming, real-time 3D, video production and local AI workloads. Not much will slow this down.</p></div>
+        <div class="tile"><svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Integrated / basic</h3><p><b>Under 500.</b> Perfect for everyday work, web, email, video calls and office apps. Modern 3D games and 4K editing will struggle &mdash; but that&rsquo;s rarely what these machines are for.</p></div>
+        <div class="tile"><svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><h3>Entry-level</h3><p><b>500 to 1,200.</b> Comfortable for everyday use, lighter or older games and casual creative work. A dedicated card would lift gaming and creative performance a lot.</p></div>
+        <div class="tile"><svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Mainstream</h3><p><b>1,200 to 4,000.</b> A solid all-rounder &mdash; 1080p gaming, photo and video editing and most creative apps run well. A great balance of power and value.</p></div>
+        <div class="tile"><svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><h3>High-end</h3><p><b>4,000 to 8,500.</b> Strong for 1440p gaming, 4K video editing, 3D rendering and demanding creative and engineering work. A genuinely capable machine.</p></div>
+        <div class="tile"><svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12"/><path d="M8.5 9a2.5 2.5 0 1 1 3.5-2.3C12 8 10 9 8.5 9zM15.5 9a2.5 2.5 0 1 0-3.5-2.3C12 8 14 9 15.5 9z"/></svg><h3>Enthusiast</h3><p><b>8,500 and up.</b> Top-tier performance for 4K gaming, real-time 3D, video production and local AI workloads. Not much will slow this down. An NVIDIA RTX 3090 scores about 10,000.</p></div>
         <div class="tile"><svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Score isn&rsquo;t everything</h3><p>Drivers, cooling, dust, laptop power mode and thermals all matter. A graphics card that benches low is often fixable, not finished &mdash; ask us before you replace it.</p></div>
         </div>
       </div>
@@ -1217,7 +1232,7 @@
         <div class="faq-wrap">
         <details class="faq" data-reveal>
           <summary>How does this graphics benchmark work?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>It renders a demanding real-time 3D scene in your browser using WebGL &mdash; the same technology games use &mdash; and measures how many frames per second your graphics card can push through it. From that it works out a graphics score, your average and 1% low frame rates, and roughly how your GPU compares. It&rsquo;s all measured live on your own machine; nothing is installed or uploaded.</p></div>
+          <div class="faq__ans"><p>It draws a demanding 3D scene in your browser using WebGL &mdash; the web&rsquo;s way of using your graphics card &mdash; and counts how many times a second the card can finish it. Your screen&rsquo;s refresh rate doesn&rsquo;t hold the score back. From that you get a graphics score, your average and slowest frame rates, and how your card compares: an NVIDIA RTX 3090 scores about 10,000. It&rsquo;s all measured live on your own machine; nothing is installed or uploaded.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>How accurate is it? Can I compare it to 3DMark?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1236,8 +1251,8 @@
           <div class="faq__ans"><p>Some browsers, and stricter privacy settings, mask the exact graphics-chip name to reduce tracking. The benchmark still runs perfectly and your score is unaffected &mdash; we just can&rsquo;t print the card&rsquo;s name on your score card.</p></div>
         </details>
         <details class="faq" data-reveal>
-          <summary>My score looks capped or lower than expected &mdash; why?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>The most common reason is your screen&rsquo;s refresh rate capping the frame rate (often 60 FPS) &mdash; run the <b>Extreme</b> test to push past it. On a laptop, plug it in and set Windows to Best Performance, because battery-saver throttles the GPU hard. Close other tabs and apps, and make sure hardware acceleration is switched on in your browser.</p></div>
+          <summary>Why is my score lower than I expected?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>Look at the card&rsquo;s name above the test first. Many laptops have two: a basic one built into the processor and a faster NVIDIA or AMD card, and Windows may have given your browser the basic one. In Windows, open <b>Settings &gt; System &gt; Display &gt; Graphics</b>, choose your browser, pick <b>High performance</b>, then reopen the browser. After that, plug the laptop in, set the power mode to Best performance, close other tabs and apps, and check that hardware acceleration is switched on in your browser.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Does it work on laptops, Macs and phones?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1245,7 +1260,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>What do the advanced options do?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p><b>Render scale</b> changes the resolution the scene is drawn at (higher is harder on the GPU&rsquo;s fill rate). <b>Detail / quality</b> controls how much work each pixel does. The <b>effects</b> &mdash; soft shadows, ambient occlusion, reflections and glow &mdash; each add realistic load, just like game settings. Turn everything up for a proper stress test.</p></div>
+          <div class="faq__ans"><p><b>Picture size</b> changes the resolution the scene is drawn at (bigger is harder work). <b>Detail / quality</b> controls how much work each pixel does. The <b>effects</b> &mdash; soft shadows, ambient occlusion, reflections and glow &mdash; each add realistic load, just like game settings. Turn everything up for a proper stress test.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>My graphics card is too slow &mdash; what are my options?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1277,7 +1292,7 @@
           <a href="/contact/" class="button primary button--lg">Talk to a Techie</a>
           <a href="/threadripper-workstations/" class="button secondary button--lg">Workstation Builds</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
     <section class="section section--alt" aria-label="How this tool works">
@@ -1289,8 +1304,8 @@
         <ol data-stagger>
           <li><strong>Pick a test</strong> &mdash; Choose Quick, Standard or Extreme &mdash; Extreme pushes powerful cards past your screen&rsquo;s frame-rate cap.</li>
           <li><strong>Press Start</strong> &mdash; A live 3D scene renders while the tool measures your frame rate; you watch it run.</li>
-          <li><strong>Read your score and tier</strong> &mdash; You get a graphics score, average and 1% low FPS, and a tier from integrated to enthusiast.</li>
-          <li><strong>Try the advanced options</strong> &mdash; Change render scale, detail and effects (shadows, reflections) for a proper stress test, then save your score card.</li>
+          <li><strong>Read your score and tier</strong> &mdash; You get a graphics score, how many times a second your card drew the scene, and a level from basic to enthusiast.</li>
+          <li><strong>Try the advanced options</strong> &mdash; Change the picture size, detail and effects (shadows, reflections) for a harder test, then save your score card.</li>
         </ol>
         <h3 class="mono" style="opacity:.7">Good to know</h3>
           <h3>Is there an online GPU benchmark that needs no download?</h3>
@@ -1538,8 +1553,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1594,7 +1609,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

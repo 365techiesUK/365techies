@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/dell-out-of-warranty-repair/#webpage",
       "url": "https://365techies.co.uk/dell-out-of-warranty-repair/",
       "name": "Dell Out-of-Warranty Repair",
-      "description": "Dell out of warranty? 365 Techies repairs Latitude, OptiPlex, Precision &amp; Inspiron across Dorset &mdash; no-fix-no-fee, 12-month warranty, free local collection.",
+      "description": "Dell out of warranty? 365 Techies repairs Latitude, OptiPlex, Precision & Inspiron across Dorset — no-fix-no-fee, 12-month warranty, free local collection.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -300,7 +306,7 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/dell-out-of-warranty-repair/#service",
       "name": "Dell Out-of-Warranty Repair",
-      "description": "Dell out of warranty? 365 Techies repairs Latitude, OptiPlex, Precision &amp; Inspiron across Dorset &mdash; no-fix-no-fee, 12-month warranty, free local collection.",
+      "description": "Dell out of warranty? 365 Techies repairs Latitude, OptiPlex, Precision & Inspiron across Dorset — no-fix-no-fee, 12-month warranty, free local collection.",
       "serviceType": "Dell Out-of-Warranty Repair",
       "areaServed": {
         "@type": "AdministrativeArea",
@@ -320,25 +326,25 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Tell us the model and fault",
-          "text": "Call 01202 775566 or text 07520 615332 with your Dell&rsquo;s model (Latitude, OptiPlex, Precision or Inspiron) and what it&rsquo;s doing."
+          "text": "Call 01202 775566 or text 07520 615332 with your Dell’s model (Latitude, OptiPlex, Precision or Inspiron) and what it’s doing."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Book free local collection",
-          "text": "We&rsquo;ll arrange free collection across Bournemouth, Christchurch and Poole &mdash; no call-out fee."
+          "text": "We’ll arrange free collection across Bournemouth, Christchurch and Poole — no call-out fee."
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Get a no-fix-no-fee diagnosis and quote",
-          "text": "We diagnose the fault and send you a clear, approve-first price. If we can&rsquo;t fix it, you don&rsquo;t pay for the attempt."
+          "text": "We diagnose the fault and send you a clear, approve-first price. If we can’t fix it, you don’t pay for the attempt."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Repair with a 12-month warranty",
-          "text": "We carry out the repair and return your Dell with a 12-month warranty &mdash; or, if it&rsquo;s not worth mending, advise a refurbished replacement from &pound;510."
+          "text": "We carry out the repair and return your Dell with a 12-month warranty — or, if it’s not worth mending, advise a refurbished replacement from £510."
         }
       ]
     },
@@ -348,10 +354,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is it worth repairing a Dell that&rsquo;s out of warranty?",
+          "name": "Is it worth repairing a Dell that’s out of warranty?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Often, yes. A screen, battery, charging port or SSD upgrade on a solid Dell Latitude, OptiPlex or Precision usually costs far less than replacing the machine. We give you an honest, no-fix-no-fee quote first, and if a repair ever approaches the price of a better computer we&rsquo;ll say so &mdash; and can offer a tested refurbished business Dell from &pound;510 instead."
+            "text": "Often, yes. A screen, battery, charging port or SSD upgrade on a solid Dell Latitude, OptiPlex or Precision usually costs far less than replacing the machine. We give you an honest, no-fix-no-fee quote first, and if a repair ever approaches the price of a better computer we’ll say so — and can offer a tested refurbished business Dell from £510 instead."
           }
         },
         {
@@ -359,7 +365,7 @@
           "name": "Do I have to send my Dell back to Dell to get it repaired?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Once you&rsquo;re out of warranty you&rsquo;re free to use any independent repair shop &mdash; Dell&rsquo;s own guidance says as much. Rather than boxing it up for a five-to-fifteen-day ship-away, you can use our free local collection across Bournemouth, Christchurch and Poole, and it never leaves the county."
+            "text": "No. Once you’re out of warranty you’re free to use any independent repair shop — Dell’s own guidance says as much. Rather than boxing it up for a five-to-fifteen-day ship-away, you can use our free local collection across Bournemouth, Christchurch and Poole, and it never leaves the county."
           }
         },
         {
@@ -367,7 +373,7 @@
           "name": "How much does an out-of-warranty Dell repair cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the model and the fault, so we diagnose first and quote before doing any work &mdash; you approve the price up front. There&rsquo;s no call-out fee and it&rsquo;s no-fix-no-fee, so a diagnosis costs you nothing if we can&rsquo;t help. Call 01202 775566 with your Dell&rsquo;s model and symptoms for a realistic figure."
+            "text": "It depends on the model and the fault, so we diagnose first and quote before doing any work — you approve the price up front. There’s no call-out fee and it’s no-fix-no-fee, so a diagnosis costs you nothing if we can’t help. Call 01202 775566 with your Dell’s model and symptoms for a realistic figure."
           }
         },
         {
@@ -375,7 +381,7 @@
           "name": "Which Dell models do you repair?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We repair out-of-warranty Dell laptops and desktops across the Latitude, OptiPlex, Precision and Inspiron ranges &mdash; screens, batteries, ports, SSD and RAM upgrades, fans and no-boot faults. We work on Windows Dell machines only (which covers virtually every Dell). We don&rsquo;t service Apple or Mac hardware."
+            "text": "We repair out-of-warranty Dell laptops and desktops across the Latitude, OptiPlex, Precision and Inspiron ranges — screens, batteries, ports, SSD and RAM upgrades, fans and no-boot faults. We work on Windows Dell machines only (which covers virtually every Dell). We don’t service Apple or Mac hardware."
           }
         },
         {
@@ -383,7 +389,7 @@
           "name": "Are you an official or authorised Dell repair centre?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; and we&rsquo;re always upfront about that. 365 Techies is an independent Dell specialist based in Bournemouth with 25 years working on Dell machines; we are not a Dell Authorised Service Provider and this is not official Dell warranty repair or ProSupport. For out-of-warranty work that independence is a plus: local, faster and often cheaper, with a 12-month warranty on our repairs."
+            "text": "No — and we’re always upfront about that. 365 Techies is an independent Dell specialist based in Bournemouth with 25 years working on Dell machines; we are not a Dell Authorised Service Provider and this is not official Dell warranty repair or ProSupport. For out-of-warranty work that independence is a plus: local, faster and often cheaper, with a 12-month warranty on our repairs."
           }
         },
         {
@@ -391,14 +397,13 @@
           "name": "How quickly can you fix my Dell?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because your machine stays here in Dorset, we&rsquo;re usually much faster than a national ship-away service. We can&rsquo;t guarantee a same-day physical repair &mdash; that depends on the parts needed &mdash; but we offer a same-day response, and where the problem is software we can often sort it the same day by remote support. We phone before we connect and you watch the whole session."
+            "text": "Because your machine stays here in Dorset, we’re usually much faster than a national ship-away service. We can’t guarantee a same-day physical repair — that depends on the parts needed — but we offer a same-day response, and where the problem is software we can often sort it the same day by remote support. We phone before we connect and you watch the whole session."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -436,8 +441,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -530,7 +535,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -666,7 +671,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -678,11 +683,11 @@
           <h1>Dell out-of-warranty repair, done <em class="grad grad--cyan">locally in Dorset</em></h1>
           <p class="lede">When your Dell&rsquo;s warranty runs out, you don&rsquo;t have to ship it away for a fortnight and wait on a quote &mdash; we repair out-of-warranty Latitude, OptiPlex, Precision and Inspiron machines right here in Dorset, no-fix-no-fee and with a 12-month warranty on the work. As an independent Dell specialist (not a Dell-authorised centre), we keep it local, honest and usually a good deal faster than posting your computer across the country.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 30 October 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -739,7 +744,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="section" aria-label="Free PC health check" id="health-check-link">
       <div class="wrap" style="max-width:980px">
         <p class="eyebrow mono">SEE HOW IT&rsquo;S DOING FIRST</p>
@@ -763,7 +768,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>How much does an out-of-warranty Dell repair cost?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>It depends on the model and the fault, so we diagnose first and quote before doing any work &mdash; you approve the price up front. There&rsquo;s no call-out fee and it&rsquo;s no-fix-no-fee, so a diagnosis costs you nothing if we can&rsquo;t help. Call 01202 775566 with your Dell&rsquo;s model and symptoms for a realistic figure.</p></div>
+          <div class="faq__ans"><p>It depends on the model and the fault, so we diagnose first and quote before doing any work &mdash; you approve the price up front. There&rsquo;s no call-out fee and it&rsquo;s no-fix-no-fee, so a diagnosis costs you nothing if we can&rsquo;t help. Call 01202&nbsp;775566 with your Dell&rsquo;s model and symptoms for a realistic figure.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Which Dell models do you repair?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -783,12 +788,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Warranty ended? Your Dell isn&rsquo;t finished.<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>Call 365 Techies on 01202 775566 &mdash; or text 07520 615332 &mdash; for a straight-talking, no-fix-no-fee quote, with free local collection across Bournemouth, Christchurch and Poole.</p>
+        <p class="lede lede--center" data-reveal>Call 365 Techies on 01202&nbsp;775566 &mdash; or text 07520&nbsp;615332 &mdash; for a straight-talking, no-fix-no-fee quote, with free local collection across Bournemouth, Christchurch and Poole.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/contact/" class="button secondary button--lg">Talk to a Techie</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1030,8 +1035,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1086,7 +1091,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

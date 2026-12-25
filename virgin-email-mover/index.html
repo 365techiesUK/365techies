@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -396,7 +402,7 @@
           "name": "How do I move my Virgin Media email to Gmail?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On a Windows PC, with two free tools from us. Add the 365 Email Mover to Chrome, open your Virgin email in Chrome and press Copy my email to this PC. Then in 365 PC Manager open Internet &amp; email, then Virgin email - free, press Check my Virgin email, add your Gmail address and a <a href=\"/how-to-make-a-google-app-password/\">Google app password</a>, and start. It copies every folder into Gmail, carries on by itself each day, and checks at the end that everything arrived. The video on this page shows every step. Or we do the whole move for you for &pound;60 per email address, from any device, with a list of every place that has your old address (and on a Windows PC, a full service of it with a written report)."
+            "text": "On a Windows PC, with two free tools from us. Add the 365 Email Mover to Chrome, open your Virgin email in Chrome and press Copy my email to this PC. Then in 365 PC Manager open Internet & email, then Virgin email - free, press Check my Virgin email, add your Gmail address and a Google app password, and start. It copies every folder into Gmail, carries on by itself each day, and checks at the end that everything arrived. The video on this page shows every step. Or we do the whole move for you for £60 per email address, from any device, with a list of every place that has your old address (and on a Windows PC, a full service of it with a written report)."
           }
         },
         {
@@ -404,7 +410,7 @@
           "name": "Is it free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The 365 Email Mover add-on and 365 PC Manager are both free, with no sign-up and no card: checking your Virgin mailbox, moving it to Gmail and the list of where your address is used. We make it free because a lot of people are being asked to pay to keep an address they have had for years. If you would rather we did the whole move for you, that is &pound;60 per email address, agreed before we start, from any device, and you get a list of every place that has your old address."
+            "text": "Yes. The 365 Email Mover add-on and 365 PC Manager are both free, with no sign-up and no card: checking your Virgin mailbox, moving it to Gmail and the list of where your address is used. We make it free because a lot of people are being asked to pay to keep an address they have had for years. If you would rather we did the whole move for you, that is £60 per email address, agreed before we start, from any device, and you get a list of every place that has your old address."
           }
         },
         {
@@ -412,7 +418,7 @@
           "name": "Do I need a Virgin app password?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The 365 Email Mover add-on copies your email from Virgin Media&rsquo;s own webmail in your Chrome, where you are already signed in, so there is no app password and no new sign-in. That is why it also works for a second mailbox on the account, which Virgin often won&rsquo;t give an app password since the Virgin Media O2 ID change."
+            "text": "No. The 365 Email Mover add-on copies your email from Virgin Media’s own webmail in your Chrome, where you are already signed in, so there is no app password and no new sign-in. That is why it also works for a second mailbox on the account, which Virgin often won’t give an app password since the Virgin Media O2 ID change."
           }
         },
         {
@@ -420,7 +426,7 @@
           "name": "Why do I need a Google app password?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is how Gmail lets a program on your PC put email into your account. You make it once in your Google Account, which needs 2-Step Verification switched on, and you can delete it when the move has finished. Our <a href=\"/how-to-make-a-google-app-password/\">step-by-step guide</a> shows you how."
+            "text": "It is how Gmail lets a program on your PC put email into your account. You make it once in your Google Account, which needs 2-Step Verification switched on, and you can delete it when the move has finished. Our step-by-step guide shows you how."
           }
         },
         {
@@ -428,7 +434,7 @@
           "name": "What if Google won't let me make the app password?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If Google says it couldn&rsquo;t verify it&rsquo;s you, it doesn&rsquo;t trust that computer yet. 365 PC Manager shows a square code beside the button: point your phone&rsquo;s camera at it and Google&rsquo;s own App passwords page opens on your phone, with nothing to type, which often works when the computer is refused. Make it there, then type the 16 letters into the PC. The app shows the page&rsquo;s address beside the square, so you can check it is google.com. A brand-new Gmail account may have to wait a few days before Google allows it."
+            "text": "If Google says it couldn’t verify it’s you, it doesn’t trust that computer yet. 365 PC Manager shows a square code beside the button: point your phone’s camera at it and Google’s own App passwords page opens on your phone, with nothing to type, which often works when the computer is refused. Make it there, then type the 16 letters into the PC. The app shows the page’s address beside the square, so you can check it is google.com. A brand-new Gmail account may have to wait a few days before Google allows it."
           }
         },
         {
@@ -436,7 +442,7 @@
           "name": "Does it work in Microsoft Edge?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Edge adds extensions from the Chrome Web Store: open the 365 Email Mover&rsquo;s page in Edge, press Allow extensions from other stores when Edge asks, then Add to Chrome. Then open your Virgin email in Edge and carry on exactly as in Chrome."
+            "text": "Yes. Edge adds extensions from the Chrome Web Store: open the 365 Email Mover’s page in Edge, press Allow extensions from other stores when Edge asks, then Add to Chrome. Then open your Virgin email in Edge and carry on exactly as in Chrome."
           }
         },
         {
@@ -460,7 +466,7 @@
           "name": "Does it work for blueyonder, ntlworld and virgin.net addresses?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. blueyonder.co.uk, ntlworld.com and virgin.net addresses all run on Virgin Media&rsquo;s email system, with the same webmail, so the add-on and the app treat them exactly like a virginmedia.com address."
+            "text": "Yes. blueyonder.co.uk, ntlworld.com and virgin.net addresses all run on Virgin Media’s email system, with the same webmail, so the add-on and the app treat them exactly like a virginmedia.com address."
           }
         },
         {
@@ -476,7 +482,7 @@
           "name": "Will my folders and dates come across?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Each Virgin folder becomes a Gmail label under &lsquo;Virgin Media&rsquo;, and every email keeps its original date and whether you had read it. Spam and Deleted items are left out. At the end the app counts each folder in Gmail against the original, so you can see everything arrived."
+            "text": "Yes. Each Virgin folder becomes a Gmail label under ‘Virgin Media’, and every email keeps its original date and whether you had read it. Spam and Deleted items are left out. At the end the app counts each folder in Gmail against the original, so you can see everything arrived."
           }
         },
         {
@@ -484,7 +490,7 @@
           "name": "Where is the copy saved, and when can I delete it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In your Downloads folder, in files whose names start with mm365. Leave them there until 365 PC Manager says every folder arrived in Gmail, then delete them. You can remove the add-on from Chrome&rsquo;s Extensions page at the same time, and delete the Google app password."
+            "text": "In your Downloads folder, in files whose names start with mm365. Leave them there until 365 PC Manager says every folder arrived in Gmail, then delete them. You can remove the add-on from Chrome’s Extensions page at the same time, and delete the Google app password."
           }
         },
         {
@@ -492,7 +498,7 @@
           "name": "Can it move a second Virgin mailbox?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, one at a time. When the first has finished moving, delete its copy (the mm365 files in Downloads), sign in to the second mailbox in Virgin&rsquo;s webmail, copy it with the add-on, and move it with the app in the same way."
+            "text": "Yes, one at a time. When the first has finished moving, delete its copy (the mm365 files in Downloads), sign in to the second mailbox in Virgin’s webmail, copy it with the add-on, and move it with the app in the same way."
           }
         },
         {
@@ -500,7 +506,7 @@
           "name": "Does it move my contacts and calendar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, it moves your email and folders. If you keep contacts in Virgin&rsquo;s webmail and want them in Gmail too, ring us and we will help you bring them across."
+            "text": "No, it moves your email and folders. If you keep contacts in Virgin’s webmail and want them in Gmail too, ring us and we will help you bring them across."
           }
         },
         {
@@ -508,20 +514,20 @@
           "name": "Does it work on a Mac, iPad or phone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. 365 PC Manager is a Windows app, for Windows 10 and 11 desktops and laptops, and it is the part that puts your email into Gmail. Our &pound;60 move is done by connecting to your PC, and our remote support covers Windows PCs only, so we can&rsquo;t do it on a Mac, iPad or phone either."
+            "text": "No. 365 PC Manager is a Windows app, for Windows 10 and 11 desktops and laptops, and it is the part that puts your email into Gmail. Our £60 move is done by connecting to your PC, and our remote support covers Windows PCs only, so we can’t do it on a Mac, iPad or phone either."
           }
         },
         {
           "@type": "Question",
-          "name": "Virgin says it can&rsquo;t sign me in just now. What do I do?",
+          "name": "Virgin says it can’t sign me in just now. What do I do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "That is Virgin&rsquo;s own security check. It sometimes pauses a sign-in from a browser window it hasn&rsquo;t seen before, such as the window 365 PC Manager can open. Don&rsquo;t keep trying, and don&rsquo;t press Register: use the 365 Email Mover add-on instead, in the Chrome you already read your Virgin email in, so there is nothing to sign in to. Or press &lsquo;Stuck? We&rsquo;ll do it for you&rsquo; in the app, or ring 01202 775566, and we move it for you &mdash; &pound;60 per email address, agreed before we start, including a full service of your PC with a written report."
+            "text": "That is Virgin’s own security check. It sometimes pauses a sign-in from a browser window it hasn’t seen before, such as the window 365 PC Manager can open. Don’t keep trying, and don’t press Register: use the 365 Email Mover add-on instead, in the Chrome you already read your Virgin email in, so there is nothing to sign in to. Or press ‘Stuck? We’ll do it for you’ in the app, or ring 01202 775566, and we move it for you — £60 per email address, agreed before we start, including a full service of your PC with a written report."
           }
         },
         {
           "@type": "Question",
-          "name": "A new Chrome window says &lsquo;Sign in to Chrome&rsquo;. Should I?",
+          "name": "A new Chrome window says ‘Sign in to Chrome’. Should I?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No need: just ignore it. That only happens if you let 365 PC Manager open its own window for the Virgin sign-in instead of using the add-on. That window is separate from your normal browser and its saved passwords, and the app tidies it away afterwards."
@@ -532,7 +538,7 @@
           "name": "My mailbox has already moved to Junara. Will it still work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The add-on and the app read Virgin Media&rsquo;s own webmail. If you have already signed up and your mailbox has moved to Junara, ring us before you start and we will look at it with you. If you haven&rsquo;t decided yet, see <a href=\"/virgin-media-email-moving-to-junara/\">keep it or move it?</a>"
+            "text": "The add-on and the app read Virgin Media’s own webmail. If you have already signed up and your mailbox has moved to Junara, ring us before you start and we will look at it with you. If you haven’t decided yet, see keep it or move it?"
           }
         },
         {
@@ -540,14 +546,13 @@
           "name": "What do the add-on and the app send to 365 Techies?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Never your emails, your passwords or your contacts. The add-on sends nothing at all: the copy goes into your Downloads folder, and the move goes from there to Gmail through your own PC. Like the rest of 365 PC Manager, the app checks in about once an hour with your PC&rsquo;s health basics, as described on <a href=\"/free-pc-health-check/\">the app&rsquo;s page</a>. If you press &lsquo;Stuck? We&rsquo;ll do it for you&rsquo;, it sends us your name, your phone number and the size of your mailbox, so we can ring you back."
+            "text": "Never your emails, your passwords or your contacts. The add-on sends nothing at all: the copy goes into your Downloads folder, and the move goes from there to Gmail through your own PC. Like the rest of 365 PC Manager, the app checks in about once an hour with your PC’s health basics, as described on the app’s page. If you press ‘Stuck? We’ll do it for you’, it sends us your name, your phone number and the size of your mailbox, so we can ring you back."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -585,8 +590,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -679,7 +684,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -815,7 +820,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -825,7 +830,7 @@
         <h1 class="taskhead__h">Move your Virgin Media email to Gmail, <em class="grad grad--cyan">free</em></h1>
         <p class="taskhead__lede">Our free Chrome add-on copies your Virgin Media, blueyonder, ntlworld or virgin.net email, and our free Windows app moves it into Gmail. No Virgin app password, no sign-up. Watch how, or let us do it for you.</p>
         <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; 4.9 on Google</a></span><span>Family-run since 1995</span><span>Signed by 365 Techies Ltd</span><span>Windows 10 &amp; 11</span></p>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 23 November 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 23 November 2026</span></p>
       </div></div>
       <style>
         .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
@@ -993,7 +998,7 @@
           <p class="vmc__tag"><span class="hp-ico hp-ico--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>DONE FOR YOU &middot; AGREED BEFORE WE START</p>
           <h2 class="vmc__h">Let us do it: <b>&pound;60</b> per email address</h2>
           <p class="vmc__d">We move every folder into Gmail for you, and send you your change list: every place that has your old address. Any device: on a phone or tablet, <a href="/move-my-virgin-email/">get two codes ready</a>; on a Windows PC we do it all remotely, with a full service of your PC and a written report.</p>
-          <p class="vmc__cta"><a class="button secondary button--lg" href="tel:+441202775566">Call 01202 775566</a><a class="dh-link" href="sms:+447520615332">Or text 07520 615332</a></p>
+          <p class="vmc__cta"><a class="button secondary button--lg" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="dh-link" href="sms:+447520615332">Or text 07520&nbsp;615332</a></p>
           <form class="contact-form vmc__form" method="post" action="/api/form-relay.php" data-ga-event="virgin_move_request" data-success="&#10003; Got it, thank you. We&rsquo;ll ring you, Mon&ndash;Fri 9&ndash;5. Nothing is booked until we&rsquo;ve spoken.">
             <p class="vmc__formh">Or leave your number and we&rsquo;ll ring you</p>
             <input type="hidden" name="topic" value="Virgin email move (&pound;60 per address)" />
@@ -1192,7 +1197,7 @@
           <p class="eyebrow mono">IS IT SAFE?</p>
           <h2 class="section-title" data-title>Your email, your PC, your passwords<span class="title-underline"></span></h2>
           <p>We are a family IT firm in Bournemouth, here since 1995, and our name is on the add-on and the app. They were built for the same job we do for customers every week &mdash; the difference is that you can do it yourself.</p>
-          <p>If anything looks wrong, stop and ring us on <strong>01202 775566</strong>. Real people answer, Monday to Friday, 9 to 5.</p>
+          <p>If anything looks wrong, stop and ring us on <strong>01202&nbsp;775566</strong>. Real people answer, Monday to Friday, 9 to 5.</p>
         </div>
         <ul class="checklist" data-stagger>
           <li><strong>It runs on your own PC.</strong> Your emails go from Virgin to Gmail through your computer, never through our servers.</li>
@@ -1226,7 +1231,7 @@
         <p style="display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 1rem;margin:1.4rem 0" data-reveal><a class="button primary button--lg" href="https://chromewebstore.google.com/detail/gfhaolhbpbjdfjgacpehimkjjnhcipjd" target="_blank" rel="noopener" data-vem-addon>Add the Email Mover to Chrome &#8599;</a><a class="button secondary button--lg" href="/downloads/pcm/365-pc-manager-setup-v54.exe" download data-vmc-dl>Download 365 PC Manager &#8595;</a><a class="ms-store-badge ms-store-badge--auto" href="https://apps.microsoft.com/detail/XP99J1CFV8W876?mode=direct" aria-label="Download 365 PC Manager from the Microsoft Store" style="display:inline-block;vertical-align:middle;align-self:center;margin:.5rem"><img src="/images/ms-store-badge-en-gb-dark.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="lazy" style="display:block;height:44px;width:auto"></a></p>
         <details class="prose" data-reveal style="max-width:640px;margin:1.2rem auto 0;color:var(--muted);font-size:.92rem">
           <summary style="cursor:pointer;color:var(--ink-3)">Windows says &ldquo;protected your PC&rdquo;? What that means, and how to check it&rsquo;s really ours</summary>
-          <p style="margin-top:.7rem">Windows SmartScreen shows that blue box for <em>any</em> program it hasn&rsquo;t seen many people download yet &mdash; even signed ones. To check the file is genuinely ours: click <strong>More info</strong> and look for the publisher <strong>365 Techies Ltd</strong>, then <strong>Run anyway</strong>. If it says &ldquo;Unknown publisher&rdquo;, don&rsquo;t run it &mdash; ring us on 01202 775566.</p>
+          <p style="margin-top:.7rem">Windows SmartScreen shows that blue box for <em>any</em> program it hasn&rsquo;t seen many people download yet &mdash; even signed ones. To check the file is genuinely ours: click <strong>More info</strong> and look for the publisher <strong>365 Techies Ltd</strong>, then <strong>Run anyway</strong>. If it says &ldquo;Unknown publisher&rdquo;, don&rsquo;t run it &mdash; ring us on 01202&nbsp;775566.</p>
           <p>Or right-click the file &rarr; Properties &rarr; Digital Signatures: it should show <strong>365 Techies Ltd</strong>. If you&rsquo;d rather we set it up for you, ring us.</p>
         </details>
         <p style="text-align:center;color:var(--muted);font-size:.95rem;margin-top:1.2rem" data-reveal>Rather not do it yourself? <a href="#move-for-me">We move it for you for &pound;60 per address</a>, from any device, with a list of every place that has your old address.</p>
@@ -1305,7 +1310,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>Virgin says it can&rsquo;t sign me in just now. What do I do?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>That is Virgin&rsquo;s own security check. It sometimes pauses a sign-in from a browser window it hasn&rsquo;t seen before, such as the window 365 PC Manager can open. Don&rsquo;t keep trying, and don&rsquo;t press Register: use the 365 Email Mover add-on instead, in the Chrome you already read your Virgin email in, so there is nothing to sign in to. Or press &lsquo;Stuck? We&rsquo;ll do it for you&rsquo; in the app, or ring 01202 775566, and we move it for you &mdash; &pound;60 per email address, agreed before we start, including a full service of your PC with a written report.</p></div>
+          <div class="faq__ans"><p>That is Virgin&rsquo;s own security check. It sometimes pauses a sign-in from a browser window it hasn&rsquo;t seen before, such as the window 365 PC Manager can open. Don&rsquo;t keep trying, and don&rsquo;t press Register: use the 365 Email Mover add-on instead, in the Chrome you already read your Virgin email in, so there is nothing to sign in to. Or press &lsquo;Stuck? We&rsquo;ll do it for you&rsquo; in the app, or ring 01202&nbsp;775566, and we move it for you &mdash; &pound;60 per email address, agreed before we start, including a full service of your PC with a written report.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>A new Chrome window says &lsquo;Sign in to Chrome&rsquo;. Should I?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1327,10 +1332,10 @@
         <h2 data-title>Rather we just did it for you?<span class="title-underline title-underline--center"></span></h2>
         <p class="lede lede--center" data-reveal>We move every folder into Gmail for you for &pound;60 per email address, from any device, agreed before we start &mdash; and send you a list of every place that has your old address.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
-          <a href="sms:+447520615332" class="button secondary button--lg">Text us: 07520 615332</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
+          <a href="sms:+447520615332" class="button secondary button--lg">Text us: 07520&nbsp;615332</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1572,8 +1577,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1628,7 +1633,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

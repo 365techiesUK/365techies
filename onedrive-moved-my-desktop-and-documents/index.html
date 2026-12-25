@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/onedrive-moved-my-desktop-and-documents/#webpage",
       "url": "https://365techies.co.uk/onedrive-moved-my-desktop-and-documents/",
       "name": "OneDrive Moved My Files",
-      "description": "Windows 11 moved your Desktop and Documents into OneDrive without asking? Your files are NOT lost. Plain-English steps to safely turn off Folder Backup and put everything back &mdash; from a Dorset firm supporting Microsoft software since 1995.",
+      "description": "Windows 11 moved your Desktop and Documents into OneDrive without asking? Your files are NOT lost. Plain-English steps to safely turn off Folder Backup and put everything back — from a Dorset firm supporting Microsoft software since 1995.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -299,13 +305,19 @@
     {
       "@type": "Service",
       "@id": "https://365techies.co.uk/onedrive-moved-my-desktop-and-documents/#service",
-      "name": "OneDrive Folder Backup Reversal &amp; File Recovery Help",
-      "description": "Windows 11 moved your Desktop and Documents into OneDrive without asking? Your files are NOT lost. Plain-English steps to safely turn off Folder Backup and put everything back &mdash; from a Dorset firm supporting Microsoft software since 1995.",
-      "serviceType": "OneDrive Folder Backup Reversal &amp; File Recovery Help",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "name": "OneDrive Folder Backup Reversal & File Recovery Help",
+      "description": "Windows 11 moved your Desktop and Documents into OneDrive without asking? Your files are NOT lost. Plain-English steps to safely turn off Folder Backup and put everything back — from a Dorset firm supporting Microsoft software since 1995.",
+      "serviceType": "OneDrive Folder Backup Reversal & File Recovery Help",
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -320,7 +332,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Confirm your files are safe",
-          "text": "Open File Explorer and click OneDrive in the left panel. Your Desktop, Documents and Pictures files should all be inside the OneDrive folder &mdash; they were moved there by Folder Backup, not deleted."
+          "text": "Open File Explorer and click OneDrive in the left panel. Your Desktop, Documents and Pictures files should all be inside the OneDrive folder — they were moved there by Folder Backup, not deleted."
         },
         {
           "@type": "HowToStep",
@@ -332,13 +344,13 @@
           "@type": "HowToStep",
           "position": 3,
           "name": "Choose the right dialog option",
-          "text": "If OneDrive asks, pick &ldquo;Keep files only on my PC&rdquo; to keep everything on the computer. &ldquo;Keep files only in OneDrive&rdquo; removes files from the PC and leaves your folders looking empty, even though nothing is destroyed."
+          "text": "If OneDrive asks, pick “Keep files only on my PC” to keep everything on the computer. “Keep files only in OneDrive” removes files from the PC and leaves your folders looking empty, even though nothing is destroyed."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Move already-moved files back manually",
-          "text": "Files already moved stay in the OneDrive folder after backup is turned off. In File Explorer, cut everything from OneDrive &rarr; Desktop and paste it into This PC &rarr; Desktop, then repeat for Documents and Pictures."
+          "text": "Files already moved stay in the OneDrive folder after backup is turned off. In File Explorer, cut everything from OneDrive → Desktop and paste it into This PC → Desktop, then repeat for Documents and Pictures."
         }
       ]
     },
@@ -351,7 +363,7 @@
           "name": "Did OneDrive delete my files?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Folder Backup moves and redirects files rather than deleting them. Your Desktop, Documents and Pictures now live inside the OneDrive folder at C:\\Users\\&lt;name&gt;\\OneDrive\\... &mdash; open OneDrive in File Explorer and you should find everything. If files aren&rsquo;t there either, see our separate files-missing-from-OneDrive checklist, as that has different causes."
+            "text": "No. Folder Backup moves and redirects files rather than deleting them. Your Desktop, Documents and Pictures now live inside the OneDrive folder at C:\\Users\\&lt;name&gt;\\OneDrive\\... — open OneDrive in File Explorer and you should find everything. If files aren’t there either, see our separate files-missing-from-OneDrive checklist, as that has different causes."
           }
         },
         {
@@ -359,15 +371,15 @@
           "name": "Why did Windows move my files without asking?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "With the Windows 11 25H2 update, Microsoft made OneDrive Folder Backup switch on automatically when you sign in with a Microsoft account &mdash; it&rsquo;s opt-out rather than opt-in. It&rsquo;s intended as a safety net, but many people never notice the choice being made and only discover it when their Desktop rearranges or their OneDrive storage fills up."
+            "text": "With the Windows 11 25H2 update, Microsoft made OneDrive Folder Backup switch on automatically when you sign in with a Microsoft account — it’s opt-out rather than opt-in. It’s intended as a safety net, but many people never notice the choice being made and only discover it when their Desktop rearranges or their OneDrive storage fills up."
           }
         },
         {
           "@type": "Question",
-          "name": "Which option should I pick: &ldquo;Keep files only in OneDrive&rdquo; or &ldquo;Keep files only on my PC&rdquo;?",
+          "name": "Which option should I pick: “Keep files only in OneDrive” or “Keep files only on my PC”?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If you&rsquo;re undoing the move and want your files back on the computer, choose &ldquo;Keep files only on my PC&rdquo;. Choosing &ldquo;Keep files only in OneDrive&rdquo; removes them from the computer, which leaves your Desktop and Documents looking empty even though the files still exist in the cloud. Read the dialog slowly &mdash; the two options sound very similar."
+            "text": "If you’re undoing the move and want your files back on the computer, choose “Keep files only on my PC”. Choosing “Keep files only in OneDrive” removes them from the computer, which leaves your Desktop and Documents looking empty even though the files still exist in the cloud. Read the dialog slowly — the two options sound very similar."
           }
         },
         {
@@ -375,7 +387,7 @@
           "name": "I turned off Folder Backup but my Desktop is still empty. Where are my files?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "This is the gotcha Microsoft buries: files that were already moved stay in the OneDrive folder after you stop backing up &mdash; they don&rsquo;t jump back automatically. Open File Explorer, go to OneDrive &rarr; Desktop, cut everything, and paste it into This PC &rarr; Desktop. Repeat for Documents and Pictures."
+            "text": "This is the gotcha Microsoft buries: files that were already moved stay in the OneDrive folder after you stop backing up — they don’t jump back automatically. Open File Explorer, go to OneDrive → Desktop, cut everything, and paste it into This PC → Desktop. Repeat for Documents and Pictures."
           }
         },
         {
@@ -383,7 +395,7 @@
           "name": "Will turning off Folder Backup delete anything from OneDrive?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No &mdash; turning off backup just stops OneDrive managing those folders. Files already uploaded stay in OneDrive until you move or delete them yourself. Nothing is destroyed at any point; the only risk is picking the dialog option that leaves files somewhere other than where you expected."
+            "text": "No — turning off backup just stops OneDrive managing those folders. Files already uploaded stay in OneDrive until you move or delete them yourself. Nothing is destroyed at any point; the only risk is picking the dialog option that leaves files somewhere other than where you expected."
           }
         },
         {
@@ -391,15 +403,15 @@
           "name": "Why is my OneDrive storage suddenly full?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Folder Backup uploads your Desktop, Documents and Pictures to the cloud, and a free Microsoft account only includes 5GB. A modest photo collection fills that quickly. Once you&rsquo;ve moved your files back and deleted them from OneDrive, the space frees up. If your account is already full and your email has started bouncing, see our OneDrive-full page &mdash; that needs sorting promptly."
+            "text": "Folder Backup uploads your Desktop, Documents and Pictures to the cloud, and a free Microsoft account only includes 5GB. A modest photo collection fills that quickly. Once you’ve moved your files back and deleted them from OneDrive, the space frees up. If your account is already full and your email has started bouncing, see our OneDrive-full page — that needs sorting promptly."
           }
         },
         {
           "@type": "Question",
-          "name": "My programs can&rsquo;t find their files any more &mdash; is that the same problem?",
+          "name": "My programs can’t find their files any more — is that the same problem?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Very likely, yes. When Folder Backup redirects Documents into OneDrive, older programs that stored their data by the old path can lose track of it. Once you turn off backup and move your files back to C:\\Users\\&lt;name&gt;\\Documents, most programs find their files again. If one still can&rsquo;t, we can usually re-point it in a short remote session."
+            "text": "Very likely, yes. When Folder Backup redirects Documents into OneDrive, older programs that stored their data by the old path can lose track of it. Once you turn off backup and move your files back to C:\\Users\\&lt;name&gt;\\Documents, most programs find their files again. If one still can’t, we can usually re-point it in a short remote session."
           }
         },
         {
@@ -407,7 +419,7 @@
           "name": "Should I just get rid of OneDrive completely?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can, but don&rsquo;t simply uninstall it &mdash; done in the wrong order you can leave placeholder files behind that hold no actual data. There&rsquo;s a safe four-step sequence, covered on our stop-using-OneDrive-without-losing-files page. Also worth pausing on what protects your files afterwards: syncing isn&rsquo;t the same as a backup."
+            "text": "You can, but don’t simply uninstall it — done in the wrong order you can leave placeholder files behind that hold no actual data. There’s a safe four-step sequence, covered on our stop-using-OneDrive-without-losing-files page. Also worth pausing on what protects your files afterwards: syncing isn’t the same as a backup."
           }
         },
         {
@@ -415,7 +427,7 @@
           "name": "Can you just do all this for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Happily &mdash; it&rsquo;s routine work for us. We connect remotely, usually &pound;60, always calling you first, and put everything back while you watch on screen. Most reversals take one short session. Call 01202 775566 (Mon&ndash;Fri 9&ndash;5) or text 07520 615332. We&rsquo;re remote-first with free local collection if hands-on work is needed &mdash; no walk-in shop."
+            "text": "Happily — it’s routine work for us. We connect remotely, usually £60, always calling you first, and put everything back while you watch on screen. Most reversals take one short session. Call 01202 775566 (Mon–Fri 9–5) or text 07520 615332. We’re remote-first with free local collection if hands-on work is needed — no walk-in shop."
           }
         },
         {
@@ -423,14 +435,13 @@
           "name": "Does this affect work computers too?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; any Windows 11 PC signed in with a Microsoft account can be caught, and on business machines it can tangle with accounts packages and shared folders. For businesses we&rsquo;d rather set OneDrive up deliberately than fight it: our managed Microsoft 365 service is <a href=\"/which-microsoft-365-plan/\">priced per plan</a>, and business support plans start from &pound;24.38 per computer, both with a written Service Report."
+            "text": "Yes — any Windows 11 PC signed in with a Microsoft account can be caught, and on business machines it can tangle with accounts packages and shared folders. For businesses we’d rather set OneDrive up deliberately than fight it: our managed Microsoft 365 service is priced per plan, and business support plans start from £24.38 per computer, both with a written Service Report."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -468,8 +479,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -562,7 +573,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -698,7 +709,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -710,11 +721,11 @@
           <h1>OneDrive moved my Desktop and Documents &mdash; here&rsquo;s how to safely undo it</h1>
           <p class="lede">First, breathe: your files are NOT lost. Windows turned on a feature called OneDrive Folder Backup and redirected your Desktop, Documents and Pictures into the OneDrive folder &mdash; it moved them, it didn&rsquo;t delete them. This page explains why it happened, exactly how to turn it off without emptying your Desktop by mistake, and how to move everything back where it was. We&rsquo;ve supported Microsoft software since 1995, and right now this is a very common call.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="#fixflow" class="button secondary button--lg">Fix it with me</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -820,13 +831,13 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Done{mins}. Nice work.</h3><p>Open File Explorer and check the OneDrive files show a green tick or a blue cloud, not a red cross.</p><div class="ff-plan"><b>Rather have it done for you?</b> On a 365 support plan every computer gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time. Home &pound;18.25 per computer a month, business from &pound;24.38, rolling monthly.</div><div class="ff-cta"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Still not working after all four steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Still not working after all four steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">OneDrive moved my Desktop and Documents — here’s how to safely undo it - the fix order (365techies.co.uk/onedrive-moved-my-desktop-and-documents/)
 1. Confirm your files are safe: Open File Explorer and click OneDrive in the left panel. Your Desktop, Documents and Pictures files should all be inside the OneDrive folder — they were moved there by Folder Backup, not deleted.
 2. Open Manage backup in OneDrive settings: Click the OneDrive cloud icon in the system tray, then the gear icon, then Settings, then Sync and backup, then Manage backup. Switch off the toggle for Desktop, Documents, Pictures and any other folders that are on.
 3. Choose the right dialog option: If OneDrive asks, pick “Keep files only on my PC” to keep everything on the computer. “Keep files only in OneDrive” removes files from the PC and leaves your folders looking empty, even though nothing is destroyed.
 4. Move already-moved files back manually: Files already moved stay in the OneDrive folder after backup is turned off. In File Explorer, cut everything from OneDrive → Desktop and paste it into This PC → Desktop, then repeat for Documents and Pictures.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -908,7 +919,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">When to call us</p>
         <h2 class="section-title" data-title>This is a one-shot job &mdash; we&rsquo;ll happily do it while you watch<span class="title-underline"></span></h2>
-<p>Everything above is the genuine fix &mdash; no software to buy, no tricks. But we&rsquo;ll be straight with you: the Manage backup dialog is a one-shot decision, and if several computers, a full OneDrive, or years of family photos are involved, it&rsquo;s completely reasonable not to want to be the one clicking.</p><p>We&rsquo;ve supported Microsoft software since 1995 and taught it for over 10 years at our own Dorset Microsoft Education Resource Centre &mdash; and undoing this exact change is a job we do often. Here&rsquo;s how it works:</p><ul><li><strong><a href="/remote-support/">Remote support, usually &pound;60</a></strong> &mdash; we call you first, connect securely to your PC (any make, not just Dell), and put everything back while you watch on screen. Most Folder Backup reversals are done in one short session.</li><li><strong>Free local collection</strong> if the machine needs more hands-on work &mdash; we&rsquo;re remote-first with no walk-in shop, but we&rsquo;ll collect from homes across Bournemouth, Christchurch and Poole.</li><li><strong>Business PCs?</strong> On our <a href="/microsoft-365-support/">managed Microsoft 365</a> service (<a href="/which-microsoft-365-plan/">priced per plan</a>) we set OneDrive up properly across every machine &mdash; deliberately, with the right storage &mdash; so this never ambushes your staff again. Ongoing cover with a written Service Report after every visit is on our <a href="/monthly-it-support/">monthly support plans</a> from &pound;18.25 per computer at home, or <a href="/business-it-support-plans/">business plans</a> from &pound;24.38.</li></ul><p>Call <strong>01202 775566</strong> (Mon&ndash;Fri 9&ndash;5), or text <strong>07520 615332</strong> and we&rsquo;ll ring you back. Family-run since 1995, 4.9 on Google.</p>
+<p>Everything above is the genuine fix &mdash; no software to buy, no tricks. But we&rsquo;ll be straight with you: the Manage backup dialog is a one-shot decision, and if several computers, a full OneDrive, or years of family photos are involved, it&rsquo;s completely reasonable not to want to be the one clicking.</p><p>We&rsquo;ve supported Microsoft software since 1995 and taught it for over 10 years at our own Dorset Microsoft Education Resource Centre &mdash; and undoing this exact change is a job we do often. Here&rsquo;s how it works:</p><ul><li><strong><a href="/remote-support/">Remote support, usually &pound;60</a></strong> &mdash; we call you first, connect securely to your PC (any make, not just Dell), and put everything back while you watch on screen. Most Folder Backup reversals are done in one short session.</li><li><strong>Free local collection</strong> if the machine needs more hands-on work &mdash; we&rsquo;re remote-first with no walk-in shop, but we&rsquo;ll collect from homes across Bournemouth, Christchurch and Poole.</li><li><strong>Business PCs?</strong> On our <a href="/microsoft-365-support/">managed Microsoft 365</a> service (<a href="/which-microsoft-365-plan/">priced per plan</a>) we set OneDrive up properly across every machine &mdash; deliberately, with the right storage &mdash; so this never ambushes your staff again. Ongoing cover with a written Service Report after every visit is on our <a href="/monthly-it-support/">monthly support plans</a> from &pound;18.25 per computer at home, or <a href="/business-it-support-plans/">business plans</a> from &pound;24.38.</li></ul><p>Call <strong>01202&nbsp;775566</strong> (Mon&ndash;Fri 9&ndash;5), or text <strong>07520&nbsp;615332</strong> and we&rsquo;ll ring you back. Family-run since 1995, 4.9 on Google.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -919,7 +930,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -959,7 +970,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Can you just do all this for me?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Happily &mdash; it&rsquo;s routine work for us. We connect remotely, usually &pound;60, always calling you first, and put everything back while you watch on screen. Most reversals take one short session. Call 01202 775566 (Mon&ndash;Fri 9&ndash;5) or text 07520 615332. We&rsquo;re remote-first with free local collection if hands-on work is needed &mdash; no walk-in shop.</p></div>
+          <div class="faq__ans"><p>Happily &mdash; it&rsquo;s routine work for us. We connect remotely, usually &pound;60, always calling you first, and put everything back while you watch on screen. Most reversals take one short session. Call 01202&nbsp;775566 (Mon&ndash;Fri 9&ndash;5) or text 07520&nbsp;615332. We&rsquo;re remote-first with free local collection if hands-on work is needed &mdash; no walk-in shop.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Does this affect work computers too?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -995,7 +1006,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
             <div class="dpan__cta"><a class="dpan__btn" href="/monthly-it-support/">See plans &amp; prices</a><a class="dpan__link" href="/free-pc-health-check/">Or get our free app</a></div>
           </div>
         </div>
-        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202 775566 &#8594;</a></p>
+        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202&nbsp;775566 &#8594;</a></p>
       </div>
       <script>
       /* plan_cta: which link people take out of the fix panel (same event as the keep bands and fix-flow endings) */
@@ -1243,8 +1254,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1299,7 +1310,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

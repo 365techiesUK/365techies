@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -273,7 +279,7 @@
       "@id": "https://365techies.co.uk/data-recovery/#webpage",
       "url": "https://365techies.co.uk/data-recovery/",
       "name": "Data Recovery",
-      "description": "Data recovery in Bournemouth &amp; Poole. Failed drives, deleted files, corrupted or unreadable disks, dead laptops &amp; memory cards &mdash; Windows &amp; Android. Honest assessment first.",
+      "description": "Data recovery in Bournemouth & Poole. Failed drives, deleted files, corrupted or unreadable disks, dead laptops & memory cards — Windows & Android. Honest assessment first.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -294,7 +300,7 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/data-recovery/#service",
       "name": "Data Recovery",
-      "description": "Data recovery in Bournemouth &amp; Poole. Failed drives, deleted files, corrupted or unreadable disks, dead laptops &amp; memory cards &mdash; Windows &amp; Android. Honest assessment first.",
+      "description": "Data recovery in Bournemouth & Poole. Failed drives, deleted files, corrupted or unreadable disks, dead laptops & memory cards — Windows & Android. Honest assessment first.",
       "serviceType": "Data Recovery",
       "areaServed": {
         "@type": "AdministrativeArea",
@@ -311,18 +317,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can you get the photos off a deceased relative&rsquo;s laptop?",
+          "name": "Can you get the photos off a deceased relative’s laptop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; gently, privately and entirely at your own pace. We recover photos and documents from a loved one&rsquo;s Windows laptop even without the password (unless the drive is encrypted with BitLocker, which needs its recovery key &mdash; we check that first), and can wipe the machine afterwards if you wish. See <a href=\"/recover-photos-deceased-relatives-laptop/\">getting photos off a deceased relative&rsquo;s laptop</a>."
+            "text": "Yes — gently, privately and entirely at your own pace. We recover photos and documents from a loved one’s Windows laptop even without the password (unless the drive is encrypted with BitLocker, which needs its recovery key — we check that first), and can wipe the machine afterwards if you wish. See getting photos off a deceased relative’s laptop."
           }
         },
         {
           "@type": "Question",
-          "name": "My hard drive is clicking or won't show up &mdash; what should I do right now?",
+          "name": "My hard drive is clicking or won't show up — what should I do right now?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Turn it off and stop using it immediately. A clicking or beeping drive usually means a physical fault, and every extra minute it runs risks turning a recoverable problem into a permanent loss. Don't try repeated reboots, \"repair\" tools or freezer tricks from the internet &mdash; these often make things worse. Ring us on 01202 775566 and we'll advise straight away. If it&rsquo;s the laptop itself clicking and refusing to start, see <a href=\"/laptop-clicking-noise-wont-turn-on/\">laptop making a clicking noise</a>."
+            "text": "Turn it off and stop using it immediately. A clicking or beeping drive usually means a physical fault, and every extra minute it runs risks turning a recoverable problem into a permanent loss. Don't try repeated reboots, \"repair\" tools or freezer tricks from the internet — these often make things worse. Ring us on 01202 775566 and we'll advise straight away. If it’s the laptop itself clicking and refusing to start, see laptop making a clicking noise."
           }
         },
         {
@@ -330,7 +336,7 @@
           "name": "Can you recover files if I don't have a backup?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Often, yes. When files are deleted, a drive is formatted, or a disk becomes corrupted or RAW, the underlying data frequently remains until it's overwritten &mdash; so it can be recovered without a backup, provided you stop using the device quickly. Physically failed drives are harder and may need a specialist lab, but we'll always tell you honestly what the realistic chances are before you commit to anything."
+            "text": "Often, yes. When files are deleted, a drive is formatted, or a disk becomes corrupted or RAW, the underlying data frequently remains until it's overwritten — so it can be recovered without a backup, provided you stop using the device quickly. Physically failed drives are harder and may need a specialist lab, but we'll always tell you honestly what the realistic chances are before you commit to anything."
           }
         },
         {
@@ -338,7 +344,7 @@
           "name": "How much does data recovery cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends entirely on what's wrong &mdash; a deleted file is a very different job from a drive with a failed head assembly. Because of that we never quote a one-size price. We assess your device first and give you a clear quote for the recovery before any work begins, and our initial assessment is no fix, no fee. Remote jobs on a computer that still works are usually &pound;60. For physical failures that need a clean-room lab, we'll get you a price from our specialist partner so you can decide."
+            "text": "It depends entirely on what's wrong — a deleted file is a very different job from a drive with a failed head assembly. Because of that we never quote a one-size price. We assess your device first and give you a clear quote for the recovery before any work begins, and our initial assessment is no fix, no fee. Remote jobs on a computer that still works are usually £60. For physical failures that need a clean-room lab, we'll get you a price from our specialist partner so you can decide."
           }
         },
         {
@@ -346,7 +352,7 @@
           "name": "Do you do data recovery in Bournemouth and Poole?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We&rsquo;re based in Bournemouth and help homes and businesses across Bournemouth, Christchurch, Poole and Dorset. We can collect the computer or drive, or help remotely when the computer still works. If the drive is clicking or has been dropped, keep it switched off and call 01202 775566 first."
+            "text": "Yes. We’re based in Bournemouth and help homes and businesses across Bournemouth, Christchurch, Poole and Dorset. We can collect the computer or drive, or help remotely when the computer still works. If the drive is clicking or has been dropped, keep it switched off and call 01202 775566 first."
           }
         },
         {
@@ -354,7 +360,7 @@
           "name": "Do you do clean-room recovery yourselves?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We carry out logical and software-based recovery in-house &mdash; deleted files, corruption, formatted drives, RAW disks and most accidental-loss situations. Drives that have suffered physical or electronic failure (clicking heads, motor faults, fire or flood damage) need a certified clean-room, so we work with a trusted specialist lab and manage the whole process for you. We'll always be straight about which route your drive needs."
+            "text": "We carry out logical and software-based recovery in-house — deleted files, corruption, formatted drives, RAW disks and most accidental-loss situations. Drives that have suffered physical or electronic failure (clicking heads, motor faults, fire or flood damage) need a certified clean-room, so we work with a trusted specialist lab and manage the whole process for you. We'll always be straight about which route your drive needs."
           }
         },
         {
@@ -362,7 +368,7 @@
           "name": "Can you get files out of an old Norton Ghost backup (.gho)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We read Ghost backups (.gho, with any .ghs parts) without needing Ghost itself, tell you what&rsquo;s inside and the price before we start, and copy out the files you want. See <a href=\"/open-gho-file/\">how to open a .gho file</a> for what to try first, and how to keep the backup safe."
+            "text": "Yes. We read Ghost backups (.gho, with any .ghs parts) without needing Ghost itself, tell you what’s inside and the price before we start, and copy out the files you want. See how to open a .gho file for what to try first, and how to keep the backup safe."
           }
         },
         {
@@ -370,14 +376,13 @@
           "name": "Can you recover data from a dead laptop or a phone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually we can recover data from a Windows laptop or PC that won't switch on or won't boot, as long as the drive itself is healthy &mdash; a broken screen, dead motherboard or failed power doesn't mean your files are gone. For Android phones and tablets we can often help too. We support Windows and Android devices (not Apple Mac, iPhone or iPad)."
+            "text": "Usually we can recover data from a Windows laptop or PC that won't switch on or won't boot, as long as the drive itself is healthy — a broken screen, dead motherboard or failed power doesn't mean your files are gone. For Android phones and tablets we can often help too. We support Windows and Android devices (not Apple Mac, iPhone or iPad)."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -415,8 +420,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -509,7 +514,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -645,7 +650,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -657,11 +662,11 @@
           <h1>Data recovery in <em class="grad grad--cyan">Bournemouth &amp; Poole</em></h1>
           <p class="lede">Lost your photos, documents or business files? Whether a hard drive has failed, a file was deleted by mistake, or a drive has suddenly become unreadable, we'll calmly assess what's recoverable and get back what we can. Honest, plain-English help for Windows and Android from a local team in Bournemouth &mdash; covering Christchurch, Poole and the rest of Dorset. Rated 4.9 on Google.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get a Quote</a>
           </div>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; real people, no call centre</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -703,7 +708,7 @@
         <li data-reveal>
           <p class="how__num mono">01</p>
           <h3>Stop &amp; tell us what happened</h3>
-          <p>Power the device off and don't keep using it &mdash; every minute it runs, or every file you save, can overwrite recoverable data. Call us on 01202 775566 or book online and describe what's lost and what the drive is doing (clicking, not detected, asking to format). We'll give you first-aid advice the same day.</p>
+          <p>Power the device off and don't keep using it &mdash; every minute it runs, or every file you save, can overwrite recoverable data. Call us on 01202&nbsp;775566 or book online and describe what's lost and what the drive is doing (clicking, not detected, asking to format). We'll give you first-aid advice the same day.</p>
         </li>
         <li data-reveal>
           <p class="how__num mono">02</p>
@@ -749,7 +754,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>My hard drive is clicking or won't show up &mdash; what should I do right now?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Turn it off and stop using it immediately. A clicking or beeping drive usually means a physical fault, and every extra minute it runs risks turning a recoverable problem into a permanent loss. Don't try repeated reboots, "repair" tools or freezer tricks from the internet &mdash; these often make things worse. Ring us on 01202 775566 and we'll advise straight away. If it&rsquo;s the laptop itself clicking and refusing to start, see <a href="/laptop-clicking-noise-wont-turn-on/">laptop making a clicking noise</a>.</p></div>
+          <div class="faq__ans"><p>Turn it off and stop using it immediately. A clicking or beeping drive usually means a physical fault, and every extra minute it runs risks turning a recoverable problem into a permanent loss. Don't try repeated reboots, "repair" tools or freezer tricks from the internet &mdash; these often make things worse. Ring us on 01202&nbsp;775566 and we'll advise straight away. If it&rsquo;s the laptop itself clicking and refusing to start, see <a href="/laptop-clicking-noise-wont-turn-on/">laptop making a clicking noise</a>.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Can you recover files if I don't have a backup?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -761,7 +766,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>Do you do data recovery in Bournemouth and Poole?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Yes. We&rsquo;re based in Bournemouth and help homes and businesses across Bournemouth, Christchurch, Poole and Dorset. We can collect the computer or drive, or help remotely when the computer still works. If the drive is clicking or has been dropped, keep it switched off and call 01202 775566 first.</p></div>
+          <div class="faq__ans"><p>Yes. We&rsquo;re based in Bournemouth and help homes and businesses across Bournemouth, Christchurch, Poole and Dorset. We can collect the computer or drive, or help remotely when the computer still works. If the drive is clicking or has been dropped, keep it switched off and call 01202&nbsp;775566 first.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Do you do clean-room recovery yourselves?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -781,12 +786,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Lost something important? Let's see what we can get back.<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>Power the device off and call us on 01202 775566, or book online. We'll give you honest first-aid advice the same day and a clear quote before any recovery work &mdash; across Bournemouth, Christchurch, Poole and Dorset.</p>
+        <p class="lede lede--center" data-reveal>Power the device off and call us on 01202&nbsp;775566, or book online. We'll give you honest first-aid advice the same day and a clear quote before any recovery work &mdash; across Bournemouth, Christchurch, Poole and Dorset.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="/contact/" class="button primary button--lg">Get a Quote</a>
           <a href="/monthly-it-support/" class="button secondary button--lg">See Plans &amp; Prices</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1028,8 +1033,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1084,7 +1089,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

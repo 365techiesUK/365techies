@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -269,7 +275,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Word Won&rsquo;t Open",
+          "name": "Word Won’t Open",
           "item": "https://365techies.co.uk/microsoft-word-wont-open/"
         }
       ]
@@ -278,8 +284,8 @@
       "@type": "WebPage",
       "@id": "https://365techies.co.uk/microsoft-word-wont-open/#webpage",
       "url": "https://365techies.co.uk/microsoft-word-wont-open/",
-      "name": "Word Won&rsquo;t Open",
-      "description": "Word won&rsquo;t open, keeps crashing or only starts in safe mode? Work down our 5-step fix ladder &mdash; including the June 2026 bug that breaks Word opened from Sage. Remote help, usually &pound;60.",
+      "name": "Word Won’t Open",
+      "description": "Word won’t open, keeps crashing or only starts in safe mode? Work down our 5-step fix ladder — including the June 2026 bug that breaks Word opened from Sage. Remote help, usually £60.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -299,13 +305,19 @@
     {
       "@type": "Service",
       "@id": "https://365techies.co.uk/microsoft-word-wont-open/#service",
-      "name": "Microsoft Word repair and remote support (Bournemouth &amp; Dorset)",
-      "description": "Word won&rsquo;t open, keeps crashing or only starts in safe mode? Work down our 5-step fix ladder &mdash; including the June 2026 bug that breaks Word opened from Sage. Remote help, usually &pound;60.",
-      "serviceType": "Microsoft Word repair and remote support (Bournemouth &amp; Dorset)",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "name": "Microsoft Word repair and remote support (Bournemouth & Dorset)",
+      "description": "Word won’t open, keeps crashing or only starts in safe mode? Work down our 5-step fix ladder — including the June 2026 bug that breaks Word opened from Sage. Remote help, usually £60.",
+      "serviceType": "Microsoft Word repair and remote support (Bournemouth & Dorset)",
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -314,31 +326,31 @@
     {
       "@type": "HowTo",
       "@id": "https://365techies.co.uk/microsoft-word-wont-open/#howto",
-      "name": "How to fix Microsoft Word when it won&rsquo;t open",
+      "name": "How to fix Microsoft Word when it won’t open",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
           "name": "Rule out the June 2026 update bug",
-          "text": "If Word only crashes when launched from another program such as Sage, it&rsquo;s probably the KB5094126 Windows bug, fixed in updates from 14 July 2026. Install the latest Windows update; until then, open Word first, then open the document from the other program."
+          "text": "If Word only crashes when launched from another program such as Sage, it’s probably the KB5094126 Windows bug, fixed in updates from 14 July 2026. Install the latest Windows update; until then, open Word first, then open the document from the other program."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Test Word in safe mode",
-          "text": "Press Windows key + R, type winword /safe and press Enter. If Word opens, disable COM add-ins via File &gt; Options &gt; Add-ins &gt; COM Add-ins &gt; Go, then re-enable them one at a time to find the faulty one."
+          "text": "Press Windows key + R, type winword /safe and press Enter. If Word opens, disable COM add-ins via File > Options > Add-ins > COM Add-ins > Go, then re-enable them one at a time to find the faulty one."
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Rename the Normal.dotm template",
-          "text": "Close Word, paste %appdata%\\Microsoft\\Templates into File Explorer&rsquo;s address bar, rename Normal.dotm to Normal.old and restart Word. Word rebuilds a fresh template; your documents are unaffected."
+          "text": "Close Word, paste %appdata%\\Microsoft\\Templates into File Explorer’s address bar, rename Normal.dotm to Normal.old and restart Word. Word rebuilds a fresh template; your documents are unaffected."
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Run an Office repair",
-          "text": "Go to Settings &gt; Apps &gt; Installed apps &gt; Microsoft 365 &gt; Modify. Try Quick Repair first, then Online Repair if Word still fails. Neither touches your documents. Still stuck? Remote help, usually &pound;60, on 01202 775566."
+          "text": "Go to Settings > Apps > Installed apps > Microsoft 365 > Modify. Try Quick Repair first, then Online Repair if Word still fails. Neither touches your documents. Still stuck? Remote help, usually £60, on 01202 775566."
         }
       ]
     },
@@ -351,15 +363,15 @@
           "name": "Why does Word only crash when I open it from Sage or another program?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "That&rsquo;s the June 2026 Windows update bug (KB5094126). It broke the OLE automation link that third-party software uses to launch Office, so Word, Excel, PowerPoint and Access can crash when started by another program yet work fine on their own. Microsoft has confirmed it. Workaround: open Word first, then generate or open the document &mdash; and install the latest Windows update, because Microsoft fixed it in updates released from 14 July 2026 (KB5101650)."
+            "text": "That’s the June 2026 Windows update bug (KB5094126). It broke the OLE automation link that third-party software uses to launch Office, so Word, Excel, PowerPoint and Access can crash when started by another program yet work fine on their own. Microsoft has confirmed it. Workaround: open Word first, then generate or open the document — and install the latest Windows update, because Microsoft fixed it in updates released from 14 July 2026 (KB5101650)."
           }
         },
         {
           "@type": "Question",
-          "name": "Word opens in safe mode but not normally &mdash; what does that mean?",
+          "name": "Word opens in safe mode but not normally — what does that mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It means Word itself is healthy and the problem is something Word loads at start-up: a COM add-in, an item in the Word STARTUP folder, or a corrupted Normal.dotm template. Disable add-ins one at a time and rename Normal.dotm (Rungs 2 and 3 above) and you&rsquo;ll usually find the culprit within ten minutes."
+            "text": "It means Word itself is healthy and the problem is something Word loads at start-up: a COM add-in, an item in the Word STARTUP folder, or a corrupted Normal.dotm template. Disable add-ins one at a time and rename Normal.dotm (Rungs 2 and 3 above) and you’ll usually find the culprit within ten minutes."
           }
         },
         {
@@ -367,7 +379,7 @@
           "name": "Will renaming Normal.dotm delete any of my documents?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Normal.dotm is only the blank-document template &mdash; your letters, reports and files are separate and untouched. The only things you can lose are custom default fonts, styles or macros saved into the template itself, and if you keep the renamed Normal.old file those can often be rescued from it later."
+            "text": "No. Normal.dotm is only the blank-document template — your letters, reports and files are separate and untouched. The only things you can lose are custom default fonts, styles or macros saved into the template itself, and if you keep the renamed Normal.old file those can often be rescued from it later."
           }
         },
         {
@@ -375,15 +387,15 @@
           "name": "Is deleting the Word Data registry key safe?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It&rsquo;s a Microsoft-documented fix, but treat it with respect: export the key first so you have a one-click undo, and only delete the Word Data key itself. Word rebuilds it with defaults &mdash; you lose the recent-files list and a few preferences, never documents. If you&rsquo;ve never used the Registry Editor, we&rsquo;d rather do it with you remotely, usually &pound;60, than have you guess."
+            "text": "It’s a Microsoft-documented fix, but treat it with respect: export the key first so you have a one-click undo, and only delete the Word Data key itself. Word rebuilds it with defaults — you lose the recent-files list and a few preferences, never documents. If you’ve never used the Registry Editor, we’d rather do it with you remotely, usually £60, than have you guess."
           }
         },
         {
           "@type": "Question",
-          "name": "Word crashed while I was typing &mdash; is my document gone?",
+          "name": "Word crashed while I was typing — is my document gone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually not. Reopen Word and look for the Document Recovery pane, which lists autosaved versions &mdash; save the newest under a new name straight away. For a file that opens damaged, use File &gt; Open &gt; Browse, select it, then the arrow next to Open and choose Open and Repair. We can&rsquo;t promise every crash is recoverable, but most mid-edit crashes lose minutes, not the document."
+            "text": "Usually not. Reopen Word and look for the Document Recovery pane, which lists autosaved versions — save the newest under a new name straight away. For a file that opens damaged, use File > Open > Browse, select it, then the arrow next to Open and choose Open and Repair. We can’t promise every crash is recoverable, but most mid-edit crashes lose minutes, not the document."
           }
         },
         {
@@ -391,15 +403,15 @@
           "name": "Does an Office Online Repair delete my files or my licence?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Online Repair reinstalls the Office programs over the internet; your documents are never part of that. Your subscription stays attached to your Microsoft account &mdash; just have your sign-in details handy in case Office asks you to sign back in afterwards."
+            "text": "No. Online Repair reinstalls the Office programs over the internet; your documents are never part of that. Your subscription stays attached to your Microsoft account — just have your sign-in details handy in case Office asks you to sign back in afterwards."
           }
         },
         {
           "@type": "Question",
-          "name": "Word is slow or says &ldquo;Not responding&rdquo; rather than refusing to open &mdash; same fixes?",
+          "name": "Word is slow or says “Not responding” rather than refusing to open — same fixes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mostly, yes. Safe mode and the add-in check (Rung 2) catch the majority of slow-Word cases. Beyond that, look at the document itself &mdash; huge images, years of tracked changes &mdash; and where it lives: files on slow network shares or mid-sync in OneDrive can make Word hang while saving."
+            "text": "Mostly, yes. Safe mode and the add-in check (Rung 2) catch the majority of slow-Word cases. Beyond that, look at the document itself — huge images, years of tracked changes — and where it lives: files on slow network shares or mid-sync in OneDrive can make Word hang while saving."
           }
         },
         {
@@ -407,7 +419,7 @@
           "name": "How much does it cost for you to fix this?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Remote support is usually &pound;60 &mdash; most Word start-up problems are a single short session. We always call before we connect, and you watch the whole session on your own screen. We&rsquo;re open Monday to Friday, 9am&ndash;5pm: call 01202 775566 or text 07520 615332. Anything beyond remote reach is diagnosed first and quoted before work starts."
+            "text": "Remote support is usually £60 — most Word start-up problems are a single short session. We always call before we connect, and you watch the whole session on your own screen. We’re open Monday to Friday, 9am–5pm: call 01202 775566 or text 07520 615332. Anything beyond remote reach is diagnosed first and quoted before work starts."
           }
         },
         {
@@ -415,7 +427,7 @@
           "name": "Do you have a shop I can bring the computer to?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No walk-in shop &mdash; we&rsquo;re remote-first, which for a software problem like this is faster and cheaper anyway. If the machine needs hands-on work we collect it free locally across Bournemouth, Poole and the surrounding Dorset area, and we can meet by appointment at Kinson Community Centre. Businesses can book an on-site visit, priced before we come."
+            "text": "No walk-in shop — we’re remote-first, which for a software problem like this is faster and cheaper anyway. If the machine needs hands-on work we collect it free locally across Bournemouth, Poole and the surrounding Dorset area, and we can meet by appointment at Kinson Community Centre. Businesses can book an on-site visit, priced before we come."
           }
         },
         {
@@ -423,14 +435,13 @@
           "name": "Does the June 2026 bug affect Excel and PowerPoint too?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; Microsoft&rsquo;s confirmation covers Word, Excel, PowerPoint and Access when they&rsquo;re launched from third-party software. The same workaround applies: open the Office program first, then open the document from the other application, until your PC installs Microsoft&rsquo;s fix, which arrived in Windows updates from 14 July 2026."
+            "text": "Yes — Microsoft’s confirmation covers Word, Excel, PowerPoint and Access when they’re launched from third-party software. The same workaround applies: open the Office program first, then open the document from the other application, until your PC installs Microsoft’s fix, which arrived in Windows updates from 14 July 2026."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -468,8 +479,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -562,7 +573,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -698,7 +709,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -710,11 +721,11 @@
           <h1>Microsoft Word won&rsquo;t open? Work down this ladder</h1>
           <p class="lede">First, breathe: Word failing to start does not touch your documents &mdash; they are still safely on the disk. What follows is the five-rung triage ladder we actually run on customer machines, starting with the June 2026 Windows update bug that broke Word when it was opened from Sage and other programs (Microsoft fixed it in July). We&rsquo;ve supported Word since 1995 and taught it for over 10 years at our own Dorset Microsoft Education Resource Centre &mdash; so every rung tells you plainly when to keep going and when to stop and call us.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/contact/" class="button secondary button--lg">Get in touch</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 29 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 29 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -739,10 +750,10 @@
       <div class="wrap" style="max-width:860px;margin:0 auto">
         <div class="callout callout--good callout--center" data-reveal>
           <p class="eyebrow eyebrow--center mono" style="margin-bottom:0.5rem">NEED THIS FIXED RIGHT NOW?</p>
-          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202 775566</strong> and we can be looking at your screen within minutes. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
+          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202&nbsp;775566</strong> and we can be looking at your screen within minutes, wherever you are in the UK. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
           <p class="callout__row">
             <a class="button primary" href="/sos/">Start SOS Remote Support</a>
-            <a class="button secondary" href="tel:+441202775566">Call 01202 775566</a>
+            <a class="button secondary" href="tel:+441202775566">Call 01202&nbsp;775566</a>
           </p>
         </div>
       </div>
@@ -797,7 +808,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -833,7 +844,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>How much does it cost for you to fix this?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Remote support is usually &pound;60 &mdash; most Word start-up problems are a single short session. We always call before we connect, and you watch the whole session on your own screen. We&rsquo;re open Monday to Friday, 9am&ndash;5pm: call 01202 775566 or text 07520 615332. Anything beyond remote reach is diagnosed first and quoted before work starts.</p></div>
+          <div class="faq__ans"><p>Remote support is usually &pound;60 &mdash; most Word start-up problems are a single short session. We always call before we connect, and you watch the whole session on your own screen. We&rsquo;re open Monday to Friday, 9am&ndash;5pm: call 01202&nbsp;775566 or text 07520&nbsp;615332. Anything beyond remote reach is diagnosed first and quoted before work starts.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Do you have a shop I can bring the computer to?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -851,7 +862,7 @@
       <div class="dpan__card">
         <p class="dpan__kicker">Still stuck?</p>
         <h2 class="dpan__title">Stuck on a rung? We&rsquo;ll run the ladder for you</h2>
-        <p class="dpan__lede">Secure remote session, usually &pound;60 &mdash; we always call before we connect, and you watch everything we do on your own screen. Mon&ndash;Fri 9&ndash;5. Call 01202 775566 or text 07520 615332.</p>
+        <p class="dpan__lede">Secure remote session, usually &pound;60 &mdash; we always call before we connect, and you watch everything we do on your own screen. Mon&ndash;Fri 9&ndash;5. Call 01202&nbsp;775566 or text 07520&nbsp;615332.</p>
         <div class="dpan__grid">
           <div class="dpan__col hp-c-fix">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>We&rsquo;ll fix it with you</p>
@@ -873,7 +884,7 @@
             <div class="dpan__cta"><a class="dpan__btn" href="/monthly-it-support/">See plans &amp; prices</a><a class="dpan__link" href="/free-pc-health-check/">Or get our free app</a></div>
           </div>
         </div>
-        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202 775566 &#8594;</a></p>
+        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202&nbsp;775566 &#8594;</a></p>
       </div>
       <script>
       /* plan_cta: which link people take out of the fix panel (same event as the keep bands and fix-flow endings) */
@@ -1121,8 +1132,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1177,7 +1188,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

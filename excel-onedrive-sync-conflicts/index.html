@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "@id": "https://365techies.co.uk/excel-onedrive-sync-conflicts/#webpage",
       "url": "https://365techies.co.uk/excel-onedrive-sync-conflicts/",
       "name": "Excel Sync Conflicts",
-      "description": "Excel says it couldn&rsquo;t merge your changes? Your edits are almost never lost. Find the conflict copy, rescue work with Version History and stop it recurring &mdash; plain-English help from a Dorset IT firm.",
+      "description": "Excel says it couldn’t merge your changes? Your edits are almost never lost. Find the conflict copy, rescue work with Version History and stop it recurring — plain-English help from a Dorset IT firm.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -300,12 +306,18 @@
       "@type": "Service",
       "@id": "https://365techies.co.uk/excel-onedrive-sync-conflicts/#service",
       "name": "Excel OneDrive sync conflict recovery and Microsoft 365 co-authoring setup",
-      "description": "Excel says it couldn&rsquo;t merge your changes? Your edits are almost never lost. Find the conflict copy, rescue work with Version History and stop it recurring &mdash; plain-English help from a Dorset IT firm.",
+      "description": "Excel says it couldn’t merge your changes? Your edits are almost never lost. Find the conflict copy, rescue work with Version History and stop it recurring — plain-English help from a Dorset IT firm.",
       "serviceType": "Excel OneDrive sync conflict recovery and Microsoft 365 co-authoring setup",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -320,19 +332,19 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Find the conflict copy",
-          "text": "OneDrive keeps both versions when it cannot merge an Office file. Open the workbook&rsquo;s folder in File Explorer or at onedrive.com, sort by date modified, and look for a near-identical filename with your computer&rsquo;s name or the word copy added."
+          "text": "OneDrive keeps both versions when it cannot merge an Office file. Open the workbook’s folder in File Explorer or at onedrive.com, sort by date modified, and look for a near-identical filename with your computer’s name or the word copy added."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Open Version History",
-          "text": "Right-click the file in File Explorer or at onedrive.com and choose Version history, or click the file&rsquo;s name in Excel&rsquo;s title bar and choose Version History to see a dated list of earlier saves."
+          "text": "Right-click the file in File Explorer or at onedrive.com and choose Version history, or click the file’s name in Excel’s title bar and choose Version History to see a dated list of earlier saves."
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Compare and rescue your edits",
-          "text": "Open the conflict copy or an earlier version alongside the current file &mdash; old versions open read-only, so browsing is safe. Copy any missing edits into the keeper, then restore or tidy up so only one authoritative file remains."
+          "text": "Open the conflict copy or an earlier version alongside the current file — old versions open read-only, so browsing is safe. Copy any missing edits into the keeper, then restore or tidy up so only one authoritative file remains."
         },
         {
           "@type": "HowToStep",
@@ -348,18 +360,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Excel says it couldn&rsquo;t merge my changes &mdash; is my work gone?",
+          "name": "Excel says it couldn’t merge my changes — is my work gone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Almost certainly not. When OneDrive can&rsquo;t merge an Office file it keeps both versions &mdash; one under the original name and one as a duplicate conflict copy, usually in the same folder with your computer&rsquo;s name or the word &ldquo;copy&rdquo; in the filename. Sort the folder by date modified and open both. If the copy isn&rsquo;t there, Version History is the next place to look. Most conflicts are fully recoverable, though we&rsquo;d never promise every single one is."
+            "text": "Almost certainly not. When OneDrive can’t merge an Office file it keeps both versions — one under the original name and one as a duplicate conflict copy, usually in the same folder with your computer’s name or the word “copy” in the filename. Sort the folder by date modified and open both. If the copy isn’t there, Version History is the next place to look. Most conflicts are fully recoverable, though we’d never promise every single one is."
           }
         },
         {
           "@type": "Question",
-          "name": "What actually causes the &ldquo;we couldn&rsquo;t merge the changes&rdquo; error?",
+          "name": "What actually causes the “we couldn’t merge the changes” error?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Two copies of the workbook drifted apart in ways Excel couldn&rsquo;t safely reconcile &mdash; typically offline edits reconnecting, a laptop and a desktop each holding a different cached snapshot, or a collaborator&rsquo;s connection dropping mid-save. Excel refuses to guess whose changes win, and OneDrive keeps both versions instead of overwriting either."
+            "text": "Two copies of the workbook drifted apart in ways Excel couldn’t safely reconcile — typically offline edits reconnecting, a laptop and a desktop each holding a different cached snapshot, or a collaborator’s connection dropping mid-save. Excel refuses to guess whose changes win, and OneDrive keeps both versions instead of overwriting either."
           }
         },
         {
@@ -367,7 +379,7 @@
           "name": "Where does OneDrive put the conflict copy?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In the same folder as the original, under a near-identical name &mdash; typically with the computer&rsquo;s name or &ldquo;copy&rdquo; appended. Check in File Explorer under your OneDrive folder and at onedrive.com, sorting by date modified around the time you were working."
+            "text": "In the same folder as the original, under a near-identical name — typically with the computer’s name or “copy” appended. Check in File Explorer under your OneDrive folder and at onedrive.com, sorting by date modified around the time you were working."
           }
         },
         {
@@ -375,7 +387,7 @@
           "name": "How do I get an older version of my spreadsheet back?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Right-click the file in File Explorer or at onedrive.com and choose Version history, or click the file&rsquo;s name in Excel&rsquo;s title bar and choose Version History. Earlier versions open read-only so you can compare safely, copy rescued cells across, or restore the whole file."
+            "text": "Right-click the file in File Explorer or at onedrive.com and choose Version history, or click the file’s name in Excel’s title bar and choose Version History. Earlier versions open read-only so you can compare safely, copy rescued cells across, or restore the whole file."
           }
         },
         {
@@ -383,7 +395,7 @@
           "name": "Is Version History the same as a backup?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It&rsquo;s a safety net attached to the file &mdash; if the file itself is deleted, encrypted by ransomware or lost with the account, the history goes with it. We&rsquo;ve written a plain-English guide on whether Microsoft 365 needs a separate backup at /microsoft-365-backup-do-you-need-it/."
+            "text": "No. It’s a safety net attached to the file — if the file itself is deleted, encrypted by ransomware or lost with the account, the history goes with it. We’ve written a plain-English guide on whether Microsoft 365 needs a separate backup at /microsoft-365-backup-do-you-need-it/."
           }
         },
         {
@@ -391,7 +403,7 @@
           "name": "Can two people edit the same Excel file on Dropbox or Google Drive?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not with Office&rsquo;s co-authoring, no. Real-time merging of changes only works for files stored on OneDrive, OneDrive for Business or SharePoint. Workbooks shared via Dropbox, Google Drive or a mapped network drive will produce duplicate copies and overwrite headaches sooner or later, however careful everyone is."
+            "text": "Not with Office’s co-authoring, no. Real-time merging of changes only works for files stored on OneDrive, OneDrive for Business or SharePoint. Workbooks shared via Dropbox, Google Drive or a mapped network drive will produce duplicate copies and overwrite headaches sooner or later, however careful everyone is."
           }
         },
         {
@@ -399,15 +411,15 @@
           "name": "Why is AutoSave greyed out or turning itself off?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "AutoSave only works for files saved to OneDrive or SharePoint in a modern format. If the workbook is on your local disk, a network drive, or is an old .xls file, the toggle stays off. Save the file to OneDrive as .xlsx and the toggle comes to life; you can make AutoSave the default under File &gt; Options &gt; Save."
+            "text": "AutoSave only works for files saved to OneDrive or SharePoint in a modern format. If the workbook is on your local disk, a network drive, or is an old .xls file, the toggle stays off. Save the file to OneDrive as .xlsx and the toggle comes to life; you can make AutoSave the default under File > Options > Save."
           }
         },
         {
           "@type": "Question",
-          "name": "Excel says the file is locked for editing &mdash; by me. What&rsquo;s going on?",
+          "name": "Excel says the file is locked for editing — by me. What’s going on?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A phantom lock. The file is usually still open on another of your devices &mdash; including the Excel app on a phone or a forgotten browser tab &mdash; or Excel closed without releasing its lock. Close it everywhere, wait a few minutes, and if it persists clear the Office Document Cache (the folder at %localappdata%\\Microsoft\\Office\\16.0\\OfficeFileCache) with all Office apps closed."
+            "text": "A phantom lock. The file is usually still open on another of your devices — including the Excel app on a phone or a forgotten browser tab — or Excel closed without releasing its lock. Close it everywhere, wait a few minutes, and if it persists clear the Office Document Cache (the folder at %localappdata%\\Microsoft\\Office\\16.0\\OfficeFileCache) with all Office apps closed."
           }
         },
         {
@@ -415,7 +427,7 @@
           "name": "Does the old .xls format make conflicts worse?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Co-authoring requires .xlsx, .xlsm or .xlsb files stored on OneDrive or SharePoint, so an .xls workbook can&rsquo;t merge changes at all &mdash; one person opening it locks everyone else out. Use File &gt; Save As to convert it, or if you&rsquo;ve a whole folder of legacy spreadsheets, our Excel spreadsheet rescue service can modernise the lot."
+            "text": "Yes. Co-authoring requires .xlsx, .xlsm or .xlsb files stored on OneDrive or SharePoint, so an .xls workbook can’t merge changes at all — one person opening it locks everyone else out. Use File > Save As to convert it, or if you’ve a whole folder of legacy spreadsheets, our Excel spreadsheet rescue service can modernise the lot."
           }
         },
         {
@@ -423,14 +435,13 @@
           "name": "What does it cost to have 365 Techies sort this out?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Remote help is usually &pound;60 &mdash; enough for us to connect, recover the conflict copies and merge your edits back while you watch. Managed Microsoft 365 is <a href=\"/which-microsoft-365-plan/\">priced per plan</a>, and ongoing business support plans start from &pound;24.38 a month per computer with a written Service Report after every session. Diagnosis first, honest quote before any bigger job. Mon&ndash;Fri 9&ndash;5 on 01202 775566."
+            "text": "Remote help is usually £60 — enough for us to connect, recover the conflict copies and merge your edits back while you watch. Managed Microsoft 365 is priced per plan, and ongoing business support plans start from £24.38 a month per computer with a written Service Report after every session. Diagnosis first, honest quote before any bigger job. Mon–Fri 9–5 on 01202 775566."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -468,8 +479,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -562,7 +573,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -698,7 +709,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -710,11 +721,11 @@
           <h1>Excel Sync Conflicts on OneDrive &mdash; Recover Your Edits and Stop &ldquo;We Couldn&rsquo;t Merge the Changes&rdquo;</h1>
           <p class="lede">First things first: when Excel says <em>&ldquo;we couldn&rsquo;t merge the changes&rdquo;</em> or <em>&ldquo;your file wasn&rsquo;t saved because we couldn&rsquo;t merge your changes&rdquo;</em>, your work is almost never gone. OneDrive keeps <strong>both</strong> versions of the file when it can&rsquo;t reconcile them &mdash; the trick is knowing where the second copy went. This page shows you how to find it, how to rescue edits with Version History, and how to stop the conflict happening again. If you&rsquo;d rather someone did it with you, we&rsquo;re a family-run Dorset IT firm that&rsquo;s supported Microsoft software since 1995 &mdash; remote help, usually &pound;60.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="#fixflow" class="button secondary button--lg">Fix it with me</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -820,13 +831,13 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Done{mins}. Nice work.</h3><p>Open File Explorer and check the OneDrive files show a green tick or a blue cloud, not a red cross.</p><div class="ff-plan"><b>Rather have it done for you?</b> On a 365 support plan every computer gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time. Home &pound;18.25 per computer a month, business from &pound;24.38, rolling monthly.</div><div class="ff-cta"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Still not working after all four steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Still not working after all four steps? That is a remote job.</h3><p>With your permission we connect to your screen and sort it in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">Excel Sync Conflicts on OneDrive — Recover Your Edits and Stop “We Couldn’t Merge the Changes” - the fix order (365techies.co.uk/excel-onedrive-sync-conflicts/)
 1. Find the conflict copy: OneDrive keeps both versions when it cannot merge an Office file. Open the workbook’s folder in File Explorer or at onedrive.com, sort by date modified, and look for a near-identical filename with your computer’s name or the word copy added.
 2. Open Version History: Right-click the file in File Explorer or at onedrive.com and choose Version history, or click the file’s name in Excel’s title bar and choose Version History to see a dated list of earlier saves.
 3. Compare and rescue your edits: Open the conflict copy or an earlier version alongside the current file — old versions open read-only, so browsing is safe. Copy any missing edits into the keeper, then restore or tidy up so only one authoritative file remains.
 4. Prevent the next conflict: Turn AutoSave on, save the file as.xlsx on OneDrive or SharePoint (co-authoring does not work with.xls or on Dropbox, Google Drive or mapped drives), and use Excel for the web for busy multi-user sessions.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -880,10 +891,10 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap" style="max-width:860px;margin:0 auto">
         <div class="callout callout--good callout--center" data-reveal>
           <p class="eyebrow eyebrow--center mono" style="margin-bottom:0.5rem">NEED THIS FIXED RIGHT NOW?</p>
-          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202 775566</strong> and we can be looking at your screen within minutes. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
+          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202&nbsp;775566</strong> and we can be looking at your screen within minutes, wherever you are in the UK. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
           <p class="callout__row">
             <a class="button primary" href="/sos/">Start SOS Remote Support</a>
-            <a class="button secondary" href="tel:+441202775566">Call 01202 775566</a>
+            <a class="button secondary" href="tel:+441202775566">Call 01202&nbsp;775566</a>
           </p>
         </div>
       </div>
@@ -920,7 +931,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">When to Call Us</p>
         <h2 class="section-title" data-title>If your team hits this weekly, the files live in the wrong place<span class="title-underline"></span></h2>
-<p>The steps above will rescue today&rsquo;s workbook. But if merge conflicts, duplicate copies and &ldquo;who&rsquo;s got the latest version?&rdquo; emails are a weekly event in your business, the real problem is usually structural: spreadsheets bouncing round as email attachments, living in Dropbox, or sitting on an old mapped drive &mdash; none of which can co-author. We taught Excel for over 10 years at our own Dorset Microsoft Education Resource Centre, and proper co-authoring is something small teams are rarely shown.</p><p>Here&rsquo;s how we help, honestly priced:</p><ul><li><strong>Remote rescue of a conflicted workbook</strong> &mdash; usually &pound;60. We connect (with you watching), find the surviving copies, merge the edits back and leave the file tidy. See <a href="/remote-support/">how our remote support works</a> &mdash; it&rsquo;s the same friendly service whatever make of PC you own.</li><li><strong>Managed Microsoft 365</strong> &mdash; <a href="/which-microsoft-365-plan/">priced per plan</a>. We set up OneDrive and SharePoint properly, move your shared files somewhere they can actually co-author, and show the team how to use it. More on our <a href="/microsoft-365-support/">Microsoft 365 support</a> page.</li><li><strong>Ongoing cover</strong> &mdash; <a href="/business-it-support-plans/">business support plans</a> from &pound;24.38 a month per computer (home plans &pound;18.25), and every session ends with a written Service Report so you can see exactly what was done and why.</li></ul><p>We&rsquo;re remote-first &mdash; most Excel and OneDrive problems never need a visit &mdash; but we&rsquo;re local too: on-site around Bournemouth, Poole and Dorset when it helps (priced before we come), free local collection if hardware&rsquo;s involved, and meetings by appointment at Kinson Community Centre. No call centre; you&rsquo;ll get the same familiar faces each time. Mon&ndash;Fri 9&ndash;5 on 01202 775566, or text 07520 615332.</p>
+<p>The steps above will rescue today&rsquo;s workbook. But if merge conflicts, duplicate copies and &ldquo;who&rsquo;s got the latest version?&rdquo; emails are a weekly event in your business, the real problem is usually structural: spreadsheets bouncing round as email attachments, living in Dropbox, or sitting on an old mapped drive &mdash; none of which can co-author. We taught Excel for over 10 years at our own Dorset Microsoft Education Resource Centre, and proper co-authoring is something small teams are rarely shown.</p><p>Here&rsquo;s how we help, honestly priced:</p><ul><li><strong>Remote rescue of a conflicted workbook</strong> &mdash; usually &pound;60. We connect (with you watching), find the surviving copies, merge the edits back and leave the file tidy. See <a href="/remote-support/">how our remote support works</a> &mdash; it&rsquo;s the same friendly service whatever make of PC you own.</li><li><strong>Managed Microsoft 365</strong> &mdash; <a href="/which-microsoft-365-plan/">priced per plan</a>. We set up OneDrive and SharePoint properly, move your shared files somewhere they can actually co-author, and show the team how to use it. More on our <a href="/microsoft-365-support/">Microsoft 365 support</a> page.</li><li><strong>Ongoing cover</strong> &mdash; <a href="/business-it-support-plans/">business support plans</a> from &pound;24.38 a month per computer (home plans &pound;18.25), and every session ends with a written Service Report so you can see exactly what was done and why.</li></ul><p>We&rsquo;re remote-first &mdash; most Excel and OneDrive problems never need a visit &mdash; but we&rsquo;re local too: on-site around Bournemouth, Poole and Dorset when it helps (priced before we come), free local collection if hardware&rsquo;s involved, and meetings by appointment at Kinson Community Centre. No call centre; you&rsquo;ll get the same familiar faces each time. Mon&ndash;Fri 9&ndash;5 on 01202&nbsp;775566, or text 07520&nbsp;615332.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -931,7 +942,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -975,7 +986,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>What does it cost to have 365 Techies sort this out?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Remote help is usually &pound;60 &mdash; enough for us to connect, recover the conflict copies and merge your edits back while you watch. Managed Microsoft 365 is <a href="/which-microsoft-365-plan/">priced per plan</a>, and ongoing business support plans start from &pound;24.38 a month per computer with a written Service Report after every session. Diagnosis first, honest quote before any bigger job. Mon&ndash;Fri 9&ndash;5 on 01202 775566.</p></div>
+          <div class="faq__ans"><p>Remote help is usually &pound;60 &mdash; enough for us to connect, recover the conflict copies and merge your edits back while you watch. Managed Microsoft 365 is <a href="/which-microsoft-365-plan/">priced per plan</a>, and ongoing business support plans start from &pound;24.38 a month per computer with a written Service Report after every session. Diagnosis first, honest quote before any bigger job. Mon&ndash;Fri 9&ndash;5 on 01202&nbsp;775566.</p></div>
         </details>
         </div>
       </div>
@@ -985,7 +996,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="dpan__card">
         <p class="dpan__kicker">Still stuck?</p>
         <h2 class="dpan__title">An afternoon of edits at stake?</h2>
-        <p class="dpan__lede">One of our techies can remote in, find the surviving copy and merge your work back together &mdash; usually, usually &pound;60. Mon&ndash;Fri 9&ndash;5. Call 01202 775566 or text 07520 615332.</p>
+        <p class="dpan__lede">One of our techies can remote in, find the surviving copy and merge your work back together &mdash; usually, usually &pound;60. Mon&ndash;Fri 9&ndash;5. Call 01202&nbsp;775566 or text 07520&nbsp;615332.</p>
         <div class="dpan__grid">
           <div class="dpan__col hp-c-fix">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>We&rsquo;ll fix it with you</p>
@@ -1007,7 +1018,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
             <div class="dpan__cta"><a class="dpan__btn" href="/monthly-it-support/">See plans &amp; prices</a><a class="dpan__link" href="/free-pc-health-check/">Or get our free app</a></div>
           </div>
         </div>
-        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202 775566 &#8594;</a></p>
+        <p class="dpan__foot"><span>Mon&ndash;Fri 9&ndash;5 &middot; family-run since 1995 &middot; rated 4.9 on Google</span><a href="tel:+441202775566">Call 01202&nbsp;775566 &#8594;</a></p>
       </div>
       <script>
       /* plan_cta: which link people take out of the fix panel (same event as the keep bands and fix-flow endings) */
@@ -1255,8 +1266,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1311,7 +1322,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

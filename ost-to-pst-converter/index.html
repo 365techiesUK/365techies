@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -336,7 +342,7 @@
           "name": "Can I convert an OST file to PST for free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes. Our free Techies One for Windows brings in the emails from an .ost and saves them as a .pst that Outlook opens, with no limit on how many emails.</p>"
+            "text": "Yes. Our free Techies One for Windows brings in the emails from an .ost and saves them as a .pst that Outlook opens, with no limit on how many emails."
           }
         },
         {
@@ -344,7 +350,7 @@
           "name": "Can I just rename the .ost to .pst?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No. The two files are built differently, so Outlook says a renamed .ost is not an Outlook data file. It has to be converted.</p>"
+            "text": "No. The two files are built differently, so Outlook says a renamed .ost is not an Outlook data file. It has to be converted."
           }
         },
         {
@@ -352,7 +358,7 @@
           "name": "Where is my .ost file?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>For Outlook 2013 and later, in <code>%localappdata%\\Microsoft\\Outlook</code>. Some are in Documents, Outlook Files. It&rsquo;s usually named after the email address.</p>"
+            "text": "For Outlook 2013 and later, in %localappdata%\\Microsoft\\Outlook. Some are in Documents, Outlook Files. It’s usually named after the email address."
           }
         },
         {
@@ -360,7 +366,7 @@
           "name": "Does it open an orphaned .ost, when the email account no longer exists?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes. Techies One reads the file itself, so it doesn&rsquo;t need the account, the password or the Outlook profile that made it.</p>"
+            "text": "Yes. Techies One reads the file itself, so it doesn’t need the account, the password or the Outlook profile that made it."
           }
         },
         {
@@ -368,7 +374,7 @@
           "name": "Can I view an .ost file without converting it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes. After <strong>Bring them in</strong>, the emails are in a mailbox under On this PC in Techies One, where you can read, search and print them. You only need the .pst if you want them in Outlook.</p>"
+            "text": "Yes. After Bring them in, the emails are in a mailbox under On this PC in Techies One, where you can read, search and print them. You only need the .pst if you want them in Outlook."
           }
         },
         {
@@ -376,7 +382,7 @@
           "name": "Can it convert OST to EML or MBOX?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes. <strong>Save a copy for another program</strong> also makes one .eml file for each email, or one .mbox file for each folder, for Thunderbird and other email programs.</p>"
+            "text": "Yes. Save a copy for another program also makes one .eml file for each email, or one .mbox file for each folder, for Thunderbird and other email programs."
           }
         },
         {
@@ -384,7 +390,7 @@
           "name": "Is there a size limit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No limit on how many emails. The .pst it makes is the newer, large kind, and Outlook opens .pst files up to 50 GB. We&rsquo;ve converted a 3.4 GB .ost with 17,443 emails.</p>"
+            "text": "No limit on how many emails. The .pst it makes is the newer, large kind, and Outlook opens .pst files up to 50 GB. We’ve converted a 3.4 GB .ost with 17,443 emails."
           }
         },
         {
@@ -392,7 +398,7 @@
           "name": "Will it change or damage my .ost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No. It only reads the file. We still suggest working on a copy.</p>"
+            "text": "No. It only reads the file. We still suggest working on a copy."
           }
         },
         {
@@ -400,7 +406,7 @@
           "name": "Which versions of Outlook does it work with?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>.ost files from Outlook 2013 and later, including 2016, 2019, 2021 and Microsoft 365. The .pst it makes opens in those versions of Outlook.</p>"
+            "text": ".ost files from Outlook 2013 and later, including 2016, 2019, 2021 and Microsoft 365. The .pst it makes opens in those versions of Outlook."
           }
         },
         {
@@ -408,7 +414,7 @@
           "name": "Can I open a .pst file without Outlook?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes. Techies One brings in a .pst&rsquo;s emails, contacts and calendar so you can read and search them, without changing the .pst.</p>"
+            "text": "Yes. Techies One brings in a .pst’s emails, contacts and calendar so you can read and search them, without changing the .pst."
           }
         },
         {
@@ -416,14 +422,13 @@
           "name": "Does it work on a Mac?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No, it&rsquo;s for Windows 10 and 11 PCs.</p>"
+            "text": "No, it’s for Windows 10 and 11 PCs."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -461,8 +466,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -555,7 +560,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -691,7 +696,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -706,7 +711,7 @@
           <a href="#s3" class="button secondary button--lg">See the steps</a>
         </div>
         <ul class="page-hero__chips mono"><li>&#9679; Free, no email limit</li><li>&#9679; Never changes your .ost</li><li>&#9679; Opens .pst files too</li></ul>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 1 December 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 1 December 2026</span></p>
       </div>
     </section>
     <nav class="toc mono" aria-label="On this page" data-reveal><a href="#s1">01 &mdash; WHAT YOU&rsquo;VE GOT</a><a href="#s2">02 &mdash; BEFORE YOU START</a><a href="#s3">03 &mdash; STEP BY STEP</a><a href="#s4">04 &mdash; HOW LONG, WHAT COMES ACROSS</a><a href="#s5">05 &mdash; HONEST LIMITS</a><a href="#s6">06 &mdash; NO OUTLOOK?</a><a href="#s7">07 &mdash; WHY IT&rsquo;S FREE</a><a href="#s8">08 &mdash; RATHER WE DID IT?</a></nav>
@@ -769,7 +774,25 @@
         <p style="text-align:center;margin:.3rem 0 0"><style>.hvf a.ytw{color:inherit;text-decoration:none}</style><a class="ytw" href="https://www.youtube.com/shorts/P5F5x_YTm6s" target="_blank" rel="noopener" data-ytw="P5F5x_YTm6s" data-ytw-shape="tall" data-ytw-title="Old Outlook OST File? Turn It Into a PST, Free (YouTube)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ff0033"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg><span>Or watch it in 24 seconds</span></a><style>.ytw{display:inline-flex;align-items:center;gap:.55rem;max-width:100%;box-sizing:border-box;margin:.65rem 0 0;padding:.45rem 1rem .45rem .5rem;border-radius:999px;border:1px solid rgba(29,151,227,.55);background:rgba(29,151,227,.12);color:inherit;font-weight:700;font-size:.9rem;line-height:1.3;text-decoration:none;transition:background .2s ease,border-color .2s ease}/*LT*/:where(html[data-theme="light"]) .ytw{border:1px solid rgba(23,124,187,.55);background:rgba(23,124,187,.12)}/*TL*/.ytw[hidden]{display:none!important}.ytw svg{width:1.6rem;height:1.6rem;flex:none}.ytw:hover,.ytw:focus-visible{background:rgba(29,151,227,.26);border-color:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw:hover,:where(html[data-theme="light"]) .ytw:focus-visible{background:rgba(23,124,187,.26);border-color:#177cbb}/*TL*/.ytw-dlg{padding:0;border:0;border-radius:16px;background:#060c1c;max-width:none;max-height:none;overflow:visible}/*LT*/:where(html[data-theme="light"]) .ytw-dlg{background:#f8fafd}/*TL*/.ytw-dlg::backdrop{background:rgba(2,6,16,.84)}/*LT*/:where(html[data-theme="light"]) .ytw-dlg::backdrop{background:rgba(251,252,254,.84)}/*TL*/.ytw-dlg__v{border-radius:16px;overflow:hidden;background:#060c1c}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__v{background:#f8fafd}/*TL*/.ytw-dlg__v--tall{width:min(92vw,calc(86vh * 9 / 16),506px);aspect-ratio:9/16}.ytw-dlg__v--wide{width:min(94vw,calc(84vh * 16 / 9),1100px);aspect-ratio:16/9}.ytw-dlg__v iframe{display:block;width:100%;height:100%;border:0}.ytw-dlg__x{position:absolute;top:-.7rem;right:-.7rem;z-index:1;width:2.75rem;height:2.75rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:#0b1430;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x{border:1.5px solid rgba(10,16,31,.4);background:#f3f7fb;color:#152242}/*TL*/.ytw-dlg__x:hover,.ytw-dlg__x:focus-visible{background:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x:hover,:where(html[data-theme="light"]) .ytw-dlg__x:focus-visible{background:#177cbb}/*TL*/</style><script>(function(){if(window.__ytw)return;window.__ytw=1;function go(){var now=Date.now();document.querySelectorAll("a[data-ytw]").forEach(function(a){var l=a.getAttribute("data-ytw-live");if(l&&now<Date.parse(l))return;a.hidden=false;a.addEventListener("click",function(e){var d=dlg();if(!d.showModal)return;e.preventDefault();play(d,a);});});}function dlg(){var d=document.getElementById("ytwdlg");if(d)return d;d=document.createElement("dialog");d.id="ytwdlg";d.className="ytw-dlg";d.setAttribute("aria-label","Video");d.innerHTML='<button type="button" class="ytw-dlg__x" aria-label="Close the video">&times;</button><div class="ytw-dlg__v"></div>';document.body.appendChild(d);if(!d.showModal)return d;d.querySelector(".ytw-dlg__x").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});d.addEventListener("close",function(){d.querySelector(".ytw-dlg__v").innerHTML="";});return d;}function play(d,a){var v=d.querySelector(".ytw-dlg__v"),id=a.getAttribute("data-ytw"),i=document.createElement("iframe");v.className="ytw-dlg__v ytw-dlg__v--"+(a.getAttribute("data-ytw-shape")||"wide");i.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";i.title=a.getAttribute("data-ytw-title");i.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture");i.setAttribute("allowfullscreen","");v.innerHTML="";v.appendChild(i);d.showModal();}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script></p>
         <details class="hvf-says"><summary>What the video says</summary><p>Got an old Outlook OST file that won&rsquo;t open? Here&rsquo;s how to turn it into a PST for free. An OST is Outlook&rsquo;s offline copy of an email account. Outlook won&rsquo;t open one by itself, and renaming it doesn&rsquo;t work. First, close Outlook, and copy the OST file into a folder of its own. Then open Techies One, our free program for Windows. In Mail, choose Bring in old emails, then An Outlook file, and pick your copy. Techies One checks the file first, and shows you what&rsquo;s inside: the folders, how many emails, and which years. Choose Bring them in. Your emails come into a mailbox on this PC, folders and all, and your original file is never changed. Now open the menu next to the mailbox, and choose Save a copy for another program. Pick An Outlook data file, choose where to save it, and select Save a copy. Techies One checks the file it makes. Finally, in Outlook, choose File, Open and Export, Open Outlook Data File, and pick your new PST. Your old emails are back. It&rsquo;s free, with no limit on how many emails. The steps, with pictures, are on our website. Thanks for watching!</p></details>
         <script>(function(){var s=document.currentScript,w=s&&s.parentNode,f=w&&w.querySelector("[data-hvf]");if(!f)return;var b=f.querySelector(".hvf-play");b.addEventListener("click",function(){var i=document.createElement("iframe");i.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture");i.setAttribute("allowfullscreen","");i.setAttribute("title",f.getAttribute("data-title"));i.src="https://www.youtube-nocookie.com/embed/"+f.getAttribute("data-hvf")+"?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=en";f.innerHTML="";f.appendChild(i);i.focus();});})();</script>
-        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://365techies.co.uk/ost-to-pst-converter/#howto-film", "name": "Convert OST to PST Free: Open an Old Outlook .ost File (No Limits)", "description": "An 86-second guide from 365 Techies, filmed on the real Techies One 0.23.1 with a made-up Outlook .ost: what an .ost file is, copying it first, bringing it into Techies One, saving a copy as an Outlook data file (.pst), and opening the .pst in Outlook. Free, with no limit on how many emails.", "thumbnailUrl": ["https://365techies.co.uk/images/howto-ost-to-pst-poster-v1.jpg", "https://i.ytimg.com/vi/epjgREBJ2j8/maxresdefault.jpg"], "uploadDate": "2026-11-10", "duration": "PT1M26S", "embedUrl": "https://www.youtube.com/embed/epjgREBJ2j8", "transcript": "Got an old Outlook OST file that won't open? Here's how to turn it into a PST for free. An OST is Outlook's offline copy of an email account. Outlook won't open one by itself, and renaming it doesn't work. First, close Outlook, and copy the OST file into a folder of its own. Then open Techies One, our free program for Windows. In Mail, choose Bring in old emails, then An Outlook file, and pick your copy. Techies One checks the file first, and shows you what's inside: the folders, how many emails, and which years. Choose Bring them in. Your emails come into a mailbox on this PC, folders and all, and your original file is never changed. Now open the menu next to the mailbox, and choose Save a copy for another program. Pick An Outlook data file, choose where to save it, and select Save a copy. Techies One checks the file it makes. Finally, in Outlook, choose File, Open and Export, Open Outlook Data File, and pick your new PST. Your old emails are back. It's free, with no limit on how many emails. The steps, with pictures, are on our website. Thanks for watching!", "inLanguage": "en-GB", "publisher": {"@id": "https://365techies.co.uk/#business"}}</script>
+        <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://365techies.co.uk/ost-to-pst-converter/#howto-film",
+  "name": "Convert OST to PST Free: Open an Old Outlook .ost File (No Limits)",
+  "description": "An 86-second guide from 365 Techies, filmed on the real Techies One 0.23.1 with a made-up Outlook .ost: what an .ost file is, copying it first, bringing it into Techies One, saving a copy as an Outlook data file (.pst), and opening the .pst in Outlook. Free, with no limit on how many emails.",
+  "thumbnailUrl": [
+    "https://365techies.co.uk/images/howto-ost-to-pst-poster-v1.jpg",
+    "https://i.ytimg.com/vi/epjgREBJ2j8/maxresdefault.jpg"
+  ],
+  "uploadDate": "2026-11-10",
+  "duration": "PT1M26S",
+  "embedUrl": "https://www.youtube.com/embed/epjgREBJ2j8",
+  "transcript": "Got an old Outlook OST file that won't open? Here's how to turn it into a PST for free. An OST is Outlook's offline copy of an email account. Outlook won't open one by itself, and renaming it doesn't work. First, close Outlook, and copy the OST file into a folder of its own. Then open Techies One, our free program for Windows. In Mail, choose Bring in old emails, then An Outlook file, and pick your copy. Techies One checks the file first, and shows you what's inside: the folders, how many emails, and which years. Choose Bring them in. Your emails come into a mailbox on this PC, folders and all, and your original file is never changed. Now open the menu next to the mailbox, and choose Save a copy for another program. Pick An Outlook data file, choose where to save it, and select Save a copy. Techies One checks the file it makes. Finally, in Outlook, choose File, Open and Export, Open Outlook Data File, and pick your new PST. Your old emails are back. It's free, with no limit on how many emails. The steps, with pictures, are on our website. Thanks for watching!",
+  "inLanguage": "en-GB",
+  "publisher": {
+    "@id": "https://365techies.co.uk/#business"
+  }
+}</script>
       </div>
     </section>
 
@@ -812,7 +835,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">RATHER WE DID IT?</p>
         <h2 class="section-title" data-title>When to call us<span class="title-underline"></span></h2>
-<p>Not sure which file is the right one, short of space, or only have the old computer&rsquo;s drive? Ring <strong>01202 775566</strong> or text 07520 615332, Monday to Friday, 9 to 5. We can connect to your PC and do it with you, anywhere in the UK, and around Bournemouth, Christchurch and Poole we can collect an old drive. We tell you the price before we start. See also <a href="/data-recovery/">data recovery</a>.</p>
+<p>Not sure which file is the right one, short of space, or only have the old computer&rsquo;s drive? Ring <strong>01202&nbsp;775566</strong> or text 07520&nbsp;615332, Monday to Friday, 9 to 5. We can connect to your PC and do it with you, anywhere in the UK, and around Bournemouth, Christchurch and Poole we can collect an old drive. We tell you the price before we start. See also <a href="/data-recovery/">data recovery</a>.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -823,7 +846,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -879,12 +902,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Rather we did it for you?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>We can connect to your PC and convert the file with you watching, or do it at our end. We tell you the price before we start. Call 01202 775566 or text 07520 615332.</p>
+        <p class="lede lede--center" data-reveal>We can connect to your PC and convert the file with you watching, or do it at our end. We tell you the price before we start. Call 01202&nbsp;775566 or text 07520&nbsp;615332.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
           <a href="/downloads/t1/TechiesOneMail-Setup-0.25.0.exe" class="button primary button--lg">Download Techies One, free</a><a class="ms-store-badge ms-store-badge--auto" href="https://apps.microsoft.com/detail/XP8BVNHVZVMW0D?mode=direct" aria-label="Download Techies One Mail from the Microsoft Store" style="display:inline-block;vertical-align:middle;align-self:center;margin:.5rem"><img src="/images/ms-store-badge-en-gb-dark.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="lazy" style="display:block;height:44px;width:auto"></a>
           <a href="#s3" class="button secondary button--lg">See the steps</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1126,8 +1149,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1182,7 +1205,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

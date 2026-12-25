@@ -766,13 +766,13 @@ OTHER_HERO_TILES = {
  ],
  'remote-it-support': [
   ('hp-c-fix', 'monitor', 'Get help on my screen now', 'We phone first, then connect securely over Splashtop', 'WE CALL FIRST', '/sos/'),
-  ('hp-c-care', 'star', 'How much is a remote fix?', 'Checked first, then, usually &pound;60', 'PRICE AGREED FIRST', '#faq'),
+  ('hp-c-care', 'star', 'How much is a remote fix?', 'Checked first, then usually &pound;60', 'PRICE AGREED FIRST', '#faq'),
   ('hp-c-biz', 'laptop', 'Reach my PC from anywhere', 'Your own desktop on any device, set up by us', 'REMOTE ACCESS', '/remote-access/'),
   ('hp-c-buy', 'calendar', 'Help whenever I need it', 'Remote help included on a plan, and you jump the queue', 'PRIORITY SUPPORT', '/monthly-it-support/'),
  ],
  'remote-support': [
   ('hp-c-fix', 'monitor', 'Get help on my screen now', 'Download the SOS tool, then read us the code', '3 SIMPLE STEPS', '/sos/'),
-  ('hp-c-care', 'star', 'How much will a fix cost?', 'Checked free, then, usually &pound;60 before we start', 'PRICE AGREED FIRST', '#faq'),
+  ('hp-c-care', 'star', 'How much will a fix cost?', 'Checked free first, then usually &pound;60', 'PRICE AGREED FIRST', '#faq'),
   ('hp-c-biz', 'laptop', 'Can&rsquo;t be fixed remotely?', 'We collect it or come to you, with a quote first', 'COLLECTION OR VISIT', '/book-a-collection/'),
   ('hp-c-buy', 'calendar', 'Stop it happening again', 'A plan from &pound;18.25 a month, serviced every 6 weeks', 'PRIORITY SUPPORT', '/monthly-it-support/'),
  ],

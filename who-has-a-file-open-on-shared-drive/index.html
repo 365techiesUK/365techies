@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -342,7 +348,7 @@
           "name": "Where exactly do I look to see who has a file open?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>On the computer that shares the folder, open <strong>Computer Management</strong>, then expand <strong>System Tools</strong> and <strong>Shared Folders</strong> and click <strong>Open Files</strong>. The <strong>Accessed By</strong> column names the Windows account holding each file. You must do this from the host machine, with administrator rights &mdash; you can&rsquo;t see the list from your own PC mapped to the drive.</p>"
+            "text": "On the computer that shares the folder, open Computer Management, then expand System Tools and Shared Folders and click Open Files. The Accessed By column names the Windows account holding each file. You must do this from the host machine, with administrator rights — you can’t see the list from your own PC mapped to the drive."
           }
         },
         {
@@ -350,15 +356,15 @@
           "name": "Can I check this from my own computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Not usually. The <strong>Open Files</strong> list lives on the machine that actually shares the folder, so you need to be sat at that PC or remoted into it with admin rights. If your &lsquo;server&rsquo; is a desktop under a colleague&rsquo;s desk, that&rsquo;s where you look. There&rsquo;s no reliable built-in way to see the full lock list from a client PC across the network.</p>"
+            "text": "Not usually. The Open Files list lives on the machine that actually shares the folder, so you need to be sat at that PC or remoted into it with admin rights. If your ‘server’ is a desktop under a colleague’s desk, that’s where you look. There’s no reliable built-in way to see the full lock list from a client PC across the network."
           }
         },
         {
           "@type": "Question",
-          "name": "The message just says &lsquo;another user&rsquo; &mdash; how do I get the name?",
+          "name": "The message just says ‘another user’ — how do I get the name?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Office only shows a name if that person filled one into <strong>File, Options, General</strong>. If it&rsquo;s blank, or everyone shares one login, you&rsquo;ll always see &lsquo;another user&rsquo;. Ignore the pop-up and check <strong>Open Files</strong> on the host instead &mdash; it shows the real Windows account, which is far more reliable than whatever name Excel or Word has on record.</p>"
+            "text": "Office only shows a name if that person filled one into File, Options, General. If it’s blank, or everyone shares one login, you’ll always see ‘another user’. Ignore the pop-up and check Open Files on the host instead — it shows the real Windows account, which is far more reliable than whatever name Excel or Word has on record."
           }
         },
         {
@@ -366,23 +372,23 @@
           "name": "Is it safe to delete the ~$ lock file?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes &mdash; but only after you&rsquo;ve confirmed on the host that nobody genuinely has the file open. The hidden ~$ file (for example <strong>~$Budget.xlsx</strong>) holds no data, so deleting a <em>stale</em> one just clears the phantom lock and you lose nothing. Deleting it while someone really is editing can cause conflicts, and it won&rsquo;t recover work lost in a crash.</p>"
+            "text": "Yes — but only after you’ve confirmed on the host that nobody genuinely has the file open. The hidden ~$ file (for example ~$Budget.xlsx) holds no data, so deleting a stale one just clears the phantom lock and you lose nothing. Deleting it while someone really is editing can cause conflicts, and it won’t recover work lost in a crash."
           }
         },
         {
           "@type": "Question",
-          "name": "What happens if I force-close someone&rsquo;s open file?",
+          "name": "What happens if I force-close someone’s open file?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Any changes they hadn&rsquo;t saved are lost the instant you close the lock. For ordinary documents that&rsquo;s annoying; for a live database like Sage or QuickBooks it can corrupt the file. Only force-close as a genuine last resort, ideally after checking nobody is mid-edit. The safer route is always to get the person to close the file properly first.</p>"
+            "text": "Any changes they hadn’t saved are lost the instant you close the lock. For ordinary documents that’s annoying; for a live database like Sage or QuickBooks it can corrupt the file. Only force-close as a genuine last resort, ideally after checking nobody is mid-edit. The safer route is always to get the person to close the file properly first."
           }
         },
         {
           "@type": "Question",
-          "name": "Why do we get &lsquo;file in use&rsquo; errors almost every day?",
+          "name": "Why do we get ‘file in use’ errors almost every day?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Usually because your folders are shared from an ordinary desktop that sleeps, reboots for updates or gets switched off &mdash; each time, open locks are stranded. It&rsquo;s the tell-tale sign of a <a href=\"/desktop-pc-used-as-office-server/\">desktop being used as an office server</a>. A tidy-up, or a move to a proper server or cloud, usually stops it for good. We can advise on which is right for you.</p>"
+            "text": "Usually because your folders are shared from an ordinary desktop that sleeps, reboots for updates or gets switched off — each time, open locks are stranded. It’s the tell-tale sign of a desktop being used as an office server. A tidy-up, or a move to a proper server or cloud, usually stops it for good. We can advise on which is right for you."
           }
         },
         {
@@ -390,7 +396,7 @@
           "name": "Can you just sort this out for us?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Happily. We&rsquo;ll connect remotely &mdash; usually the same day &mdash; find who&rsquo;s really holding the file, clear stranded locks safely and check why it keeps happening. We&rsquo;re a family-run Bournemouth firm offering <a href=\"/small-business-it-support/\">small-business IT support</a> with no-fix-no-fee, so if we can&rsquo;t help there&rsquo;s nothing to pay. Call <strong>01202 775566</strong> or text <strong>07520 615332</strong>.</p>"
+            "text": "Happily. We’ll connect remotely — usually the same day — find who’s really holding the file, clear stranded locks safely and check why it keeps happening. We’re a family-run Bournemouth firm offering small-business IT support with no-fix-no-fee, so if we can’t help there’s nothing to pay. Call 01202 775566 or text 07520 615332."
           }
         },
         {
@@ -398,14 +404,13 @@
           "name": "Does moving to OneDrive or SharePoint fix file-locking?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>It changes the game: OneDrive and SharePoint allow real-time co-authoring, so two people can edit the same Office file at once instead of one locking the other out. It&rsquo;s not a magic fix for every setup, and it needs planning to move your files across without disruption. As Windows and Microsoft 365 specialists we can talk you through whether it suits how your team actually works.</p>"
+            "text": "It changes the game: OneDrive and SharePoint allow real-time co-authoring, so two people can edit the same Office file at once instead of one locking the other out. It’s not a magic fix for every setup, and it needs planning to move your files across without disruption. As Windows and Microsoft 365 specialists we can talk you through whether it suits how your team actually works."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -443,8 +448,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -537,7 +542,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -673,7 +678,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -685,11 +690,11 @@
           <h1>How to see <em class="grad grad--cyan">who has it open</em> on a shared network drive</h1>
           <p class="lede">&lsquo;The file is in use by another user&rsquo; and nobody will admit it&rsquo;s them? Here&rsquo;s how to see exactly who has a file open on a shared network drive, clear a stale lock safely, and stop it happening again.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="/small-business-it-support/" class="button secondary button--lg">Business IT support</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -742,7 +747,7 @@
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">WHY IT KEEPS HAPPENING</p>
         <h2 class="section-title" data-title>Why this keeps happening &mdash; and when to call us<span class="title-underline"></span></h2>
-<p>If you&rsquo;re hunting down locked files every few days, the deeper problem usually isn&rsquo;t the file &mdash; it&rsquo;s the setup. Many small offices share their folders from one ordinary desktop that everyone maps a drive to. The moment that machine sleeps, reboots for an update, drops off the wifi, or simply gets switched off at the wall on a Friday, every open lock is stranded and Monday starts with &lsquo;file in use&rsquo; errors. It&rsquo;s the classic sign of a <a href="/desktop-pc-used-as-office-server/">desktop PC being used as an office server</a> that has quietly outgrown the job.</p><p>Windows updates can make it worse: the Windows 11 24H2 update broke shared-folder access for a lot of small networks, which we walk through in our guide to <a href="/shared-folders-not-working-after-windows-11-24h2-update/">shared folders not working after 24H2</a>. If drives also keep vanishing, our note on a <a href="/mapped-network-drive-keeps-disconnecting/">mapped network drive that keeps disconnecting</a> is worth a read.</p><p><strong>When to call us:</strong> if this is eating your team&rsquo;s time, we&rsquo;ll log in remotely &mdash; usually the same day &mdash; find who&rsquo;s really holding the file, clear stranded locks safely, and tell you honestly whether your sharing setup just needs tidying or a proper move to a server or cloud. We&rsquo;re a family-run Bournemouth firm offering <a href="/small-business-it-support/">small-business IT support</a> with no-fix-no-fee. Call <strong>01202 775566</strong> and we&rsquo;ll take a look.</p>
+<p>If you&rsquo;re hunting down locked files every few days, the deeper problem usually isn&rsquo;t the file &mdash; it&rsquo;s the setup. Many small offices share their folders from one ordinary desktop that everyone maps a drive to. The moment that machine sleeps, reboots for an update, drops off the wifi, or simply gets switched off at the wall on a Friday, every open lock is stranded and Monday starts with &lsquo;file in use&rsquo; errors. It&rsquo;s the classic sign of a <a href="/desktop-pc-used-as-office-server/">desktop PC being used as an office server</a> that has quietly outgrown the job.</p><p>Windows updates can make it worse: the Windows 11 24H2 update broke shared-folder access for a lot of small networks, which we walk through in our guide to <a href="/shared-folders-not-working-after-windows-11-24h2-update/">shared folders not working after 24H2</a>. If drives also keep vanishing, our note on a <a href="/mapped-network-drive-keeps-disconnecting/">mapped network drive that keeps disconnecting</a> is worth a read.</p><p><strong>When to call us:</strong> if this is eating your team&rsquo;s time, we&rsquo;ll log in remotely &mdash; usually the same day &mdash; find who&rsquo;s really holding the file, clear stranded locks safely, and tell you honestly whether your sharing setup just needs tidying or a proper move to a server or cloud. We&rsquo;re a family-run Bournemouth firm offering <a href="/small-business-it-support/">small-business IT support</a> with no-fix-no-fee. Call <strong>01202&nbsp;775566</strong> and we&rsquo;ll take a look.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -753,7 +758,7 @@
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -785,7 +790,7 @@
         </details>
         <details class="faq" data-reveal>
           <summary>Can you just sort this out for us?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p><p>Happily. We&rsquo;ll connect remotely &mdash; usually the same day &mdash; find who&rsquo;s really holding the file, clear stranded locks safely and check why it keeps happening. We&rsquo;re a family-run Bournemouth firm offering <a href="/small-business-it-support/">small-business IT support</a> with no-fix-no-fee, so if we can&rsquo;t help there&rsquo;s nothing to pay. Call <strong>01202 775566</strong> or text <strong>07520 615332</strong>.</p></p></div>
+          <div class="faq__ans"><p><p>Happily. We&rsquo;ll connect remotely &mdash; usually the same day &mdash; find who&rsquo;s really holding the file, clear stranded locks safely and check why it keeps happening. We&rsquo;re a family-run Bournemouth firm offering <a href="/small-business-it-support/">small-business IT support</a> with no-fix-no-fee, so if we can&rsquo;t help there&rsquo;s nothing to pay. Call <strong>01202&nbsp;775566</strong> or text <strong>07520&nbsp;615332</strong>.</p></p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Does moving to OneDrive or SharePoint fix file-locking?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -797,12 +802,12 @@
     <section class="cta-band" aria-label="Get started">
       <div class="cta-band__inner">
         <h2 data-title>Stuck on &lsquo;file in use by another user&rsquo;?<span class="title-underline title-underline--center"></span></h2>
-        <p class="lede lede--center" data-reveal>We&rsquo;ll find who&rsquo;s really holding the file and clear stranded locks safely &mdash; usually the same day, remotely, with no-fix-no-fee. Call 01202 775566 or text 07520 615332.</p>
+        <p class="lede lede--center" data-reveal>We&rsquo;ll find who&rsquo;s really holding the file and clear stranded locks safely &mdash; usually the same day, remotely, with no-fix-no-fee. Call 01202&nbsp;775566 or text 07520&nbsp;615332.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/small-business-it-support/" class="button secondary button--lg">Business IT support</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
   </main>
@@ -1044,8 +1049,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1100,7 +1105,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

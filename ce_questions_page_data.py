@@ -58,11 +58,7 @@ NEW_PAGES.append({
     'crumbName': 'Cyber Essentials Questions',
     'eyebrow': '// THE DANZELL QUESTION SET, APRIL 2026',
     'h1': 'Cyber Essentials questions, <em class="grad grad--green">explained one by one</em>',
-    'lede': 'The Cyber Essentials self-assessment is a list of just over a hundred questions about your devices, accounts and '
-            'settings. Most are easy once you know what the assessor wants to read. Here is every question in the current '
-            '&ldquo;Danzell&rdquo; set, in plain English: what it asks, what to have ready, a sensible answer for a small '
-            'business, and the answers that fail you automatically. Our free app, 365 PC Manager, answers most of the '
-            'computer questions for you.',
+    'lede': 'The Cyber Essentials self-assessment is just over a hundred questions about your devices, accounts and settings. Here&rsquo;s every question in the current &ldquo;Danzell&rdquo; set, in plain English: what it asks, what to have ready, a sensible answer, and the answers that fail you automatically. Our free app, <a href="/free-pc-health-check/">365 PC Manager</a>, answers most of the computer questions for you.',
     'chips': ['All 107 questions', 'The 5 automatic fails', 'What to gather first'],
     'primaryCta': ['The automatic fails', '#s2'], 'secondaryCta': ['What to gather first', '#s3'],
     'ctaHead': 'Rather go through it with us?',

@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -342,7 +348,7 @@
           "name": "Has the update actually deleted my printer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Almost never. A Windows 11 update breaks the software link to the printer &mdash; the driver, the spooler or the saved connection &mdash; rather than removing the hardware. The quickest proof is to press <strong>Windows key + R</strong>, paste <strong>shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}</strong> and look in the classic Devices and Printers window that opens; if the printer is still listed there, it is installed and just hidden from the new Settings page.</p>"
+            "text": "Almost never. A Windows 11 update breaks the software link to the printer — the driver, the spooler or the saved connection — rather than removing the hardware. The quickest proof is to press Windows key + R, paste shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A} and look in the classic Devices and Printers window that opens; if the printer is still listed there, it is installed and just hidden from the new Settings page."
           }
         },
         {
@@ -350,7 +356,7 @@
           "name": "Why did a Windows update make my printer disappear?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Usually one of three things: the update replaced or removed the printer&rsquo;s driver and didn&rsquo;t put a working one back; the Print Spooler service was left stopped; or the modern Settings page simply isn&rsquo;t displaying a printer that is still installed. Microsoft now approves new third-party printer drivers only case by case and defaults new printer installs to its own built-in driver, so an older printer can end up on a basic Microsoft driver rather than the maker&rsquo;s.</p>"
+            "text": "Usually one of three things: the update replaced or removed the printer’s driver and didn’t put a working one back; the Print Spooler service was left stopped; or the modern Settings page simply isn’t displaying a printer that is still installed. Microsoft now approves new third-party printer drivers only case by case and defaults new printer installs to its own built-in driver, so an older printer can end up on a basic Microsoft driver rather than the maker’s."
           }
         },
         {
@@ -358,15 +364,15 @@
           "name": "How do I restart the Print Spooler?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Press <strong>Windows key + R</strong>, type <strong>services.msc</strong> and press Enter. Scroll to <strong>Print Spooler</strong>, right-click it and choose <strong>Restart</strong> (or <strong>Start</strong> if it is stopped). Double-click it and make sure the Startup type is <strong>Automatic</strong>. This alone fixes a large share of &lsquo;printer gone after update&rsquo; cases, so it is always worth trying first.</p>"
+            "text": "Press Windows key + R, type services.msc and press Enter. Scroll to Print Spooler, right-click it and choose Restart (or Start if it is stopped). Double-click it and make sure the Startup type is Automatic. This alone fixes a large share of ‘printer gone after update’ cases, so it is always worth trying first."
           }
         },
         {
           "@type": "Question",
-          "name": "My printer shows in Devices and Printers but not in Settings &mdash; what now?",
+          "name": "My printer shows in Devices and Printers but not in Settings — what now?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>This can happen after some Windows 11 updates: the printer is installed and working, but the modern Printers &amp; scanners page isn&rsquo;t showing it. In the meantime you can keep using and managing the printer from the classic <strong>Devices and Printers</strong> window (Windows key + R, then paste <strong>shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}</strong>). Restarting the Print Spooler and installing later Windows updates often restores the Settings view.</p>"
+            "text": "This can happen after some Windows 11 updates: the printer is installed and working, but the modern Printers & scanners page isn’t showing it. In the meantime you can keep using and managing the printer from the classic Devices and Printers window (Windows key + R, then paste shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}). Restarting the Print Spooler and installing later Windows updates often restores the Settings view."
           }
         },
         {
@@ -374,7 +380,7 @@
           "name": "Should I roll back the Windows update?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Only as a last resort. Windows updates also patch security holes, so removing one has a real cost. Try the spooler restart, re-adding the printer and a fresh driver from the maker first. If printing clearly broke the moment a specific update installed and nothing else helps, uninstalling that update is reasonable &mdash; but Windows may reinstall it later, so you may need to pause updates too.</p>"
+            "text": "Only as a last resort. Windows updates also patch security holes, so removing one has a real cost. Try the spooler restart, re-adding the printer and a fresh driver from the maker first. If printing clearly broke the moment a specific update installed and nothing else helps, uninstalling that update is reasonable — but Windows may reinstall it later, so you may need to pause updates too."
           }
         },
         {
@@ -382,7 +388,7 @@
           "name": "Will I lose my documents or print history?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>No. Clearing the print queue only removes stuck or waiting print jobs, not your saved files, and reinstalling a driver or re-adding the printer doesn&rsquo;t touch your documents. The one exception is a full System Restore, which rolls back Windows settings and installed programs to an earlier point &mdash; so if you go that route, back up anything important first, just in case.</p>"
+            "text": "No. Clearing the print queue only removes stuck or waiting print jobs, not your saved files, and reinstalling a driver or re-adding the printer doesn’t touch your documents. The one exception is a full System Restore, which rolls back Windows settings and installed programs to an earlier point — so if you go that route, back up anything important first, just in case."
           }
         },
         {
@@ -390,22 +396,21 @@
           "name": "Can you just sort this out for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>Yes &mdash; with your permission we connect <a href=\"/remote-support/\">remotely</a> to your Windows PC, restart the spooler, strip out the broken driver, install a clean one from the maker and re-add the printer, usually in a single short session and often the same day. We&rsquo;re <strong>no fix, no fee</strong>, so if we can&rsquo;t get it back you don&rsquo;t pay. Call <a href=\"tel:+441202775566\">01202 775566</a> to get started.</p>"
+            "text": "Yes — with your permission we connect remotely to your Windows PC, restart the spooler, strip out the broken driver, install a clean one from the maker and re-add the printer, usually in a single short session and often the same day. We’re no fix, no fee, so if we can’t get it back you don’t pay. Call 01202 775566 to get started."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you guarantee it won&rsquo;t happen again after the next update?",
+          "name": "Can you guarantee it won’t happen again after the next update?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "<p>We can&rsquo;t promise that, and we won&rsquo;t pretend to &mdash; Windows updates are outside anyone&rsquo;s control and the same problem can return. What we can do is install the right driver straight from the maker, set the spooler to start automatically and show you the two-minute fix so a repeat is quick to clear. If your printer is an older model whose driver has been retired, we&rsquo;ll advise honestly on the best long-term option.</p>"
+            "text": "We can’t promise that, and we won’t pretend to — Windows updates are outside anyone’s control and the same problem can return. What we can do is install the right driver straight from the maker, set the spooler to start automatically and show you the two-minute fix so a repeat is quick to clear. If your printer is an older model whose driver has been retired, we’ll advise honestly on the best long-term option."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -443,8 +448,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -537,7 +542,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -673,7 +678,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -685,11 +690,11 @@
           <h1>Your printer <em class="grad grad--cyan">disappeared after an update</em>?</h1>
           <p class="lede">Your printer was there yesterday and now it&rsquo;s gone from Windows 11 &mdash; not offline, just missing from the list. Don&rsquo;t panic: it&rsquo;s almost always still installed. Here&rsquo;s the calm, honest fix order, from a 30-second spooler restart to rolling the update back as a last resort.</p>
           <div class="page-hero__cta">
-            <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+            <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
             <a href="#fixflow" class="button secondary button--lg">Fix it with me</a>
           </div>
-          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 19 December 2026</p>
+          <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Rated 4.9 on Google</strong></span><span>Family-run since 1995 &middot; no fix, no fee &middot; remote help UK-wide</span></a>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 19 December 2026</span></p>
         </div>
         <nav class="hp-intents" aria-label="What would you like to do?">
           <p class="hp-intents__q">What would you like to do?</p>
@@ -833,7 +838,7 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather have it done for you? Remote help, usually &pound;60, or in person across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>, with no call-out fee.</p>
           <template id="ff-tpl-fixed"><h3>Printer back{mins}. Nice work.</h3><p>Print a test page to be sure, and if it vanishes again after the next update, come straight back to step 2.</p><div class="ff-plan"><b>Two things stop it happening again.</b> On a 365 support plan every computer gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time. Home &pound;18.25 per computer a month, business from &pound;24.38, rolling monthly. And the free 365 PC Manager app tells you when Windows is waiting for a restart.</div><div class="ff-cta"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Still gone after all six? That is a remote job, and a quick one.</h3><p>With your permission we connect to your screen, sort the spooler, the driver and the update in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Still gone after all six? That is a remote job, and a quick one.</h3><p>With your permission we connect to your screen, sort the spooler, the driver and the update in one session. Usually the same day, remote help, usually &pound;60, and no fix, no fee.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">Printer disappeared after a Windows update - the fix order (365techies.co.uk)
 1. Is it hidden? Win+R, paste shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A} - if the printer is listed, re-add it (step 4).
 2. Restart the Print Spooler: Win+R, services.msc, right-click Print Spooler, Restart; Startup type Automatic.
@@ -841,7 +846,7 @@
 4. Re-add: Settings > Bluetooth & devices > Printers & scanners > Add device (USB: different port; Wi-Fi: add by IP).
 5. Clean driver: Remove the printer, install the maker's full package for your exact model, restart (printui /s /t2 clears old driver packages).
 6. Last resort: Settings > Windows Update > Update history > Uninstall updates, then restart.
-Still gone? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still gone? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -996,7 +1001,7 @@ Still gone? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk
               <tr><th scope="row">DIY first step</th><td>Restart the Print Spooler (services.msc) &mdash; a 30-second fix that clears a large share of cases.</td></tr>
               <tr><th scope="row">Can it be fixed remotely?</th><td>Yes &mdash; most printer-after-update problems are fixed in one short remote session, often the same day.</td></tr>
               <tr><th scope="row">Will I lose my files?</th><td>No &mdash; clearing the print queue or reinstalling a driver doesn&rsquo;t touch your documents; only a full System Restore needs a backup first.</td></tr>
-              <tr><th scope="row">When to call us</th><td>If the spooler restart and re-adding haven&rsquo;t worked &mdash; call 01202 775566; no fix, no fee.</td></tr>
+              <tr><th scope="row">When to call us</th><td>If the spooler restart and re-adding haven&rsquo;t worked &mdash; call 01202&nbsp;775566; no fix, no fee.</td></tr>
             </tbody></table></div>
       </div>
     </section>
@@ -1004,10 +1009,10 @@ Still gone? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk
       <div class="wrap" style="max-width:860px;margin:0 auto">
         <div class="callout callout--good callout--center" data-reveal>
           <p class="eyebrow eyebrow--center mono" style="margin-bottom:0.5rem">NEED THIS FIXED RIGHT NOW?</p>
-          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202 775566</strong> and we can be looking at your screen within minutes. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
+          <p class="callout__lede">Skip the DIY &mdash; <strong>call 01202&nbsp;775566</strong> and we can be looking at your screen within minutes, wherever you are in the UK. You watch everything we do, and most problems on this page are fixed in one short remote session. (Mon&ndash;Fri, 9am&ndash;5pm.)</p>
           <p class="callout__row">
             <a class="button primary" href="/sos/">Start SOS Remote Support</a>
-            <a class="button secondary" href="tel:+441202775566">Call 01202 775566</a>
+            <a class="button secondary" href="tel:+441202775566">Call 01202&nbsp;775566</a>
           </p>
         </div>
       </div>
@@ -1044,7 +1049,7 @@ Still gone? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">HOW WE FIX IT</p>
         <h2 class="section-title" data-title>When to call us &mdash; and how we sort it<span class="title-underline"></span></h2>
-<p>If you&rsquo;ve restarted the spooler, tried re-adding the printer and you&rsquo;re still staring at an empty list &mdash; or you simply don&rsquo;t fancy digging through Services and driver downloads &mdash; that&rsquo;s exactly what we&rsquo;re here for. 365 Techies is a family-run Windows and Android specialist, trading since 1995 and based in Kinson, Bournemouth, with a <strong>4.9-star Google rating</strong>.</p><p>Most printer-after-update problems we fix <strong>remotely</strong>, wherever you are in the UK: with your permission we connect to your screen, restart the spooler, clear out the broken driver, reinstall a clean one from the maker and re-add the printer while you watch. It usually takes one short session, and we can normally help the <strong>same day</strong> during office hours. If it needs hands-on attention, we offer home visits (priced before we come) and collection across <strong>Bournemouth, Christchurch, Poole and the wider Dorset</strong> area.</p><p>We&rsquo;re <strong>no fix, no fee</strong> &mdash; if we can&rsquo;t get your printer back, you don&rsquo;t pay for the attempt. You don&rsquo;t need a contract to call; we&rsquo;re happy to sort a one-off, and we&rsquo;ll tell you honestly if a driver has been retired and the tidiest answer is a small change to how the printer connects. To get started, call <a href="tel:+441202775566">01202 775566</a>, text <strong>07520 615332</strong>, or read more about <a href="/remote-support/">how our remote support works</a>. Our hours are Monday to Friday, 9 to 5.</p><div style="margin-top:1.4rem;padding:1.1rem 1.2rem;border-radius:14px;border:1px solid rgba(125,170,220,.25);background:rgba(255,255,255,.03)"><h3 style="margin:0 0 .5rem;font-size:1.1rem">Never have this at 9am again</h3><p style="margin:0 0 .6rem">On a 365 support plan, Windows and driver updates are applied on our schedule and checked afterwards, every six weeks, with a written Service Report each time. <b>Home &pound;18.25 per computer a month, business from &pound;24.38</b>, rolling monthly, no lock-in. The free <a href="/free-pc-health-check/">365 PC Manager</a> app also tells you when Windows is waiting for a restart.</p><p style="margin:0"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a> <a class="button secondary" href="/book-service/" style="margin-left:.4rem">Book a visit</a></p></div>
+<p>If you&rsquo;ve restarted the spooler, tried re-adding the printer and you&rsquo;re still staring at an empty list &mdash; or you simply don&rsquo;t fancy digging through Services and driver downloads &mdash; that&rsquo;s exactly what we&rsquo;re here for. 365 Techies is a family-run Windows and Android specialist, trading since 1995 and based in Kinson, Bournemouth, with a <strong>4.9-star Google rating</strong>.</p><p>Most printer-after-update problems we fix <strong>remotely</strong>, wherever you are in the UK: with your permission we connect to your screen, restart the spooler, clear out the broken driver, reinstall a clean one from the maker and re-add the printer while you watch. It usually takes one short session, and we can normally help the <strong>same day</strong> during office hours. If it needs hands-on attention, we offer home visits (priced before we come) and collection across <strong>Bournemouth, Christchurch, Poole and the wider Dorset</strong> area.</p><p>We&rsquo;re <strong>no fix, no fee</strong> &mdash; if we can&rsquo;t get your printer back, you don&rsquo;t pay for the attempt. You don&rsquo;t need a contract to call; we&rsquo;re happy to sort a one-off, and we&rsquo;ll tell you honestly if a driver has been retired and the tidiest answer is a small change to how the printer connects. To get started, call <a href="tel:+441202775566">01202&nbsp;775566</a>, text <strong>07520&nbsp;615332</strong>, or read more about <a href="/remote-support/">how our remote support works</a>. Our hours are Monday to Friday, 9 to 5.</p><div style="margin-top:1.4rem;padding:1.1rem 1.2rem;border-radius:14px;border:1px solid rgba(125,170,220,.25);background:rgba(255,255,255,.03)"><h3 style="margin:0 0 .5rem;font-size:1.1rem">Never have this at 9am again</h3><p style="margin:0 0 .6rem">On a 365 support plan, Windows and driver updates are applied on our schedule and checked afterwards, every six weeks, with a written Service Report each time. <b>Home &pound;18.25 per computer a month, business from &pound;24.38</b>, rolling monthly, no lock-in. The free <a href="/free-pc-health-check/">365 PC Manager</a> app also tells you when Windows is waiting for a restart.</p><p style="margin:0"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a> <a class="button secondary" href="/book-service/" style="margin-left:.4rem">Book a visit</a></p></div>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -1053,7 +1058,7 @@ Still gone? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk
 <p>Related help: <a href="/printer-support/">printer support</a>, <a href="/how-to-set-up-a-printer/">how to set up a printer</a>, <a href="/why-does-my-printer-keep-disconnecting/">why your printer keeps disconnecting</a>, <a href="/why-windows-updates-break-things/">why Windows updates break things</a>, <a href="/how-to-update-windows-safely/">how to update Windows safely</a>, <a href="/windows-update-error-codes/">Windows update error codes</a> (when an update fails with a code such as 0x800f081f) and <a href="/remote-support/">remote support</a>.</p><p>Keep it from happening again: <a href="/free-pc-health-check/">the free 365 PC Manager app</a>, <a href="/monthly-it-support/">monthly support plans from &pound;18.25</a>, or <a href="/book-service/">book a visit</a>.</p>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -1085,7 +1090,7 @@ Still gone? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk
         </details>
         <details class="faq" data-reveal>
           <summary>Can you just sort this out for me?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p><p>Yes &mdash; with your permission we connect <a href="/remote-support/">remotely</a> to your Windows PC, restart the spooler, strip out the broken driver, install a clean one from the maker and re-add the printer, usually in a single short session and often the same day. We&rsquo;re <strong>no fix, no fee</strong>, so if we can&rsquo;t get it back you don&rsquo;t pay. Call <a href="tel:+441202775566">01202 775566</a> to get started.</p></p></div>
+          <div class="faq__ans"><p><p>Yes &mdash; with your permission we connect <a href="/remote-support/">remotely</a> to your Windows PC, restart the spooler, strip out the broken driver, install a clean one from the maker and re-add the printer, usually in a single short session and often the same day. We&rsquo;re <strong>no fix, no fee</strong>, so if we can&rsquo;t get it back you don&rsquo;t pay. Call <a href="tel:+441202775566">01202&nbsp;775566</a> to get started.</p></p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Can you guarantee it won&rsquo;t happen again after the next update?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1099,7 +1104,7 @@ Still gone? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk
       <div class="dpan__card">
         <p class="dpan__kicker">Still stuck?</p>
         <h2 class="dpan__title">Printer vanished after an update? We&rsquo;ll get it back.</h2>
-        <p class="dpan__lede">Most printer-after-update problems we fix remotely, often the same day &mdash; and we&rsquo;re no fix, no fee. Call 01202 775566 or text 07520 615332.</p>
+        <p class="dpan__lede">Most printer-after-update problems we fix remotely, often the same day &mdash; and we&rsquo;re no fix, no fee. Call 01202&nbsp;775566 or text 07520&nbsp;615332.</p>
         <div class="dpan__grid">
           <div class="dpan__col hp-c-fix">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>We&rsquo;ll fix it with you</p>
@@ -1108,7 +1113,7 @@ Still gone? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk
               <li>Fixes usually &pound;60, agreed before we start</li>
               <li>We phone first, and you watch every step</li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202 775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
           </div>
           <div class="dpan__col hp-c-care">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span>Stop it happening again</p>
@@ -1369,8 +1374,8 @@ Still gone? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1425,7 +1430,7 @@ Still gone? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

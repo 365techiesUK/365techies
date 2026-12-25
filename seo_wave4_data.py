@@ -41,7 +41,7 @@ SEO_WAVE4_PAGES = [
         "crumbName": "Screen Flickers Then Black",
         "eyebrow": "// LAPTOP DISPLAY FAULTS",
         "h1": "Laptop Screen Flickers, Then Goes Black? Here's What's Really Happening",
-        "lede": "It flickers for a second, maybe twice, then the screen goes dark &mdash; but you can still hear the fan, and the power light is on. That last detail matters more than anything: the laptop is still running, so this is a display fault, not a dead laptop. There are three realistic causes, and two free tests you can do in the next five minutes that will tell you which one you have before anybody opens the case.",
+        "lede": 'It flickers once or twice, then goes dark, but you can still hear the fan and the power light is on. That means the laptop is still running: this is a display fault, not a dead laptop. There are three realistic causes, and two free five-minute tests that tell you which one you have.',
         "chips": CHIPS,
         "ctaHead": "Want us to look at it?",
         "ctaSub": "We diagnose display faults every week and will tell you honestly whether it is worth repairing. Free collection across Dorset, and no fix means no fee. Call 01202 775566.",

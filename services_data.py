@@ -115,7 +115,7 @@ SERVICE_PAGES = [
   "crumbName": "Virus &amp; Malware Removal",
   "eyebrow": "// VIRUS &amp; MALWARE REMOVAL",
   "h1": "Virus &amp; malware <em class=\"grad grad--cyan\">removal</em></h1>, done properly",
-  "lede": "Pop-ups you can't close, a sluggish machine, scary \"your computer is infected\" warnings, or a browser that's been hijacked? We find what's really there, clean it out for good, and check nothing's been left behind &mdash; remotely or at your home in Bournemouth, Christchurch, Poole and across Dorset. Windows and Android only. Rated 4.9 on Google.",
+  "lede": "Pop-ups you can't close, a sluggish machine, scary \"your computer is infected\" warnings, or a browser that's been hijacked? We find what's really there, clean it out for good, and check nothing's been left behind &mdash; remotely anywhere in the UK, or at your home in Bournemouth, Christchurch, Poole and across Dorset. Windows and Android only. Rated 4.9 on Google.",
   # GSC 28 Jul 2026: position 7.5 for "virus removal", zero clicks. Old desc listed the service;
   # this one opens with the symptoms someone actually types, so they recognise their own problem.
   # With no seoTitle the default produced 61 chars ("...&amp; Dorset | 365 Techies"), which Google
@@ -316,7 +316,7 @@ SERVICE_PAGES = [
   "crumbName": "Email Migration",
   "eyebrow": "// EMAIL MIGRATION",
   "h1": "Email <em class=\"grad grad--cyan\">migration</em>, with nothing lost",
-  "lede": "Moving your email to a new provider, host or Microsoft 365 &mdash; every message, contact, calendar and folder transferred, mailbox by mailbox, with the cutover planned so nothing bounces and your team keeps working. For homes and small businesses across Bournemouth, Poole and Dorset. Rated 4.9 on Google.",
+  "lede": "Moving your email to a new provider, host or Microsoft 365 &mdash; every message, contact, calendar and folder transferred, mailbox by mailbox, with the cutover planned so nothing bounces and your team keeps working. For homes and small businesses anywhere in the UK. Rated 4.9 on Google.",
   "metaDesc": "Email migration done right by 365 Techies in Bournemouth, Poole &amp; Dorset &mdash; move mailboxes, contacts &amp; calendars to Microsoft 365 with no lost mail and a planned cutover.",
   "chips": [
    " Mailbox, contacts &amp; calendar",
@@ -815,7 +815,7 @@ SERVICE_PAGES = [
   "crumbName": "Slow Computer Repair",
   "eyebrow": "// SPEED IT BACK UP",
   "h1": "Slow computer <em class=\"grad grad--cyan\">repair</em>",
-  "lede": "Waiting an age for your PC or laptop to start, programs that hang, the spinning circle that never stops? We find the real reason your Windows computer is slow and fix it properly &mdash; usually the same day, remotely or on-site across Bournemouth, Poole and Dorset. No-fix-no-fee, clear quote first.",
+  "lede": "Waiting an age for your PC or laptop to start, programs that hang, the spinning circle that never stops? We find the real reason your Windows computer is slow and fix it properly &mdash; usually the same day, remotely anywhere in the UK or on-site across Bournemouth, Poole and Dorset. No-fix-no-fee, clear quote first.",
   "metaDesc": "Slow computer repair in Bournemouth, Poole &amp; Dorset. We diagnose why your Windows PC or laptop is slow and fix it &mdash; SSD upgrades, malware, startup bloat. No-fix-no-fee.",
   "chips": [
    " No-fix-no-fee",
@@ -913,7 +913,7 @@ SERVICE_PAGES = [
   "crumbName": "Data Migration",
   "eyebrow": "Data Migration Services",
   "h1": "Data <em class=\"grad grad--cyan\">migration</em> done safely",
-  "lede": "Moving data to a new computer, off a failing drive, or between storage and Microsoft 365? We transfer your files, photos, email and settings safely and in full &mdash; nothing lost, nothing left behind. Bournemouth, Christchurch, Poole and across Dorset. Rated 4.9 on Google.",
+  "lede": "Moving data to a new computer, off a failing drive, or between storage and Microsoft 365? We transfer your files, photos, email and settings safely and in full &mdash; nothing lost, nothing left behind. Remotely anywhere in the UK, or in person across Bournemouth, Christchurch, Poole and Dorset. Rated 4.9 on Google.",
   "metaDesc": "Safe data migration in Bournemouth, Christchurch, Poole &amp; Dorset. We move files, photos, email &amp; settings to a new PC or off a failing drive &mdash; verified, nothing lost. Windows &amp; Android.",
   "chips": [
    "Files, photos &amp; email moved in full",
@@ -1517,7 +1517,7 @@ SERVICE_PAGES = [
   "crumbName": "Computer Tune-Up",
   "eyebrow": "// SPEED IT BACK UP",
   "h1": "Computer <em class=\"grad grad--cyan\">tune-up</em> for a slow PC or laptop",
-  "lede": "If your Windows computer takes an age to start, freezes mid-task or feels slower than the day you bought it, a tune-up gets it running like new again. We find what's actually slowing it down, fix it properly, and tell you in plain English what we did. Bournemouth, Poole and Dorset, mostly done remotely. Rated 4.9 on Google.",
+  "lede": "If your Windows computer takes an age to start, freezes mid-task or feels slower than the day you bought it, a tune-up gets it running like new again. We find what's actually slowing it down, fix it properly, and tell you in plain English what we did. Mostly done remotely, anywhere in the UK, or in person across Bournemouth, Poole and Dorset. Rated 4.9 on Google.",
   "metaDesc": "Computer tune-up in Bournemouth, Poole &amp; Dorset. We speed up a slow Windows PC or laptop, clear startup clutter &amp; advise on upgrades. Remote or on-site, plain English.",
   "chips": [
    " Mostly done remotely",

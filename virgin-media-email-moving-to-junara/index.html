@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -296,10 +302,16 @@
       "name": "Moving Virgin Media email to Gmail",
       "description": "Virgin is handing virginmedia.com, blueyonder, ntlworld and virgin.net email to Junara: the cost, your deadline, the scam to avoid, and moving instead.",
       "serviceType": "Moving Virgin Media email to Gmail",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -313,7 +325,7 @@
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Find Virgin&rsquo;s email and your date",
+          "name": "Find Virgin’s email and your date",
           "text": "Look in your inbox for the email from Virgin Media about your email changing, and note the sign-up date in it. That date, not one you read online, is your deadline."
         },
         {
@@ -338,7 +350,7 @@
           "@type": "HowToStep",
           "position": 5,
           "name": "To move it, copy the mail while the account is open",
-          "text": "Copy every message and folder into Gmail while the Virgin mailbox is fully open, set up forwarding, then tell people your new address. Our free 365 PC Manager app does the copying for you on a Windows PC, or have us do it for &pound;60 per email address."
+          "text": "Copy every message and folder into Gmail while the Virgin mailbox is fully open, set up forwarding, then tell people your new address. Our free 365 PC Manager app does the copying for you on a Windows PC, or have us do it for £60 per email address."
         }
       ]
     },
@@ -351,7 +363,7 @@
           "name": "What is Junara?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Junara is the email company Virgin Media is handing its email service to. It is owned by Atmail, which Virgin says has nearly 30 years&rsquo; experience of running email. If you sign up, your Virgin address and mailbox move to Junara and carry on working."
+            "text": "Junara is the email company Virgin Media is handing its email service to. It is owned by Atmail, which Virgin says has nearly 30 years’ experience of running email. If you sign up, your Virgin address and mailbox move to Junara and carry on working."
           }
         },
         {
@@ -359,7 +371,7 @@
           "name": "Is blueyonder email closing?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Blueyonder.co.uk addresses are part of Virgin Media email, and Virgin&rsquo;s announcement includes them in the move to Junara. You can keep the address by signing up with Junara before the date in your email from Virgin, or move your mail to another provider such as Gmail. If you do neither, the mailbox is suspended and later deleted."
+            "text": "Blueyonder.co.uk addresses are part of Virgin Media email, and Virgin’s announcement includes them in the move to Junara. You can keep the address by signing up with Junara before the date in your email from Virgin, or move your mail to another provider such as Gmail. If you do neither, the mailbox is suspended and later deleted."
           }
         },
         {
@@ -367,7 +379,7 @@
           "name": "Is ntlworld email closing? And virgin.net?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The same. Ntlworld.com and virgin.net addresses run on Virgin Media&rsquo;s email service and are included in the move to Junara, with the same choice: sign up with Junara to keep the address, or move your mail elsewhere before your deadline."
+            "text": "The same. Ntlworld.com and virgin.net addresses run on Virgin Media’s email service and are included in the move to Junara, with the same choice: sign up with Junara to keep the address, or move your mail elsewhere before your deadline."
           }
         },
         {
@@ -375,7 +387,7 @@
           "name": "How much does Junara email cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Virgin says current Virgin broadband, TV or landline customers get the first 12 months free plus a 99p transfer fee, and customers who have told Virgin they need extra support get 18 months free. Former customers go straight onto a paid plan. The ongoing price is shown once you start the sign-up at junara.com; neither company publishes it. Each separate mailbox is its own sign-up. MoneySavingExpert reported in November 2026 that users have been shown &pound;59 to &pound;99 a year for each mailbox once the trial ends; neither company has confirmed it. Junara hasn&rsquo;t published a Virgin price. The only Junara price made public so far is from the Isle of Man, where manx.net addresses moved to Junara in late 2025 at &pound;6.50 a month or &pound;65 a year per mailbox (discounted from &pound;7.50 and &pound;79). Virgin&rsquo;s may differ. Or move to Gmail, which is free: <a href=\"/virgin-email-mover/\">our free app moves it for you</a>."
+            "text": "Virgin says current Virgin broadband, TV or landline customers get the first 12 months free plus a 99p transfer fee, and customers who have told Virgin they need extra support get 18 months free. Former customers go straight onto a paid plan. The ongoing price is shown once you start the sign-up at junara.com; neither company publishes it. Each separate mailbox is its own sign-up. MoneySavingExpert reported in November 2026 that users have been shown £59 to £99 a year for each mailbox once the trial ends; neither company has confirmed it. Junara hasn’t published a Virgin price. The only Junara price made public so far is from the Isle of Man, where manx.net addresses moved to Junara in late 2025 at £6.50 a month or £65 a year per mailbox (discounted from £7.50 and £79). Virgin’s may differ. Or move to Gmail, which is free: our free app moves it for you."
           }
         },
         {
@@ -391,7 +403,7 @@
           "name": "Is Junara legit? Are there Junara reviews?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Junara is the real provider Virgin Media chose: Virgin&rsquo;s own <a href=\"https://www.virginmedia.com/help/email-1/email-service-change\" rel=\"noopener\" target=\"_blank\">email service change</a> page sends you to it. It is a new name to most people, so the useful checks are about the emails, not the company: type junara.com into your browser yourself, pay only inside your Junara account, and never pay by phone or through a link in an email."
+            "text": "Junara is the real provider Virgin Media chose: Virgin’s own email service change page sends you to it. It is a new name to most people, so the useful checks are about the emails, not the company: type junara.com into your browser yourself, pay only inside your Junara account, and never pay by phone or through a link in an email."
           }
         },
         {
@@ -399,15 +411,15 @@
           "name": "How do I log in to Junara? Is there a Junara app?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "After your mailbox has moved, Junara says you can use webmail through the Sign in button at junara.com or at webmail.junara.com, and manage your account at account.junara.com. Virgin says Outlook, Apple Mail and phone mail apps carry on with the same settings, so you may never need the webmail. Junara&rsquo;s Virgin Media page doesn&rsquo;t mention an app of its own. Type these addresses in yourself rather than following a link in an email. Sign-in not working, or forgotten the password? See our <a href=\"/junara-email-login/\">Junara email login guide</a>."
+            "text": "After your mailbox has moved, Junara says you can use webmail through the Sign in button at junara.com or at webmail.junara.com, and manage your account at account.junara.com. Virgin says Outlook, Apple Mail and phone mail apps carry on with the same settings, so you may never need the webmail. Junara’s Virgin Media page doesn’t mention an app of its own. Type these addresses in yourself rather than following a link in an email. Sign-in not working, or forgotten the password? See our Junara email login guide."
           }
         },
         {
           "@type": "Question",
-          "name": "What is Junara&rsquo;s contact number?",
+          "name": "What is Junara’s contact number?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Junara&rsquo;s own Virgin Media page, junara.com/virginmedia, gives +44 20 3977 0077, and a help centre at support.junara.com. Check the number on junara.com yourself, and never ring a number given in an email or text message about your email closing: that is a favourite trick of scammers. Junara&rsquo;s opening hours, chat and email address are in our <a href=\"/junara-email-login/#s6\">Junara login guide</a>."
+            "text": "Junara’s own Virgin Media page, junara.com/virginmedia, gives +44 20 3977 0077, and a help centre at support.junara.com. Check the number on junara.com yourself, and never ring a number given in an email or text message about your email closing: that is a favourite trick of scammers. Junara’s opening hours, chat and email address are in our Junara login guide."
           }
         },
         {
@@ -415,7 +427,7 @@
           "name": "Can I leave Virgin Media without a penalty because of the email change?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nobody has settled that yet. Ofcom says phone and broadband providers can change the terms of a contract, but must give you at least one month&rsquo;s notice and a right to leave without penalty if the change does not benefit you (<a href=\"https://www.ofcom.org.uk/make-a-complaint/complain-about-mobile-phone-or-internet-services/contracts\" rel=\"noopener\" target=\"_blank\">Ofcom: contracts</a>). Virgin has not said the email change counts, and we have found no ruling from Ofcom or an ombudsman either way. So don&rsquo;t cancel on the strength of it: ask Virgin in writing whether it treats this as a contract change that lets you leave free of charge, keep the reply, and if you disagree with it, make a formal complaint. We are an IT support company, not lawyers."
+            "text": "Nobody has settled that yet. Ofcom says phone and broadband providers can change the terms of a contract, but must give you at least one month’s notice and a right to leave without penalty if the change does not benefit you (Ofcom: contracts). Virgin has not said the email change counts, and we have found no ruling from Ofcom or an ombudsman either way. So don’t cancel on the strength of it: ask Virgin in writing whether it treats this as a contract change that lets you leave free of charge, keep the reply, and if you disagree with it, make a formal complaint. We are an IT support company, not lawyers."
           }
         },
         {
@@ -423,7 +435,7 @@
           "name": "Can I keep my Virgin Media email address if I switch broadband provider?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, through Junara. Once your mailbox has been transferred it is a separate service: Junara says it only provides email, so the address no longer depends on who supplies your broadband. Two cautions. Sign up and wait for Junara&rsquo;s email saying the transfer is complete <strong>before</strong> you cancel Virgin, so the address is safely across first. And the free 12 months is for people who still have Virgin broadband, TV or a landline, with former customers on a paid plan, so ask Junara what happens to your free period before you leave. Or move the address to free Gmail, which never depends on a broadband company."
+            "text": "Yes, through Junara. Once your mailbox has been transferred it is a separate service: Junara says it only provides email, so the address no longer depends on who supplies your broadband. Two cautions. Sign up and wait for Junara’s email saying the transfer is complete before you cancel Virgin, so the address is safely across first. And the free 12 months is for people who still have Virgin broadband, TV or a landline, with former customers on a paid plan, so ask Junara what happens to your free period before you leave. Or move the address to free Gmail, which never depends on a broadband company."
           }
         },
         {
@@ -455,7 +467,7 @@
           "name": "Can I move my Virgin email to Gmail for free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Gmail is free, and our free 365 PC Manager app for Windows checks your Virgin mailbox and moves it into Gmail for you, without a Virgin app password. You need a Gmail account with a Google app password. <a href=\"/virgin-email-mover/\">How it works</a>. Or we do it for you for &pound;60 per address, including a full PC service."
+            "text": "Yes. Gmail is free, and our free 365 PC Manager app for Windows checks your Virgin mailbox and moves it into Gmail for you, without a Virgin app password. You need a Gmail account with a Google app password. How it works. Or we do it for you for £60 per address, including a full PC service."
           }
         },
         {
@@ -463,7 +475,7 @@
           "name": "Can you move my Virgin email to Gmail for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We copy every message and folder into Gmail, set up forwarding while the old address still works, and check it on your computer and phone, remotely while you watch. We can do it even if Virgin won&rsquo;t give you an app password, with our own 365 Mail Mover. It costs &pound;60 per email address, agreed before we start, and it includes a full service of your computer with a written report on its health. Call 01202 775566."
+            "text": "Yes. We copy every message and folder into Gmail, set up forwarding while the old address still works, and check it on your computer and phone, remotely while you watch. We can do it even if Virgin won’t give you an app password, with our own 365 Mail Mover. It costs £60 per email address, agreed before we start, and it includes a full service of your computer with a written report on its health. Call 01202 775566."
           }
         },
         {
@@ -471,7 +483,7 @@
           "name": "I have left Virgin Media. Do I still get the free year with Junara?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Virgin says the 12 free months are for people who still have Virgin broadband, TV or a landline. If you have left, Junara is a paid plan from the first day, for each address. You get at least 45 days from Virgin&rsquo;s first email to decide; miss the date and the mailbox is suspended, then deleted for good 120 days later. Gmail is free: on a Windows PC <a href=\"/virgin-email-mover/\">our free app moves your email</a>, or on any device <a href=\"/move-my-virgin-email/\">we move it for &pound;60 per address</a>."
+            "text": "No. Virgin says the 12 free months are for people who still have Virgin broadband, TV or a landline. If you have left, Junara is a paid plan from the first day, for each address. You get at least 45 days from Virgin’s first email to decide; miss the date and the mailbox is suspended, then deleted for good 120 days later. Gmail is free: on a Windows PC our free app moves your email, or on any device we move it for £60 per address."
           }
         },
         {
@@ -479,7 +491,7 @@
           "name": "Can you set up Outlook with my new email address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. On a Windows PC we set up the new Outlook, classic Outlook, Microsoft 365 or an older version of Outlook you already own with your new address, by remote connection, and set up a backup of your email. It is all included in our &pound;60 move. We are a <a href=\"/accreditations/\">Microsoft Partner</a> and have supported Microsoft Office since 1995."
+            "text": "Yes. On a Windows PC we set up the new Outlook, classic Outlook, Microsoft 365 or an older version of Outlook you already own with your new address, by remote connection, and set up a backup of your email. It is all included in our £60 move. We are a Microsoft Partner and have supported Microsoft Office since 1995."
           }
         },
         {
@@ -487,7 +499,7 @@
           "name": "My old emails are in Windows Live Mail or Outlook Express. Can you move those too?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Older email programs often downloaded your email and kept it only on the PC, so it is no longer on Virgin&rsquo;s server and nothing online can copy it. On a Windows PC we bring it across from <a href=\"/windows-live-mail-not-working/\">Windows Live Mail</a>, Windows Mail and Outlook Express, and we can recover old emails from an old backup too. It is included in our &pound;60 move."
+            "text": "Yes. Older email programs often downloaded your email and kept it only on the PC, so it is no longer on Virgin’s server and nothing online can copy it. On a Windows PC we bring it across from Windows Live Mail, Windows Mail and Outlook Express, and we can recover old emails from an old backup too. It is included in our £60 move."
           }
         },
         {
@@ -495,7 +507,7 @@
           "name": "What can I use instead of Outlook Express or Windows Live Mail?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Neither is supported any more, and the new Outlook is fairly basic, so we built our own. <a href=\"/techies-one-mail/\">Techies One</a> is a free program for Windows 10 and 11 PCs, made by 365 Techies: simple email, photo albums for everyone who misses Picasa, a word processor and a spreadsheet. It is free from the Microsoft Store. If you would rather have Outlook, we set that up for you as part of the move."
+            "text": "Neither is supported any more, and the new Outlook is fairly basic, so we built our own. Techies One is a free program for Windows 10 and 11 PCs, made by 365 Techies: simple email, photo albums for everyone who misses Picasa, a word processor and a spreadsheet. It is free from the Microsoft Store. If you would rather have Outlook, we set that up for you as part of the move."
           }
         },
         {
@@ -503,7 +515,7 @@
           "name": "Who are 365 Techies, and is it safe to give you my email codes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "365 Techies Limited is a registered UK company, number 11073501, family-run since 1995, and people answer the phone on 01202 775566, Monday to Friday, 9 to 5. We never ask for your Virgin or Google password. The codes we use are app passwords: they only work in email programs, they can&rsquo;t sign in to your accounts or change anything, and you cancel both when the move is done. Your Virgin code is never saved, and nothing in your Virgin mailbox is deleted, moved or marked as read. You pay when the move is finished."
+            "text": "365 Techies Limited is a registered UK company, number 11073501, family-run since 1995, and people answer the phone on 01202 775566, Monday to Friday, 9 to 5. We never ask for your Virgin or Google password. The codes we use are app passwords: they only work in email programs, they can’t sign in to your accounts or change anything, and you cancel both when the move is done. Your Virgin code is never saved, and nothing in your Virgin mailbox is deleted, moved or marked as read. You pay when the move is finished."
           }
         },
         {
@@ -511,7 +523,7 @@
           "name": "What happens to my Virgin Media email address when I leave Virgin Media?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It can carry on, but not for free. Virgin Media O2 says former customers need to sign up to a standard, paid plan with Junara to keep the address; the free 12 months is only for people who still have Virgin broadband, TV or a landline. If you do nothing, the mailbox is suspended after the date in Virgin&rsquo;s email and deleted 120 days later. Or move it to free Gmail: yourself, or we do it for &pound;60 per address. <a href=\"#s7\">What to do, in order</a>."
+            "text": "It can carry on, but not for free. Virgin Media O2 says former customers need to sign up to a standard, paid plan with Junara to keep the address; the free 12 months is only for people who still have Virgin broadband, TV or a landline. If you do nothing, the mailbox is suspended after the date in Virgin’s email and deleted 120 days later. Or move it to free Gmail: yourself, or we do it for £60 per address. What to do, in order."
           }
         },
         {
@@ -519,7 +531,7 @@
           "name": "How long do I have to move my email after leaving Virgin Media?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Go by the date in the email Virgin sent you. Virgin says you get at least 45 days from its first email, then the mailbox is suspended, then 120 more days before it is deleted. An older Virgin help page, which does not mention Junara, says accounts are usually closed within 90 days of your broadband being disconnected. The two do not agree, so don&rsquo;t rely on either: copy your email out while you can still sign in."
+            "text": "Go by the date in the email Virgin sent you. Virgin says you get at least 45 days from its first email, then the mailbox is suspended, then 120 more days before it is deleted. An older Virgin help page, which does not mention Junara, says accounts are usually closed within 90 days of your broadband being disconnected. The two do not agree, so don’t rely on either: copy your email out while you can still sign in."
           }
         },
         {
@@ -527,14 +539,13 @@
           "name": "Will Virgin Media help me with my email after I have left?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Don&rsquo;t count on it. Virgin&rsquo;s email account closure page says that without an active Virgin TV, broadband or landline account, its agents won&rsquo;t be able to help. That is a good reason to move your email, or sign up with Junara, before you cancel. If you have already left and are stuck, text us on 07520 615332: if you can still read your email at mail.virginmedia.com on a Windows PC, we can still move it."
+            "text": "Don’t count on it. Virgin’s email account closure page says that without an active Virgin TV, broadband or landline account, its agents won’t be able to help. That is a good reason to move your email, or sign up with Junara, before you cancel. If you have already left and are stuck, text us on 07520 615332: if you can still read your email at mail.virginmedia.com on a Windows PC, we can still move it."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -572,8 +583,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -666,7 +677,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -802,7 +813,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -811,8 +822,8 @@
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Virgin Media Email and Junara</span></nav>
         <h1 class="taskhead__h">Virgin Media email is moving to Junara: <em class="grad grad--cyan">keep it, or move it?</em></h1>
         <p class="taskhead__lede">Keeping your address is free for 12 months if you still have Virgin (plus 99p), then paid per mailbox.</p>
-        <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; 4.9 on Google</a></span><span>Family-run since 1995</span><span>Real people on 01202 775566</span></p>
-        <p class="page-hero__byline mono">An independent guide by the <a href="/meet-the-team/">365 Techies team</a>. We are not Virgin Media or Junara, and we never ask for your password. &middot; Reviewed 19 December 2026</p>
+        <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; 4.9 on Google</a></span><span>Family-run since 1995</span><span>Real people on 01202&nbsp;775566</span></p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w">An independent guide by the <a href="/meet-the-team/">365 Techies team</a>. We are not Virgin Media or Junara, and we never ask for your password. &middot; Reviewed 19 December 2026</span></p>
         <p class="jvid-top"><a class="ytw" href="https://www.youtube.com/shorts/phVgRXXbePs" target="_blank" rel="noopener" data-ytw="phVgRXXbePs" data-ytw-shape="tall" data-ytw-title="Virgin Media Email Is Moving to Junara: What to Do (YouTube)" data-ytw-live="2026-10-20T12:00:00+01:00" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ff0033"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg><span>Watch: what to do (38 s)</span></a><style>.ytw{display:inline-flex;align-items:center;gap:.55rem;max-width:100%;box-sizing:border-box;margin:.65rem 0 0;padding:.45rem 1rem .45rem .5rem;border-radius:999px;border:1px solid rgba(29,151,227,.55);background:rgba(29,151,227,.12);color:inherit;font-weight:700;font-size:.9rem;line-height:1.3;text-decoration:none;transition:background .2s ease,border-color .2s ease}/*LT*/:where(html[data-theme="light"]) .ytw{border:1px solid rgba(23,124,187,.55);background:rgba(23,124,187,.12)}/*TL*/.ytw[hidden]{display:none!important}.ytw svg{width:1.6rem;height:1.6rem;flex:none}.ytw:hover,.ytw:focus-visible{background:rgba(29,151,227,.26);border-color:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw:hover,:where(html[data-theme="light"]) .ytw:focus-visible{background:rgba(23,124,187,.26);border-color:#177cbb}/*TL*/.ytw-dlg{padding:0;border:0;border-radius:16px;background:#060c1c;max-width:none;max-height:none;overflow:visible}/*LT*/:where(html[data-theme="light"]) .ytw-dlg{background:#f8fafd}/*TL*/.ytw-dlg::backdrop{background:rgba(2,6,16,.84)}/*LT*/:where(html[data-theme="light"]) .ytw-dlg::backdrop{background:rgba(251,252,254,.84)}/*TL*/.ytw-dlg__v{border-radius:16px;overflow:hidden;background:#060c1c}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__v{background:#f8fafd}/*TL*/.ytw-dlg__v--tall{width:min(92vw,calc(86vh * 9 / 16),506px);aspect-ratio:9/16}.ytw-dlg__v--wide{width:min(94vw,calc(84vh * 16 / 9),1100px);aspect-ratio:16/9}.ytw-dlg__v iframe{display:block;width:100%;height:100%;border:0}.ytw-dlg__x{position:absolute;top:-.7rem;right:-.7rem;z-index:1;width:2.75rem;height:2.75rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:#0b1430;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x{border:1.5px solid rgba(10,16,31,.4);background:#f3f7fb;color:#152242}/*TL*/.ytw-dlg__x:hover,.ytw-dlg__x:focus-visible{background:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x:hover,:where(html[data-theme="light"]) .ytw-dlg__x:focus-visible{background:#177cbb}/*TL*/</style><script>(function(){if(window.__ytw)return;window.__ytw=1;function go(){var now=Date.now();document.querySelectorAll("a[data-ytw]").forEach(function(a){var l=a.getAttribute("data-ytw-live");if(l&&now<Date.parse(l))return;a.hidden=false;a.addEventListener("click",function(e){var d=dlg();if(!d.showModal)return;e.preventDefault();play(d,a);});});}function dlg(){var d=document.getElementById("ytwdlg");if(d)return d;d=document.createElement("dialog");d.id="ytwdlg";d.className="ytw-dlg";d.setAttribute("aria-label","Video");d.innerHTML='<button type="button" class="ytw-dlg__x" aria-label="Close the video">&times;</button><div class="ytw-dlg__v"></div>';document.body.appendChild(d);if(!d.showModal)return d;d.querySelector(".ytw-dlg__x").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});d.addEventListener("close",function(){d.querySelector(".ytw-dlg__v").innerHTML="";});return d;}function play(d,a){var v=d.querySelector(".ytw-dlg__v"),id=a.getAttribute("data-ytw"),i=document.createElement("iframe");v.className="ytw-dlg__v ytw-dlg__v--"+(a.getAttribute("data-ytw-shape")||"wide");i.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";i.title=a.getAttribute("data-ytw-title");i.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture");i.setAttribute("allowfullscreen","");v.innerHTML="";v.appendChild(i);d.showModal();}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script></p><style>.taskhead .tshare-top,.taskhead .jvid-top{display:inline-block;vertical-align:middle;margin:.7rem .55rem 0 0}.taskhead .jvid-top .ytw{margin:0;min-height:2.75rem}@media (max-width:600px){.taskhead .tshare-btn{width:2.75rem;padding:0;justify-content:center}.taskhead .tshare-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.taskhead .taskhead__h{font-size:1.72rem}.taskhead .taskhead__lede{margin-bottom:.45rem}.taskhead .page-hero__byline{margin-top:.35rem}main .taskhead .taskhead__trust{display:none}main .taskhead .jvid-top,main .taskhead .tshare-top{margin-top:.5rem}main .taskhead .page-hero__byline{margin-top:.25rem}}</style>
       </div></div>
       <style>
@@ -859,7 +870,7 @@
           <p class="vmc__tag"><span class="hp-ico hp-ico--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>DONE FOR YOU &middot; AGREED BEFORE WE START</p>
           <h2 class="vmc__h">Let us do it: <b>&pound;60</b> per email address</h2>
           <p class="vmc__d"><b>Any device: phone, tablet or PC.</b></p>
-          <p class="vmc__cta"><a class="button primary button--lg" href="sms:+447520615332">Text 07520 615332</a><a class="button secondary button--lg" href="tel:+441202775566">Call 01202 775566</a></p>
+          <p class="vmc__cta"><a class="button primary button--lg" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button secondary button--lg" href="tel:+441202775566">Call 01202&nbsp;775566</a></p>
           <p class="vmc__d vmc__d--after">We move every folder into Gmail for you, and send you your change list: every place that has your old address. On a phone or tablet, <a href="/move-my-virgin-email/">get two codes ready</a> and text them to us. On a Windows PC we can do it all remotely, with a full service of your PC and a written report.</p>
           <p class="vmc__nowh">Worth doing now if:</p>
           <ul class="vmc__now"><li><b>You&rsquo;ve already left Virgin.</b> No free year: Junara charges from the first day. <a href="#left-virgin">What to do</a>.</li><li><b>There&rsquo;s more than one Virgin address in the house.</b> Each one is its own sign-up and its own bill.</li><li><b>Your date is close.</b> Copying the mail out is far easier while the mailbox is fully open.</li></ul>
@@ -929,7 +940,7 @@
             <li><b>Can&rsquo;t get into the My Virgin Media app any more?</b>Text us before you try anything else. If you can still read your email at mail.virginmedia.com on a Windows PC, we can still move it.</li>
           </ul>
           <p class="vtr__small"><a href="/virgin-media-email-moving-to-junara/#s7">Left Virgin, or about to? What happens to your email, and what to do in order</a>.</p>
-          <p class="vtr__cta"><a class="button primary" href="sms:+447520615332">Text 07520 615332</a><a class="button secondary" href="tel:+441202775566">Call 01202 775566</a></p>
+          <p class="vtr__cta"><a class="button primary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button secondary" href="tel:+441202775566">Call 01202&nbsp;775566</a></p>
         </div>
         <div class="vtr__card" id="who-we-are">
           <p class="vtr__k">Before you give anyone your email codes</p>
@@ -937,7 +948,7 @@
           <p class="vtr__d">Moving a mailbox means letting someone into it, so check who they are first. This is who we are.</p>
           <ul class="vtr__list">
             <li><b>A registered UK company</b>365 Techies Limited, company number 11073501. <a href="https://find-and-update.company-information.service.gov.uk/company/11073501" rel="noopener" target="_blank">Look us up at Companies House</a>.</li>
-            <li><b>A phone that people answer</b>Ring <a href="tel:+441202775566">01202 775566</a>, Monday to Friday, 9 to 5. Family-run since 1995 and <a href="/reviews/">rated 4.9 on Google</a>.</li>
+            <li><b>A phone that people answer</b>Ring <a href="tel:+441202775566">01202&nbsp;775566</a>, Monday to Friday, 9 to 5. Family-run since 1995 and <a href="/reviews/">rated 4.9 on Google</a>.</li>
             <li><b>Codes, never your passwords</b>We never ask for your Virgin or Google password. The codes we use only work in email programs: they can&rsquo;t sign in to your accounts or change anything, and you cancel both when the move is done.</li>
             <li><b>Your Virgin code is never saved</b>We use it once to copy your email. Nothing in your Virgin mailbox is deleted, moved or marked as read.</li>
             <li><b>Software with our name on it</b>Our free app is signed by 365 Techies Ltd and is <a href="https://apps.microsoft.com/detail/XP99J1CFV8W876?mode=direct" rel="noopener" target="_blank">in the Microsoft Store</a>.</li>
@@ -1116,14 +1127,14 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather we did it for you? We move it for &pound;60 per email address, done remotely, for people across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>.</p>
           <template id="ff-tpl-fixed"><h3>All done{mins}. Nice work.</h3><p>Keep the email from Virgin somewhere safe: it has your date in it.</p><div class="ff-plan"><b>Rather have it looked after?</b> On a 365 support plan every computer gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time. Home &pound;18.25 per computer a month, business from &pound;24.38, rolling monthly.</div><div class="ff-cta"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Stuck on a step? We can do it with you.</h3><p>Ring us and we will talk it through, or, with your permission, connect to your screen and do the move with you. We do the whole move for &pound;60 per email address, agreed before we start.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Stuck on a step? We can do it with you.</h3><p>Ring us and we will talk it through, or, with your permission, connect to your screen and do the move with you. We do the whole move for &pound;60 per email address, agreed before we start.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">Virgin Media email is moving to Junara: keep it, or move it? - the fix order (365techies.co.uk/virgin-media-email-moving-to-junara/)
 1. Find Virgin’s email and your date: Look in your inbox for the email from Virgin Media about your email changing, and note the sign-up date in it. That date, not one you read online, is your deadline.
 2. Count your mailboxes: List every virginmedia.com, blueyonder, ntlworld or virgin.net address in the house. Each separate mailbox is its own Junara sign-up and bill.
 3. Decide: keep it or move it: Keep it with Junara if the address is on everything and you are happy to pay after any free period. Move to free Gmail if you have left Virgin, have several mailboxes, or want an address that does not depend on your broadband.
 4. To keep it, sign up yourself: Type junara.com into your browser yourself, never through an emailed link, and sign up before your date.
 5. To move it, copy the mail while the account is open: Copy every message and folder into Gmail while the Virgin mailbox is fully open, set up forwarding, then tell people your new address. Our free 365 PC Manager app does the copying for you on a Windows PC, or have us do it for £60 per email address.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -1200,7 +1211,24 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <details class="elv-says"><summary>What the film says</summary><p>Where does your email actually live? Usually, not on your computer. It&rsquo;s kept by your email company, like BT, Sky or Gmail. Your computer and your phone each show you a copy of the same email. So if your old email program stops working, your email is still there. A new program shows it again. But some older programs, like Outlook Express, were often set up to move email onto one computer. Then it&rsquo;s only on that PC. Your phone can&rsquo;t see it, and if the PC fails, it can be lost. Not sure which you have? Ring us before you change anything.</p></details>
       </div>
       <script>(function(){var f=document.querySelector("[data-elv]");if(!f)return;var v=f.querySelector("video"),b=f.querySelector(".elv-play");v.controls=false;b.addEventListener("click",function(){f.classList.add("on");v.controls=true;v.play();});v.addEventListener("play",function(){f.classList.add("on");});})();</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://365techies.co.uk/virgin-media-email-moving-to-junara/#email-lives", "name": "Where does your email actually live?", "description": "A 42-second animated explainer from 365 Techies: your email is usually kept by your email company and your computer and phone show a copy, so it survives a broken email program; the older POP setting moved it onto one PC instead.", "thumbnailUrl": ["https://365techies.co.uk/images/where-email-lives-poster-v2.jpg"], "uploadDate": "2026-10-11", "duration": "PT42S", "contentUrl": "https://365techies.co.uk/images/where-email-lives-v2.mp4", "embedUrl": "https://365techies.co.uk/virgin-media-email-moving-to-junara/#email-lives", "inLanguage": "en-GB", "publisher": {"@id": "https://365techies.co.uk/#business"}}</script>
+      <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://365techies.co.uk/virgin-media-email-moving-to-junara/#email-lives",
+  "name": "Where does your email actually live?",
+  "description": "A 42-second animated explainer from 365 Techies: your email is usually kept by your email company and your computer and phone show a copy, so it survives a broken email program; the older POP setting moved it onto one PC instead.",
+  "thumbnailUrl": [
+    "https://365techies.co.uk/images/where-email-lives-poster-v2.jpg"
+  ],
+  "uploadDate": "2026-10-11",
+  "duration": "PT42S",
+  "contentUrl": "https://365techies.co.uk/images/where-email-lives-v2.mp4",
+  "embedUrl": "https://365techies.co.uk/virgin-media-email-moving-to-junara/#email-lives",
+  "inLanguage": "en-GB",
+  "publisher": {
+    "@id": "https://365techies.co.uk/#business"
+  }
+}</script>
     </section>
 
 
@@ -1222,7 +1250,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">THE DEADLINE</p>
         <h2 class="section-title" data-title>Your deadline, and what happens if you miss it<span class="title-underline"></span></h2>
-<p>Virgin gives everyone <strong>at least 45 days</strong> from its first email to decide. Miss that date and:</p><ul><li>the mailbox is <strong>suspended</strong>: Outlook and your phone start showing send and receive errors, though you can still see the mail already there;</li><li>you then have <strong>120 more days</strong> to sign up with Junara and reactivate it;</li><li>after that it is <strong>deleted permanently</strong>, and Virgin says a deleted mailbox cannot be recovered.</li></ul><p>If you want the mail rather than the address, copy it out while the account is fully open. It is quicker and far less fiddly than working against a suspended mailbox. If yours is already suspended and you need to get into it, Virgin&rsquo;s help pages say to ring Virgin on 0345 454 1111 and ask for it to be unsuspended for a while.</p>
+<p>Virgin gives everyone <strong>at least 45 days</strong> from its first email to decide. Miss that date and:</p><ul><li>the mailbox is <strong>suspended</strong>: Outlook and your phone start showing send and receive errors, though you can still see the mail already there;</li><li>you then have <strong>120 more days</strong> to sign up with Junara and reactivate it;</li><li>after that it is <strong>deleted permanently</strong>, and Virgin says a deleted mailbox cannot be recovered.</li></ul><p>If you want the mail rather than the address, copy it out while the account is fully open. It is quicker and far less fiddly than working against a suspended mailbox. If yours is already suspended and you need to get into it, Virgin&rsquo;s help pages say to ring Virgin on 0345&nbsp;454&nbsp;1111 and ask for it to be unsuspended for a while.</p>
       </div>
     </section>
     <section id="s5" class="section" aria-label="Keep it with Junara, or move to Gmail?">
@@ -1236,14 +1264,14 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">SCAMS</p>
         <h2 class="section-title" data-title>Fake &lsquo;Junara&rsquo; emails, and how to tell<span class="title-underline"></span></h2>
-<p>A change that touches every Virgin email address, with a deadline attached, is exactly what scammers wait for. Expect fake &lsquo;your email is closing, pay now&rsquo; messages.</p><ul><li>Virgin says its emails about the change contain <strong>no clickable sign-up link</strong> and never ask for personal or payment details.</li><li>Junara says to manage payments only through your Junara account, and <strong>never to pay by phone or through an unexpected email link</strong>.</li><li>If you decide to sign up, <strong>type junara.com into your browser yourself</strong> rather than clicking anything in an email.</li><li>A message that rushes you (&lsquo;act within 24 hours&rsquo;), asks for card details or asks for your password is not genuine.</li></ul><p>Not sure about a message? Don&rsquo;t click. Ring us on <strong>01202 775566</strong> first.</p>
+<p>A change that touches every Virgin email address, with a deadline attached, is exactly what scammers wait for. Expect fake &lsquo;your email is closing, pay now&rsquo; messages.</p><ul><li>Virgin says its emails about the change contain <strong>no clickable sign-up link</strong> and never ask for personal or payment details.</li><li>Junara says to manage payments only through your Junara account, and <strong>never to pay by phone or through an unexpected email link</strong>.</li><li>If you decide to sign up, <strong>type junara.com into your browser yourself</strong> rather than clicking anything in an email.</li><li>A message that rushes you (&lsquo;act within 24 hours&rsquo;), asks for card details or asks for your password is not genuine.</li></ul><p>Not sure about a message? Don&rsquo;t click. Ring us on <strong>01202&nbsp;775566</strong> first.</p>
       </div>
     </section>
     <section id="s7" class="section" aria-label="Left Virgin Media, or about to? What happens to your email">
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">LEFT VIRGIN MEDIA</p>
         <h2 class="section-title" data-title>Left Virgin Media, or about to? What happens to your email<span class="title-underline"></span></h2>
-<p><strong>The short answer:</strong> the address can carry on, but not for free. If you no longer have Virgin broadband, TV or a landline, there is no free year: Virgin Media O2 says former customers &ldquo;will need to sign up to a standard plan with Junara&rdquo; to keep the address. That is a bill for each mailbox from the start, so this is the group it is worth sorting now for, not next year.</p><p><strong>How long you have.</strong> Go by the date in the email Virgin sent you: at least 45 days from its first email, then the mailbox is suspended, then 120 more days before it is deleted for good. One caution. An older Virgin help page, which never mentions Junara, says email accounts are usually closed within 90 days of your broadband being disconnected (<a href="https://www.virginmedia.com/help/broadband/email-account-closure" rel="noopener" target="_blank">Virgin Media: email account closure</a>). The two do not agree, and Virgin has not said which applies to someone who has just left, so don&rsquo;t count on either window. Copy your email out while you can still sign in.</p><p><strong>Don&rsquo;t expect Virgin to help.</strong> The same page says that without an active Virgin TV, broadband or landline account, its agents won&rsquo;t be able to help you. So anything you need from the mailbox has to be something you, or we, can reach.</p><p><strong>Your three choices, and what each costs:</strong></p><ul><li><strong>Pay Junara and keep the address.</strong> A monthly or yearly plan for each mailbox, with the price shown in the sign-up. Users have reported &pound;59 to &pound;99 a year per mailbox; neither company has confirmed it (<a href="#s3">what Junara costs</a>).</li><li><strong>Move to free Gmail yourself.</strong> Nothing to pay, this year or any other. <a href="/move-virgin-media-email-to-gmail/">The step-by-step guide</a>, or <a href="/virgin-email-mover/">our free app</a> on a Windows PC.</li><li><strong>Have us move it.</strong> &pound;60 per address, once, on any device, and you pay when it&rsquo;s finished. <a href="/move-virgin-media-email-to-gmail/#s12">Every way of moving it, with its cost</a>.</li></ul><p><strong>About to leave Virgin? Do it in this order.</strong></p><ol><li><strong>Sort the email before you cancel.</strong> Either copy it into Gmail, or sign up with Junara and wait for Junara&rsquo;s email saying the transfer is complete. Cancel first and you are working against the clock with no one at Virgin to ring.</li><li><strong>Check your Virgin login.</strong> If you sign in to My Virgin Media with the Virgin email address itself, change that login to another address first (<a href="#s2">the trap in section 2</a>).</li><li><strong>Switch on forwarding</strong> to the new address in Virgin&rsquo;s webmail. Virgin says it carries on while a mailbox is suspended and stops when the mailbox is deleted (<a href="/move-virgin-media-email-to-gmail/#s11">how to set it up</a>).</li><li><strong>Tell the people and companies that matter</strong>: bank, pension, GP, HMRC, family. <a href="/change-your-email-address-everywhere/">A checklist for changing your address everywhere</a>.</li></ol><p><strong>Signed up with Junara for the free year, and now leaving?</strong> Neither Virgin nor Junara says what happens to the free period if you stop being a Virgin customer part-way through. Ask Junara before you cancel, and keep the answer.</p><p><strong>Already left, and can&rsquo;t get into the My Virgin Media app?</strong> That is where the code for email programs is made, so being locked out of it stops most ways of copying a mailbox. It doesn&rsquo;t stop ours: if you can still read your email at mail.virginmedia.com on a Windows PC, we can still move it. Text <a href="sms:+447520615332">07520 615332</a> before you try anything else.</p><p style="font-size:.85rem;color:var(--muted)">Sources: Virgin Media O2, <a href="https://news.virginmediao2.co.uk/helping-customers-understand-upcoming-changes-to-their-virgin-media-email-services/" rel="noopener" target="_blank">announcement of 9 September 2026</a>; Virgin Media, <a href="https://www.virginmedia.com/help/email-1/email-service-change" rel="noopener" target="_blank">email service change</a> and <a href="https://www.virginmedia.com/help/broadband/email-account-closure" rel="noopener" target="_blank">email account closure</a>. Read 19 December 2026.</p>
+<p><strong>The short answer:</strong> the address can carry on, but not for free. If you no longer have Virgin broadband, TV or a landline, there is no free year: Virgin Media O2 says former customers &ldquo;will need to sign up to a standard plan with Junara&rdquo; to keep the address. That is a bill for each mailbox from the start, so this is the group it is worth sorting now for, not next year.</p><p><strong>How long you have.</strong> Go by the date in the email Virgin sent you: at least 45 days from its first email, then the mailbox is suspended, then 120 more days before it is deleted for good. One caution. An older Virgin help page, which never mentions Junara, says email accounts are usually closed within 90 days of your broadband being disconnected (<a href="https://www.virginmedia.com/help/broadband/email-account-closure" rel="noopener" target="_blank">Virgin Media: email account closure</a>). The two do not agree, and Virgin has not said which applies to someone who has just left, so don&rsquo;t count on either window. Copy your email out while you can still sign in.</p><p><strong>Don&rsquo;t expect Virgin to help.</strong> The same page says that without an active Virgin TV, broadband or landline account, its agents won&rsquo;t be able to help you. So anything you need from the mailbox has to be something you, or we, can reach.</p><p><strong>Your three choices, and what each costs:</strong></p><ul><li><strong>Pay Junara and keep the address.</strong> A monthly or yearly plan for each mailbox, with the price shown in the sign-up. Users have reported &pound;59 to &pound;99 a year per mailbox; neither company has confirmed it (<a href="#s3">what Junara costs</a>).</li><li><strong>Move to free Gmail yourself.</strong> Nothing to pay, this year or any other. <a href="/move-virgin-media-email-to-gmail/">The step-by-step guide</a>, or <a href="/virgin-email-mover/">our free app</a> on a Windows PC.</li><li><strong>Have us move it.</strong> &pound;60 per address, once, on any device, and you pay when it&rsquo;s finished. <a href="/move-virgin-media-email-to-gmail/#s12">Every way of moving it, with its cost</a>.</li></ul><p><strong>About to leave Virgin? Do it in this order.</strong></p><ol><li><strong>Sort the email before you cancel.</strong> Either copy it into Gmail, or sign up with Junara and wait for Junara&rsquo;s email saying the transfer is complete. Cancel first and you are working against the clock with no one at Virgin to ring.</li><li><strong>Check your Virgin login.</strong> If you sign in to My Virgin Media with the Virgin email address itself, change that login to another address first (<a href="#s2">the trap in section 2</a>).</li><li><strong>Switch on forwarding</strong> to the new address in Virgin&rsquo;s webmail. Virgin says it carries on while a mailbox is suspended and stops when the mailbox is deleted (<a href="/move-virgin-media-email-to-gmail/#s11">how to set it up</a>).</li><li><strong>Tell the people and companies that matter</strong>: bank, pension, GP, HMRC, family. <a href="/change-your-email-address-everywhere/">A checklist for changing your address everywhere</a>.</li></ol><p><strong>Signed up with Junara for the free year, and now leaving?</strong> Neither Virgin nor Junara says what happens to the free period if you stop being a Virgin customer part-way through. Ask Junara before you cancel, and keep the answer.</p><p><strong>Already left, and can&rsquo;t get into the My Virgin Media app?</strong> That is where the code for email programs is made, so being locked out of it stops most ways of copying a mailbox. It doesn&rsquo;t stop ours: if you can still read your email at mail.virginmedia.com on a Windows PC, we can still move it. Text <a href="sms:+447520615332">07520&nbsp;615332</a> before you try anything else.</p><p style="font-size:.85rem;color:var(--muted)">Sources: Virgin Media O2, <a href="https://news.virginmediao2.co.uk/helping-customers-understand-upcoming-changes-to-their-virgin-media-email-services/" rel="noopener" target="_blank">announcement of 9 September 2026</a>; Virgin Media, <a href="https://www.virginmedia.com/help/email-1/email-service-change" rel="noopener" target="_blank">email service change</a> and <a href="https://www.virginmedia.com/help/broadband/email-account-closure" rel="noopener" target="_blank">email account closure</a>. Read 19 December 2026.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -1254,7 +1282,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -1318,7 +1346,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Can you move my Virgin email to Gmail for me?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Yes. We copy every message and folder into Gmail, set up forwarding while the old address still works, and check it on your computer and phone, remotely while you watch. We can do it even if Virgin won&rsquo;t give you an app password, with our own 365 Mail Mover. It costs &pound;60 per email address, agreed before we start, and it includes a full service of your computer with a written report on its health. Call 01202 775566.</p></div>
+          <div class="faq__ans"><p>Yes. We copy every message and folder into Gmail, set up forwarding while the old address still works, and check it on your computer and phone, remotely while you watch. We can do it even if Virgin won&rsquo;t give you an app password, with our own 365 Mail Mover. It costs &pound;60 per email address, agreed before we start, and it includes a full service of your computer with a written report on its health. Call 01202&nbsp;775566.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>I have left Virgin Media. Do I still get the free year with Junara?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1338,7 +1366,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Who are 365 Techies, and is it safe to give you my email codes?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>365 Techies Limited is a registered UK company, number 11073501, family-run since 1995, and people answer the phone on 01202 775566, Monday to Friday, 9 to 5. We never ask for your Virgin or Google password. The codes we use are app passwords: they only work in email programs, they can&rsquo;t sign in to your accounts or change anything, and you cancel both when the move is done. Your Virgin code is never saved, and nothing in your Virgin mailbox is deleted, moved or marked as read. You pay when the move is finished.</p></div>
+          <div class="faq__ans"><p>365 Techies Limited is a registered UK company, number 11073501, family-run since 1995, and people answer the phone on 01202&nbsp;775566, Monday to Friday, 9 to 5. We never ask for your Virgin or Google password. The codes we use are app passwords: they only work in email programs, they can&rsquo;t sign in to your accounts or change anything, and you cancel both when the move is done. Your Virgin code is never saved, and nothing in your Virgin mailbox is deleted, moved or marked as read. You pay when the move is finished.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>What happens to my Virgin Media email address when I leave Virgin Media?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1350,7 +1378,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Will Virgin Media help me with my email after I have left?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Don&rsquo;t count on it. Virgin&rsquo;s email account closure page says that without an active Virgin TV, broadband or landline account, its agents won&rsquo;t be able to help. That is a good reason to move your email, or sign up with Junara, before you cancel. If you have already left and are stuck, text us on 07520 615332: if you can still read your email at mail.virginmedia.com on a Windows PC, we can still move it.</p></div>
+          <div class="faq__ans"><p>Don&rsquo;t count on it. Virgin&rsquo;s email account closure page says that without an active Virgin TV, broadband or landline account, its agents won&rsquo;t be able to help. That is a good reason to move your email, or sign up with Junara, before you cancel. If you have already left and are stuck, text us on 07520&nbsp;615332: if you can still read your email at mail.virginmedia.com on a Windows PC, we can still move it.</p></div>
         </details>
         </div>
       </div>
@@ -1369,7 +1397,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
               <li>Every message and folder into Gmail</li>
               <li>A full PC service and written report included</li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202 775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
           </div>
           <div class="dpan__col hp-c-care">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span>Stop it happening again</p>
@@ -1630,8 +1658,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1686,7 +1714,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

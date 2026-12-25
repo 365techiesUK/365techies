@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -521,7 +527,7 @@
           "@type": "HowToStep",
           "position": 2,
           "name": "Open the file",
-          "text": "It installs in a few seconds and needs no administrator password. It adds a Start menu entry, a desktop icon if you like, and Techies PDF to the &ldquo;Open with&rdquo; list for PDF files. It doesn&rsquo;t change your usual PDF program."
+          "text": "It installs in a few seconds and needs no administrator password. It adds a Start menu entry, a desktop icon if you like, and Techies PDF to the “Open with” list for PDF files. It doesn’t change your usual PDF program."
         },
         {
           "@type": "HowToStep",
@@ -540,7 +546,7 @@
           "name": "Is Techies PDF really free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The program costs nothing: no trial, no adverts, no watermark on what you save, no daily limit and no account to make with us. If you&rsquo;d like us to set it up or sort out a problem, that&rsquo;s a paid job (remote jobs, usually &pound;60), and we agree the price with you before we start."
+            "text": "Yes. The program costs nothing: no trial, no adverts, no watermark on what you save, no daily limit and no account to make with us. If you’d like us to set it up or sort out a problem, that’s a paid job (remote jobs, usually £60), and we agree the price with you before we start."
           }
         },
         {
@@ -556,7 +562,7 @@
           "name": "Can I change the words in a PDF for free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, with Techies PDF&rsquo;s <strong>Change the words in a PDF</strong>: drag a box over the wrong words and type the right ones, then save a copy. The old words are covered over, not taken out: they&rsquo;re still inside the file, so never use it to hide private details. To reword a whole letter, it&rsquo;s better to turn it into a Word document, change it there and make a new PDF."
+            "text": "Yes, with Techies PDF’s Change the words in a PDF: drag a box over the wrong words and type the right ones, then save a copy. The old words are covered over, not taken out: they’re still inside the file, so never use it to hide private details. To reword a whole letter, it’s better to turn it into a Word document, change it there and make a new PDF."
           }
         },
         {
@@ -564,7 +570,7 @@
           "name": "How do I turn a PDF into Word for free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open Techies PDF, choose <strong>Turn a PDF into a Word document</strong>, choose the PDF and press <strong>Save as a Word document</strong>. You get its words, a line for each line and a page for each page, ready to change. The layout, pictures and fonts aren&rsquo;t kept. Nothing is uploaded: it all happens on your computer."
+            "text": "Open Techies PDF, choose Turn a PDF into a Word document, choose the PDF and press Save as a Word document. You get its words, a line for each line and a page for each page, ready to change. The layout, pictures and fonts aren’t kept. Nothing is uploaded: it all happens on your computer."
           }
         },
         {
@@ -572,7 +578,7 @@
           "name": "Can it read the words in a scanned PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. If a page is a picture of words, <strong>Copy the words out of a PDF</strong> offers to read it with Windows&rsquo; own text reader, on your computer. Then you can copy the words, save them, put them in Word, or save a copy of the PDF that can be searched. Check names and numbers afterwards: reading a picture isn&rsquo;t perfect."
+            "text": "Yes. If a page is a picture of words, Copy the words out of a PDF offers to read it with Windows’ own text reader, on your computer. Then you can copy the words, save them, put them in Word, or save a copy of the PDF that can be searched. Check names and numbers afterwards: reading a picture isn’t perfect."
           }
         },
         {
@@ -580,7 +586,7 @@
           "name": "How do I sign a PDF on Windows?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open the PDF in Techies PDF, press <strong>Add or edit signatures</strong> at the top right, and type your name in a handwriting style, draw it, or use a photo of your signature. Place it on the line, resize it if you need to, and press <strong>Save</strong>. It&rsquo;s a picture of your signature, which is accepted for most everyday forms; some documents, like a will, must be signed on paper."
+            "text": "Open the PDF in Techies PDF, press Add or edit signatures at the top right, and type your name in a handwriting style, draw it, or use a photo of your signature. Place it on the line, resize it if you need to, and press Save. It’s a picture of your signature, which is accepted for most everyday forms; some documents, like a will, must be signed on paper."
           }
         },
         {
@@ -588,7 +594,7 @@
           "name": "How do I fill in a PDF form?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open it in Techies PDF and click in its boxes to type, and tick its tick boxes. Then press <strong>Save</strong>. If the form has no boxes (a scan, for example), press <strong>Text</strong> and click where the words should go."
+            "text": "Open it in Techies PDF and click in its boxes to type, and tick its tick boxes. Then press Save. If the form has no boxes (a scan, for example), press Text and click where the words should go."
           }
         },
         {
@@ -596,7 +602,7 @@
           "name": "How do I merge or combine PDF files into one?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choose <strong>Join PDFs together</strong>, pick the PDFs (or drop them onto the window), put them in order with the arrows and press <strong>Join them into one PDF</strong>. You choose where the new PDF is saved, and the ones you started with aren&rsquo;t changed."
+            "text": "Choose Join PDFs together, pick the PDFs (or drop them onto the window), put them in order with the arrows and press Join them into one PDF. You choose where the new PDF is saved, and the ones you started with aren’t changed."
           }
         },
         {
@@ -604,7 +610,7 @@
           "name": "How do I compress a PDF to make it smaller for email?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choose <strong>Make a PDF smaller for email</strong>, pick the PDF and press <strong>Make it smaller</strong>. Start with <strong>Good for email</strong>; if it&rsquo;s still too big, try <strong>Smaller</strong> or <strong>Smallest</strong>. It works by making the pictures in the PDF smaller, so PDFs of photos and scans come down the most."
+            "text": "Choose Make a PDF smaller for email, pick the PDF and press Make it smaller. Start with Good for email; if it’s still too big, try Smaller or Smallest. It works by making the pictures in the PDF smaller, so PDFs of photos and scans come down the most."
           }
         },
         {
@@ -612,7 +618,7 @@
           "name": "How do I rotate a page in a PDF and save it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choose <strong>Turn, move or take out pages</strong>, pick the PDF, press the round arrow under the page until it&rsquo;s the right way up, then press <strong>Save the PDF</strong>."
+            "text": "Choose Turn, move or take out pages, pick the PDF, press the round arrow under the page until it’s the right way up, then press Save the PDF."
           }
         },
         {
@@ -620,7 +626,7 @@
           "name": "How do I split a PDF into separate pages?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choose <strong>Take pages out into a new PDF</strong> and pick the PDF. Type the pages you want, like <strong>1-3, 5</strong>, and press <strong>Save these pages</strong> to save them as a new PDF. To split every page into its own PDF, use <strong>Make a PDF for every page</strong> underneath. The PDF you started with isn&rsquo;t changed."
+            "text": "Choose Take pages out into a new PDF and pick the PDF. Type the pages you want, like 1-3, 5, and press Save these pages to save them as a new PDF. To split every page into its own PDF, use Make a PDF for every page underneath. The PDF you started with isn’t changed."
           }
         },
         {
@@ -628,7 +634,7 @@
           "name": "How do I turn photos into a PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choose <strong>Turn photos into a PDF</strong>, pick the photos, put them in order and press <strong>Make the PDF</strong>. Each photo goes on its own page, the right way up, on A4 or at the photo&rsquo;s own size. iPhone (HEIC) photos need turning into JPG first."
+            "text": "Choose Turn photos into a PDF, pick the photos, put them in order and press Make the PDF. Each photo goes on its own page, the right way up, on A4 or at the photo’s own size. iPhone (HEIC) photos need turning into JPG first."
           }
         },
         {
@@ -636,7 +642,7 @@
           "name": "How do I remove a password from a PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If you know the password: choose <strong>Put a password on or take one off</strong>, pick the PDF, type its password and press <strong>Take the password off</strong>. A copy is saved that opens without asking. Techies PDF can&rsquo;t remove a password you don&rsquo;t know, and no honest program can."
+            "text": "If you know the password: choose Put a password on or take one off, pick the PDF, type its password and press Take the password off. A copy is saved that opens without asking. Techies PDF can’t remove a password you don’t know, and no honest program can."
           }
         },
         {
@@ -644,7 +650,7 @@
           "name": "Can I edit the text in a PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not the words that are already there: Techies PDF adds text, signatures, highlights and drawings on top, and fills in forms. To change the wording, edit the document the PDF was made from and save it as a PDF again (Techies One&rsquo;s Letters can save letters as PDFs)."
+            "text": "Not the words that are already there: Techies PDF adds text, signatures, highlights and drawings on top, and fills in forms. To change the wording, edit the document the PDF was made from and save it as a PDF again (Techies One’s Letters can save letters as PDFs)."
           }
         },
         {
@@ -652,7 +658,7 @@
           "name": "Do I need Adobe Acrobat to fill in or sign a PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Techies PDF fills in and signs PDFs for free, and joins, shrinks and rearranges them too. You&rsquo;d only need a paid PDF program for things Techies PDF doesn&rsquo;t do yet, such as changing a PDF&rsquo;s own words or turning a scan into words you can copy."
+            "text": "No. Techies PDF fills in and signs PDFs for free, and joins, shrinks and rearranges them too. You’d only need a paid PDF program for things Techies PDF doesn’t do yet, such as changing a PDF’s own words or turning a scan into words you can copy."
           }
         },
         {
@@ -660,7 +666,7 @@
           "name": "Does Techies PDF upload my documents?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Everything happens on your own PC. Your PDFs aren&rsquo;t sent to 365 Techies or anyone else, and the program doesn&rsquo;t check in with us at all."
+            "text": "No. Everything happens on your own PC. Your PDFs aren’t sent to 365 Techies or anyone else, and the program doesn’t check in with us at all."
           }
         },
         {
@@ -668,7 +674,7 @@
           "name": "Does Techies PDF work offline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Once it&rsquo;s installed it works without the internet: signing, joining, splitting, compressing and every other job happens on your PC. You only need the internet to download it."
+            "text": "Yes. Once it’s installed it works without the internet: signing, joining, splitting, compressing and every other job happens on your PC. You only need the internet to download it."
           }
         },
         {
@@ -676,14 +682,13 @@
           "name": "Does it work on a Mac, iPad or phone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, it&rsquo;s for Windows 10 and 11 (64-bit) PCs only."
+            "text": "No, it’s for Windows 10 and 11 (64-bit) PCs only."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -721,8 +726,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -815,7 +820,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -951,7 +956,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -1036,11 +1041,11 @@
           <div class="page-hero__cta">
             <a href="#download" class="button primary button--lg">Download it free</a>
             <a class="ms-store-badge tpp-hero-store" href="https://apps.microsoft.com/detail/XPDLXSHHH42Q88?mode=direct" aria-label="Download Techies PDF from the Microsoft Store"><img src="/images/ms-store-badge-en-gb-dark.svg" alt="Download from the Microsoft Store" width="161" height="44"></a>
-            <a href="tel:+441202775566" class="button secondary button--lg">Rather we set it up? 01202 775566</a>
+            <a href="tel:+441202775566" class="button secondary button--lg">Rather we set it up? 01202&nbsp;775566</a>
           </div>
           <p style="margin:0 0 .9rem"><a class="ytw" href="https://www.youtube.com/watch?v=Jd0PrHSWJQc" target="_blank" rel="noopener" data-ytw="Jd0PrHSWJQc" data-ytw-shape="wide" data-ytw-title="Free PDF Editor for Windows 11: Sign, Merge, Split &amp; Compress PDFs (YouTube)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ff0033"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg><span>Watch the 3-minute how-to: every job, start to finish</span></a><style>.ytw{display:inline-flex;align-items:center;gap:.55rem;max-width:100%;box-sizing:border-box;margin:.65rem 0 0;padding:.45rem 1rem .45rem .5rem;border-radius:999px;border:1px solid rgba(29,151,227,.55);background:rgba(29,151,227,.12);color:inherit;font-weight:700;font-size:.9rem;line-height:1.3;text-decoration:none;transition:background .2s ease,border-color .2s ease}/*LT*/:where(html[data-theme="light"]) .ytw{border:1px solid rgba(23,124,187,.55);background:rgba(23,124,187,.12)}/*TL*/.ytw[hidden]{display:none!important}.ytw svg{width:1.6rem;height:1.6rem;flex:none}.ytw:hover,.ytw:focus-visible{background:rgba(29,151,227,.26);border-color:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw:hover,:where(html[data-theme="light"]) .ytw:focus-visible{background:rgba(23,124,187,.26);border-color:#177cbb}/*TL*/.ytw-dlg{padding:0;border:0;border-radius:16px;background:#060c1c;max-width:none;max-height:none;overflow:visible}/*LT*/:where(html[data-theme="light"]) .ytw-dlg{background:#f8fafd}/*TL*/.ytw-dlg::backdrop{background:rgba(2,6,16,.84)}/*LT*/:where(html[data-theme="light"]) .ytw-dlg::backdrop{background:rgba(251,252,254,.84)}/*TL*/.ytw-dlg__v{border-radius:16px;overflow:hidden;background:#060c1c}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__v{background:#f8fafd}/*TL*/.ytw-dlg__v--tall{width:min(92vw,calc(86vh * 9 / 16),506px);aspect-ratio:9/16}.ytw-dlg__v--wide{width:min(94vw,calc(84vh * 16 / 9),1100px);aspect-ratio:16/9}.ytw-dlg__v iframe{display:block;width:100%;height:100%;border:0}.ytw-dlg__x{position:absolute;top:-.7rem;right:-.7rem;z-index:1;width:2.75rem;height:2.75rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:#0b1430;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x{border:1.5px solid rgba(10,16,31,.4);background:#f3f7fb;color:#152242}/*TL*/.ytw-dlg__x:hover,.ytw-dlg__x:focus-visible{background:#1d97e3}/*LT*/:where(html[data-theme="light"]) .ytw-dlg__x:hover,:where(html[data-theme="light"]) .ytw-dlg__x:focus-visible{background:#177cbb}/*TL*/</style><script>(function(){if(window.__ytw)return;window.__ytw=1;function go(){var now=Date.now();document.querySelectorAll("a[data-ytw]").forEach(function(a){var l=a.getAttribute("data-ytw-live");if(l&&now<Date.parse(l))return;a.hidden=false;a.addEventListener("click",function(e){var d=dlg();if(!d.showModal)return;e.preventDefault();play(d,a);});});}function dlg(){var d=document.getElementById("ytwdlg");if(d)return d;d=document.createElement("dialog");d.id="ytwdlg";d.className="ytw-dlg";d.setAttribute("aria-label","Video");d.innerHTML='<button type="button" class="ytw-dlg__x" aria-label="Close the video">&times;</button><div class="ytw-dlg__v"></div>';document.body.appendChild(d);if(!d.showModal)return d;d.querySelector(".ytw-dlg__x").addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});d.addEventListener("close",function(){d.querySelector(".ytw-dlg__v").innerHTML="";});return d;}function play(d,a){var v=d.querySelector(".ytw-dlg__v"),id=a.getAttribute("data-ytw"),i=document.createElement("iframe");v.className="ytw-dlg__v ytw-dlg__v--"+(a.getAttribute("data-ytw-shape")||"wide");i.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";i.title=a.getAttribute("data-ytw-title");i.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture");i.setAttribute("allowfullscreen","");v.innerHTML="";v.appendChild(i);d.showModal();}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script></p>
           <a class="dh-rating" href="/reviews/"><span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>Our firm is rated 4.9 on Google</strong></span><span>365 Techies &middot; family-run since 1995</span></a>
-          <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</p>
+          <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 12 November 2026</span></p>
         </div>
         <figure style="margin:0">
           <div class="tpp-shot"><img src="/images/tpdf-sign-v1-720.webp" srcset="/images/tpdf-sign-v1-720.webp 720w, /images/tpdf-sign-v1-1440.webp 1440w" sizes="(max-width:880px) 100vw, 640px" width="1440" height="1029" alt="Techies PDF with a club membership form filled in on screen: name, address, phone, email, a ticked box, the date and a signature on the signature line, with Save as, Save a copy and Print at the top (a made-up sample)" decoding="async"></div>
@@ -1054,7 +1059,7 @@
           <li class="hp-c-care"><b>&pound;0</b><span>for the program, with no adverts or watermark</span></li>
           <li class="hp-c-fix"><b>On your PC</b><span>your PDFs are never uploaded, to us or anyone</span></li>
           <li class="hp-c-buy"><b>Signed</b><span>by 365 Techies Ltd, checked by Windows</span></li>
-          <li class="hp-c-biz"><b>A person</b><span>to ring: 01202 775566, Mon to Fri 9 to 5; any paid work is priced first</span></li>
+          <li class="hp-c-biz"><b>A person</b><span>to ring: 01202&nbsp;775566, Mon to Fri 9 to 5; any paid work is priced first</span></li>
         </ul>
       </div>
     </section>
@@ -1067,7 +1072,7 @@
           <div class="tpp-btns">
             <a class="button primary button--lg" href="/downloads/tpdf/TechiesPDF-Setup-0.2.0.exe" download>Download Techies PDF (Windows)</a>
             <a class="ms-store-badge" href="https://apps.microsoft.com/detail/XPDLXSHHH42Q88?mode=direct" aria-label="Download from the Microsoft Store"><img src="/images/ms-store-badge-en-gb-dark.svg" alt="Download from the Microsoft Store" width="161" height="44" loading="lazy"></a>
-            <a class="button secondary button--lg" href="tel:+441202775566">Rather we set it up? 01202 775566</a>
+            <a class="button secondary button--lg" href="tel:+441202775566">Rather we set it up? 01202&nbsp;775566</a>
           </div>
           <p class="tpp-meta mono">FOR WINDOWS 10 AND 11 (64-BIT)<span class="tpv"> &middot; VERSION 0.2.0 &middot; 22 MB</span> &middot; DIGITALLY SIGNED BY 365 TECHIES LTD &middot; NOT FOR MAC, IPHONE OR ANDROID</p>
           <ol class="tpp-steps"><li><strong>1. Download it.</strong> Press the Download button. The file is called TechiesPDF-Setup-0.2.0.exe and is signed by 365 Techies Ltd.</li><li><strong>2. Open the file.</strong> It installs in a few seconds and needs no administrator password. It adds a Start menu entry, a desktop icon if you like, and Techies PDF to the &ldquo;Open with&rdquo; list for PDF files. It doesn&rsquo;t change your usual PDF program.</li><li><strong>3. Open a PDF, or choose a job.</strong> Press <strong>Open a PDF</strong> (or drop one onto the window) to read, fill in or sign it, or pick a job such as <strong>Join PDFs together</strong> or <strong>Make a PDF smaller for email</strong>. To open a PDF straight into Techies PDF, right-click it and choose <strong>Open with</strong>.</li></ol>
@@ -1258,7 +1263,7 @@
           <div>
             <p class="eyebrow mono">IT KEEPS GETTING BETTER</p>
             <h2 id="tpp-new">Built by us, improved on request</h2>
-            <p style="line-height:1.6">Techies PDF is made and looked after by 365 Techies in Dorset, and it grows with what people ask for, as our other programs have. Want it to do something it doesn&rsquo;t? Ring 01202 775566 or <a href="/contact/">send us a message</a>. New versions are put on this page.</p>
+            <p style="line-height:1.6">Techies PDF is made and looked after by 365 Techies in Dorset, and it grows with what people ask for, as our other programs have. Want it to do something it doesn&rsquo;t? Ring 01202&nbsp;775566 or <a href="/contact/">send us a message</a>. New versions are put on this page.</p>
           </div>
           <div class="tpp-card">
             <h3>What&rsquo;s in it</h3>
@@ -1272,7 +1277,7 @@
       <div class="wrap tpp-wrap">
         <p class="eyebrow mono">WHO MAKES IT</p>
         <h2 id="tpp-who">Who makes Techies PDF?</h2>
-        <p style="max-width:52rem;line-height:1.6">365 Techies Ltd, a family-run IT support firm looking after homes and small businesses in Bournemouth, Christchurch and Poole since 1995. We also make <a href="/free-pc-health-check/">365 PC Manager</a>, a free health check for Windows PCs, and <a href="/techies-one-mail/">Techies One</a>, a free program for email, photos, letters and sums. Techies PDF shows PDFs with Mozilla&rsquo;s open-source PDF.js, the same engine Firefox uses. Ring 01202 775566, Monday to Friday, 9am to 5pm, or read <a href="/about/">more about us</a>.</p>
+        <p style="max-width:52rem;line-height:1.6">365 Techies Ltd, a family-run IT support firm looking after homes and small businesses in Bournemouth, Christchurch and Poole since 1995. We also make <a href="/free-pc-health-check/">365 PC Manager</a>, a free health check for Windows PCs, and <a href="/techies-one-mail/">Techies One</a>, a free program for email, photos, letters and sums. Techies PDF shows PDFs with Mozilla&rsquo;s open-source PDF.js, the same engine Firefox uses. Ring 01202&nbsp;775566, Monday to Friday, 9am to 5pm, or read <a href="/about/">more about us</a>.</p>
       </div>
     </section>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
@@ -1360,10 +1365,10 @@
         <h2 data-title>Rather we set it up for you?<span class="title-underline title-underline--center"></span></h2>
         <p class="lede lede--center" data-reveal>We can install Techies PDF and show you round, over the phone or on a visit. It&rsquo;s a paid job, usually &pound;60 remotely, and we agree the price before we start.</p>
         <div class="hero-buttons hero-buttons--center" data-reveal>
-          <a href="tel:+441202775566" class="button primary button--lg">Call 01202 775566</a>
+          <a href="tel:+441202775566" class="button primary button--lg">Call 01202&nbsp;775566</a>
           <a href="/contact/" class="button secondary button--lg">Send us a message</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
     <section class="section tpp" aria-label="Trademarks">
@@ -1610,8 +1615,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1666,7 +1671,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

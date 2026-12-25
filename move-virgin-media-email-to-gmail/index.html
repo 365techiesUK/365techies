@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -273,7 +279,7 @@
       "@id": "https://365techies.co.uk/move-virgin-media-email-to-gmail/#webpage",
       "url": "https://365techies.co.uk/move-virgin-media-email-to-gmail/",
       "name": "Move Virgin Media Email to Gmail",
-      "description": "Moving your Virgin Media, ntlworld or blueyonder email to Gmail before your mailbox closes? Here's the safe, folder-keeping way to do it, or let us do it for you, even if Virgin won&rsquo;t give you an app password.",
+      "description": "Moving your Virgin Media, ntlworld or blueyonder email to Gmail before your mailbox closes? Here's the safe, folder-keeping way to do it, or let us do it for you, even if Virgin won’t give you an app password.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://365techies.co.uk/#website"
@@ -288,18 +294,24 @@
         "@type": "ImageObject",
         "url": "https://365techies.co.uk/og-image.jpg"
       },
-      "dateModified": "2026-12-19"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "Service",
       "@id": "https://365techies.co.uk/move-virgin-media-email-to-gmail/#service",
       "name": "Virgin Media Email Migration Service",
-      "description": "Moving your Virgin Media, ntlworld or blueyonder email to Gmail before your mailbox closes? Here's the safe, folder-keeping way to do it, or let us do it for you, even if Virgin won&rsquo;t give you an app password.",
+      "description": "Moving your Virgin Media, ntlworld or blueyonder email to Gmail before your mailbox closes? Here's the safe, folder-keeping way to do it, or let us do it for you, even if Virgin won’t give you an app password.",
       "serviceType": "Virgin Media Email Migration Service",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Dorset, UK"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dorset, UK"
+        }
+      ],
       "provider": {
         "@id": "https://365techies.co.uk/#business"
       },
@@ -363,7 +375,7 @@
           "name": "Will I lose my old Virgin Media emails?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not if you act in time. As long as you copy your messages out into Gmail before Virgin closes the mailbox, everything is safe. The risk comes after closure &mdash; once an ex-customer or legacy account is shut, the emails inside are permanently deleted and can&rsquo;t be recovered. So the golden rule is simple: copy first, then let the old account lapse."
+            "text": "Not if you act in time. As long as you copy your messages out into Gmail before Virgin closes the mailbox, everything is safe. The risk comes after closure — once an ex-customer or legacy account is shut, the emails inside are permanently deleted and can’t be recovered. So the golden rule is simple: copy first, then let the old account lapse."
           }
         },
         {
@@ -371,15 +383,15 @@
           "name": "Are ntlworld and blueyonder addresses the same as Virgin Media?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. <strong>virginmedia.com</strong>, <strong>ntlworld.com</strong> and <strong>blueyonder.co.uk</strong> all run on the same Virgin Media email system &mdash; they&rsquo;re one settings family. That means the same server details (imap.virginmedia.com) and the same app-password process apply to all three, and the same account-closure changes affect them too. Treat an old ntlworld or blueyonder address exactly as you would a virginmedia.com one."
+            "text": "Yes. virginmedia.com, ntlworld.com and blueyonder.co.uk all run on the same Virgin Media email system — they’re one settings family. That means the same server details (imap.virginmedia.com) and the same app-password process apply to all three, and the same account-closure changes affect them too. Treat an old ntlworld or blueyonder address exactly as you would a virginmedia.com one."
           }
         },
         {
           "@type": "Question",
-          "name": "Why won&rsquo;t Gmail just fetch my Virgin emails like it used to?",
+          "name": "Why won’t Gmail just fetch my Virgin emails like it used to?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because Google has been retiring that feature. You can no longer set up the automatic &lsquo;Check mail from other accounts&rsquo; (POP) option for a new account, so Gmail won&rsquo;t keep pulling new post from your Virgin inbox on its own. For a fresh move you now need a desktop program like Thunderbird, or Gmail&rsquo;s one-off import, instead. People who set it up earlier lose it in January 2027 &mdash; <a href=\"/gmail-check-mail-from-other-accounts-ending/\">what that means</a>."
+            "text": "Because Google has been retiring that feature. You can no longer set up the automatic ‘Check mail from other accounts’ (POP) option for a new account, so Gmail won’t keep pulling new post from your Virgin inbox on its own. For a fresh move you now need a desktop program like Thunderbird, or Gmail’s one-off import, instead. People who set it up earlier lose it in January 2027 — what that means."
           }
         },
         {
@@ -387,7 +399,7 @@
           "name": "What is a Virgin Media app password and why do I need one?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It&rsquo;s a separate one-off code that lets another program &mdash; Thunderbird, Gmail or your phone &mdash; sign in to your Virgin mailbox. Virgin no longer accepts your normal website password for this, because app passwords are more secure. You make one in the <strong>My Virgin Media app</strong> (Account settings, Account details, Virgin Media Mail), then paste it in place of your password when you connect. Making a new one stops the old one on any phone or tablet already using it, so update those too. For a second address on the account, sign in to the app as that address. If Virgin won&rsquo;t give you one at all &mdash; common for a second mailbox since the O2 ID change &mdash; you can still move your email without it, free, with our 365 PC Manager app: <a href=\"/virgin-email-mover/\">find out more</a>."
+            "text": "It’s a separate one-off code that lets another program — Thunderbird, Gmail or your phone — sign in to your Virgin mailbox. Virgin no longer accepts your normal website password for this, because app passwords are more secure. You make one in the My Virgin Media app (Account settings, Account details, Virgin Media Mail), then paste it in place of your password when you connect. Making a new one stops the old one on any phone or tablet already using it, so update those too. For a second address on the account, sign in to the app as that address. If Virgin won’t give you one at all — common for a second mailbox since the O2 ID change — you can still move your email without it, free, with our 365 PC Manager app: find out more."
           }
         },
         {
@@ -395,7 +407,7 @@
           "name": "Can you move Virgin Media email without an app password?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our own tool, the 365 Mail Mover, does it, and it is free for everyone in our <a href=\"/virgin-email-mover/\">365 PC Manager app</a> for Windows. As long as you can still sign in to your Virgin mailbox, it moves every folder into Gmail, with the original dates and read state, and nothing deleted from Virgin. Or we do it for you for &pound;60 per email address, agreed before we start, including a full service of your computer with a written report on its health. Call <strong>01202 775566</strong>."
+            "text": "Yes. Our own tool, the 365 Mail Mover, does it, and it is free for everyone in our 365 PC Manager app for Windows. As long as you can still sign in to your Virgin mailbox, it moves every folder into Gmail, with the original dates and read state, and nothing deleted from Virgin. Or we do it for you for £60 per email address, agreed before we start, including a full service of your computer with a written report on its health. Call 01202 775566."
           }
         },
         {
@@ -403,7 +415,7 @@
           "name": "Is the 365 PC Manager email move really free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Checking your Virgin mailbox, moving it to Gmail and the list of where your address is used are free in 365 PC Manager, with no sign-up. It runs on your own Windows PC: your emails go from Virgin to Gmail through your computer, never through us, and we never see your passwords. You need a Gmail account with a <a href=\"/how-to-make-a-google-app-password/\">Google app password</a>. If you would rather we did it, it is &pound;60 per email address, including a full PC service."
+            "text": "Yes. Checking your Virgin mailbox, moving it to Gmail and the list of where your address is used are free in 365 PC Manager, with no sign-up. It runs on your own Windows PC: your emails go from Virgin to Gmail through your computer, never through us, and we never see your passwords. You need a Gmail account with a Google app password. If you would rather we did it, it is £60 per email address, including a full PC service."
           }
         },
         {
@@ -411,7 +423,7 @@
           "name": "Can I keep using my Virgin Media email address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, by signing up with Junara before the date in the email Virgin sent you. Current Virgin broadband, TV or landline customers get the first 12 months free (plus a 99p transfer fee); after that, and from day one for former customers, it is a paid plan, monthly or yearly, for each mailbox. Miss that date and the mailbox is suspended, then deleted 120 days later. If you would rather not pay every year, move it to free Gmail instead: we can do it for &pound;60 per address."
+            "text": "Yes, by signing up with Junara before the date in the email Virgin sent you. Current Virgin broadband, TV or landline customers get the first 12 months free (plus a 99p transfer fee); after that, and from day one for former customers, it is a paid plan, monthly or yearly, for each mailbox. Miss that date and the mailbox is suspended, then deleted 120 days later. If you would rather not pay every year, move it to free Gmail instead: we can do it for £60 per address."
           }
         },
         {
@@ -419,15 +431,15 @@
           "name": "Will my folders and email dates come across?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "With the Thunderbird method, yes. Copying over IMAP preserves your inbox, sent items, any folders you&rsquo;ve created and the original date on every message, so Gmail looks familiar rather than a jumbled pile. Gmail&rsquo;s own built-in import is less tidy &mdash; it can bring the messages but won&rsquo;t rebuild your folder structure, dropping everything into the main inbox instead. When we move it for you, your folders become Gmail labels under &lsquo;Virgin Media&rsquo;, with every original date and read or unread state kept."
+            "text": "With the Thunderbird method, yes. Copying over IMAP preserves your inbox, sent items, any folders you’ve created and the original date on every message, so Gmail looks familiar rather than a jumbled pile. Gmail’s own built-in import is less tidy — it can bring the messages but won’t rebuild your folder structure, dropping everything into the main inbox instead. When we move it for you, your folders become Gmail labels under ‘Virgin Media’, with every original date and read or unread state kept."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you just do this for me?",
+          "name": "Can you move my Virgin Media email to Gmail for me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes &mdash; it&rsquo;s one of the most common jobs we&rsquo;re asked to do. We connect remotely, copy every message and folder from your Virgin, ntlworld or blueyonder account into Gmail, set up forwarding, and get it working on your devices, so you don&rsquo;t have to touch a single setting. It costs <strong>&pound;60 per email address</strong>, agreed before we start, and it includes a full service of your computer with a written report on its health &mdash; and it&rsquo;s no-fix-no-fee. Call <strong>01202 775566</strong> or text <strong>07520 615332</strong>."
+            "text": "Yes, wherever you live in the UK. It’s one of the most common jobs we’re asked to do. We connect remotely, copy every message and folder from your Virgin, ntlworld or blueyonder account into Gmail, set up forwarding, and get it working on your devices, so you don’t have to touch a single setting. It costs £60 per email address, agreed before we start, and it includes a full service of your computer with a written report on its health — and it’s no-fix-no-fee. Call 01202 775566 or text 07520 615332."
           }
         },
         {
@@ -435,7 +447,7 @@
           "name": "How long does the move take?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends mostly on Gmail. It accepts only about 500 MB a day of email copied in over IMAP, so a few hundred messages go across in minutes, but years of email &mdash; often a few GB &mdash; takes several days whichever method you use. Our free 365 PC Manager app paces itself and carries on by itself each day, and its check tells you how long yours will take before you begin. When we do it for you, we tell you the same before we start."
+            "text": "It depends mostly on Gmail. It accepts only about 500 MB a day of email copied in over IMAP, so a few hundred messages go across in minutes, but years of email — often a few GB — takes several days whichever method you use. Our free 365 PC Manager app paces itself and carries on by itself each day, and its check tells you how long yours will take before you begin. When we do it for you, we tell you the same before we start."
           }
         },
         {
@@ -443,7 +455,7 @@
           "name": "Why did copying my Virgin email to Gmail stop part-way?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Almost always Gmail&rsquo;s daily limit: it accepts only about 500 MB a day of email copied in over IMAP, then refuses more for up to 24 hours &mdash; Thunderbird shows &lsquo;Account exceeded command or bandwidth limits&rsquo;. Nothing is lost, but a big mailbox takes several days. Our 365 Mail Mover works within the limit by itself: it is free in our <a href=\"/virgin-email-mover/\">365 PC Manager app</a>, or we do the whole move for &pound;60 per address, with a full PC service included. <a href=\"#s9\">More about the limit</a>."
+            "text": "Almost always Gmail’s daily limit: it accepts only about 500 MB a day of email copied in over IMAP, then refuses more for up to 24 hours — Thunderbird shows ‘Account exceeded command or bandwidth limits’. Nothing is lost, but a big mailbox takes several days. Our 365 Mail Mover works within the limit by itself: it is free in our 365 PC Manager app, or we do the whole move for £60 per address, with a full PC service included. More about the limit."
           }
         },
         {
@@ -451,7 +463,7 @@
           "name": "I have left Virgin Media. Do I still get the free year with Junara?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Virgin says the 12 free months are for people who still have Virgin broadband, TV or a landline. If you have left, Junara is a paid plan from the first day, for each address. You get at least 45 days from Virgin&rsquo;s first email to decide; miss the date and the mailbox is suspended, then deleted for good 120 days later. Gmail is free: on a Windows PC <a href=\"/virgin-email-mover/\">our free app moves your email</a>, or on any device <a href=\"/move-my-virgin-email/\">we move it for &pound;60 per address</a>."
+            "text": "No. Virgin says the 12 free months are for people who still have Virgin broadband, TV or a landline. If you have left, Junara is a paid plan from the first day, for each address. You get at least 45 days from Virgin’s first email to decide; miss the date and the mailbox is suspended, then deleted for good 120 days later. Gmail is free: on a Windows PC our free app moves your email, or on any device we move it for £60 per address."
           }
         },
         {
@@ -459,7 +471,7 @@
           "name": "Can you set up Outlook with my new email address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. On a Windows PC we set up the new Outlook, classic Outlook, Microsoft 365 or an older version of Outlook you already own with your new address, by remote connection, and set up a backup of your email. It is all included in our &pound;60 move. We are a <a href=\"/accreditations/\">Microsoft Partner</a> and have supported Microsoft Office since 1995."
+            "text": "Yes. On a Windows PC we set up the new Outlook, classic Outlook, Microsoft 365 or an older version of Outlook you already own with your new address, by remote connection, and set up a backup of your email. It is all included in our £60 move. We are a Microsoft Partner and have supported Microsoft Office since 1995."
           }
         },
         {
@@ -467,7 +479,7 @@
           "name": "My old emails are in Windows Live Mail or Outlook Express. Can you move those too?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Older email programs often downloaded your email and kept it only on the PC, so it is no longer on Virgin&rsquo;s server and nothing online can copy it. On a Windows PC we bring it across from <a href=\"/windows-live-mail-not-working/\">Windows Live Mail</a>, Windows Mail and Outlook Express, and we can recover old emails from an old backup too. It is included in our &pound;60 move."
+            "text": "Yes. Older email programs often downloaded your email and kept it only on the PC, so it is no longer on Virgin’s server and nothing online can copy it. On a Windows PC we bring it across from Windows Live Mail, Windows Mail and Outlook Express, and we can recover old emails from an old backup too. It is included in our £60 move."
           }
         },
         {
@@ -475,7 +487,7 @@
           "name": "What can I use instead of Outlook Express or Windows Live Mail?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Neither is supported any more, and the new Outlook is fairly basic, so we built our own. <a href=\"/techies-one-mail/\">Techies One</a> is a free program for Windows 10 and 11 PCs, made by 365 Techies: simple email, photo albums for everyone who misses Picasa, a word processor and a spreadsheet. It is free from the Microsoft Store. If you would rather have Outlook, we set that up for you as part of the move."
+            "text": "Neither is supported any more, and the new Outlook is fairly basic, so we built our own. Techies One is a free program for Windows 10 and 11 PCs, made by 365 Techies: simple email, photo albums for everyone who misses Picasa, a word processor and a spreadsheet. It is free from the Microsoft Store. If you would rather have Outlook, we set that up for you as part of the move."
           }
         },
         {
@@ -483,7 +495,7 @@
           "name": "Who are 365 Techies, and is it safe to give you my email codes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "365 Techies Limited is a registered UK company, number 11073501, family-run since 1995, and people answer the phone on 01202 775566, Monday to Friday, 9 to 5. We never ask for your Virgin or Google password. The codes we use are app passwords: they only work in email programs, they can&rsquo;t sign in to your accounts or change anything, and you cancel both when the move is done. Your Virgin code is never saved, and nothing in your Virgin mailbox is deleted, moved or marked as read. You pay when the move is finished."
+            "text": "365 Techies Limited is a registered UK company, number 11073501, family-run since 1995, and people answer the phone on 01202 775566, Monday to Friday, 9 to 5. We never ask for your Virgin or Google password. The codes we use are app passwords: they only work in email programs, they can’t sign in to your accounts or change anything, and you cancel both when the move is done. Your Virgin code is never saved, and nothing in your Virgin mailbox is deleted, moved or marked as read. You pay when the move is finished."
           }
         },
         {
@@ -491,7 +503,7 @@
           "name": "How do I download all my emails from Virgin Media?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Virgin&rsquo;s webmail has no download-everything button, so use an email program on a computer. In Thunderbird, add the Virgin address by IMAP and drag each folder onto Local Folders. In classic Outlook, use File, Open &amp; Export, Import/Export, Export to a file, Outlook Data File (.pst). Then keep a second copy on a USB or external drive. <a href=\"#s10\">The steps in full</a>."
+            "text": "Virgin’s webmail has no download-everything button, so use an email program on a computer. In Thunderbird, add the Virgin address by IMAP and drag each folder onto Local Folders. In classic Outlook, use File, Open & Export, Import/Export, Export to a file, Outlook Data File (.pst). Then keep a second copy on a USB or external drive. The steps in full."
           }
         },
         {
@@ -499,7 +511,7 @@
           "name": "How do I auto-forward Virgin Media email to Gmail?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sign in at mail.virginmedia.com, choose the Settings cog, Email, Auto Forward, switch it on, type your Gmail address, tick Keep a copy and apply the changes. It forwards new emails only, not the ones already in the mailbox, and it stops when the mailbox is deleted. <a href=\"#s11\">More about forwarding</a>."
+            "text": "Sign in at mail.virginmedia.com, choose the Settings cog, Email, Auto Forward, switch it on, type your Gmail address, tick Keep a copy and apply the changes. It forwards new emails only, not the ones already in the mailbox, and it stops when the mailbox is deleted. More about forwarding."
           }
         },
         {
@@ -507,22 +519,21 @@
           "name": "How much does it cost to move Virgin Media email to Gmail?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nothing if you do it yourself: Gmail is free, and so are Thunderbird and our 365 PC Manager app for Windows. If you would rather have it done, we move it for &pound;60 per email address, paid once when the move is finished, on any device. On a Windows PC that price also covers setting up Outlook, bringing across email kept only on the PC, a backup and a full PC service. <a href=\"#s12\">Every way of doing it, with its cost</a>."
+            "text": "Nothing if you do it yourself: Gmail is free, and so are Thunderbird and our 365 PC Manager app for Windows. If you would rather have it done, we move it for £60 per email address, paid once when the move is finished, on any device. On a Windows PC that price also covers setting up Outlook, bringing across email kept only on the PC, a backup and a full PC service. Every way of doing it, with its cost."
           }
         },
         {
           "@type": "Question",
-          "name": "Is it &pound;60 for each Virgin Media email address?",
+          "name": "Is it £60 for each Virgin Media email address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Each address is its own mailbox and its own move, so two addresses are &pound;120 and three are &pound;180, each paid once. Extra addresses that only deliver into the same inbox (aliases) are not separate mailboxes, so there is nothing more to move for those. The price is agreed before we start and you pay when the move is finished."
+            "text": "Yes. Each address is its own mailbox and its own move, so two addresses are £120 and three are £180, each paid once. Extra addresses that only deliver into the same inbox (aliases) are not separate mailboxes, so there is nothing more to move for those. The price is agreed before we start and you pay when the move is finished."
           }
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -560,8 +571,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -654,7 +665,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -790,7 +801,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -799,8 +810,8 @@
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Move Virgin Media Email to Gmail</span></nav>
         <h1 class="taskhead__h">How to transfer your <em class="grad grad--cyan">Virgin Media email</em> to Gmail</h1>
         <p class="taskhead__lede">Keeping your Virgin address means paying Junara once any free year ends. Or move it to Gmail once and keep it free.</p>
-        <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; 4.9 on Google</a></span><span>Family-run since 1995</span><span>Real people on 01202 775566</span></p>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 19 December 2026</p>
+        <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; 4.9 on Google</a></span><span>Family-run since 1995</span><span>Real people on 01202&nbsp;775566</span></p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 24 December 2026</span></p>
       </div></div>
       <style>
         .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
@@ -824,7 +835,7 @@
           <p class="vmc__tag"><span class="hp-ico hp-ico--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>DONE FOR YOU &middot; AGREED BEFORE WE START</p>
           <h2 class="vmc__h">Let us do it: <b>&pound;60</b> per email address</h2>
           <p class="vmc__d"><b>Any device: phone, tablet or PC.</b></p>
-          <p class="vmc__cta"><a class="button primary button--lg" href="sms:+447520615332">Text 07520 615332</a><a class="button secondary button--lg" href="tel:+441202775566">Call 01202 775566</a></p>
+          <p class="vmc__cta"><a class="button primary button--lg" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button secondary button--lg" href="tel:+441202775566">Call 01202&nbsp;775566</a></p>
           <p class="vmc__d vmc__d--after">We move every folder into Gmail for you, and send you your change list: every place that has your old address. On a phone or tablet, <a href="/move-my-virgin-email/">get two codes ready</a> and text them to us. On a Windows PC we can do it all remotely, with a full service of your PC and a written report.</p>
           <p class="vmc__nowh">Worth doing now if:</p>
           <ul class="vmc__now"><li><b>You&rsquo;ve already left Virgin.</b> No free year: Junara charges from the first day. <a href="#left-virgin">What to do</a>.</li><li><b>There&rsquo;s more than one Virgin address in the house.</b> Each one is its own sign-up and its own bill.</li><li><b>Your date is close.</b> Copying the mail out is far easier while the mailbox is fully open.</li></ul>
@@ -894,7 +905,7 @@
             <li><b>Can&rsquo;t get into the My Virgin Media app any more?</b>Text us before you try anything else. If you can still read your email at mail.virginmedia.com on a Windows PC, we can still move it.</li>
           </ul>
           <p class="vtr__small"><a href="/virgin-media-email-moving-to-junara/#s7">Left Virgin, or about to? What happens to your email, and what to do in order</a>.</p>
-          <p class="vtr__cta"><a class="button primary" href="sms:+447520615332">Text 07520 615332</a><a class="button secondary" href="tel:+441202775566">Call 01202 775566</a></p>
+          <p class="vtr__cta"><a class="button primary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button secondary" href="tel:+441202775566">Call 01202&nbsp;775566</a></p>
         </div>
         <div class="vtr__card" id="who-we-are">
           <p class="vtr__k">Before you give anyone your email codes</p>
@@ -902,7 +913,7 @@
           <p class="vtr__d">Moving a mailbox means letting someone into it, so check who they are first. This is who we are.</p>
           <ul class="vtr__list">
             <li><b>A registered UK company</b>365 Techies Limited, company number 11073501. <a href="https://find-and-update.company-information.service.gov.uk/company/11073501" rel="noopener" target="_blank">Look us up at Companies House</a>.</li>
-            <li><b>A phone that people answer</b>Ring <a href="tel:+441202775566">01202 775566</a>, Monday to Friday, 9 to 5. Family-run since 1995 and <a href="/reviews/">rated 4.9 on Google</a>.</li>
+            <li><b>A phone that people answer</b>Ring <a href="tel:+441202775566">01202&nbsp;775566</a>, Monday to Friday, 9 to 5. Family-run since 1995 and <a href="/reviews/">rated 4.9 on Google</a>.</li>
             <li><b>Codes, never your passwords</b>We never ask for your Virgin or Google password. The codes we use only work in email programs: they can&rsquo;t sign in to your accounts or change anything, and you cancel both when the move is done.</li>
             <li><b>Your Virgin code is never saved</b>We use it once to copy your email. Nothing in your Virgin mailbox is deleted, moved or marked as read.</li>
             <li><b>Software with our name on it</b>Our free app is signed by 365 Techies Ltd and is <a href="https://apps.microsoft.com/detail/XP99J1CFV8W876?mode=direct" rel="noopener" target="_blank">in the Microsoft Store</a>.</li>
@@ -989,7 +1000,7 @@
         <div class="section-head">
           <p class="eyebrow eyebrow--center mono" data-reveal>BY HAND &middot; STEP BY STEP</p>
           <h2 class="section-title section-title--center" data-title>Or move it by hand with Thunderbird, one step at a time<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>The by-hand way from this guide, one step at a time. It needs a Virgin app password: if you can&rsquo;t get one, the <a href="#do-it-free">free app</a> doesn&rsquo;t need it. Tick each step off and it shows the next. Nothing here leaves your device.<span class="ff-rev mono">Last reviewed 19 December 2026</span></p>
+          <p class="lede lede--center" data-reveal>The by-hand way from this guide, one step at a time. It needs a Virgin app password: if you can&rsquo;t get one, the <a href="#do-it-free">free app</a> doesn&rsquo;t need it. Tick each step off and it shows the next. Nothing here leaves your device.<span class="ff-rev mono">Last reviewed 24 December 2026</span></p>
         </div>
         <div class="ff" id="ff">
           <div class="ff-top"><span class="ff-os" id="ff-os">Checking which Windows you have&hellip;</span><button type="button" class="ff-oslink" id="ff-ostoggle" hidden>Not right? Switch to Windows 10</button><span class="ff-prog" id="ff-prog" aria-live="polite">STEP 1 OF 7</span></div>
@@ -1033,7 +1044,7 @@
           <div class="ff-end" id="ff-end" hidden></div>
           <p class="ff-areas">Rather we did it for you? We move it for &pound;60 per email address, done remotely, for people across <a href="/it-support-bournemouth/">Bournemouth</a>, <a href="/it-support-poole/">Poole</a>, <a href="/it-support-christchurch/">Christchurch</a>, <a href="/it-support-ringwood/">Ringwood</a> and the <a href="/it-support-new-forest/">New Forest</a>.</p>
           <template id="ff-tpl-fixed"><h3>Done{mins}. Nice work.</h3><p>Send yourself a test email to be sure it has stuck.</p><div class="ff-plan"><b>Rather have it done for you?</b> On a 365 support plan every computer gets a full service every six weeks: Windows, driver and app updates applied and checked, security and backup looked at, and a written Service Report each time. Home &pound;18.25 per computer a month, business from &pound;24.38, rolling monthly.</div><div class="ff-cta"><a class="button primary" href="/monthly-it-support/">See Plans &amp; Prices &#8594;</a><a class="button secondary" href="/free-pc-health-check/">Get the free app</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
-          <template id="ff-tpl-stuck"><h3>Stuck after all seven steps, or the deadline too close to risk it? We do the whole move for you, remotely.</h3><p>With your permission we connect over a secure remote link, copy every message and folder from your Virgin Media, ntlworld or blueyonder account into Gmail, set up forwarding while the old address is still live, and check it works on your computer and your phone. No Windows PC? <a href="/move-my-virgin-email/">We can still move it</a>: you get two codes ready on your phone or tablet, and we do the move on our own computers. We do the whole move for &pound;60 per email address, agreed before we start.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202 775566</a><a class="button secondary" href="sms:+447520615332">Text 07520 615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
+          <template id="ff-tpl-stuck"><h3>Stuck after all seven steps, or the deadline too close to risk it? We do the whole move for you, remotely.</h3><p>With your permission we connect over a secure remote link, copy every message and folder from your Virgin Media, ntlworld or blueyonder account into Gmail, set up forwarding while the old address is still live, and check it works on your computer and your phone. No Windows PC? <a href="/move-my-virgin-email/">We can still move it</a>: you get two codes ready on your phone or tablet, and we do the move on our own computers. We do the whole move for &pound;60 per email address, agreed before we start.</p><div class="ff-cta"><a class="button primary" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="button secondary" href="sms:+447520615332">Text 07520&nbsp;615332</a><a class="button bm-ghost" href="/remote-support/">How remote help works</a><button type="button" class="button bm-ghost" id="ff-copyall">Copy these steps</button></div></template>
           <template id="ff-tpl-text">How to transfer your Virgin Media email to Gmail - the fix order (365techies.co.uk/move-virgin-media-email-to-gmail/)
 1. Generate a Virgin Media app password: In the My Virgin Media app, go to Account settings, then Account details, and under Virgin Media Mail generate a new app password. For a second address on the account, sign in to the app as that address. Do this while your account is still active, and keep the code to hand.
 2. Set up Gmail and turn on IMAP: Create your Gmail account if you don't already have one. There is nothing to switch on in Gmail: since January 2025 IMAP is always on, so it will accept your incoming email.
@@ -1042,7 +1053,7 @@
 5. Add your Gmail account: Add your Gmail account to Thunderbird the same way, choosing IMAP when asked. Both mailboxes will now appear in the left-hand list, side by side.
 6. Copy your emails across: Select the Virgin folders or messages you want, right-click, choose Copy To, and pick the matching folder under Gmail. Leave the computer on to finish if you have a lot of email.
 7. Check Gmail and update your details: Open Gmail on the web to confirm everything arrived, then set up forwarding and update your contacts and important logins before Virgin closes the old mailbox.
-Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.uk/remote-support/</template>
+Still stuck? 365 Techies fix it remotely: 01202&nbsp;775566 - https://365techies.co.uk/remote-support/</template>
         </div>
       </div>
       <script>
@@ -1134,7 +1145,24 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <details class="elv-says"><summary>What the film says</summary><p>Where does your email actually live? Usually, not on your computer. It&rsquo;s kept by your email company, like BT, Sky or Gmail. Your computer and your phone each show you a copy of the same email. So if your old email program stops working, your email is still there. A new program shows it again. But some older programs, like Outlook Express, were often set up to move email onto one computer. Then it&rsquo;s only on that PC. Your phone can&rsquo;t see it, and if the PC fails, it can be lost. Not sure which you have? Ring us before you change anything.</p></details>
       </div>
       <script>(function(){var f=document.querySelector("[data-elv]");if(!f)return;var v=f.querySelector("video"),b=f.querySelector(".elv-play");v.controls=false;b.addEventListener("click",function(){f.classList.add("on");v.controls=true;v.play();});v.addEventListener("play",function(){f.classList.add("on");});})();</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://365techies.co.uk/move-virgin-media-email-to-gmail/#email-lives", "name": "Where does your email actually live?", "description": "A 42-second animated explainer from 365 Techies: your email is usually kept by your email company and your computer and phone show a copy, so it survives a broken email program; the older POP setting moved it onto one PC instead.", "thumbnailUrl": ["https://365techies.co.uk/images/where-email-lives-poster-v2.jpg"], "uploadDate": "2026-10-11", "duration": "PT42S", "contentUrl": "https://365techies.co.uk/images/where-email-lives-v2.mp4", "embedUrl": "https://365techies.co.uk/move-virgin-media-email-to-gmail/#email-lives", "inLanguage": "en-GB", "publisher": {"@id": "https://365techies.co.uk/#business"}}</script>
+      <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://365techies.co.uk/move-virgin-media-email-to-gmail/#email-lives",
+  "name": "Where does your email actually live?",
+  "description": "A 42-second animated explainer from 365 Techies: your email is usually kept by your email company and your computer and phone show a copy, so it survives a broken email program; the older POP setting moved it onto one PC instead.",
+  "thumbnailUrl": [
+    "https://365techies.co.uk/images/where-email-lives-poster-v2.jpg"
+  ],
+  "uploadDate": "2026-10-11",
+  "duration": "PT42S",
+  "contentUrl": "https://365techies.co.uk/images/where-email-lives-v2.mp4",
+  "embedUrl": "https://365techies.co.uk/move-virgin-media-email-to-gmail/#email-lives",
+  "inLanguage": "en-GB",
+  "publisher": {
+    "@id": "https://365techies.co.uk/#business"
+  }
+}</script>
     </section>
 
     <section id="s4" class="section section--alt" aria-label="Copying your email across with Thunderbird">
@@ -1162,21 +1190,21 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">LET US DO IT FOR YOU</p>
         <h2 class="section-title" data-title>Rather have someone just do it for you?<span class="title-underline"></span></h2>
-<p>If the deadline is close, or you&rsquo;ve got years of email you can&rsquo;t afford to lose, you don&rsquo;t have to gamble on getting the settings right. This is a job we do all the time, and we can do it for you without anyone leaving home.</p><p>We connect to your computer over a secure <a href="/remote-support/">remote link</a>, copy every message and folder from your <strong>Virgin Media, ntlworld or blueyonder</strong> account into your Gmail, set up forwarding while the old account is still live, and make sure it all works &mdash; on your computer and, if you like, on your phone. It&rsquo;s the same <a href="/email-migration/">email migration</a> work we handle for people across Bournemouth, Christchurch, Poole and Dorset every week.</p><p>We&rsquo;re family-run from Kinson in Bournemouth, trading since 1995, with a 4.9-star Google rating and a straightforward no-fix-no-fee promise. The whole move costs <strong>&pound;60 per email address</strong>, agreed before we start, and it includes a full service of your computer with a written report on its health. There&rsquo;s usually same-day remote help, Monday to Friday, 9am to 5pm. Call <strong>01202 775566</strong>, text <strong>07520 615332</strong>, or <a href="/contact/">get in touch</a> &mdash; and if you&rsquo;re on Plusnet rather than Virgin, we cover <a href="/move-plusnet-email-to-gmail/">moving Plusnet email to Gmail</a> too.</p>
+<p>If the deadline is close, or you&rsquo;ve got years of email you can&rsquo;t afford to lose, you don&rsquo;t have to gamble on getting the settings right. This is a job we do all the time, and we can do it for you without anyone leaving home.</p><p>We connect to your computer over a secure <a href="/remote-support/">remote link</a>, copy every message and folder from your <strong>Virgin Media, ntlworld or blueyonder</strong> account into your Gmail, set up forwarding while the old account is still live, and make sure it all works &mdash; on your computer and, if you like, on your phone. It&rsquo;s the same <a href="/email-migration/">email migration</a> work we handle for people across Bournemouth, Christchurch, Poole and Dorset every week.</p><p>We&rsquo;re family-run from Kinson in Bournemouth, trading since 1995, with a 4.9-star Google rating and a straightforward no-fix-no-fee promise. The whole move costs <strong>&pound;60 per email address</strong>, agreed before we start, and it includes a full service of your computer with a written report on its health. There&rsquo;s usually same-day remote help, Monday to Friday, 9am to 5pm. Call <strong>01202&nbsp;775566</strong>, text <strong>07520&nbsp;615332</strong>, or <a href="/contact/">get in touch</a> &mdash; and if you&rsquo;re on Plusnet rather than Virgin, we cover <a href="/move-plusnet-email-to-gmail/">moving Plusnet email to Gmail</a> too.</p>
       </div>
     </section>
     <section id="s8" class="section section--alt" aria-label="No Virgin app password? We built our own tool for that">
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">NO APP PASSWORD?</p>
         <h2 class="section-title" data-title>No Virgin app password? We built our own tool for that<span class="title-underline"></span></h2>
-<p>Since Virgin moved its sign-ins to the Virgin Media O2 ID, many people can&rsquo;t make a Virgin Media Mail app password at all &mdash; most often for a <strong>second mailbox</strong> on the account, where the new sign-in often only offers the main address&rsquo;s app password. Without one, Thunderbird, Outlook and Gmail&rsquo;s own import can&rsquo;t connect, so every usual way of moving the mail stops at the first step.</p><p>So we built our own tool for the job, the <strong>365 Mail Mover</strong>, and it is now <strong>free for everyone</strong> in our <a href="/virgin-email-mover/">365 PC Manager app for Windows</a>. As long as you can still sign in to your Virgin mailbox with its normal password, it moves it &mdash; no Virgin app password needed. Your folders arrive in Gmail as labels under &lsquo;Virgin Media&rsquo;, every message keeps its original date and whether it was read, and nothing is moved or deleted on the Virgin side. You need a Gmail account with a <a href="/how-to-make-a-google-app-password/">Google app password</a>.</p><p>Rather we did it? We do the whole move for you for <strong>&pound;60 per email address</strong>, agreed before we start and done remotely &mdash; and it includes a <strong>full service of your computer</strong>, with a written report on its health. Call <strong>01202 775566</strong> and we&rsquo;ll check your mailbox first, before any charge.</p>
+<p>Since Virgin moved its sign-ins to the Virgin Media O2 ID, many people can&rsquo;t make a Virgin Media Mail app password at all &mdash; most often for a <strong>second mailbox</strong> on the account, where the new sign-in often only offers the main address&rsquo;s app password. Without one, Thunderbird, Outlook and Gmail&rsquo;s own import can&rsquo;t connect, so every usual way of moving the mail stops at the first step.</p><p>So we built our own tool for the job, the <strong>365 Mail Mover</strong>, and it is now <strong>free for everyone</strong> in our <a href="/virgin-email-mover/">365 PC Manager app for Windows</a>. As long as you can still sign in to your Virgin mailbox with its normal password, it moves it &mdash; no Virgin app password needed. Your folders arrive in Gmail as labels under &lsquo;Virgin Media&rsquo;, every message keeps its original date and whether it was read, and nothing is moved or deleted on the Virgin side. You need a Gmail account with a <a href="/how-to-make-a-google-app-password/">Google app password</a>.</p><p>Rather we did it? We do the whole move for you for <strong>&pound;60 per email address</strong>, agreed before we start and done remotely &mdash; and it includes a <strong>full service of your computer</strong>, with a written report on its health. Call <strong>01202&nbsp;775566</strong> and we&rsquo;ll check your mailbox first, before any charge.</p>
       </div>
     </section>
     <section id="s9" class="section" aria-label="Copying stopped part-way? That&rsquo;s Gmail&rsquo;s daily limit">
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">GMAIL&rsquo;S DAILY LIMIT</p>
         <h2 class="section-title" data-title>Copying stopped part-way? That&rsquo;s Gmail&rsquo;s daily limit<span class="title-underline"></span></h2>
-<p>If Thunderbird stops with &lsquo;<strong>Account exceeded command or bandwidth limits</strong>&rsquo;, or dragging folders into Gmail inside Virgin&rsquo;s webmail keeps failing, nothing is broken. Gmail accepts only about <strong>500 MB a day</strong> of email copied into it over IMAP &mdash; the way Thunderbird, Outlook and Virgin&rsquo;s webmail all put it there &mdash; and once you go past that it refuses more for up to 24 hours.</p><p>A mailbox with years of email in it can easily be a few GB, so moving it is a job of several days, not an afternoon &mdash; and restarting a half-finished copy by hand is how mailboxes end up with gaps or duplicates.</p><p>That&rsquo;s the other thing the <strong>365 Mail Mover</strong> handles, free in our <a href="/virgin-email-mover/">365 PC Manager app</a>. It stays within Gmail&rsquo;s limit, carries on by itself each day (even after the computer restarts), never sends the same message twice, and checks at the end that every folder in Gmail matches the original. Or we do the whole move for <strong>&pound;60 per email address</strong>, with a full PC service included &mdash; call <strong>01202 775566</strong>.</p>
+<p>If Thunderbird stops with &lsquo;<strong>Account exceeded command or bandwidth limits</strong>&rsquo;, or dragging folders into Gmail inside Virgin&rsquo;s webmail keeps failing, nothing is broken. Gmail accepts only about <strong>500 MB a day</strong> of email copied into it over IMAP &mdash; the way Thunderbird, Outlook and Virgin&rsquo;s webmail all put it there &mdash; and once you go past that it refuses more for up to 24 hours.</p><p>A mailbox with years of email in it can easily be a few GB, so moving it is a job of several days, not an afternoon &mdash; and restarting a half-finished copy by hand is how mailboxes end up with gaps or duplicates.</p><p>That&rsquo;s the other thing the <strong>365 Mail Mover</strong> handles, free in our <a href="/virgin-email-mover/">365 PC Manager app</a>. It stays within Gmail&rsquo;s limit, carries on by itself each day (even after the computer restarts), never sends the same message twice, and checks at the end that every folder in Gmail matches the original. Or we do the whole move for <strong>&pound;60 per email address</strong>, with a full PC service included &mdash; call <strong>01202&nbsp;775566</strong>.</p>
       </div>
     </section>
     <section id="s10" class="section section--alt" aria-label="How to download all your emails from Virgin Media">
@@ -1197,7 +1225,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <div class="wrap prose" data-reveal>
         <p class="eyebrow mono">/12 &mdash; WHAT IT COSTS</p>
         <h2 class="section-title" data-title>What does it cost to move Virgin Media email?<span class="title-underline"></span></h2>
-<p><strong>The short answer:</strong> nothing if you do it yourself, and &pound;60 per address, once, if we do it for you. Here is every way of doing it, side by side, with what you get for the money.</p><style>.vmc .cmp-table td,.vmc .cmp-table th{text-align:left;vertical-align:top}@media (max-width:640px){.vmc .cmp-table{min-width:0}.vmc .cmp-table thead{display:none}.vmc .cmp-table tr{display:block;padding:.75rem 1rem;border-bottom:1px solid var(--line)}.vmc .cmp-table tr:last-child{border-bottom:0}.vmc .cmp-table td{display:block;border:0;padding:.15rem 0}.vmc .cmp-table td:first-child{font-weight:700}}.vmc{margin-bottom:1.1rem}</style><div class="vmc cmp-wrap" tabindex="0" role="group" aria-label="Ways to move Virgin Media email and what each costs"><table class="cmp-table"><thead><tr><th scope="col">How</th><th scope="col">What you pay</th><th scope="col">What you get</th></tr></thead><tbody><tr><td>Do it yourself</td><td><strong>Free</strong></td><td>Gmail is free, and so are Thunderbird and our own <a href="/virgin-email-mover/">365 PC Manager app</a> for Windows. You do the copying and the checking. Allow an evening for a small mailbox and several days for a big one, because Gmail takes in only about 500 MB a day.</td></tr><tr><td>A website that copies it for you</td><td><strong>About &pound;10 to &pound;15</strong> where we have seen prices (December 2026)</td><td>You type a code for each mailbox into a web form and the site copies the email across. That is all it does: nobody sets up your phone or Outlook, finds email kept only on your PC, or answers a phone. <a href="#who-we-are">Check who runs it</a> before you hand over any code.</td></tr><tr><td>A local computer technician</td><td><strong>It varies.</strong> The one published price we found in December 2026 was &pound;90 for a move to Gmail</td><td>Someone does it with you, at home or by remote connection. Ask what is included, what a second address costs, and whether they want your password: a code made for email programs is all a move needs.</td></tr><tr><td>We do it for you</td><td><strong>&pound;60 per address, once.</strong> You pay when it&rsquo;s finished</td><td>Every folder moved into Gmail, whatever you read your email on: Windows PC, Mac, iPad or phone. On a Windows PC the price also covers <a href="#outlook-too">Outlook set up with the new address, email that was only ever on the PC, and a backup</a>, plus a full PC service with a written report.</td></tr><tr><td>Don&rsquo;t move: keep the address with Junara</td><td><strong>99p, then free for 12 months</strong> if you still have Virgin services. After that a yearly or monthly bill for each mailbox</td><td>The address stays the same and nothing is copied anywhere. Users have reported being shown &pound;59 to &pound;99 a year per mailbox once the free period ends (<a href="https://www.moneysavingexpert.com/news/2026/11/virgin-media-broadband-email-closure/" rel="noopener" target="_blank">MoneySavingExpert, 5 November 2026</a>); neither company has confirmed a price. If you have left Virgin there is no free period. <a href="/virgin-media-email-moving-to-junara/#s3">More on Junara&rsquo;s cost</a>.</td></tr></tbody></table></div><p><strong>Two addresses in the house?</strong> It is &pound;60 for each, so &pound;120, paid once. Keeping two mailboxes with Junara at the prices people have reported would be &pound;118 to &pound;198 a year, every year, once any free period ends.</p><p><strong>What we don&rsquo;t charge for:</strong> a move that fails. No fix, no fee, and the price is agreed before we start. Text <a href="sms:+447520615332">07520 615332</a> or ring <a href="tel:+441202775566">01202 775566</a>.</p>
+<p><strong>The short answer:</strong> nothing if you do it yourself, and &pound;60 per address, once, if we do it for you. Here is every way of doing it, side by side, with what you get for the money.</p><style>.vmc .cmp-table td,.vmc .cmp-table th{text-align:left;vertical-align:top}@media (max-width:640px){.vmc .cmp-table{min-width:0}.vmc .cmp-table thead{display:none}.vmc .cmp-table tr{display:block;padding:.75rem 1rem;border-bottom:1px solid var(--line)}.vmc .cmp-table tr:last-child{border-bottom:0}.vmc .cmp-table td{display:block;border:0;padding:.15rem 0}.vmc .cmp-table td:first-child{font-weight:700}}.vmc{margin-bottom:1.1rem}</style><div class="vmc cmp-wrap" tabindex="0" role="group" aria-label="Ways to move Virgin Media email and what each costs"><table class="cmp-table"><thead><tr><th scope="col">How</th><th scope="col">What you pay</th><th scope="col">What you get</th></tr></thead><tbody><tr><td>Do it yourself</td><td><strong>Free</strong></td><td>Gmail is free, and so are Thunderbird and our own <a href="/virgin-email-mover/">365 PC Manager app</a> for Windows. You do the copying and the checking. Allow an evening for a small mailbox and several days for a big one, because Gmail takes in only about 500 MB a day.</td></tr><tr><td>A website that copies it for you</td><td><strong>About &pound;10 to &pound;15</strong> where we have seen prices (December 2026)</td><td>You type a code for each mailbox into a web form and the site copies the email across. That is all it does: nobody sets up your phone or Outlook, finds email kept only on your PC, or answers a phone. <a href="#who-we-are">Check who runs it</a> before you hand over any code.</td></tr><tr><td>A local computer technician</td><td><strong>It varies.</strong> The one published price we found in December 2026 was &pound;90 for a move to Gmail</td><td>Someone does it with you, at home or by remote connection. Ask what is included, what a second address costs, and whether they want your password: a code made for email programs is all a move needs.</td></tr><tr><td>We do it for you</td><td><strong>&pound;60 per address, once.</strong> You pay when it&rsquo;s finished</td><td>Every folder moved into Gmail, whatever you read your email on: Windows PC, Mac, iPad or phone. On a Windows PC the price also covers <a href="#outlook-too">Outlook set up with the new address, email that was only ever on the PC, and a backup</a>, plus a full PC service with a written report.</td></tr><tr><td>Don&rsquo;t move: keep the address with Junara</td><td><strong>99p, then free for 12 months</strong> if you still have Virgin services. After that a yearly or monthly bill for each mailbox</td><td>The address stays the same and nothing is copied anywhere. Users have reported being shown &pound;59 to &pound;99 a year per mailbox once the free period ends (<a href="https://www.moneysavingexpert.com/news/2026/11/virgin-media-broadband-email-closure/" rel="noopener" target="_blank">MoneySavingExpert, 5 November 2026</a>); neither company has confirmed a price. If you have left Virgin there is no free period. <a href="/virgin-media-email-moving-to-junara/#s3">More on Junara&rsquo;s cost</a>.</td></tr></tbody></table></div><p><strong>Two addresses in the house?</strong> It is &pound;60 for each, so &pound;120, paid once. Keeping two mailboxes with Junara at the prices people have reported would be &pound;118 to &pound;198 a year, every year, once any free period ends.</p><p><strong>What we don&rsquo;t charge for:</strong> a move that fails. No fix, no fee, and the price is agreed before we start. Text <a href="sms:+447520615332">07520&nbsp;615332</a> or ring <a href="tel:+441202775566">01202&nbsp;775566</a>.</p>
       </div>
     </section>
     <section class="section" aria-label="Related">
@@ -1208,7 +1236,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </div>
       </div>
     </section>
-    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE SUPPORT</span></p>
+    <p class="trust-line mono" data-reveal><span>FAMILY-RUN SINCE 1995</span> &middot; <span>&#9733; 4.9 ON GOOGLE</span> &middot; <span>200+ COMPUTERS UNDER OUR CARE</span> &middot; <span>NO FIX, NO FEE</span> &middot; <span>SAME-DAY REMOTE HELP ACROSS THE UK</span></p>
     <section class="faq-section section--alt" id="faq" aria-label="Frequently asked questions">
       <div class="wrap">
         <p class="eyebrow eyebrow--center mono" data-reveal>GOOD QUESTIONS</p>
@@ -1232,7 +1260,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Can you move Virgin Media email without an app password?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Yes. Our own tool, the 365 Mail Mover, does it, and it is free for everyone in our <a href="/virgin-email-mover/">365 PC Manager app</a> for Windows. As long as you can still sign in to your Virgin mailbox, it moves every folder into Gmail, with the original dates and read state, and nothing deleted from Virgin. Or we do it for you for &pound;60 per email address, agreed before we start, including a full service of your computer with a written report on its health. Call <strong>01202 775566</strong>.</p></div>
+          <div class="faq__ans"><p>Yes. Our own tool, the 365 Mail Mover, does it, and it is free for everyone in our <a href="/virgin-email-mover/">365 PC Manager app</a> for Windows. As long as you can still sign in to your Virgin mailbox, it moves every folder into Gmail, with the original dates and read state, and nothing deleted from Virgin. Or we do it for you for &pound;60 per email address, agreed before we start, including a full service of your computer with a written report on its health. Call <strong>01202&nbsp;775566</strong>.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>Is the 365 PC Manager email move really free?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1247,8 +1275,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
           <div class="faq__ans"><p>With the Thunderbird method, yes. Copying over IMAP preserves your inbox, sent items, any folders you&rsquo;ve created and the original date on every message, so Gmail looks familiar rather than a jumbled pile. Gmail&rsquo;s own built-in import is less tidy &mdash; it can bring the messages but won&rsquo;t rebuild your folder structure, dropping everything into the main inbox instead. When we move it for you, your folders become Gmail labels under &lsquo;Virgin Media&rsquo;, with every original date and read or unread state kept.</p></div>
         </details>
         <details class="faq" data-reveal>
-          <summary>Can you just do this for me?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>Yes &mdash; it&rsquo;s one of the most common jobs we&rsquo;re asked to do. We connect remotely, copy every message and folder from your Virgin, ntlworld or blueyonder account into Gmail, set up forwarding, and get it working on your devices, so you don&rsquo;t have to touch a single setting. It costs <strong>&pound;60 per email address</strong>, agreed before we start, and it includes a full service of your computer with a written report on its health &mdash; and it&rsquo;s no-fix-no-fee. Call <strong>01202 775566</strong> or text <strong>07520 615332</strong>.</p></div>
+          <summary>Can you move my Virgin Media email to Gmail for me?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__ans"><p>Yes, wherever you live in the UK. It&rsquo;s one of the most common jobs we&rsquo;re asked to do. We connect remotely, copy every message and folder from your Virgin, ntlworld or blueyonder account into Gmail, set up forwarding, and get it working on your devices, so you don&rsquo;t have to touch a single setting. It costs <strong>&pound;60 per email address</strong>, agreed before we start, and it includes a full service of your computer with a written report on its health &mdash; and it&rsquo;s no-fix-no-fee. Call <strong>01202&nbsp;775566</strong> or text <strong>07520&nbsp;615332</strong>.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>How long does the move take?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1276,7 +1304,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         </details>
         <details class="faq" data-reveal>
           <summary>Who are 365 Techies, and is it safe to give you my email codes?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__ans"><p>365 Techies Limited is a registered UK company, number 11073501, family-run since 1995, and people answer the phone on 01202 775566, Monday to Friday, 9 to 5. We never ask for your Virgin or Google password. The codes we use are app passwords: they only work in email programs, they can&rsquo;t sign in to your accounts or change anything, and you cancel both when the move is done. Your Virgin code is never saved, and nothing in your Virgin mailbox is deleted, moved or marked as read. You pay when the move is finished.</p></div>
+          <div class="faq__ans"><p>365 Techies Limited is a registered UK company, number 11073501, family-run since 1995, and people answer the phone on 01202&nbsp;775566, Monday to Friday, 9 to 5. We never ask for your Virgin or Google password. The codes we use are app passwords: they only work in email programs, they can&rsquo;t sign in to your accounts or change anything, and you cancel both when the move is done. Your Virgin code is never saved, and nothing in your Virgin mailbox is deleted, moved or marked as read. You pay when the move is finished.</p></div>
         </details>
         <details class="faq" data-reveal>
           <summary>How do I download all my emails from Virgin Media?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -1311,7 +1339,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
               <li>Every message and folder into Gmail</li>
               <li>A full PC service and written report included</li>
             </ul>
-            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202 775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
+            <div class="dpan__cta"><a class="dpan__btn" href="tel:+441202775566">Call 01202&nbsp;775566</a><a class="dpan__link" href="/remote-support/">How remote help works</a></div>
           </div>
           <div class="dpan__col hp-c-care">
             <p class="dpan__tag"><span class="dpan__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span>Stop it happening again</p>
@@ -1572,8 +1600,8 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1628,7 +1656,7 @@ Still stuck? 365 Techies fix it remotely: 01202 775566 - https://365techies.co.u
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>

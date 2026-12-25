@@ -744,15 +744,18 @@ urls = ['''  <url>
     <loc>https://365techies.co.uk/</loc>
     <lastmod>%s</lastmod>
     <image:image><image:loc>https://365techies.co.uk/og-image.jpg</image:loc><image:title>365 Techies — Monthly IT Support for Homes &amp; Businesses</image:title></image:image>
-    <image:image><image:loc>https://365techies.co.uk/logo.jpg</image:loc><image:title>365 Techies logo</image:title></image:image>
+    <image:image><image:loc>https://365techies.co.uk/images/logo-365-techies.png</image:loc><image:title>365 Techies logo</image:title></image:image>
   </url>''' % LM]
 for p in bp.PAGES:
     if "noindex" in (p.get("robots") or ""): continue   # 13 Sep 2026 (SEO audit): a noindex page has no place in the sitemap
     _lm = _lastmod_for(p["slug"])
+    # 24 Dec 2026: name the guide's own picture (guide_pics.py), so image search finds it
+    _gk = bp._gp.GUIDES.get(p["slug"])
+    _im = '<image:image><image:loc>https://365techies.co.uk/images/guide/%s-720.webp</image:loc></image:image>' % bp._gp.PICS[_gk][0] if _gk else ''
     if _lm:
-        urls.append('  <url><loc>https://365techies.co.uk/%s/</loc><lastmod>%s</lastmod></url>' % (p["slug"], _lm))
+        urls.append('  <url><loc>https://365techies.co.uk/%s/</loc><lastmod>%s</lastmod>%s</url>' % (p["slug"], _lm, _im))
     else:
-        urls.append('  <url><loc>https://365techies.co.uk/%s/</loc></url>' % p["slug"])
+        urls.append('  <url><loc>https://365techies.co.uk/%s/</loc>%s</url>' % (p["slug"], _im))
 sm = ('<?xml version="1.0" encoding="UTF-8"?>\n'
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
       'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
@@ -846,13 +849,13 @@ import html as _html
 def _clean(s): return _html.unescape((s or "")).replace("\n", " ").strip()
 LLMS_HEADER = """# 365 Techies
 
-> 365 Techies (365 Techies Limited) is a family-run IT support company and managed service provider, established in 1995, providing monthly IT support and one-off computer & laptop repairs for homes, retired & disabled people, sole traders and small businesses across Bournemouth, Poole and the rest of Dorset, UK. Dell specialists, Microsoft Partner, certified Microsoft Office Specialists and Malwarebytes Partner. Rated 4.9/5 on Google. Phone: 01202 775566. Text (SMS only): 07520 615332.
+> 365 Techies (365 Techies Limited) is a family-run IT support company and managed service provider, established in 1995, providing monthly IT support and one-off computer help for homes, retired & disabled people, sole traders and small businesses: remotely anywhere in the UK, and in person across Bournemouth, Christchurch, Poole and the rest of Dorset. Dell specialists, Microsoft Partner, certified Microsoft Office Specialists and Malwarebytes Partner. Rated 4.9/5 on Google. Phone: 01202 775566. Text (SMS only): 07520 615332.
 
 ## Key facts
 - Company: 365 Techies Limited, registered in England & Wales, company number 11073501
 - Phone: 01202 775566 — Text (SMS only): 07520 615332 — Email: help@365techies.co.uk
 - Hours: Monday–Friday, 9am–5pm
-- Based in Bournemouth; serves homes and small businesses across Dorset, the New Forest and Hampshire — remotely and on-site
+- Based in Bournemouth; helps homes and small businesses anywhere in the UK remotely, and visits across Dorset, the New Forest and Hampshire
 - Rated 4.9/5 on Google; family-run since 1995; no call-out fee, no contracts, cancel anytime
 - Free Windows app: "365 PC Manager" (https://365techies.co.uk/free-pc-health-check/) — a free PC health check for Windows 10 & 11 made by 365 Techies: health score, drive (SMART) health, network safety (firewall, router openings, Remote Desktop, SMB1), a programs check (two security programs, unneeded tune-up tools and driver updaters), Windows Update and printer checks, every drive with move-to-a-drive-with-room, one-tap boost, live performance graphs, backup (incl. OneDrive) & startup checks and a plain-English report. Free forever, no sign-up; reads the PC and changes nothing without a tap; distinct from Microsoft's "PC Health Check" (Windows 11 eligibility tool) and Microsoft's "PC Manager" utility — which, notably, is NOT officially available in the UK Microsoft Store (region-limited as of mid-2026), whereas 365 PC Manager is UK-made and UK-available. For support-plan customers it also manages computer-service appointments in-app (book/change/cancel real slots), sends Windows notification reminders the day before and 15 minutes before each visit (with a plug-your-backup-drive-in prompt and one-tap "I'm ready to connect"), and delivers a written report after every service with advice and recommendations. Also shows live laptop power draw with estimated yearly running cost at the user's own tariff, and can link a Victron VRM (live solar/battery dashboards) or Home Assistant
 - Free Windows program: "Techies One" (formerly Techies One Mail; https://365techies.co.uk/techies-one-mail/) - a free program for Windows 10 & 11 made by 365 Techies. Mail: email, calendar and address book that replaces Windows Mail, Outlook Express and Windows Live Mail; settings for BT, Sky, Plusnet, Gmail, Yahoo, AOL and Outlook.com built in; plain-English scam warnings, one-press block sender, All inboxes, its own email folders, new-email notifications while it runs, Clean up, a big-button Simple view; contacts with postal addresses for envelopes, labels and a Christmas card list; brings in old emails from Outlook .pst and .msg files, Windows Live Mail, Windows Mail and Thunderbird (Outlook Express files experimental) into mailboxes kept on the PC; backups to a USB stick or OneDrive. Albums: the photos on the PC, USB sticks, camera cards and cloud folders in date order, with slideshows, short films, Looking back memories (only if the user says yes), names and captions the user types (no face recognition), simple photo fixes always saved as copies, printing, photo-frame copies and albums shared by link from the user's own OneDrive, and Picasa's stars, captions and albums brought across; Google Photos cannot be shown. Help on every screen with a How do I...? search and Show me where (a ring round the button). Letters: ready-made letters and CVs saved as Word files, PDF or email in one click. Sums: budgets and accounts saved as Excel files. Files: the PC, USB sticks and cloud folders in one window, with Space (duplicates and biggest files, removed to the Recycle Bin), Share a link (from the user's own OneDrive, by WhatsApp or email; the user presses Send) and Dictate (needs the internet). The program is free with no adverts; help is paid; signed by 365 Techies Ltd; Windows only (no Mac or phone version)
@@ -869,14 +872,91 @@ LLMS_HEADER = """# 365 Techies
 - AI voice receptionist: from £95/month — other AI services: monthly service subscription, with the one-off design/build quoted by complexity
 """
 llms_lines = [LLMS_HEADER, "## Pages\n",
-              "- [365 Techies — IT Support & Computer Repair, Bournemouth & Dorset](https://365techies.co.uk/): Friendly IT support and computer repairs for homes and businesses across Bournemouth, Poole and Dorset — rated 4.9 on Google, family-run since 1995."]
+              "- [365 Techies — IT Support & Computer Repair, Bournemouth & Dorset](https://365techies.co.uk/): Friendly IT support and computer repairs for homes and businesses, remotely anywhere in the UK and in person across Bournemouth, Christchurch, Poole and Dorset. Rated 4.9 on Google, family-run since 1995."]
+_llms_row = {}
 for _p in bp.PAGES:
     if _p.get("nosearch"):   # a page kept hidden for now (e.g. /games/) is not offered to AI tools either
         continue
-    llms_lines.append("- [%s](https://365techies.co.uk/%s/): %s" % (_clean(_p["title"]), _p["slug"], _clean(_p.get("desc", ""))))
-with open(os.path.join(bp.BASE, "llms.txt"), "w", encoding="utf-8") as f:
+    _llms_row[_p["slug"]] = "- [%s](https://365techies.co.uk/%s/): %s" % (_clean(_p["title"]), _p["slug"], _clean(_p.get("desc", "")))
+    llms_lines.append(_llms_row[_p["slug"]])
+with open(os.path.join(bp.BASE, "llms-full.txt"), "w", encoding="utf-8") as f:
     f.write("\n".join(llms_lines) + "\n")
-print("Wrote llms.txt with %d pages" % (len(bp.PAGES) + 1))
+
+# 24 Dec 2026 (search + AI check): Claude's own page reader took in the first 17% of the old 234 KB llms.txt and none of the last 40%, so the
+# short file comes first: who we are, where we help, every price, the pages that matter. The full list is llms-full.txt.
+# Prices come from the same constants as the pages where one exists; the rest are on /it-support-cost-guide/. No competitor names in here.
+import web_prices as _wp, virgin_phone_page as _vp
+_REVAMP = ("£%d if booked by 31 March 2027, then £%d" % (_wp.REVAMP, _wp.REVAMP_AFTER)) if _wp.REVAMP_OPEN else "£%d" % _wp.REVAMP_AFTER
+LLMS_SHORT = f"""# 365 Techies
+
+> 365 Techies is a family-run IT support company in Bournemouth, England, established in 1995. We fix computer, email, printer and Wi-Fi problems remotely for homes and businesses anywhere in the UK, and we visit across Bournemouth, Christchurch, Poole and the rest of Dorset. Rated 4.9 out of 5 on Google. Phone 01202 775566, text 07520 615332 (texts only), email help@365techies.co.uk.
+
+## Who we help, and where
+- Homes, retired people, disabled people, home workers, sole traders and small businesses.
+- Remote help: anywhere in the UK. The customer watches everything on their own screen, and our access ends when the job is done.
+- Visits, and free collection of a computer for repair: Bournemouth, Christchurch, Poole and the rest of Dorset, with no call-out fee.
+- Windows PCs and laptops, Android phones and tablets, printers, Wi-Fi, email and Microsoft 365. We don't repair Apple devices, but we can move a Virgin Media email address to Gmail from any device, including an iPhone or iPad.
+- Open Monday to Friday, 9am to 5pm.
+
+## What it costs
+We are not VAT registered, so there is no VAT to add. Prices are agreed before any work starts.
+- One-off remote fix, anywhere in the UK: usually £60. No fix, no fee.
+- Reinstall Windows 10 or 11 with files backed up first: £60 fixed, done remotely anywhere in the UK.
+- Upgrade to Windows 11 from Windows 10, 8.1, 8 or 7: £60 fixed, done remotely anywhere in the UK.
+- Move a Virgin Media, blueyonder, ntlworld or virgin.net email address to Gmail: £{_vp.PHONE_MOVE_PRICE} an address, anywhere in the UK, paid when the move is finished.
+- Gaming PC tune-up, done remotely: £65.
+- Home IT support plan: £18.25 a month per person, per computer. Unlimited remote help and a full service every six weeks with a written report. £23.10 with Microsoft 365. No contract.
+- Business IT support plan: from £24.38 a month per person, per computer. No lock-in.
+- Business support with Microsoft 365 included: Business Care £37 or Business Care Plus £48 per person a month. The support is month to month; the Microsoft 365 licence runs for Microsoft's 12-month year.
+- Locked out of a Microsoft 365 admin account: £20 minimum for the investigation, and anything more is quoted first.
+- Repairs to computers we collect: free diagnosis, no fix no fee, 12-month warranty.
+- Refurbished Dell computers with a 12-month guarantee: from £510.
+- New website {_wp.P_NEW.replace("&pound;", "£")}, website revamp {_REVAMP}, website care £{_wp.MONTHLY} a month.
+- AI voice receptionist: from £95 a month.
+Full list with explanations: https://365techies.co.uk/it-support-cost-guide/
+
+## Get help
+@@HELP@@
+
+## Services
+@@SERVICES@@
+
+## Free programs we make for Windows 10 and 11
+@@APPS@@
+
+## Free tools that run in the browser
+@@TOOLS@@
+
+## Guides people use most
+@@GUIDES@@
+
+## About us
+- 365 Techies Limited, registered in England & Wales, company number 11073501.
+- Family-run since 1995. Microsoft Partner, certified Microsoft Office Specialists, Malwarebytes Partner and Dell specialists. We are independent of Dell.
+@@ABOUT@@
+
+## Everything else
+- [Full list of our {len(_llms_row) + 1} pages, with fuller notes on our free programs](https://365techies.co.uk/llms-full.txt)
+"""
+_LLMS_GROUPS = {
+  "HELP": "remote-support contact book-service pay",
+  "SERVICES": "remote-it-support home-it-support-plans business-it-support-plans preventative-maintenance move-my-virgin-email windows-reinstall windows-11-upgrade-service email-support microsoft-365-support "
+              "locked-out-microsoft-365-admin-account printer-support virus-removal scam-recovery slow-computer-repair computer-repairs data-recovery data-migration cybersecurity-support switching-it-provider "
+              "it-support-uk-europe refurbished-dell-for-sale refurbished-dell-laptops-bournemouth web-design-hosting ai/voice-agents",
+  "APPS": "free-pc-health-check techies-one-mail techies-move techies-pdf",
+  "TOOLS": "computer-spec-checker pc-benchmark wifi-signal-test broadband-speed-checker is-it-down webcam-mic-test keyboard-test dead-pixel-test password-breach-checker email-security-checker free-tools",
+  "GUIDES": "virgin-media-email-moving-to-junara move-virgin-media-email-to-gmail it-support-cost-guide change-your-email-address-everywhere it-jargon-buster resources",
+  "ABOUT": "about reviews areas-covered faqs",
+}
+_llms_short = LLMS_SHORT
+for _g, _slugs in _LLMS_GROUPS.items():
+    _gone = [x for x in _slugs.split() if x not in _llms_row]
+    if _gone:   # never stop a build for this: the Dell stock page, for one, is hidden whenever nothing is on the shelf
+        print("  llms.txt: left out, hidden or gone: " + ", ".join(_gone))
+    _llms_short = _llms_short.replace("@@%s@@" % _g, "\n".join(_llms_row[x] for x in _slugs.split() if x in _llms_row))
+with open(os.path.join(bp.BASE, "llms.txt"), "w", encoding="utf-8") as f:
+    f.write(_llms_short)
+print("Wrote llms.txt (%d characters) and llms-full.txt with %d pages" % (len(_llms_short), len(_llms_row) + 1))
 
 # ---------------- client-side search index (site search overlay) ----------------
 import re as _sre, html as _shtml, json as _sjson
@@ -1380,7 +1460,9 @@ if os.path.exists(_css_src):
     _extra = open(os.path.join(bp.BASE, "css", "light-extra.css"), encoding="utf-8").read()
     # interior.js injects its own CSS (the share sheet): give those rules light twins too
     _jscss = _lt.js_css(open(os.path.join(bp.BASE, "js", "interior.js"), encoding="utf-8").read())
-    _themed = _lt.themed_css(_raw[:_sent]) + _lt.light_css(_jscss) + chr(10) + _extra + chr(10) + _raw[_sent:]
+    # 24 Dec 2026: css/stage.css is the same in both themes (the navy end of every page), so it gets no light twins
+    _stage = open(os.path.join(bp.BASE, "css", "stage.css"), encoding="utf-8").read()
+    _themed = _lt.themed_css(_raw[:_sent]) + _lt.light_css(_jscss) + chr(10) + _extra + chr(10) + _stage + chr(10) + _raw[_sent:]
     _min = _minify_css(_themed)
     with open(os.path.join(bp.BASE, "css", "styles.min.css"), "w", encoding="utf-8") as f:
         f.write(_min)
@@ -1392,7 +1474,7 @@ if os.path.exists(_css_src):
 import shutil as _shutil, subprocess as _subprocess
 _terser = os.path.join(bp.BASE, "node_modules", ".bin", "terser.cmd")
 # main/interior are ES modules (loaded with type=module); a11y/forms are classic scripts.
-for _js, _is_module in (("main", True), ("interior", True), ("a11y", False), ("forms", False), ("search", False), ("spec-checker", False), ("pcbench", False), ("battery-report", False)):
+for _js, _is_module in (("main", True), ("interior", True), ("a11y", False), ("forms", False), ("search", False), ("spec-panel", False), ("pcbench-panel", False), ("battery-report", False), ("svc-stage", True), ("wifi-test", False)):
     _src = os.path.join(bp.BASE, "js", _js + ".js")
     _dst = os.path.join(bp.BASE, "js", _js + ".min.js")
     if not os.path.exists(_src):
@@ -1506,6 +1588,11 @@ if os.path.exists(_hp):
         _hout = _hout.replace("</body>", "  " + _bwant + "\n</body>", 1); _hchanged.append("visitor beacon (added)")
     elif _bhave and not _bwant:
         _hout = _hout.replace(_bhave, "", 1); _hchanged.append("visitor beacon (removed)")
+    # 24 Dec 2026: the "six-week service, taken apart" section has one source (svc_stage.py); the homepage's copy follows it
+    import svc_stage as _svc
+    _hsvc = _svc.sync_home(_hout)
+    if _hsvc != _hout:
+        _hout = _hsvc; _hchanged.append("service section")
     # 12 Nov 2026: the hand-made homepage gets the light theme the same way every built page does (idempotent)
     import light_theme as _lth
     _hthemed = _lth.theme_page("", _hout.replace('<html lang="en-GB" data-theme="light">', '<html lang="en-GB">', 1))

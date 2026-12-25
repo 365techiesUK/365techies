@@ -138,6 +138,7 @@ def _page(p):
         "\n".join(body_parts),
         _tool_cta(p),
         _family_nav(p["slug"]),
+        *([bp.faq_html(p["faqs"])] if p.get("faqs") else []),   # 24 Dec 2026: these were only in the hidden data
         cta(p["cta_head"], p["cta_sub"],
             primary=("Call 01202 775566", "tel:+441202775566"),
             secondary=p.get("cta_secondary", ("Send us the details", "/contact/"))),

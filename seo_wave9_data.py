@@ -51,14 +51,7 @@ SEO_WAVE9_PAGES = [
   'crumbName': 'Office Windows 11 Cost',
   'eyebrow': '// WINDOWS 11 FOR BUSINESS',
   'h1': 'What it costs to upgrade an office to Windows 11',
-  'lede': 'Windows 10 stopped receiving security updates in October 2025, and every office that '
-          'has not moved yet is now working out what moving costs. The honest answer is that it '
-          'is not one bill but three, and the size of each depends entirely on what is sitting '
-          'on the desks. Some of your machines will upgrade for nothing but an hour of '
-          'someone&rsquo;s time. Some cannot run Windows 11 at all and have to be replaced. And '
-          'the third bill &mdash; the one nobody budgets for &mdash; is the software and the '
-          'printers that turn out to depend on the old machines. Here is how to count each one '
-          'before you commit to any of them.',
+  'lede': 'Windows 10 stopped receiving security updates in October 2025. Moving an office is not one bill but three: the PCs that upgrade for an hour of someone&rsquo;s time, the ones that have to be replaced, and the software and printers that turn out to depend on the old machines. Here&rsquo;s how to count each one before you commit.',
   'ctaHead': 'Want the three bills counted for your office?',
   'ctaSub': 'We check every machine, tell you which can upgrade and which cannot, and quote the '
             'rest per computer before anything happens &mdash; across Bournemouth, Poole and '
@@ -221,14 +214,7 @@ SEO_WAVE9_PAGES = [
   'crumbName': 'M365 Owner Handover',
   'eyebrow': '// MICROSOFT 365 SUPPORT',
   'h1': 'Transferring Microsoft 365 when the owner leaves the company',
-  'lede': 'The person who set Microsoft 365 up is retiring, selling up, or moving on &mdash; and '
-          'their login is the one everything hangs off. It is the administrator, it is the '
-          'billing contact, it is very possibly the only account that can add or remove anyone '
-          'else, and the code that proves it is them arrives on their personal phone. Handled '
-          'in the right order this is a morning&rsquo;s work. Handled in the wrong order, or '
-          'after they have gone, it is how a business ends up locked out of its own email. '
-          'Here is what that account actually holds, the order to move it in, and the two '
-          'mistakes to avoid.',
+  'lede': 'The person who set up Microsoft 365 is leaving, and everything hangs off their login: the administrator role, the bills, and the security codes that go to their own phone. In the right order it&rsquo;s a morning&rsquo;s work. Here&rsquo;s what to move first, and the two mistakes that lock a business out of its own email.',
   'ctaHead': 'Owner leaving and Microsoft 365 in their name?',
   'ctaSub': 'We do the technical handover for businesses across Bournemouth, Poole and Dorset '
             '&mdash; roles, billing, mailbox, files and sign-in &mdash; usually remotely. Call '
@@ -393,13 +379,7 @@ SEO_WAVE9_PAGES = [
   'crumbName': 'Couldn&rsquo;t Merge Changes',
   'eyebrow': '// ONEDRIVE SUPPORT',
   'h1': 'OneDrive says it couldn&rsquo;t merge the changes in an Office file',
-  'lede': 'You press save and Word or Excel comes back with a box: it could not merge the '
-          'changes, would you like to save a copy? It is one of the more alarming messages in '
-          'Office, because it sounds like your afternoon&rsquo;s work is about to vanish. It is '
-          'not. It means two versions of the file now exist &mdash; the one on your screen and '
-          'the one in the cloud &mdash; and Office does not know how to combine them. Here is '
-          'the one thing to do before anything else, what actually causes it, and how to make '
-          'it stop coming back.',
+  'lede': 'You press Save, and Word or Excel says it couldn&rsquo;t merge the changes: would you like to save a copy? Your work isn&rsquo;t about to vanish. There are now two versions of the file, one on your screen and one in the cloud, and Office can&rsquo;t combine them. Here&rsquo;s what to do first, what causes it, and how to stop it coming back.',
   'ctaHead': 'Still getting the merge error every time you save?',
   'ctaSub': 'We sort OneDrive and Office sync for homes and businesses across Bournemouth, '
             'Poole and Dorset &mdash; usually remotely, in one short session. Call 01202 '
@@ -542,12 +522,7 @@ SEO_WAVE9_PAGES = [
   'crumbName': 'File Locked by Another User',
   'eyebrow': '// ONEDRIVE SUPPORT',
   'h1': 'OneDrive file locked for editing by another user &mdash; but nobody has it open',
-  'lede': 'You open the spreadsheet and Excel tells you it is locked for editing by a '
-          'colleague. You ask across the office; they closed it an hour ago. Or it names you. '
-          'Or it names someone who left last year. The lock is real &mdash; something is '
-          'holding the file &mdash; but the something is rarely a person sitting with it '
-          'open. Here is where the lock actually comes from, the ten-minute rule that clears '
-          'most of them, and what to do about the ones that stay.',
+  'lede': 'Excel says the spreadsheet is locked by a colleague who closed it an hour ago. Or by you. Or by someone who left last year. Something is holding the file, but it&rsquo;s rarely a person. Here&rsquo;s where the lock comes from, the ten-minute rule that clears most of them, and what to do about the ones that stay.',
   'ctaHead': 'File still locked after all that?',
   'ctaSub': 'We sort OneDrive and SharePoint for businesses across Bournemouth, Poole and '
             'Dorset &mdash; usually remotely, in one short session. Call 01202 775566.',
@@ -690,13 +665,7 @@ SEO_WAVE9_PAGES = [
   'crumbName': 'OneDrive Two Computers',
   'eyebrow': '// ONEDRIVE SUPPORT',
   'h1': 'OneDrive not syncing between two computers on the same account',
-  'lede': 'You save a file on the desktop, walk to the laptop, and it is not there. Or it '
-          'arrives an hour later. Or the Desktop folder on one machine is full of things the '
-          'other has never seen. Both computers are signed in to the same OneDrive, so it '
-          'feels like they should simply agree. The thing to understand is that they never '
-          'talk to each other at all &mdash; each one talks only to the cloud &mdash; and '
-          'that turns a baffling problem into a quick one, because it means exactly one of '
-          'the two machines is not doing its half. Here is how to tell which in a minute.',
+  'lede': 'You save a file on the desktop PC and it isn&rsquo;t on the laptop, or it turns up an hour later. The two computers never talk to each other: each one talks only to the cloud. So just one of them isn&rsquo;t doing its half, and here&rsquo;s how to tell which in a minute.',
   'ctaHead': 'Two computers still disagreeing?',
   'ctaSub': 'We sort OneDrive for homes and businesses across Bournemouth, Poole and Dorset '
             '&mdash; usually remotely, in one short session. Call 01202 775566.',
@@ -834,14 +803,7 @@ SEO_WAVE9_PAGES = [
   'crumbName': 'Two OneDrive Accounts',
   'eyebrow': '// ONEDRIVE SUPPORT',
   'h1': 'Two OneDrive accounts on one PC, and files keep going to the wrong one',
-  'lede': 'There is a personal OneDrive and a work one on the same computer, two cloud icons '
-          'by the clock, two folders in File Explorer with nearly the same name, and the '
-          'documents keep ending up in whichever one you did not mean. Holiday photos in the '
-          'company&rsquo;s cloud; the quarterly figures in your personal one. It is not '
-          'carelessness &mdash; Office and Windows make the choice for you, quietly, based on '
-          'rules nobody explained. Here is how to tell the two apart, how to move files '
-          'between them without losing anything, and how to make each one own what it '
-          'should.',
+  'lede': 'Two cloud icons by the clock, two folders with nearly the same name, and documents keep landing in whichever one you didn&rsquo;t mean. It isn&rsquo;t carelessness: Office and Windows choose for you, quietly. Here&rsquo;s how to tell the two apart, move files across without losing anything, and make each one keep what it should.',
   'ctaHead': 'Two OneDrives still tangled?',
   'ctaSub': 'We set OneDrive up properly for homes and businesses across Bournemouth, Poole '
             'and Dorset &mdash; usually remotely, while you watch. Call 01202 775566.',
@@ -989,12 +951,7 @@ SEO_WAVE9_PAGES = [
   'crumbName': 'Teams Chat Files Gone',
   'eyebrow': '// MICROSOFT TEAMS SUPPORT',
   'h1': 'A file shared in a Teams chat has disappeared &mdash; where did it go?',
-  'lede': 'A colleague sent you the spreadsheet in a Teams chat last month. Today the message '
-          'is still there but the file is not: a broken tile, an error saying it could not be '
-          'found, or an empty Files tab. Nothing you did removed it, and it feels like Teams '
-          'has simply lost it. It has not &mdash; Teams never had it. A file in a chat is a '
-          'link to a file that lives somewhere else, and once you know where, the '
-          'disappearances make sense and most of them can be reversed.',
+  'lede': 'A colleague sent you a spreadsheet in a Teams chat last month. The message is still there, but the file isn&rsquo;t. Teams hasn&rsquo;t lost it, because Teams never had it: a file in a chat is a link to a file that lives somewhere else. Here&rsquo;s where to look, and how to get most of them back.',
   'ctaHead': 'Still can&rsquo;t find the file?',
   'ctaSub': 'We support Microsoft Teams, SharePoint and OneDrive for businesses across '
             'Bournemouth, Poole and Dorset &mdash; usually remotely. Call 01202 775566.',

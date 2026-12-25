@@ -75,7 +75,7 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
   <link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.min.css?v=126" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=127" />
   <style>/* Emergency styles. Applied ONLY when the stylesheet above did not arrive,
     or arrived truncated - see the SENTINEL rule at the foot of styles.css. Keeps a
     failed page readable instead of raw giant-serif HTML. */
@@ -113,7 +113,7 @@
       try { sessionStorage.setItem('tt_css_sos', String(n + 1)); } catch (e) {}
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/css/styles.min.css?v=126&sos=' + Date.now();
+      l.href = '/css/styles.min.css?v=127&sos=' + Date.now();
       l.onload = function () {
         if ((getComputedStyle(R).getPropertyValue('--css-ok') || '').trim() === '1') {
           R.className = R.className.replace(/\s*css-sos/, '');
@@ -123,8 +123,7 @@
     } catch (e) {}
   })();
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -154,7 +153,7 @@
       "email": "help@365techies.co.uk",
       "foundingDate": "1995",
       "image": "https://365techies.co.uk/og-image.jpg",
-      "logo": "https://365techies.co.uk/logo.jpg",
+      "logo": "https://365techies.co.uk/images/logo-365-techies.png",
       "priceRange": "££",
       "alternateName": [
         "365 Techies Ltd",
@@ -163,7 +162,7 @@
         "365 Computers Limited"
       ],
       "slogan": "The IT support experts",
-      "description": "Family-run, leading Managed Service Provider (MSP) established in 1995 — Dell hardware specialists, Microsoft partners and certified Microsoft Office Specialists. Fully managed monthly IT support, cybersecurity, backups and cloud, plus one-off computer repairs and refurbished Dell hardware, for homes and small businesses across Bournemouth, Poole and Dorset.",
+      "description": "Family-run IT support company and managed service provider (MSP) in Bournemouth, established in 1995. Remote help for homes and businesses anywhere in the UK, with visits across Bournemouth, Christchurch, Poole and Dorset. Monthly IT support, one-off computer fixes, Microsoft 365, cybersecurity, backups and refurbished Dell computers. Microsoft partners and certified Microsoft Office Specialists.",
       "currenciesAccepted": "GBP",
       "paymentAccepted": "Direct Debit (GoCardless), Bank Transfer, Credit Card, Debit Card",
       "identifier": {
@@ -219,6 +218,10 @@
       },
       "areaServed": [
         {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
           "@type": "AdministrativeArea",
           "name": "Dorset"
         },
@@ -247,7 +250,10 @@
       "sameAs": [
         "https://www.google.com/maps/place/?q=place_id:ChIJlTb8YRuic0gRCRczduB8OFI",
         "https://find-and-update.company-information.service.gov.uk/company/11073501",
-        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset"
+        "https://www.helpandkindness.co.uk/service/7188/patient-computer-%26-tech-help-for-older-people-in-dorset",
+        "https://www.youtube.com/@365techies",
+        "https://www.linkedin.com/company/365techies/",
+        "https://apps.microsoft.com/search/publisher?name=365%20Techies"
       ]
     },
     {
@@ -314,7 +320,7 @@
           "name": "How is the kit sized?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "From your daily energy use: watts &times; hours plus 15% real-world losses, a 1.5-day battery buffer at lithium&rsquo;s ~90% usable capacity, solar sized for UK spring/autumn sun (~2.5 peak hours), and the matching Victron MPPT from the official controller limits. It&rsquo;s an honest starter spec &mdash; a real design also covers cable sizing, fusing and alternator limits."
+            "text": "From your daily energy use: watts × hours plus 15% real-world losses, a 1.5-day battery buffer at lithium’s ~90% usable capacity, solar sized for UK spring/autumn sun (~2.5 peak hours), and the matching Victron MPPT from the official controller limits. It’s an honest starter spec — a real design also covers cable sizing, fusing and alternator limits."
           }
         },
         {
@@ -322,7 +328,7 @@
           "name": "Are the shop links affiliate links?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Amazon buttons are &mdash; since September 2026 they carry our Amazon Associates tag, so we may earn a small commission if you buy through one, at no extra cost to you, and the note beside the buttons says so. Bimble Solar links are plain searches. We recommend this kit because we install it and run it ourselves; the links change nothing about what we pick."
+            "text": "The Amazon buttons are — since September 2026 they carry our Amazon Associates tag, so we may earn a small commission if you buy through one, at no extra cost to you, and the note beside the buttons says so. Bimble Solar links are plain searches. We recommend this kit because we install it and run it ourselves; the links change nothing about what we pick."
           }
         },
         {
@@ -330,7 +336,7 @@
           "name": "How accurate are the price guides?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They&rsquo;re typical UK retail ranges (as of mid-2026) meant for planning a budget, not quoting a job &mdash; Victron prices move with sales and stock, so the live links always show today&rsquo;s real price. Expect the truth to land inside the range most of the time, and add the 10&ndash;15% cabling allowance on top."
+            "text": "They’re typical UK retail ranges (as of mid-2026) meant for planning a budget, not quoting a job — Victron prices move with sales and stock, so the live links always show today’s real price. Expect the truth to land inside the range most of the time, and add the 10–15% cabling allowance on top."
           }
         },
         {
@@ -338,7 +344,7 @@
           "name": "Why Victron?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It&rsquo;s the kit we trust with our own van: everything talks to everything (one app for the lot), the build quality is superb, warranties are long, and the remote-monitoring platform (VRM) is genuinely brilliant &mdash; you can watch our own system streaming live on this website."
+            "text": "It’s the kit we trust with our own van: everything talks to everything (one app for the lot), the build quality is superb, warranties are long, and the remote-monitoring platform (VRM) is genuinely brilliant — you can watch our own system streaming live on this website."
           }
         },
         {
@@ -346,7 +352,7 @@
           "name": "Can I fit it myself?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Plenty of people do &mdash; 12V systems are DIY-friendly if you&rsquo;re careful, and the SuperPack batteries with built-in protection make it safer. The parts that deserve respect are fusing, cable sizing and anything near the alternator or mains. We&rsquo;re happy to fit kit you&rsquo;ve bought, check over a DIY install, or do the whole job."
+            "text": "Plenty of people do — 12V systems are DIY-friendly if you’re careful, and the SuperPack batteries with built-in protection make it safer. The parts that deserve respect are fusing, cable sizing and anything near the alternator or mains. We’re happy to fit kit you’ve bought, check over a DIY install, or do the whole job."
           }
         },
         {
@@ -354,7 +360,7 @@
           "name": "Will you price-match or supply the kit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We&rsquo;ll quote for supply-and-fit with warranty and remote monitoring set up &mdash; and we&rsquo;ll tell you honestly if buying parts yourself and having us fit them works out better for you. No games; <a href=\"/contact/\">just ask</a>."
+            "text": "We’ll quote for supply-and-fit with warranty and remote monitoring set up — and we’ll tell you honestly if buying parts yourself and having us fit them works out better for you. No games; just ask."
           }
         },
         {
@@ -362,7 +368,7 @@
           "name": "What about winter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "UK winter gives roughly one hour of usable sun a day &mdash; an eighth of summer &mdash; so winter systems lean on engine charging (the Orion B2B) or hook-up. The builder already assumes that; don&rsquo;t let anyone sell you a roof full of panels as a winter solution."
+            "text": "UK winter gives roughly one hour of usable sun a day — an eighth of summer — so winter systems lean on engine charging (the Orion B2B) or hook-up. The builder already assumes that; don’t let anyone sell you a roof full of panels as a winter solution."
           }
         },
         {
@@ -370,7 +376,7 @@
           "name": "Where do the cable and fuse sizes come from?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "From Victron&rsquo;s own manuals and wiring guidance, stated for short runs (&le;3m one way) at 12V. Two rules matter above all: the fuse protects the cable (never fit a bigger fuse than the cable&rsquo;s rating), and longer runs need thicker cable to beat voltage drop. Our design service calculates exact runs for your layout."
+            "text": "From Victron’s own manuals and wiring guidance, stated for short runs (≤3m one way) at 12V. Two rules matter above all: the fuse protects the cable (never fit a bigger fuse than the cable’s rating), and longer runs need thicker cable to beat voltage drop. Our design service calculates exact runs for your layout."
           }
         },
         {
@@ -378,7 +384,7 @@
           "name": "What tools do I really need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The one that matters most is a proper hydraulic lug crimper &mdash; a bad crimp on a 70mm&sup2; inverter cable is a fire risk, a good one lasts decades. The builder lists the essential kit and the nice-to-haves, with links. Or borrow ours: we fit customer-supplied kit too."
+            "text": "The one that matters most is a proper hydraulic lug crimper — a bad crimp on a 70mm² inverter cable is a fire risk, a good one lasts decades. The builder lists the essential kit and the nice-to-haves, with links. Or borrow ours: we fit customer-supplied kit too."
           }
         },
         {
@@ -386,7 +392,7 @@
           "name": "What size cable and fuse do I need for a campervan inverter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the inverter: the builder specs 25mm&sup2; cable with a 100A MEGA fuse for an ~800W Phoenix, 70mm&sup2; with a 300A MEGA fuse for a 2000W MultiPlus, and twin 70mm&sup2; per pole with a 400A Class-T fuse for a 3000W kettle-capable unit. In every case the fuse protects the cable, so it is never rated above the cable&rsquo;s capacity."
+            "text": "It depends on the inverter: the builder specs 25mm² cable with a 100A MEGA fuse for an ~800W Phoenix, 70mm² with a 300A MEGA fuse for a 2000W MultiPlus, and twin 70mm² per pole with a 400A Class-T fuse for a 3000W kettle-capable unit. In every case the fuse protects the cable, so it is never rated above the cable’s capacity."
           }
         },
         {
@@ -394,7 +400,7 @@
           "name": "What fuse goes on a Victron Orion B2B engine-charging circuit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For the Orion XS 12/12-50 the builder specifies 16mm&sup2; tinned cable for runs up to 3m (25mm&sup2; for longer) fused with a 60A MIDI fuse at BOTH ends &mdash; at the starter battery and the leisure battery &mdash; because that cable runs the length of the vehicle and must be protected at each end."
+            "text": "For the Orion XS 12/12-50 the builder specifies 16mm² tinned cable for runs up to 3m (25mm² for longer) fused with a 60A MIDI fuse at BOTH ends — at the starter battery and the leisure battery — because that cable runs the length of the vehicle and must be protected at each end."
           }
         },
         {
@@ -416,13 +422,13 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Set your daily energy",
-          "text": "Pick a preset (weekender ~350Wh, regular ~800Wh, full-timer ~1500Wh) or fine-tune the Wh/day slider &mdash; this drives the battery, solar and cable sizing."
+          "text": "Pick a preset (weekender ~350Wh, regular ~800Wh, full-timer ~1500Wh) or fine-tune the Wh/day slider — this drives the battery, solar and cable sizing."
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Choose your biggest mains load",
-          "text": "Say whether you run all 12V, a laptop/TV inverter, a microwave, or a kettle/induction &mdash; this sets the main battery cable and MEGA/Class-T fuse size."
+          "text": "Say whether you run all 12V, a laptop/TV inverter, a microwave, or a kettle/induction — this sets the main battery cable and MEGA/Class-T fuse size."
         },
         {
           "@type": "HowToStep",
@@ -434,19 +440,18 @@
           "@type": "HowToStep",
           "position": 4,
           "name": "Read the per-circuit table",
-          "text": "Scroll to &lsquo;Cables, lugs &amp; fuses &mdash; per circuit&rsquo; for the cable mm&sup2;, fuse and lug for the main battery, negative/shunt, solar, PV, engine and 12V distribution runs."
+          "text": "Scroll to ‘Cables, lugs & fuses — per circuit’ for the cable mm², fuse and lug for the main battery, negative/shunt, solar, PV, engine and 12V distribution runs."
         },
         {
           "@type": "HowToStep",
           "position": 5,
           "name": "Apply the golden rules",
-          "text": "Fuse every positive close to the battery, keep inverter cable fat and short, crimp don&rsquo;t solder, and upsize cable for runs longer than 3m to beat voltage drop."
+          "text": "Fuse every positive close to the battery, keep inverter cable fat and short, crimp don’t solder, and upsize cable for runs longer than 3m to beat voltage drop."
         }
       ]
     }
   ]
-}
-  </script>
+}</script>
   <script>
     /* Motion gate: GSAP + ScrollTrigger are DESKTOP-ONLY. Phones, tablets and
        reduced-motion users skip the ~90KB download and all the ScrollTrigger
@@ -484,8 +489,8 @@
   <header class="site-header">
     <div class="status-ticker">
       <div class="status-ticker__track" aria-hidden="true">
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
-        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202 775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
+        <span><b class="tk-live" data-tk-live hidden><i class="tk-dot" aria-hidden="true"></i>LIVE&ensp;<span data-tk-live-text></span>&ensp;<em class="tk-sep">//</em>&ensp;</b><a class="tk-alert" href="/ive-been-scammed-what-to-do/" tabindex="-1"><i class="tk-dot tk-dot--red" aria-hidden="true"></i>BEEN SCAMMED? WHAT TO DO NOW &rarr;</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="tel:+441202775566" tabindex="-1">CALL 01202&nbsp;775566</a>&ensp;<em class="tk-sep">//</em>&ensp;MON&ndash;FRI 9&ndash;5 &middot; SAME-DAY, USUALLY MINUTES REMOTELY&ensp;<em class="tk-sep">//</em>&ensp;<a href="/pricing/" tabindex="-1">IT SUPPORT PLANS FROM &pound;18.25/MO</a>&ensp;<em class="tk-sep">//</em>&ensp;FAMILY BUSINESS SINCE 1995 &middot; VERIFIED MICROSOFT PARTNER &middot; BOURNEMOUTH &middot; POOLE &middot; DORSET &middot; REMOTE HELP UK-WIDE&ensp;<em class="tk-sep">//</em>&ensp;<a href="/is-it-down/" tabindex="-1">IS IT DOWN, OR JUST YOU? CHECK LIVE</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/sos/" tabindex="-1">SOS REMOTE SUPPORT &mdash; WE&rsquo;LL DO IT TOGETHER</a>&ensp;<em class="tk-sep">//</em>&ensp;<a href="/mobile-signal-check/" tabindex="-1"><b class="tk-new">NEW</b>&thinsp;BOURNEMOUTH MOBILE SIGNAL MAP</a>&ensp;<em class="tk-sep">//</em>&ensp;</span>
       </div>
       <button type="button" class="tk-pause" data-tk-pause aria-label="Pause the scrolling strip" aria-pressed="false" title="Pause / play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.6"/><rect x="7" y="1.5" width="3" height="9" rx="0.6"/></svg></button>
     </div>
@@ -578,7 +583,7 @@
           <span class="nav-search__k" aria-hidden="true"><kbd>/</kbd></span>
         </button>
         <a href="tel:+441202775566" class="nav-phone" aria-label="Call 365 Techies on 01202 775566">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202 775566</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nav-phone__num">01202&nbsp;775566</span>
         </a>
         <a href="/portal/" class="nav-signin" aria-label="Sign in to your 365 customer portal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-signin__t">Sign in</span>
@@ -714,7 +719,7 @@
       <a class="button secondary" href="/home-it-support-plans/">Home Plans</a>
       <a class="button secondary" href="/business-it-support-plans/">Business Plans</a>
     </div>
-    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202 775566</a><br /><a href="sms:+447520615332">Text only: 07520 615332</a></p>
+    <p class="mobile-menu__foot mono"><a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a><br /><a href="tel:+441202775566">01202&nbsp;775566</a><br /><a href="sms:+447520615332">Text only: 07520&nbsp;615332</a></p>
   </aside>
 
   <main id="main">
@@ -724,7 +729,7 @@
         <h1 class="taskhead__h">Build your <em class="grad grad--green">Victron system</em></h1>
         <p class="taskhead__lede">Four questions &#8594; a complete, honestly-sized kit list: lithium battery, solar, MPPT, engine charging, inverter and monitoring &mdash; with buy links for every part, or one button to have it designed and fitted by the people who run it daily.</p>
         <p class="taskhead__trust mono"><span><a href="/reviews/">&#9733; Rated 4.9 on Google</a></span><span>Family-run since 1995</span><span>No fix, no fee</span></p>
-        <p class="page-hero__byline mono"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 28 September 2026</p>
+        <p class="page-hero__byline mono"><span class="page-hero__byline-w"><span class="page-hero__byline-by">By the </span><a href="/meet-the-team/">365 Techies team</a> &middot; Reviewed 28 September 2026</span></p>
       </div></div>
       <style>
         .taskhead{padding:calc(var(--header-h) + var(--ticker-h) + 1.5rem) var(--pad-x) 0}
@@ -1176,7 +1181,7 @@
           <a href="/contact/" class="button primary button--lg">Design &amp; Fit Mine</a>
           <a href="/off-grid-victron-energy/" class="button secondary button--lg">Off-Grid &amp; Victron</a>
         </div>
-        <p class="cta__contact mono" data-reveal>01202 775566 &middot; help@365techies.co.uk &middot; MON&ndash;FRI 9AM&ndash;5PM</p>
+        <p class="cta__contact mono" data-reveal>Remote help anywhere in the UK, visits across Dorset<br />01202&nbsp;775566 &middot; help@365techies.co.uk &middot; <span class="nw">Mon&ndash;Fri, 9am&ndash;5pm</span></p>
       </div>
     </section>
     <section class="section section--alt" aria-label="How this tool works">
@@ -1441,8 +1446,8 @@
         <a href="/faqs/">FAQs</a>
         <a href="/contact/">Contact</a>
         <a href="/portal/">Customer portal</a>
-        <a href="tel:+441202775566">01202 775566</a>
-        <a href="sms:+447520615332">Text only: 07520 615332</a>
+        <a href="tel:+441202775566">01202&nbsp;775566</a>
+        <a href="sms:+447520615332">Text only: 07520&nbsp;615332</a>
         <a href="mailto:help@365techies.co.uk">help@365techies.co.uk</a>
         </div>
         </details>
@@ -1497,7 +1502,7 @@
       <button type="button" class="a11y__reset" data-a11y="reset">Reset</button>
     </div>
   </div>
-  <script type="module" src="/js/interior.min.js?v=29"></script>
+  <script type="module" src="/js/interior.min.js?v=30"></script>
   <script src="/js/a11y.min.js?v=14" defer></script>
   <script src="/js/forms.min.js?v=13" defer></script>
   <script src="/js/search.min.js?v=654de821" defer></script>
