@@ -4,6 +4,7 @@ Imports shared chrome/helpers from build_pages, appends pages, writes everything
 Run: python build_local.py
 """
 import build_pages as bp
+import town_pages, town_words   # one page a town, words in town_words.py (24 Dec 2026)
 from build_pages import (add, graph, crumb, webpage, service, faqpage,
                          faq_html, cta, hero, bc, bc_sub, crumb_sub, tiles, grid_cards, checklist,
                          steps, reviews_block, SITE, write_all)
@@ -40,7 +41,8 @@ def local_services(town):
       ("bolt", "Remote support", "Fast, secure online help wherever you are."),
     ])
 
-# Town-centre coordinates (public approximate centroids) for per-page GeoCoordinates schema
+# Town-centre coordinates (public approximate centroids) for per-page GeoCoordinates schema. refresh_signal_areas.py reads this
+# list as it stands: keep it a plain dictionary, one row for each town with a page of its own.
 COORDS = {
  "it-support-dorset": [50.7192, -1.8808],  # the near-me hub carries the business's own geo (Kinson, Bournemouth)
  "it-support-bournemouth": [50.7192, -1.8808],
@@ -54,9 +56,7 @@ COORDS = {
  "it-support-blandford-forum": [50.8560, -2.1640], "it-support-shaftesbury": [51.0050, -2.1980],
  "it-support-gillingham": [51.0380, -2.2740], "it-support-sherborne": [50.9470, -2.5170],
  "it-support-bridport": [50.7340, -2.7580], "it-support-lyme-regis": [50.7250, -2.9340],
- "it-support-corfe-mullen": [50.7660, -2.0130], "it-support-west-moors": [50.8290, -1.8800],
  "it-support-sturminster-newton": [50.9270, -2.3070], "it-support-portland": [50.5430, -2.4480],
- "it-support-upton": [50.7370, -2.0470], "it-support-highcliffe": [50.7390, -1.7050],
  "it-support-brockenhurst": [50.8230, -1.5730], "it-support-lyndhurst": [50.8730, -1.5730],
  "it-support-fordingbridge": [50.9270, -1.7920], "it-support-totton": [50.9180, -1.4870],
  "it-support-hythe": [50.8680, -1.3990],
@@ -78,9 +78,6 @@ SEO_TITLES = {
 # Consumer town page -> its dedicated business/managed-IT page (reverse link)
 BIZ_LINKS = {
  "it-support-bournemouth": ("/business-it-support-plans/", "business IT support plans"),   # the it-services twin retired 13 Sep 2026
- "it-support-poole": ("/business-it-support-plans/", "business IT support plans"),
- "it-support-ferndown": ("/business-it-support-ferndown-industrial-estate/", "business IT support around Ferndown Industrial Estate & Wimborne"),
- "it-support-christchurch": ("/business-it-support-christchurch/", "business IT support in Christchurch"),
  "it-support-new-forest": ("/business-it-support-new-forest/", "business IT support across the New Forest"),
 }
 
@@ -96,16 +93,6 @@ LOCAL_PROOF = {
    "<p>From 1998 to 2008 we built and ran the <strong>Dorset Microsoft Education Resource Centre</strong> in Winton &mdash; a training centre on our own computer network. From 2008 to 2017 we ran a computer sales, service and support centre in <strong>Moordown</strong>, and today we are at the <strong>Kinson Community Centre</strong>. Some of the customers we picked up in Winton are still with us.</p>"
    "<p>We have also provided the IT sales, servicing and support for <strong><a href=\"https://vividwebsites.co.uk/\" target=\"_blank\" rel=\"noopener\">Vivid Websites</a></strong>, the Bournemouth web agency behind sites for Bournemouth &amp; Poole College and Upton Country Park, <strong>since 2010</strong>.</p>"),
 
- "it-support-poole": (
-   "Poole businesses we have looked after for years",
-   "<p><strong>Emblem Sports Cars</strong>, the South Coast&rsquo;s independent Ferrari, Maserati and Lamborghini specialists &mdash; we have been their IT support <strong>since 2016</strong>, including the diagnostic systems in the workshop. <strong>Beckox Plastic Fabrications</strong>, whose own clients include Rolls-Royce, Merck and Wessex Water &mdash; <strong>since 2001</strong>. And we supported the Poole financial advisers <strong>PFM Associates from 1997 to 2016</strong>, through an acquisition, an office relocation and every machine in between.</p>"
-   "<p>Two decades with the same firms is the only IT reference that means anything.</p>"),
-
- "it-support-christchurch": (
-   "The link we built across the River Avon",
-   "<p>In 2015 we installed a point-to-point wireless link spanning the <strong>River Avon at Knapp Mill</strong> for the <strong>Environment Agency</strong>. It carries the data for the river&rsquo;s fish counter across water where a cable was not an option. <strong>We still support it today.</strong></p>"
-   "<p>Two aerials, clear air between them, one connection that has to keep working &mdash; the same thinking we bring to a Christchurch home&rsquo;s troublesome Wi-Fi.</p>"),
-
  "it-support-dorset": (
    "Thirty years of Dorset work, named",
    "<p>We were the IT support partner for <strong>Mercedes-Benz Pentagon</strong> across the south coast from 1998 to 2008. We upgraded the computers in their garages in 2001 and started remote support back then, when it was still unusual. We built and ran the <strong>Dorset Microsoft Education Resource Centre</strong> in Bournemouth over the same decade.</p>"
@@ -119,8 +106,6 @@ LOCAL_PROOF = {
 # as such, not claimed as covered.
 B365_LINKS = {
  "it-support-bournemouth": "<p>Not looking for IT help today? We also run <a href=\"/bournemouth/\">Bournemouth365</a> &mdash; live measured sea conditions from the bay&rsquo;s buoy and the tide gauge on the pier, the Friday fireworks answered honestly, and the best sunrise and sunset spots, photographed by us. Free, no ads, and the same people behind it.</p>",
- "it-support-poole": "<p>While you are here: the buoy behind our free <a href=\"/bournemouth/sea-today/\">live sea conditions page</a> sits in Poole Bay, and Sandbanks is one of the spots on our <a href=\"/bournemouth/sunrise-sunset/\">sunrise and sunset guide</a> &mdash; part of <a href=\"/bournemouth/\">Bournemouth365</a>, the local pages we run alongside the day job.</p>",
- "it-support-christchurch": "<p>We also run <a href=\"/bournemouth/\">Bournemouth365</a>, which measures the sea in the next bay west &mdash; and if you have ever wondered why the tide here behaves so strangely, our <a href=\"/bournemouth/sea-today/\">live tide curve from the pier gauge</a> explains the double high water Christchurch is known for.</p>",
  "it-support-dorset": "<p>Alongside the day job we run <a href=\"/bournemouth/\">Bournemouth365</a> &mdash; free local pages with live measured sea conditions, the Friday fireworks and the coast photographed by us. No ads, no paywall.</p>",
 }
 
@@ -281,6 +266,7 @@ def make_local(i, slug, town, region, lede, intro_para, nearby):
       </div>
     </section>''' if _pf else "")
     b365_link = ("\n          " + B365_LINKS[slug]) if slug in B365_LINKS else ""
+    also = ("\n          <p>" + town_pages.md(town_words.also(slug)) + "</p>") if town_words.also(slug) else ""   # a neighbour this page took in
     biz_link = (f'\n          <p>Running a business in {town}? See our dedicated <a href="{BIZ_LINKS[slug][0]}">{BIZ_LINKS[slug][1]}</a> &mdash; fully managed IT, Microsoft 365, cybersecurity and support for one monthly cost per computer.</p>'
                 if slug in BIZ_LINKS else "")
     # GSC, 28 Jul 2026: these town pages rank but are never clicked - /it-support-blandford-forum/
@@ -306,7 +292,7 @@ def make_local(i, slug, town, region, lede, intro_para, nearby):
         faqs = faqs + [
           ("Do you provide IT support near me?", "If you&rsquo;re in Dorset &mdash; Bournemouth, Christchurch, Poole, Dorchester, Weymouth or the surrounding towns &mdash; then yes, we&rsquo;re your local IT support team. Most issues are fixed remotely in minutes, and we visit on-site across the county when hands-on help is needed. Call 01202&nbsp;775566."),
           ("Can I find IT support and services near me in Dorset?", "Yes &mdash; wherever you are in Dorset you&rsquo;ll find local IT support and services near you. Homes, sole traders and businesses across the county rely on us as their nearby IT experts for computer support, Microsoft 365, cybersecurity and everyday help. That is remotely in minutes and on-site when needed."),
-          ("Do you offer managed IT services and IT solutions in Dorset?", "Yes &mdash; we&rsquo;re a family-run Dorset <a href=\"/managed-it-support/\">managed IT services</a> provider (MSP), delivering proactive IT solutions for businesses across the county: monthly <a href=\"/business-it-support-subscriptions/\">business IT support</a>, Microsoft 365, cybersecurity, backups, servers and networks, all for one predictable monthly cost."),
+          ("Do you offer managed IT services and IT solutions in Dorset?", "Yes &mdash; we&rsquo;re a family-run Dorset <a href=\"/managed-it-support/\">managed IT services</a> provider (MSP), delivering proactive IT solutions for businesses across the county: monthly <a href=\"/business-it-support-plans/\">business IT support</a>, Microsoft 365, cybersecurity, backups, servers and networks, all for one predictable monthly cost."),
         ]
     if slug == "it-support-bournemouth":
         faqs = faqs + [
@@ -317,7 +303,9 @@ def make_local(i, slug, town, region, lede, intro_para, nearby):
     if slug == "it-support-dorset":
         desc = ("Looking for IT support near me in Dorset? 365 Techies — family-run, Bournemouth-based, rated 4.9 — covers every Dorset town. "
                 "Remote fixes in minutes, on-site county-wide, homes from £18.25/mo.")
-        nearby_li = "\n".join(f'          <li><a href="/{_s2}/">IT Support {_t2}</a></li>' for _s2, _t2, _r2, _l2, _i2, _n2 in LOCAL if _s2 != slug)
+        _first = ["it-support-bournemouth", "it-support-christchurch", "it-support-poole"]   # our town order, then the list as it stands
+        _rows = sorted((r for r in LOCAL if r[0] != slug), key=lambda r: _first.index(r[0]) if r[0] in _first else 3)
+        nearby_li = town_pages.chips([(r[1], r[0]) for r in _rows], "IT Support")
         nearme_block = f'''    <section class="section" aria-label="IT support near you">
       <div class="wrap split-2">
         <div class="prose" data-reveal>
@@ -359,7 +347,7 @@ def make_local(i, slug, town, region, lede, intro_para, nearby):
         <div class="prose" data-reveal>
           <p class="eyebrow mono">/01 — LOCAL &amp; FRIENDLY</p>
           <h2 class="section-title" data-title>Your local {town} techies<span class="title-underline"></span></h2>
-          <p>{intro_para}</p>
+          <p>{intro_para}</p>{also}
           <p>As your local IT company, we cover it all. IT support and business IT services, computer and laptop repairs, <a href="/microsoft-365-support/">Microsoft 365</a>, cybersecurity and practical IT solutions for {town} homes and businesses.</p>
           <p><strong>Most problems are solved remotely in minutes</strong> — and when you need someone in person, we&rsquo;re close by. Local knowledge, no call-centres, no jargon.</p>{repair_link}{biz_link}{b365_link}
         </div>
@@ -455,6 +443,7 @@ def make_local(i, slug, town, region, lede, intro_para, nearby):
     add(slug=slug, title=SEO_TITLES.get(slug) or f"IT Support {town} | Same-Day, No Call-Out Fee",
         desc=desc, og_title=f"IT Support {town} | 365 Techies", schema=schema, content=content)
 
+# A row's place in this list picks its two reviews, so a town that was joined up keeps its row, emptied (24 Dec 2026).
 LOCAL = [
  ("it-support-new-forest", "New Forest", "Hampshire",
   "IT support and computer help for homes and businesses across the New Forest — monthly support plans, Microsoft 365, security, fast remote help and reliable internet, including Starlink where broadband is slow.",
@@ -480,22 +469,10 @@ LOCAL = [
   "IT support and computer help for homes and businesses in Wareham and Purbeck — monthly support plans, Microsoft 365, security and fast remote help.",
   "From Wareham to Sandford and across the Isle of Purbeck, we keep homes and small businesses productive and protected — with remote help in minutes and on-site visits when you need hands-on support.",
   [("IT Support Poole", "/it-support-poole/"), ("IT Support Bournemouth", "/it-support-bournemouth/"), ("IT Support Dorset", "/it-support-dorset/"), ("Areas Covered", "/areas-covered/")]),
- ("it-support-poole", "Poole", "Dorset",
-  "Friendly, local IT support for Poole homes and businesses — monthly support plans, computer repairs, Microsoft 365, cybersecurity and fast remote help from a team just next door.",
-  "From Poole Quay and the harbour to Canford Heath, and around the Nuffield and Fleets Corner business areas, we look after home users, families, sole traders and small businesses across Poole, including the town&rsquo;s marine and boating trade. We keep computers, email, Wi-Fi, Microsoft 365 and security working all year round.",
-  [("IT Support Bournemouth", "/it-support-bournemouth/"), ("IT Support Christchurch", "/it-support-christchurch/"), ("IT Support Wimborne", "/it-support-wimborne/"), ("Areas Covered", "/areas-covered/")]),
- ("it-support-christchurch", "Christchurch", "Dorset",
-  "Reliable monthly IT support and computer repairs for homes and businesses in Christchurch — remote help in minutes, on-site when you need it.",
-  "From the Quay to Highcliffe and Mudeford, we keep Christchurch homes and small businesses running smoothly. Computers, email, Wi-Fi, Microsoft 365 and security, all looked after for one simple monthly cost.",
-  [("IT Support Bournemouth", "/it-support-bournemouth/"), ("IT Support Poole", "/it-support-poole/"), ("IT Support Ferndown", "/it-support-ferndown/"), ("Areas Covered", "/areas-covered/")]),
- ("it-support-wimborne", "Wimborne", "Dorset",
-  "Local IT support for homes and small businesses in Wimborne — monthly plans, computer help, Microsoft 365, email support and regular maintenance.",
-  "In and around Wimborne Minster, Colehill and Corfe Mullen, we help home users and small businesses stay productive and protected — with regular maintenance and a friendly techie on hand.",
-  [("IT Support Ferndown", "/it-support-ferndown/"), ("IT Support Poole", "/it-support-poole/"), ("IT Support Bournemouth", "/it-support-bournemouth/"), ("Areas Covered", "/areas-covered/")]),
- ("it-support-ferndown", "Ferndown", "Dorset",
-  "Home and business IT support in Ferndown — remote support, monthly plans, Microsoft 365 help and cybersecurity, from a local Dorset team.",
-  "Across Ferndown, West Moors and West Parley, we provide dependable IT support for homes, home workers and small businesses — keeping email, devices and security in great shape every month.",
-  [("IT Support Wimborne", "/it-support-wimborne/"), ("IT Support Bournemouth", "/it-support-bournemouth/"), ("IT Support Ringwood", "/it-support-ringwood/"), ("Areas Covered", "/areas-covered/")]),
+ ("it-support-poole", "Poole", "Dorset", "", "", []),   # words in town_words.py
+ ("it-support-christchurch", "Christchurch", "Dorset", "", "", []),   # words in town_words.py
+ ("it-support-wimborne", "Wimborne", "Dorset", "", "", []),   # words in town_words.py
+ ("it-support-ferndown", "Ferndown", "Dorset", "", "", []),   # words in town_words.py
  ("it-support-dorset", "Dorset", "South Coast",
   "Managed IT support across Dorset for homes, sole traders and small businesses. Your local managed service provider (MSP) for monthly support plans, computer repairs, Microsoft 365 and cybersecurity, remote and on-site.",
   "From <a href=\"/it-support-bournemouth/\">Bournemouth</a> and <a href=\"/it-support-poole/\">Poole</a> to Dorchester, Weymouth and <a href=\"/it-support-gillingham/\">Gillingham</a> in the Blackmore Vale, we&rsquo;re the family-run <strong>managed service provider (MSP)</strong> looking after homes and small businesses right across Dorset. In plain English, that means we proactively manage and protect your technology for one predictable monthly cost &mdash; fast remote help wherever you are, plus on-site visits across the county.",
@@ -544,14 +521,8 @@ LOCAL = [
   "Friendly IT support and computer repairs for homes and businesses in Lyme Regis — monthly plans, Microsoft 365, cybersecurity and quick remote help on the Jurassic Coast.",
   "On the West Dorset coast around Lyme Regis and Charmouth, we keep homes and small businesses running smoothly, with remote help in minutes and on-site visits when needed.",
   [("IT Support Bridport", "/it-support-bridport/"), ("IT Support Dorchester", "/it-support-dorchester/"), ("IT Support Dorset", "/it-support-dorset/"), ("Areas Covered", "/areas-covered/")]),
- ("it-support-corfe-mullen", "Corfe Mullen", "Dorset",
-  "Local IT support and computer repairs for homes and businesses in Corfe Mullen — monthly support plans, Microsoft 365, security and fast remote help.",
-  "Between Broadstone, Wimborne and Poole, we look after Corfe Mullen home users and small businesses with reliable, proactive IT support and a friendly local team.",
-  [("IT Support Broadstone", "/it-support-broadstone/"), ("IT Support Wimborne", "/it-support-wimborne/"), ("IT Support Poole", "/it-support-poole/"), ("Areas Covered", "/areas-covered/")]),
- ("it-support-west-moors", "West Moors", "Dorset",
-  "Friendly IT support and computer repairs for homes and businesses in West Moors — monthly plans, Microsoft 365, cybersecurity and quick remote help.",
-  "Around West Moors and the Ferndown area, we keep homes and small businesses productive and protected, with a real person to call whenever tech gets in the way.",
-  [("IT Support Ferndown", "/it-support-ferndown/"), ("IT Support Verwood", "/it-support-verwood/"), ("IT Support Wimborne", "/it-support-wimborne/"), ("Areas Covered", "/areas-covered/")]),
+ ("it-support-corfe-mullen", "Corfe Mullen", "Dorset", "", "", []),   # now part of /it-support-wimborne/
+ ("it-support-west-moors", "West Moors", "Dorset", "", "", []),   # now part of /it-support-ferndown/
  ("it-support-sturminster-newton", "Sturminster Newton", "Dorset",
   "Local IT support and computer repairs for homes and businesses in Sturminster Newton — monthly support plans, Microsoft 365, security and fast remote help across the Blackmore Vale.",
   "In the heart of the Blackmore Vale, we look after Sturminster Newton homes and small businesses with dependable, proactive IT support and friendly help on call.",
@@ -560,14 +531,8 @@ LOCAL = [
   "IT support and computer help for homes and businesses on the Isle of Portland — monthly plans, Microsoft 365, cybersecurity and quick remote help.",
   "From Fortuneswell to Easton and the bill, we keep Portland homes and small businesses running smoothly, with remote help in minutes and on-site visits when needed.",
   [("IT Support Weymouth", "/it-support-weymouth/"), ("IT Support Dorchester", "/it-support-dorchester/"), ("IT Support Dorset", "/it-support-dorset/"), ("Areas Covered", "/areas-covered/")]),
- ("it-support-upton", "Upton", "Dorset",
-  "Local IT support and computer repairs for homes and businesses in Upton, near Poole — monthly support plans, Microsoft 365, security and fast remote help.",
-  "Around Upton, Lytchett Minster and the western edge of Poole, we look after home users and small businesses with reliable, proactive IT support and a friendly local team.",
-  [("IT Support Poole", "/it-support-poole/"), ("IT Support Broadstone", "/it-support-broadstone/"), ("IT Support Wareham", "/it-support-wareham/"), ("Areas Covered", "/areas-covered/")]),
- ("it-support-highcliffe", "Highcliffe", "Dorset",
-  "Friendly IT support and computer repairs for homes and businesses in Highcliffe — monthly plans, Microsoft 365, cybersecurity and quick remote help.",
-  "Along the coast around Highcliffe and Mudeford, between Christchurch and the New Forest, we keep homes and small businesses productive and protected, with a real person to call.",
-  [("IT Support Christchurch", "/it-support-christchurch/"), ("IT Support New Milton", "/it-support-new-milton/"), ("IT Support Bournemouth", "/it-support-bournemouth/"), ("Areas Covered", "/areas-covered/")]),
+ ("it-support-upton", "Upton", "Dorset", "", "", []),   # now part of /it-support-poole/
+ ("it-support-highcliffe", "Highcliffe", "Dorset", "", "", []),   # now part of /it-support-christchurch/
  ("it-support-brockenhurst", "Brockenhurst", "New Forest",
   "Local IT support and computer repairs for homes and businesses in Brockenhurst and the New Forest — monthly support plans, Microsoft 365, security, fast remote help and Starlink for rural not-spots.",
   "In the heart of the New Forest around Brockenhurst and Sway, we keep homes and small businesses connected and protected — with Starlink satellite internet where broadband is slow.",
@@ -593,8 +558,11 @@ LOCAL = [
   "From the town centre and Boscombe to Winton, Charminster and Southbourne, we look after home users, families, sole traders and small businesses right across Bournemouth. We have plenty of experience supporting the town&rsquo;s hospitality, tourism and professional-services firms, keeping computers, email, Wi-Fi, Microsoft 365 and security working all year round.",
   [("IT Support Poole", "/it-support-poole/"), ("IT Support Christchurch", "/it-support-christchurch/"), ("IT Support Wimborne", "/it-support-wimborne/"), ("Areas Covered", "/areas-covered/")]),
 ]
+town_pages.ready()                           # stops here if a page went without its redirect
+bp.PAGE_FILTERS.append(town_pages.direct)    # a link to a page that went is sent straight to the one that covers it
 for i, row in enumerate(LOCAL):
-    make_local(i, *row)
+    if not town_words.gone(row[0]) and not town_pages.build(row[0], COORDS.get(row[0])):
+        make_local(i, *row)
 
 # ============================================ RESPONSIVE YOUTUBE VIDEO BLOCK ("work from anywhere" beach reel)
 # Self-contained click-to-play facade (mirrors build_extra's Dell-reel block): serves the vertical Short to

@@ -42,14 +42,14 @@ OUT = os.path.join(HERE, "signal_area_data.py")
 
 # km from a town centroid within which a square may belong to that town. Sized
 # to the real towns: Bournemouth's centre-to-Southbourne is ~6 km, Poole is
-# wide, the suburbs with their own pages (Broadstone, Upton, Corfe Mullen,
-# West Moors) only claim what sits right on top of them.
+# wide, a suburb with its own page (Broadstone) only claims what sits right on
+# top of it. Upton, Corfe Mullen and West Moors were joined to Poole, Wimborne
+# and Ferndown on 24 Dec 2026.
 RADIUS_KM = {"it-support-bournemouth": 7.0, "it-support-poole": 6.0,
              "it-support-southampton": 4.0, "it-support-christchurch": 3.5,
              "it-support-wimborne": 3.5, "it-support-ferndown": 3.0,
              "it-support-verwood": 3.0, "it-support-ringwood": 3.0,
-             "it-support-broadstone": 2.0, "it-support-upton": 2.0,
-             "it-support-corfe-mullen": 2.0, "it-support-west-moors": 2.0}
+             "it-support-broadstone": 2.0}
 DEFAULT_RADIUS_KM = 2.5
 
 # Van map localities -> town slug. Static on purpose: a wrong guess here would

@@ -375,12 +375,6 @@ OTHER_HERO_TILES = {
   ('hp-c-biz', 'wifi', 'Is my broadband up to 4K?', 'Netflix 4K needs about 15 Mbps per stream', 'SPEED CHECKER', '/broadband-speed-checker/'),
   ('hp-c-buy', 'home', 'Design our system', 'We design, supply, install and support it locally', 'INSTALLED &amp; SUPPORTED', '/contact/'),
  ],
- 'home-it-support-subscriptions': [
-  ('hp-c-fix', 'home', 'What does a home plan cost?', '&pound;18.25 a month per computer, no contract', 'HOME PLANS', '/home-it-support-plans/'),
-  ('hp-c-care', 'monitor', 'What&rsquo;s on my dashboard?', 'Backups, health and your next visit on one screen', 'IN EVERY HOME PLAN', '#dashboard'),
-  ('hp-c-biz', 'clock', 'What happens every 6 weeks?', 'Updates, clean-up and a written Service Report', 'FULL SERVICE', '/your-first-6-weekly-service/'),
-  ('hp-c-buy', 'phone', 'Talk to a techie first', 'Patient, jargon-free help, Monday to Friday', 'NO SILLY QUESTIONS', '/contact/'),
- ],
  'home-network-setup': [
   ('hp-c-fix', 'home', 'Will you come to my house?', 'On-site or remote, moving house and cost, answered', 'QUICK ANSWERS', '#faq'),
   ('hp-c-care', 'wifi', 'Wi-Fi misses some rooms?', 'Dead zones, dropouts and slow spots sorted', 'WI-FI SUPPORT', '/wifi-support/'),

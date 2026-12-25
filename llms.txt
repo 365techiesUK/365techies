@@ -93,4 +93,4 @@ Full list with explanations: https://365techies.co.uk/it-support-cost-guide/
 - [IT Support FAQs | 365 Techies](https://365techies.co.uk/faqs/): Answers about 365 Techies IT support: remote help across the UK, what's included, home and business support, repairs, pricing and how to start.
 
 ## Everything else
-- [Full list of our 845 pages, with fuller notes on our free programs](https://365techies.co.uk/llms-full.txt)
+- [Full list of our 830 pages, with fuller notes on our free programs](https://365techies.co.uk/llms-full.txt)

@@ -624,7 +624,7 @@ def more():
             <div class="ws__grid" id="ws-grid"></div>
             <div class="wf__namerow" id="ws-new" hidden style="max-width:32rem;margin:1.1rem 0 0"><input type="text" id="ws-name" maxlength="40" placeholder="Name it, e.g. Shop, Office, Home" aria-label="Name of the place" style="width:auto;margin:0"><button type="button" class="button primary" id="ws-create">Add it</button></div>
             <p style="margin:1.2rem 0 0"><button type="button" class="button tp-ghost" id="ws-add">Add another place</button></p>
-            <p class="wfx-fine" style="margin:1rem 0 0">Your places live in this browser only, like the rest of your survey, and a survey file keeps a copy of all of them. Want them managed properly, with history kept and renewals watched for you? That&rsquo;s what <a href="/business-it-support-subscriptions/">monthly support</a> is for: we survey each place, keep the history, watch the contract renewals and flag the weak links. <a href="/business-wifi-installation/">Business WiFi</a> covers what a proper multi-site install looks like.</p>
+            <p class="wfx-fine" style="margin:1rem 0 0">Your places live in this browser only, like the rest of your survey, and a survey file keeps a copy of all of them. Want them managed properly, with history kept and renewals watched for you? That&rsquo;s what <a href="/business-it-support-plans/">monthly support</a> is for: we survey each place, keep the history, watch the contract renewals and flag the weak links. <a href="/business-wifi-installation/">Business WiFi</a> covers what a proper multi-site install looks like.</p>
           </div>
         </details>
         <details class="wfd" id="report">

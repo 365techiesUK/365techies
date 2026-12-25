@@ -143,8 +143,8 @@
  },
  "areas-covered": {
   "first": "2026-07-28",
-  "h": "c93c53b037f97031",
-  "last": "2026-12-22"
+  "h": "fdc12859dd489d9e",
+  "last": "2026-12-25"
  },
  "assistive-technology-at-home": {
   "first": "2026-10-12",
@@ -247,8 +247,8 @@
  },
  "break-fix-vs-monthly-vs-in-house-it-support": {
   "first": "2026-06-16",
-  "h": "f76708b033539252",
-  "last": "2026-09-26"
+  "h": "1fd1f8afac17f575",
+  "last": "2026-12-25"
  },
  "broadband-checker": {
   "first": "2026-07-28",
@@ -292,8 +292,8 @@
  },
  "business-continuity-internet": {
   "first": "2026-07-28",
-  "h": "c84d1a7906173f36",
-  "last": "2026-09-26"
+  "h": "fb06141d86fa6861",
+  "last": "2026-12-25"
  },
  "business-email-compromise": {
   "first": "2026-07-28",
@@ -317,8 +317,8 @@
  },
  "business-it-consultancy": {
   "first": "2026-07-28",
-  "h": "9106e42bd14984c0",
-  "last": "2026-10-06"
+  "h": "c59496e94e31b62c",
+  "last": "2026-12-25"
  },
  "business-it-support-christchurch": {
   "first": "2026-07-28",
@@ -337,13 +337,8 @@
  },
  "business-it-support-plans": {
   "first": "2026-07-28",
-  "h": "aca06810578ae343",
-  "last": "2026-12-24"
- },
- "business-it-support-subscriptions": {
-  "first": "2026-07-28",
-  "h": "c6364800f0e49270",
-  "last": "2026-12-24"
+  "h": "dde7433e781e67af",
+  "last": "2026-12-25"
  },
  "business-wifi-health-check-dorset": {
   "first": "2026-07-28",
@@ -522,47 +517,27 @@
  },
  "computer-repair-blandford-forum": {
   "first": "2026-07-28",
-  "h": "b24f5d11c61918b8",
-  "last": "2026-12-19"
+  "h": "3cee002cddd1635d",
+  "last": "2026-12-25"
  },
  "computer-repair-boscombe": {
   "first": "2026-07-28",
-  "h": "0597d1e99649779f",
-  "last": "2026-12-19"
+  "h": "c2c1a662b5b80171",
+  "last": "2026-12-25"
  },
  "computer-repair-bournemouth": {
   "first": "2026-07-28",
-  "h": "d41db1caa52598ed",
-  "last": "2026-12-19"
+  "h": "bd5a013452a1b8ca",
+  "last": "2026-12-25"
  },
  "computer-repair-bridport": {
   "first": "2026-07-28",
   "h": "512868b45883ed58",
   "last": "2026-12-24"
  },
- "computer-repair-canford-heath": {
-  "first": "2026-07-28",
-  "h": "a54bf9670773cf02",
-  "last": "2026-12-19"
- },
- "computer-repair-christchurch": {
-  "first": "2026-07-28",
-  "h": "782bb617e13dbe52",
-  "last": "2026-12-19"
- },
- "computer-repair-corfe-mullen": {
-  "first": "2026-07-28",
-  "h": "666bc240ad1e2d1e",
-  "last": "2026-12-19"
- },
  "computer-repair-dorchester": {
   "first": "2026-07-28",
   "h": "fad7296f0291a681",
-  "last": "2026-12-19"
- },
- "computer-repair-ferndown": {
-  "first": "2026-07-28",
-  "h": "50f059e2b0c4adad",
   "last": "2026-12-19"
  },
  "computer-repair-gillingham": {
@@ -572,17 +547,12 @@
  },
  "computer-repair-kinson": {
   "first": "2026-07-28",
-  "h": "5369895e439a3f92",
-  "last": "2026-12-19"
+  "h": "ba967812a3751587",
+  "last": "2026-12-25"
  },
  "computer-repair-lyme-regis": {
   "first": "2026-07-28",
   "h": "cc221a8164d83173",
-  "last": "2026-12-19"
- },
- "computer-repair-poole": {
-  "first": "2026-07-28",
-  "h": "4777c868c4bb6d56",
   "last": "2026-12-19"
  },
  "computer-repair-portland": {
@@ -602,8 +572,8 @@
  },
  "computer-repair-st-ives": {
   "first": "2026-07-28",
-  "h": "165c1370f52a0fae",
-  "last": "2026-12-19"
+  "h": "affa7be7e0a2226d",
+  "last": "2026-12-25"
  },
  "computer-repair-sturminster-newton": {
   "first": "2026-07-28",
@@ -612,53 +582,33 @@
  },
  "computer-repair-swanage": {
   "first": "2026-07-28",
-  "h": "ad56ca4564c28579",
-  "last": "2026-12-19"
- },
- "computer-repair-upton": {
-  "first": "2026-07-28",
-  "h": "3cbbfa17d4070c65",
-  "last": "2026-12-19"
+  "h": "eaab41ae17687ac9",
+  "last": "2026-12-25"
  },
  "computer-repair-verwood": {
   "first": "2026-07-28",
-  "h": "a3c41e8dedace178",
-  "last": "2026-12-19"
+  "h": "e6f4d0486887c133",
+  "last": "2026-12-25"
  },
  "computer-repair-wareham": {
   "first": "2026-07-28",
-  "h": "eadddb6c83caa0af",
-  "last": "2026-12-19"
- },
- "computer-repair-west-moors": {
-  "first": "2026-07-28",
-  "h": "b07191154b116a4b",
-  "last": "2026-12-24"
- },
- "computer-repair-west-parley": {
-  "first": "2026-07-28",
-  "h": "808897b0787836c6",
-  "last": "2026-12-24"
+  "h": "1cbb76f8add17b69",
+  "last": "2026-12-25"
  },
  "computer-repair-westbourne": {
   "first": "2026-07-28",
-  "h": "a4d10db6a6c74fd5",
-  "last": "2026-10-06"
+  "h": "fccf2b70e5490869",
+  "last": "2026-12-25"
  },
  "computer-repair-weymouth": {
   "first": "2026-07-28",
   "h": "5522689fa27fab97",
   "last": "2026-12-19"
  },
- "computer-repair-wimborne": {
-  "first": "2026-07-28",
-  "h": "9aa4541f19d588cb",
-  "last": "2026-12-24"
- },
  "computer-repair-wool": {
   "first": "2026-07-28",
-  "h": "cec781906a8587e8",
-  "last": "2026-12-24"
+  "h": "7967374171d4dcfe",
+  "last": "2026-12-25"
  },
  "computer-repair-wyke-regis": {
   "first": "2026-07-28",
@@ -667,8 +617,8 @@
  },
  "computer-repairs": {
   "first": "2026-07-28",
-  "h": "d6f29fd3b5c3139b",
-  "last": "2026-12-24"
+  "h": "fc9c10da80c8280b",
+  "last": "2026-12-25"
  },
  "computer-spec-checker": {
   "first": "2026-07-28",
@@ -797,8 +747,8 @@
  },
  "dell-business-support-dorset": {
   "first": "2026-07-28",
-  "h": "6190b97f9eb78607",
-  "last": "2026-10-30"
+  "h": "35a3eb7daf78b3ce",
+  "last": "2026-12-25"
  },
  "dell-caps-lock-light-blinking-wont-turn-on": {
   "first": "2026-07-28",
@@ -1032,8 +982,8 @@
  },
  "dell-support-plans": {
   "first": "2026-07-28",
-  "h": "ec77892023419420",
-  "last": "2026-10-30"
+  "h": "6927559319044c44",
+  "last": "2026-12-25"
  },
  "dell-support-poole": {
   "first": "2026-07-28",
@@ -1117,8 +1067,8 @@
  },
  "downtime-cost-calculator": {
   "first": "2026-07-28",
-  "h": "10cec80a63c43437",
-  "last": "2026-12-24"
+  "h": "a0fdc67e174b12d2",
+  "last": "2026-12-25"
  },
  "driving-test": {
   "first": "2026-11-04",
@@ -1381,13 +1331,8 @@
  },
  "home-it-support-plans": {
   "first": "2026-07-28",
-  "h": "32d20f9beeb84812",
-  "last": "2026-12-24"
- },
- "home-it-support-subscriptions": {
-  "first": "2026-07-28",
-  "h": "957ae30f27dd0d9a",
-  "last": "2026-12-24"
+  "h": "00f972185d503e5b",
+  "last": "2026-12-25"
  },
  "home-network-setup": {
   "first": "2026-07-28",
@@ -1525,8 +1470,8 @@
  },
  "how-to-prepare-business-for-windows-11": {
   "first": "2026-06-16",
-  "h": "a20b42da13f1efd7",
-  "last": "2026-12-19"
+  "h": "a4bc7c19b7a54ce5",
+  "last": "2026-12-25"
  },
  "how-to-protect-your-business-email": {
   "first": "2026-06-16",
@@ -1595,8 +1540,8 @@
  },
  "how-to-stay-safe-from-online-scams": {
   "first": "2026-06-16",
-  "h": "5870ab1acadbed95",
-  "last": "2026-12-19"
+  "h": "2a57a60d18e57840",
+  "last": "2026-12-25"
  },
  "how-to-stop-spam-emails": {
   "first": "2026-06-16",
@@ -1635,8 +1580,8 @@
  },
  "how-to-use-microsoft-teams": {
   "first": "2026-06-16",
-  "h": "dce8510ef8ecd19c",
-  "last": "2026-10-27"
+  "h": "61270a27ff433375",
+  "last": "2026-12-25"
  },
  "how-to-wipe-and-recycle-old-computer": {
   "first": "2026-07-28",
@@ -1859,13 +1804,8 @@
  },
  "it-support-christchurch": {
   "first": "2026-07-28",
-  "h": "50be4037dbb399cd",
-  "last": "2026-12-24"
- },
- "it-support-corfe-mullen": {
-  "first": "2026-07-28",
-  "h": "c5a4a02df458516d",
-  "last": "2026-11-12"
+  "h": "f5b32131640c89b1",
+  "last": "2026-12-25"
  },
  "it-support-cost-guide": {
   "first": "2026-07-28",
@@ -1879,13 +1819,13 @@
  },
  "it-support-dorset": {
   "first": "2026-07-28",
-  "h": "a9564a1047ebbf6b",
-  "last": "2026-11-12"
+  "h": "ba3d3c89bb194e86",
+  "last": "2026-12-25"
  },
  "it-support-ferndown": {
   "first": "2026-07-28",
-  "h": "c2fa0dbcb0a85620",
-  "last": "2026-12-06"
+  "h": "94cf14487cfe2f18",
+  "last": "2026-12-25"
  },
  "it-support-for-accountants-dorset": {
   "first": "2026-07-28",
@@ -1984,8 +1924,8 @@
  },
  "it-support-for-nurseries-dorset": {
   "first": "2026-07-28",
-  "h": "b809816c3a4304a3",
-  "last": "2026-11-16"
+  "h": "a338c1f8a243914a",
+  "last": "2026-12-25"
  },
  "it-support-for-opticians": {
   "first": "2026-07-28",
@@ -2047,11 +1987,6 @@
   "h": "867bf79afb1e46f0",
   "last": "2026-11-12"
  },
- "it-support-highcliffe": {
-  "first": "2026-07-28",
-  "h": "1778b26a11952bdf",
-  "last": "2026-12-06"
- },
  "it-support-hythe": {
   "first": "2026-07-28",
   "h": "43e08414222a0100",
@@ -2084,8 +2019,8 @@
  },
  "it-support-poole": {
   "first": "2026-07-28",
-  "h": "5ef89b20fddb3782",
-  "last": "2026-12-06"
+  "h": "1a9b5a200705bb61",
+  "last": "2026-12-25"
  },
  "it-support-portland": {
   "first": "2026-07-28",
@@ -2132,11 +2067,6 @@
   "h": "00efeb861f479696",
   "last": "2026-11-12"
  },
- "it-support-upton": {
-  "first": "2026-07-28",
-  "h": "9f612fa2c5caecb9",
-  "last": "2026-12-06"
- },
  "it-support-verwood": {
   "first": "2026-07-28",
   "h": "8f71c3530b27d990",
@@ -2147,11 +2077,6 @@
   "h": "4487b8fbbde41910",
   "last": "2026-11-12"
  },
- "it-support-west-moors": {
-  "first": "2026-07-28",
-  "h": "66a614682b726902",
-  "last": "2026-12-06"
- },
  "it-support-weymouth": {
   "first": "2026-07-28",
   "h": "7d3cd8b4f97adb56",
@@ -2159,8 +2084,8 @@
  },
  "it-support-wimborne": {
   "first": "2026-07-28",
-  "h": "5ffa846f5306c0de",
-  "last": "2026-12-06"
+  "h": "64dd91f73817576d",
+  "last": "2026-12-25"
  },
  "ive-been-scammed-what-to-do": {
   "first": "2026-07-28",
@@ -2428,8 +2353,8 @@
  },
  "mobile-signal-check": {
   "first": "2026-08-17",
-  "h": "2be873bd97234d7f",
-  "last": "2026-10-06"
+  "h": "f080d3f4c27fcdd0",
+  "last": "2026-12-25"
  },
  "mobile-tablet-support": {
   "first": "2026-07-28",
@@ -2583,8 +2508,8 @@
  },
  "office-moves-it-relocation": {
   "first": "2026-07-28",
-  "h": "b269626aa5e57133",
-  "last": "2026-11-16"
+  "h": "60d6553230695233",
+  "last": "2026-12-25"
  },
  "office-wifi-keeps-dropping-out": {
   "first": "2026-07-28",
@@ -2643,8 +2568,8 @@
  },
  "onedrive-sharepoint-teams-explained": {
   "first": "2026-06-16",
-  "h": "9bbd0e8544846a30",
-  "last": "2026-10-03"
+  "h": "4232d414a7b086a6",
+  "last": "2026-12-25"
  },
  "onedrive-taking-up-space": {
   "first": "2026-10-21",
@@ -3003,8 +2928,8 @@
  },
  "pay": {
   "first": "2026-07-28",
-  "h": "1783b383db94fe3f",
-  "last": "2026-10-23"
+  "h": "f40bd271210910a8",
+  "last": "2026-12-25"
  },
  "pc-benchmark": {
   "first": "2026-07-28",
@@ -3225,8 +3150,8 @@
  },
  "qr-code-generator": {
   "first": "2026-07-28",
-  "h": "26d7212041486508",
-  "last": "2026-11-13"
+  "h": "a3d19d8b17d16edf",
+  "last": "2026-12-25"
  },
  "quick-quote": {
   "first": "2026-07-28",
@@ -3460,8 +3385,8 @@
  },
  "second-hand-office-computers-poole": {
   "first": "2026-07-28",
-  "h": "a426a650642b803b",
-  "last": "2026-10-06"
+  "h": "cf2ef8a7122ba193",
+  "last": "2026-12-25"
  },
  "secure-boot-certificates-expired": {
   "first": "2026-10-26",
@@ -3490,8 +3415,8 @@
  },
  "server-or-cloud-picker": {
   "first": "2026-07-28",
-  "h": "22a512a10265af75",
-  "last": "2026-12-24"
+  "h": "ae9d99fe0c3852cd",
+  "last": "2026-12-25"
  },
  "service-level-agreement": {
   "first": "2026-07-28",
@@ -3500,8 +3425,8 @@
  },
  "services": {
   "first": "2026-07-28",
-  "h": "75fcd8677a91585e",
-  "last": "2026-12-22"
+  "h": "7c03a79be235b57f",
+  "last": "2026-12-25"
  },
  "setting-up-a-computer-for-an-older-relative": {
   "first": "2026-07-28",
@@ -3873,8 +3798,8 @@
  },
  "virus-removal-christchurch": {
   "first": "2026-07-28",
-  "h": "af8918492354c487",
-  "last": "2026-11-12"
+  "h": "9a5eb962647a9c30",
+  "last": "2026-12-25"
  },
  "virus-threat-protection-managed-by-your-organization": {
   "first": "2026-10-11",
@@ -3973,8 +3898,8 @@
  },
  "what-to-do-when-an-employee-leaves": {
   "first": "2026-06-16",
-  "h": "2d36a520990db2d6",
-  "last": "2026-09-26"
+  "h": "4e2a77009958e31c",
+  "last": "2026-12-25"
  },
  "what-websites-know": {
   "first": "2026-07-28",
@@ -4028,8 +3953,8 @@
  },
  "why-does-my-printer-keep-disconnecting": {
   "first": "2026-06-16",
-  "h": "c03e8d9efb1be5c9",
-  "last": "2026-12-19"
+  "h": "e9b5f974e7939029",
+  "last": "2026-12-25"
  },
  "why-is-my-computer-slow": {
   "first": "2026-06-16",
@@ -4043,8 +3968,8 @@
  },
  "why-windows-updates-break-things": {
   "first": "2026-06-16",
-  "h": "752b9189a5d97a63",
-  "last": "2026-12-19"
+  "h": "47671ff1caeb4650",
+  "last": "2026-12-25"
  },
  "wifi-analyzer-for-windows": {
   "first": "2026-10-18",
@@ -4093,8 +4018,8 @@
  },
  "wifi-signal-test": {
   "first": "2026-07-28",
-  "h": "4a13bf19461f8bca",
-  "last": "2026-12-24"
+  "h": "1dd095f6f9febbc1",
+  "last": "2026-12-25"
  },
  "wifi-support": {
   "first": "2026-07-28",
@@ -4152,8 +4077,8 @@
  },
  "windows-11-cant-see-network-computers": {
   "first": "2026-07-28",
-  "h": "c55de9617dbc68f2",
-  "last": "2026-11-12"
+  "h": "0b615b6ddbf48b45",
+  "last": "2026-12-25"
  },
  "windows-11-course-for-beginners": {
   "first": "2026-09-05",

@@ -439,7 +439,7 @@ EMERGENCY_PAGES = [
  'crossLinksHtml': '<p><strong>Related:</strong> <a href="/emergency-internet/">the mobile response service</a> &middot; '
                    '<a href="/broadband-down/">what to do right now if you are offline</a> &middot; '
                    '<a href="/monthly-it-support/">monthly IT support</a> &middot; '
-                   '<a href="/business-it-support-subscriptions/">business IT support in Dorset</a></p>'},
+                   '<a href="/business-it-support-plans/">business IT support in Dorset</a></p>'},
 
 # ===========================================================================
 # SPOKE 3 - events, live streaming, content production

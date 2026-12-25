@@ -436,7 +436,7 @@ NAV_MENUS = [
         ("Refurbished Dells", "/dell-hardware/"),
         ("Pay Us", "/pay/"),
     ])]]}),
-    ("For Business", "/business-it-support-subscriptions/", None),
+    ("For Business", "/business-it-support-plans/", None),
     ("Free Tools", "/free-tools/", {"cols": [[(None, [
         ("Free PC Health Check &mdash; 365 PC Manager", "/free-pc-health-check/"),
         ("PC Spec Checker", "/computer-spec-checker/"),
@@ -595,7 +595,7 @@ HEADER = '''  <header class="site-header">
     <p class="mobile-menu__label mono">// NAVIGATION</p>
     <nav class="mobile-menu__nav" aria-label="Mobile">
       <a href="/">Home</a>
-      <a href="/business-it-support-subscriptions/">For Business</a>
+      <a href="/business-it-support-plans/">For Business</a>
       <a href="/pricing/">Prices</a>
       <a href="/contact/">Contact</a>
       <a href="/portal/" class="m-signin">Sign in or join free</a>
@@ -677,7 +677,6 @@ FOOTER = '''  <footer class="site-footer">
         <a href="/it-support-new-forest/">New Forest</a>
         <a href="/it-support-lymington/">Lymington</a>
         <a href="/it-support-new-milton/">New Milton</a>
-        <a href="/it-support-brockenhurst/">Brockenhurst</a>
         <a href="/it-support-southampton/">Southampton</a>
         <a class="footer-areas__all" href="/areas-covered/">View all areas &#8594;</a>
       </nav>
@@ -735,8 +734,8 @@ FOOTER = '''  <footer class="site-footer">
         <a href="/heatwave-tech-guide/">Heatwave Tech Guide</a>
             <a href="/why-computer-prices-have-gone-up/">Why Prices Went Up</a>
         <a href="/monthly-it-support/">Monthly IT Support</a>
-        <a href="/home-it-support-subscriptions/">Home IT Support</a>
-        <a href="/business-it-support-subscriptions/">Business IT Support</a>
+        <a href="/home-it-support-plans/">Home IT Support Plans</a>
+        <a href="/business-it-support-plans/">Business IT Support Plans</a>
         <a href="/computer-repairs/">Computer Repairs</a>
         <a href="/switching-it-provider/">Switching to Us</a>
         <a href="/pricing/">Pricing</a>
@@ -1404,9 +1403,7 @@ def _from(low, unit, url, high=None):
     return a
 SERVICE_OFFERS = {
     "home-it-support-plans":            lambda u: _from("18.25", "per person per computer per month", u, high="23.10"),
-    "home-it-support-subscriptions":    lambda u: _offer("18.25", "per person per computer per month", u),
     "business-it-support-plans":        lambda u: _from("24.38", "per person per computer per month", u),
-    "business-it-support-subscriptions": lambda u: _from("24.38", "per person per computer per month", u),
     "monthly-it-support":               lambda u: _from("18.25", "per person per computer per month", u),
     "small-business-it-support":        lambda u: _from("24.38", "per person per computer per month", u),
     "remote-it-support":                lambda u: _offer("60", "per remote fix", u),
@@ -4959,7 +4956,8 @@ def tool_seo_html(slug, enh):
 from tool_tiles_data import TOOL_HERO_TILES
 from other_tiles_data import OTHER_HERO_TILES   # 26 Sep 2026: the remaining guides, service and AI pages, same hook
 import software_offers as _SWO                   # 3 Oct 2026: products and prices we supply (Pax8), placed by add()
-from local_tiles_data import LOCAL_HERO_TILES   # 26 Sep 2026: the 66 local town pages (templated per page type)
+from local_tiles_data import LOCAL_HERO_TILES   # 26 Sep 2026: the local town pages (templated per page type)
+import town_pages                               # 24 Dec 2026: one page a town, words in town_words.py
 _HERO_RE = re.compile(r'    <section class="page-hero[^"]*"[^>]*>.*?</section>', re.S)
 
 
@@ -5172,12 +5170,27 @@ _CTA_HOME = lambda: cta("Not sure which one fits? Ring us", "Tell us who&rsquo;s
 _CTA_BIZ = lambda: cta("Let&rsquo;s price it for your business", "Tell us how many people and computers you have. We&rsquo;ll look at your set-up, then give you one clear monthly price before you decide.",
                        ("Call 01202 775566", "tel:+441202775566"), ("Ask for a quote", "/contact/?topic=business-it-support"), whats_next=True)
 
+# what only the two "subscriptions" pages said, kept when they were folded into the plans pages (24 Dec 2026)
+_WHO_HOME = lambda: _PU.who("Who a home plan suits", "WHO IT&rsquo;S FOR", "Is a home plan right for you?", [
+    "It suits anyone who&rsquo;d rather ring somebody they know than struggle on alone. That&rsquo;s families, students, people who work from home, and a lot of retired people. Helping retired and disabled people is something we&rsquo;re especially used to.",
+    "You ring us, we connect, and you watch it being put right. In between, we service the computer every six weeks, so there&rsquo;s less to go wrong in the first place.",
+    "You may not need one. If your computer behaves and you only want one thing fixed, a one-off <a href=\"/remote-support/\">remote fix</a> is usually &pound;60.",
+  ], "RING US ABOUT", ["Email and Outlook", "Printers that won&rsquo;t print", "Wi-Fi that keeps dropping", "A slow computer", "Odd messages and scams", "Windows updates", "Backups and photos", "Setting up a new computer"])
+_WHO_BIZ = lambda: _PU.who("What a business plan does for you", "WHAT YOU GET", "An IT department, without employing one", [
+    "If nobody in your business has IT as their job, it lands on whoever knows most about computers. We take it off them. Your staff ring one number, the same people answer, and somebody is making sure the updates and security get done. How much we do depends on the plan, so <a href=\"#compare\">compare them</a>.",
+    "<strong>When somebody starts or leaves.</strong> On Standard we set up new people with their computer, email and logins. On Premium we look after leavers too, so nobody can still open your email after they&rsquo;ve gone.",
+    "<strong>When somebody needs to be there.</strong> Premium includes help on site. On the other plans we agree the price of a visit first. There&rsquo;s never a call-out fee in Dorset.",
+    "<strong>When there&rsquo;s a bigger decision.</strong> Our <a href=\"/business-it-consultancy/\">business IT consultancy</a> gives you a plan in plain English. You may also want our guides to <a href=\"/pstn-switch-off-business/\">the landline switch-off for businesses</a> and <a href=\"/windows-10-esu-business-cost/\">what it costs to stay on Windows 10</a>.",
+  ], "WHAT WE LOOK AFTER", ["Remote help for your staff", "Outlook, Teams, OneDrive and SharePoint", "Windows updates", "Printers and the office network", "Security checks", "A report after every service"])
+
 # 24 Dec 2026 (search + AI check): the two plan pages people buy from had no questions at all
 HOME_PLAN_FAQS = [
   ("Do I have to live in Dorset to have a home plan?", "No. We help you and service your computer remotely, so a home plan works anywhere in the UK for the same &pound;18.25 a month. If you&rsquo;re in Bournemouth, Christchurch, Poole or the rest of Dorset, we can visit you too."),
   ("What do I get for &pound;18.25 a month?", "Unlimited remote help when something goes wrong, a <a href=\"/preventative-maintenance/\">full service of your computer every six weeks</a> with a written report, and regular checks on your security and backup. It covers one person on one computer. With Microsoft 365 added, it&rsquo;s &pound;23.10."),
   ("Is there a contract?", "No. You pay month by month and can cancel whenever you like. Here&rsquo;s <a href=\"/no-contract-it-support/\">how support without a contract works</a>."),
   ("What if I only need one thing fixed?", "Then you don&rsquo;t need a plan. A one-off <a href=\"/remote-it-support/\">remote fix</a> is usually &pound;60, and we agree the price with you before we start."),
+  ("How quickly can you help?", "Most remote sessions start within minutes in opening hours, which are Monday to Friday, 9am to 5pm. People on a plan go to the front of the queue."),
+  ("Do I need to be good with computers?", "Not at all. We explain things in plain English and go at your pace, and there&rsquo;s no such thing as a silly question."),
 ]
 BIZ_PLAN_FAQS = [
   ("Do you only look after businesses in Dorset?", "No. Day-to-day support, updates, security and Microsoft 365 are all handled remotely, so we can look after a business anywhere in the UK. On-site visits are across Bournemouth, Christchurch, Poole and the rest of Dorset, with no call-out fee."),
@@ -5242,10 +5255,11 @@ add(
  ]),
 )
 
-# ============================================================ PLAN CARDS (home + business plans and subscriptions pages)
+# ============================================================ PLAN CARDS (home + business plans pages)
 # 24 Dec 2026: the card itself is plan_ui.card() - price and button first, then what you get.
-# 28 Sep 2026: the plan cards live here ONCE - the plans pages and the subscriptions pages all print these, so a
-# price or feature can never differ between them.
+# 28 Sep 2026: the plan cards live here ONCE, so a price or feature can never differ between pages.
+# 24 Dec 2026: the home and business "subscriptions" pages were near copies of the two plans pages, so they became one
+# page each. What only they said is in _WHO_HOME, _WHO_BIZ and HOME_PLAN_FAQS; the old addresses redirect (town_words.FOLDED).
 def home_plan_cards():
     more = '<a href="#your-price">More of you, or more computers?</a>'
     per = "per person, per computer"
@@ -5279,142 +5293,6 @@ def biz_plan_cards():
                ["<strong>Everything in Standard, plus priority response, on-site help included and full Microsoft 365 management</strong>", "Cybersecurity &amp; backup planning", "Staff onboarding &amp; offboarding", "Device setup &amp; technology planning"],
                "Get a Premium quote", ask("Premium"), note="Starts at the same price as Starter. You choose the service level.", frm=True, top=True),
     ])
-
-
-# ============================================================ HOME IT SUPPORT SUBSCRIPTIONS
-add(
- slug="home-it-support-subscriptions",
- title="Home IT Support Subscriptions | Monthly Computer Support",
- desc="Monthly computer help for home users, families and retired people: £18.25 a month per computer. Remote help anywhere in the UK, visits across Dorset.",
- og_title="Home IT Support Subscriptions | 365 Techies",
- schema=lambda s: graph([
-   crumb(s, "Home IT Support"), webpage(s, "Home IT Support Subscriptions", "Monthly home IT support for home users, families and home workers in Dorset."),
-   service(s, "Home IT Support", "Friendly monthly computer support for homes, families, home workers and retired users.", "Home IT support"),
-   faqpage(s, [
-     ("Who is home IT support for?", "Home users, families, retired and disabled people, students and home workers who want patient, jargon-free help with their everyday technology. Supporting retired and disabled people is one of our specialisms."),
-     ("What does home IT support cover?", "Computers and laptops, printers, Wi-Fi, email, Microsoft 365, Windows updates, security checks, slow-computer fixes, backups, new device setup and scam-prevention advice."),
-     ("How quickly can you help?", "Most remote sessions start within minutes during opening hours (Mon–Fri, 9am–5pm), and subscribers always jump the queue."),
-   ]),
- ]),
- content="\n".join([
-   # 28 Sep 2026 (site-wide check, item 5): the plans straight under a short heading - on a phone there were no prices
-   # until ~13,500 px, under three advert bands (their links are in the .taskmore line at the end)
-   task_head(bc("Home IT Support"), 'Home IT support <em class="grad grad--cyan">subscriptions</em>',
-        "Friendly monthly help with computers, printers, email, Wi-Fi, Microsoft 365 and staying safe online. Patient, jargon-free and one message away, anywhere in the UK.",
-        trust=['<a href="/reviews/">&#9733; Rated 4.9 on Google</a>', "&pound;18.25/mo per person, per computer", "Patient, jargon-free help", "Full service every 6 weeks"]),
-   f'''    <section class="support-options" id="plans" aria-label="Home support plans">
-<h2 class="sr-only">Home support plans</h2>
-      <div class="plan-grid">
-{home_plan_cards()}
-      </div>
-    </section>''',
-   _HOUSEHOLD(),
-   _PU.six_weeks(),
-   f'''    <section class="section section--alt" aria-label="What is included">
-      <div class="wrap split-2">
-        <div class="prose" data-reveal>
-          <p class="eyebrow mono">/02 — WHAT WE HELP WITH</p>
-          <h2 class="section-title" data-title>Everyday tech, sorted<span class="title-underline"></span></h2>
-          <p>From a slow laptop to a printer that won&rsquo;t connect, we handle the everyday technology headaches so you don&rsquo;t have to. Many things can be fixed remotely, without a visit.</p>
-          <p><strong>Every plan includes a <a href="/preventative-maintenance/">full computer service every six weeks</a></strong> — updates, clean-up, security and health checks — so your devices stay in great shape all year round. And you can <em>see</em> it working. Every service finishes with a <strong>written Service Report</strong> on your Desktop: what we did, how your computer scored for health and performance, and anything worth planning.</p>
-        </div>
-        <ul class="checklist" data-stagger>
-{checklist(["Remote computer support","Laptop &amp; desktop help","Email setup &amp; repair","Printer troubleshooting","Wi-Fi help","Microsoft 365 support","Windows updates","Security checks","Slow computer fixes","Backup advice","New device setup","Loyalty discount on any fault work","Scam &amp; fraud prevention"])}
-        </ul>
-      </div>
-    </section>''',
-   f'''    <section class="section" aria-label="Who it is for">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>/01 — IDEAL FOR</p>
-          <h2 class="section-title section-title--center" data-title>Help that feels human<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>Perfect for anyone who wants reliable tech help without the jargon or the wait.</p>
-        </div>
-        <div class="tile-grid" data-stagger>
-{tiles([("home","Home users","Everyday help keeping your computer fast, safe and working the way it should."),("users","Families","Everyone in the house looked after properly: each person who uses a computer has their own plan, so their email, accounts and settings are set up just for them."),("user","Home workers","Reliable email, Microsoft 365, Wi-Fi and devices so you can work without interruptions."),("clock","Retired users","Unhurried, friendly help with laptops, email, photos, video calls and online safety."),("shield","Less-confident users","No silly questions. We explain everything clearly and keep you protected."),("monitor","Students","Get assignments saved, backed up and devices running smoothly all term.")])}
-        </div>
-      </div>
-    </section>''',
-   _PU.steps("Up and running in three steps", _HOME_STEPS),
-   reviews_block(pick("Alan Bevis", "Free Spirit", "Cordelia Cutler")),
-   faq_html([
-     ("Who is home IT support for?", "Home users, families, retired and disabled people, students and home workers who want patient, jargon-free help with their everyday technology. Supporting retired and disabled people is one of our specialisms."),
-     ("What does home IT support cover?", "Computers and laptops, printers, Wi-Fi, email, Microsoft 365, Windows updates, security checks, slow-computer fixes, backups, new device setup and scam-prevention advice."),
-     ("How quickly can you help?", "Most remote sessions start within minutes during opening hours (Mon&ndash;Fri, 9am&ndash;5pm), and subscribers always jump the queue."),
-     ("Do I need to be good with computers?", "Not at all. We explain everything in plain English and there&rsquo;s no such thing as a silly question."),
-   ]),
-   _ALSO_HOME(),
-   _CTA_HOME(),
- ]),
-)
-
-# ============================================================ BUSINESS IT SUPPORT SUBSCRIPTIONS
-add(
- slug="business-it-support-subscriptions",
- title="Business IT Support Subscriptions Bournemouth | 365 Techies",
- desc="Your IT looked after every month from £24.38 a computer: Microsoft 365, security, backups and staff support. Remote anywhere in the UK, on site across Dorset.",
- og_title="Business IT Support Subscriptions | 365 Techies",
- schema=lambda s: graph([
-   crumb(s, "Business IT Support"), webpage(s, "Business IT Support Subscriptions", "Monthly business IT support for sole traders and small businesses in Dorset."),
-   service(s, "Business IT Support", "Monthly IT support for small businesses — Microsoft 365, security, backups and staff support.", "Business IT support"),
-   faqpage(s, [
-     ("Who is business IT support for?", "Sole traders, home offices and small businesses — including estate agents, accountants, consultants, trades and retail — who need reliable IT without employing full-time staff."),
-     ("What does business IT support include?", "Remote support, staff support, Microsoft 365 administration, Outlook/Teams/OneDrive/SharePoint help, cybersecurity checks, Windows updates, backup checks, new PC setup, user onboarding and leaver checks."),
-     ("Do you offer on-site support?", "Yes. We visit across Bournemouth, Christchurch, Poole and the rest of Dorset, alongside fast remote help anywhere in the UK."),
-   ]),
- ]),
- content="\n".join([
-   # 28 Sep 2026 (site-wide check, item 5): the plans straight under a short heading - on a phone there were no prices
-   # until ~14,200 px, under four advert bands (their links are in the .taskmore line at the end)
-   task_head(bc("Business IT Support"), 'Business IT support <em class="grad grad--green">subscriptions</em>',
-        "Microsoft 365, cybersecurity, backups and staff support, looked after for you every month, anywhere in the UK. Like having your own IT department, without the cost of employing one.",
-        trust=['<a href="/reviews/">&#9733; Rated 4.9 on Google</a>', "Family-run since 1995", "From &pound;24.38/mo per person, per computer", "Remote &amp; on-site across Dorset"]),
-   f'''    <section class="support-options" id="plans" aria-label="Business support plans">
-<h2 class="sr-only">Business support plans</h2>
-      <div class="plan-grid plan-grid--3">
-{biz_plan_cards()}
-      </div>
-    </section>''',
-   _PU.six_weeks("Every six weeks, on every computer"),
-   f'''    <section class="section section--alt" aria-label="What is included">
-      <div class="wrap split-2">
-        <div class="prose" data-reveal>
-          <p class="eyebrow mono">/02 — WHAT&rsquo;S INCLUDED</p>
-          <h2 class="section-title" data-title>Your outsourced IT department<span class="title-underline"></span></h2>
-          <p>As your Managed Service Provider, we look after the technology so you can get on with running your business. From onboarding a new starter to locking down security, it&rsquo;s all proactively managed for you.</p>
-          <p><strong>Microsoft 365, security and backups — managed, monitored and maintained</strong> — with a real techie on the end of the phone whenever your team needs one.</p>
-          <p>Need a steer on the bigger decisions? Our <a href="/business-it-consultancy/">business IT consultancy</a> gives you a virtual IT manager and a clear, plain-English technology plan.</p>
-          <p>Planning ahead? See our plain-English guides to <a href="/pstn-switch-off-business/">the PSTN switch-off for business</a> and <a href="/windows-10-esu-business-cost/">what Windows 10 ESU costs a business</a>.</p>
-        </div>
-        <ul class="checklist" data-stagger>
-{checklist(["Remote IT support","Staff support","Microsoft 365 administration","Outlook &amp; email help","Teams, OneDrive &amp; SharePoint","Cybersecurity checks","Windows updates","Backup checks","New PC setup","User onboarding","Leaver account checks","Remote fixes included","Loyalty discount on on-site &amp; hardware work","Printer &amp; network support"])}
-        </ul>
-      </div>
-    </section>''',
-   f'''    <section class="section" aria-label="Who it is for">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow eyebrow--center mono" data-reveal>/01 — IDEAL FOR</p>
-          <h2 class="section-title section-title--center" data-title>Small business, serious support<span class="title-underline title-underline--center"></span></h2>
-          <p class="lede lede--center" data-reveal>For businesses that need dependable IT but don&rsquo;t want the cost of employing an in-house IT person.</p>
-        </div>
-        <div class="tile-grid" data-stagger>
-{tiles([("briefcase","Sole traders","Keep your computer, email, phone and cloud systems working reliably for one low monthly cost."),("users","Small businesses","Full IT cover for your team — devices, email, security and backups, all looked after."),("home","Home offices","Professional support for the home-based business that can&rsquo;t afford downtime."),("monitor","Estate agents &amp; retail","Keep point-of-sale, Wi-Fi, email and devices running every trading day."),("user","Accountants &amp; consultants","Secure, compliant systems and Microsoft 365 kept in perfect order."),("bolt","Trades &amp; services","Practical, no-nonsense IT support that fits around how you actually work.")])}
-        </div>
-      </div>
-    </section>''',
-   _PU.steps("Your IT, handled in three steps", _BIZ_STEPS),
-   reviews_block(pick("JAR Accountants", "Hardie", "Sarah Austin")),
-   faq_html([
-     ("Who is business IT support for?", "Sole traders, home offices and small businesses — estate agents, accountants, consultants, trades and retail — who need reliable IT without employing full-time staff."),
-     ("What does business IT support include?", "Remote support, staff support, Microsoft 365 administration, Outlook/Teams/OneDrive/SharePoint help, cybersecurity checks, Windows updates, backup checks, new PC setup, user onboarding and leaver checks."),
-     ("Do you offer on-site support?", "Yes. We visit across Bournemouth, Christchurch, Poole and the rest of Dorset, alongside fast remote help anywhere in the UK."),
-     ("Can you support Microsoft 365?", "Absolutely — licensing, migration, security and day-to-day administration of Outlook, Teams, OneDrive, SharePoint and Exchange Online. Not sure which plan you need? Our <a href=\"/which-microsoft-365-plan/\">Microsoft 365 plan picker</a> compares Business Basic, Standard and Premium in plain English."),
-   ]),
-   _ALSO_BIZ(),
-   _CTA_BIZ(),
- ]),
-)
 
 
 # ============================================ HOME PLANS v2 (26 Sep 2026)
@@ -5515,6 +5393,7 @@ add(
    _HOUSEHOLD(),
    _PU.six_weeks(),
    _PU.steps("Up and running in three steps", _HOME_STEPS),
+   _WHO_HOME(),
    _HP_REVIEWS,
    f'''    <section class="section section--alt" id="compare" aria-label="What's included">
       <div class="wrap">
@@ -5664,6 +5543,7 @@ add(
    _SWO.bundles_section(),   # Business Care GBP 35 / Care Plus GBP 45 (owner, 3 Oct 2026) - prices live in software_offers.py
    _PU.six_weeks("Every six weeks, on every computer"),
    _PU.steps("Your IT, handled in three steps", _BIZ_STEPS),
+   _WHO_BIZ(),
    _BPL_REVIEWS,
    f'''    <section class="section" aria-label="Popular add-ons">
       <div class="wrap">
@@ -6106,7 +5986,7 @@ add(
 )
 
 # ============================================================ COMPUTER REPAIRS
-# Town computer/laptop-repair pages — single source of truth, shared with build_extra.repair_pages()
+# Every place we name for repairs — single source of truth, shared with build_extra.repair_pages()
 # and the hub-page link grid below. Town list driven by real Google Search Console rankings on the
 # old /computer-repair-near-me-service-support-*/ URLs (see MIGRATION-redirects.csv).
 # (Town, slug, nearby areas, matching IT-support town page)
@@ -6141,11 +6021,12 @@ REPAIR_TOWNS = [
   ("Wool", "computer-repair-wool", "Bovington, East Lulworth, Wareham and the surrounding villages", "it-support-wareham"),
   ("West Parley", "computer-repair-west-parley", "Longham, Hampreston, Ferndown and the surrounding area", "it-support-ferndown"),
 ]
+# 24 Dec 2026: most of these towns now have one page for repairs and support (town_words.py). The hub still names every
+# place, one link a page; REPAIR_TOWNS keeps only the ones that still have a repair page of their own.
+REPAIR_PLACES = [(town, slug) for town, slug, _n, _it in REPAIR_TOWNS] + [("Westbourne", "computer-repair-westbourne"), ("Kinson", "computer-repair-kinson")]
+REPAIR_TOWNS = [row for row in REPAIR_TOWNS if not town_pages.TW.gone(row[1])]
 def repair_town_links():
-    items = "\n".join(f'          <li><a href="/{slug}/">Computer Repair {town}</a></li>'
-                      for town, slug, _n, _it in REPAIR_TOWNS)
-    items += '\n          <li><a href="/computer-repair-westbourne/">Computer Repair Westbourne</a></li>'
-    items += '\n          <li><a href="/computer-repair-kinson/">Computer Repair Kinson</a></li>' 
+    items = town_pages.chips(REPAIR_PLACES, "Computer Repair")
     # 27 Sep 2026: two columns on a phone (one column made these 30 links ~2,500 px tall)
     return f'''    <section class="section section--alt" id="repair-towns" aria-label="Computer repair by town">
       <style>@media(max-width:700px){{#repair-towns .areas-grid{{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}} #repair-towns .areas-grid a{{font-size:.9rem}}}}</style>
@@ -6350,19 +6231,25 @@ add(
 )
 
 # ============================================================ AREAS COVERED
-DORSET_AREAS = ["Bournemouth","Christchurch","Poole","Ferndown","Wimborne","Verwood","West Moors","Corfe Mullen","Broadstone","Upton","Wareham","Swanage","Dorchester","Weymouth","Portland","Blandford Forum","Shaftesbury","Sherborne","Gillingham","Sturminster Newton","Bridport","Lyme Regis","Beaminster","Wool","Lytchett Matravers","Colehill","West Parley","Ringwood","Highcliffe"]
-LOCAL_SLUGS = {"Bournemouth", "Poole", "Christchurch", "Wimborne", "Ferndown", "Ringwood", "Verwood", "Broadstone", "Wareham",
-               "Weymouth", "Dorchester", "Swanage", "Blandford Forum", "Shaftesbury", "Gillingham", "Sherborne",
-               "Bridport", "Lyme Regis", "Corfe Mullen", "West Moors", "Sturminster Newton", "Portland", "Upton", "Highcliffe"}
-def area_links():
-    out = []
-    for a in DORSET_AREAS:
-        if a in LOCAL_SLUGS:
-            href = "/it-support-" + a.lower().replace(" ", "-") + "/"
-        else:
-            href = "/contact/"
-        out.append(f'        <li><a href="{href}">IT Support {a}</a></li>')
-    return "\n".join(out)
+# (place, the page about it). Places whose pages were joined up share a link: town_pages.chips()
+DORSET_AREAS = [("Bournemouth", "it-support-bournemouth"), ("Christchurch", "it-support-christchurch"),
+                ("Highcliffe", "it-support-highcliffe"), ("Poole", "it-support-poole"), ("Upton", "it-support-upton"),
+                ("Ferndown", "it-support-ferndown"), ("West Moors", "it-support-west-moors"),
+                ("West Parley", "computer-repair-west-parley"), ("Wimborne", "it-support-wimborne"),
+                ("Colehill", "it-support-wimborne"), ("Corfe Mullen", "it-support-corfe-mullen"),
+                ("Broadstone", "it-support-broadstone"), ("Verwood", "it-support-verwood"), ("Wareham", "it-support-wareham"),
+                ("Wool", "computer-repair-wool"), ("Swanage", "it-support-swanage"), ("Dorchester", "it-support-dorchester"),
+                ("Weymouth", "it-support-weymouth"), ("Portland", "it-support-portland"),
+                ("Blandford Forum", "it-support-blandford-forum"), ("Sturminster Newton", "it-support-sturminster-newton"),
+                ("Shaftesbury", "it-support-shaftesbury"), ("Gillingham", "it-support-gillingham"),
+                ("Sherborne", "it-support-sherborne"), ("Bridport", "it-support-bridport"),
+                ("Beaminster", "computer-repair-beaminster"), ("Lyme Regis", "it-support-lyme-regis"),
+                ("Lytchett Matravers", "contact"), ("Ringwood", "it-support-ringwood"), ("St Ives", "computer-repair-st-ives")]
+FOREST_AREAS = [("New Forest", "it-support-new-forest"), ("Brockenhurst", "it-support-brockenhurst"),
+                ("Lyndhurst", "it-support-lyndhurst"), ("Lymington", "it-support-lymington"),
+                ("New Milton", "it-support-new-milton"), ("Fordingbridge", "it-support-fordingbridge"),
+                ("Ringwood", "it-support-ringwood"), ("Southampton", "it-support-southampton"),
+                ("Totton", "it-support-totton"), ("Hythe", "it-support-hythe")]
 
 add(
  slug="areas-covered",
@@ -6386,7 +6273,7 @@ add(
           <p class="lede lede--center" data-reveal>Outside these towns? <a href="/remote-it-support/">Remote help</a> works anywhere in the UK. For hands-on visits and collection, these are the areas we cover most.</p>
         </div>
         <ul class="areas-grid" data-stagger>
-{area_links()}
+{town_pages.chips(DORSET_AREAS, "IT Support")}
         </ul>
         <p class="lede lede--center" style="margin-top:2rem" data-reveal>We provide <a href="/it-support-dorset/">IT support across the whole of Dorset</a> and into Hampshire and the <a href="/it-support-new-forest/">New Forest</a> &mdash; including <a href="/it-support-lymington/">Lymington</a>, <a href="/it-support-new-milton/">New Milton</a> and <a href="/it-support-southampton/">Southampton</a> &mdash; on-site across Dorset (further out by arrangement), and fast, secure remote support <a href="/it-support-uk-europe/">across the entire UK &amp; Europe</a>, including <a href="/it-support-for-digital-nomads/">digital nomads</a> working anywhere in the world.</p>
         <div class="section-head" style="margin-top:3rem">
@@ -6394,16 +6281,7 @@ add(
           <h2 class="section-title section-title--center" data-title>Across the New Forest &amp; into Hampshire<span class="title-underline title-underline--center"></span></h2>
         </div>
         <ul class="areas-grid" data-stagger>
-          <li><a href="/it-support-new-forest/">IT Support New Forest</a></li>
-          <li><a href="/it-support-lymington/">IT Support Lymington</a></li>
-          <li><a href="/it-support-new-milton/">IT Support New Milton</a></li>
-          <li><a href="/it-support-brockenhurst/">IT Support Brockenhurst</a></li>
-          <li><a href="/it-support-lyndhurst/">IT Support Lyndhurst</a></li>
-          <li><a href="/it-support-fordingbridge/">IT Support Fordingbridge</a></li>
-          <li><a href="/it-support-totton/">IT Support Totton</a></li>
-          <li><a href="/it-support-hythe/">IT Support Hythe</a></li>
-          <li><a href="/it-support-ringwood/">IT Support Ringwood</a></li>
-          <li><a href="/it-support-southampton/">IT Support Southampton</a></li>
+{town_pages.chips(FOREST_AREAS, "IT Support")}
         </ul>
       </div>
     </section>''',

@@ -193,7 +193,7 @@ RewriteRule ^bournemouthlive(/.*)?$                           /contact/ [R=301,L
 # protocol/www combination. Must sit ABOVE the home-computer-* rule below, or the
 # alternation there would never see it. Goes to the root, not a support page.
 RewriteRule ^home/?$                                          / [R=301,L]
-RewriteRule ^(support|home-computer-support|home-computer-servicing-and-support)/?$ /home-it-support-subscriptions/ [R=301,L]
+RewriteRule ^(support|home-computer-support|home-computer-servicing-and-support)/?$ /home-it-support-plans/ [R=301,L]
 RewriteRule ^computer-support-bournemouth/?$                  /it-support-bournemouth/ [R=301,L]
 RewriteRule ^it-support-near-me-computer-repair-support-and-servicing/?$ /it-support-dorset/ [R=301,L]
 RewriteRule ^(365-pc-manager|pc-manager)/?$ /free-pc-health-check/ [R=301,L]
@@ -206,9 +206,22 @@ RewriteRule ^(windows-11-upgrades-dell-bournemouth|windows-11-upgrade-dell|how-t
 RewriteRule ^(email-hosting|website-email-hosting)/?$        /web-design-hosting/ [R=301,L]
 RewriteRule ^microsoft-office-support/?$                      /microsoft-365-support/ [R=301,L]
 
-# --- Town pages: old "computer-repair-near-me-service-support-TOWN" -> new computer-repair-TOWN ---
-RewriteRule ^computer-repair-near-me-service-support-(beaminster|blandford-forum|boscombe|bournemouth|bridport|canford-heath|christchurch|corfe-mullen|dorchester|ferndown|gillingham|lyme-regis|poole|portland|shaftesbury|sherborne|st-ives|sturminster-newton|swanage|upton|verwood|wareham|west-moors|west-parley|weymouth|wool|wyke-regis)/?$ /computer-repair-$1/ [R=301,L]
-RewriteRule ^computer-repair-near-me-service-support-wimborne-minster/?$ /computer-repair-wimborne/ [R=301,L]
+# --- Town pages joined up, 24 Dec 2026. Written by town_pages.py --tidy from town_words.py: change it there, not here ---
+# Pages that shared most of their wording became one page a town. Keep these for good: the old addresses still have
+# links and Google history.
+RewriteRule ^(computer-repair-christchurch|it-support-highcliffe)/?$ /it-support-christchurch/ [R=301,L]
+RewriteRule ^(computer-repair-poole|computer-repair-canford-heath|it-support-upton|computer-repair-upton)/?$ /it-support-poole/ [R=301,L]
+RewriteRule ^(computer-repair-wimborne|it-support-corfe-mullen|computer-repair-corfe-mullen)/?$ /it-support-wimborne/ [R=301,L]
+RewriteRule ^(computer-repair-ferndown|it-support-west-moors|computer-repair-west-moors|computer-repair-west-parley)/?$ /it-support-ferndown/ [R=301,L]
+RewriteRule ^(home-it-support-subscriptions)/?$ /home-it-support-plans/ [R=301,L]
+RewriteRule ^(business-it-support-subscriptions)/?$ /business-it-support-plans/ [R=301,L]
+# The old WordPress addresses, "computer-repair-near-me-service-support-TOWN", straight to the page for that town.
+RewriteRule ^computer-repair-near-me-service-support-(beaminster|blandford-forum|boscombe|bournemouth|bridport|dorchester|gillingham|lyme-regis|portland|shaftesbury|sherborne|st-ives|sturminster-newton|swanage|verwood|wareham|weymouth|wool|wyke-regis)/?$ /computer-repair-$1/ [R=301,L]
+RewriteRule ^computer-repair-near-me-service-support-(canford-heath|poole|upton)/?$ /it-support-poole/ [R=301,L]
+RewriteRule ^computer-repair-near-me-service-support-(christchurch)/?$ /it-support-christchurch/ [R=301,L]
+RewriteRule ^computer-repair-near-me-service-support-(corfe-mullen|wimborne-minster)/?$ /it-support-wimborne/ [R=301,L]
+RewriteRule ^computer-repair-near-me-service-support-(ferndown|west-moors|west-parley)/?$ /it-support-ferndown/ [R=301,L]
+# --- end of town pages joined up ---
 # Any other old town / doorway page (villages without a page + non-Dorset junk) -> Areas Covered
 RewriteRule ^computer-repair-near-me                          /areas-covered/ [R=301,L]
 

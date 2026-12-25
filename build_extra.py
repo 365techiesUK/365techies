@@ -1721,7 +1721,7 @@ def wifi_optimizer():
             <button type="button" class="button primary" id="ws-create">Create site</button>
           </div>
           <p style="text-align:center;margin:1.1rem 0 0"><button type="button" class="button ghost" id="ws-add">&#65291;&nbsp; Add another site</button></p>
-          <p class="mono" style="color:var(--faint);font-size:.68rem;margin:.7rem 0 0;text-align:center">Sites live in this browser only, like the rest of your survey &mdash; Export keeps a copy of all of them. Want them managed properly, with history kept and renewals watched for you? That&rsquo;s what <a href="/business-it-support-subscriptions/">monthly support</a> is for.</p>
+          <p class="mono" style="color:var(--faint);font-size:.68rem;margin:.7rem 0 0;text-align:center">Sites live in this browser only, like the rest of your survey &mdash; Export keeps a copy of all of them. Want them managed properly, with history kept and renewals watched for you? That&rsquo;s what <a href="/business-it-support-plans/">monthly support</a> is for.</p>
         </div>
       </div>
     </section>''',
@@ -1766,7 +1766,7 @@ def wifi_optimizer():
           </div>
           <p class="mono" id="wf-portal-hint" hidden style="color:var(--faint);font-size:.68rem;margin:.5rem 0 1.4rem;text-align:center">365 member? <a href="/portal/" style="color:var(--cyan)">Sign in to your portal</a> and your surveys can live on your account &mdash; on any device, never lost with browser data. Membership is <a href="/join/" style="color:var(--cyan)">free</a>.</p>
           <div class="wf__multi">
-            <p style="margin:0"><strong>A business with more than one site?</strong> Our <a href="/business-it-support-subscriptions/">monthly support customers</a> get this done properly &mdash; we survey each site, keep the history, watch the contract renewals and flag the weak links. <a href="/business-wifi-installation/">Business WiFi</a> covers what a proper multi-site install looks like.</p>
+            <p style="margin:0"><strong>A business with more than one site?</strong> Our <a href="/business-it-support-plans/">monthly support customers</a> get this done properly &mdash; we survey each site, keep the history, watch the contract renewals and flag the weak links. <a href="/business-wifi-installation/">Business WiFi</a> covers what a proper multi-site install looks like.</p>
           </div>
         </div>
       </div>
@@ -6135,7 +6135,7 @@ SIGCHECK_WIDGET = r'''    <section class="section" id="sigcheck" aria-label="Mob
             </details>
             <details><summary>How we keep this private</summary><p>We store your reading as part of an area &mdash; ~500&nbsp;m inland, ~140&nbsp;m on the beaches and piers where nobody lives &mdash; with the speed, the time of day, whether you were indoors or out, and the network you told us. Your exact position exists for one instant on our server and is then replaced by the square&rsquo;s centre. The blue outlines of your own squares are kept on your phone, not by us. <a href="/van-signal-map/" style="color:var(--cyan-soft,#6cc4f5)">See the van map</a> for our own measured places.</p></details>
           </div>
-          <p class="sck__foot">Built free for the community by 365 Techies &mdash; Bournemouth&rsquo;s IT support people since 1995. Day to day we look after laptops, PCs, WiFi and email for homes (from &pound;18.25/month) and businesses across BCP. <a href="/home-it-support-subscriptions/">Home IT support</a> &middot; <a href="/business-it-support-subscriptions/">Business IT support</a> &middot; <a href="/case-study-signal-map/">How we built this</a></p>
+          <p class="sck__foot">Built free for the community by 365 Techies &mdash; Bournemouth&rsquo;s IT support people since 1995. Day to day we look after laptops, PCs, WiFi and email for homes (from &pound;18.25/month) and businesses across BCP. <a href="/home-it-support-plans/">Home IT support</a> &middot; <a href="/business-it-support-plans/">Business IT support</a> &middot; <a href="/case-study-signal-map/">How we built this</a></p>
         </div>
       </div>
       <script>
@@ -9273,8 +9273,6 @@ def services_overview():
       ("Monthly IT support", [
         ("Monthly IT Support", "/monthly-it-support/", "Subscription IT support with regular maintenance, security checks and unlimited remote help."),
         ("Preventative Maintenance", "/preventative-maintenance/", "A full computer service every 6 weeks &mdash; tune-up, software &amp; driver updates, security and backup checks."),
-        ("Home IT Support", "/home-it-support-subscriptions/", "Friendly monthly computer support for homes, families and home workers."),
-        ("Business IT Support", "/business-it-support-subscriptions/", "Reliable monthly IT support for sole traders and small businesses."),
         ("Home Support Plans", "/home-it-support-plans/", "Home IT support at &pound;18.25/month per computer, with Microsoft 365 from &pound;4.85/month per user."),
         ("Business Support Plans", "/business-it-support-plans/", "Business IT support from &pound;24.38/month per computer, scaling with your team."),
         ("Plan Finder", "/plan-finder/", "Answer three quick questions and we&rsquo;ll recommend the right plan."),
@@ -9287,8 +9285,8 @@ def services_overview():
         ("Malwarebytes Premium &amp; VPN", "/malwarebytes-premium/", "Award-winning Malwarebytes Premium with VPN, set up and managed by us &mdash; protection that runs round the clock."),
         ("Computer Repairs", "/computer-repairs/", "Laptop and PC repairs, virus removal, upgrades and setup."),
         ("Computer Repair Bournemouth", "/computer-repair-bournemouth/", "Local PC &amp; laptop repair in Bournemouth &mdash; home visits, remote help, no call-out fee."),
-        ("Computer Repair Poole", "/computer-repair-poole/", "Local PC &amp; laptop repair in Poole &mdash; home visits, remote help, no call-out fee."),
-        ("Computer Repair Christchurch", "/computer-repair-christchurch/", "Local PC &amp; laptop repair in Christchurch &mdash; home visits, remote help, no call-out fee."),
+        ("Computer Repair Christchurch", "/it-support-christchurch/", "Local PC &amp; laptop repair in Christchurch &mdash; home visits, remote help, no call-out fee."),
+        ("Computer Repair Poole", "/it-support-poole/", "Local PC &amp; laptop repair in Poole &mdash; home visits, remote help, no call-out fee."),
         ("Dell IT Support &amp; Repair", "/dell-it-support-dorset/", "Dorset&rsquo;s independent Dell specialist since 1995 &mdash; remote support, servicing, emergency repairs and refurbished Dell for homes &amp; business."),
         ("Dell Laptops &amp; Desktops", "/dell-hardware/", "Refurbished, tested ex-business Dell Latitude laptops and OptiPlex desktops, supplied, set up and supported."),
         ("Custom-Built PCs", "/custom-pc-builds/", "Bespoke desktops for home, gaming, creative and business &mdash; built, tested and supported."),
@@ -12883,7 +12881,7 @@ def qr_code_generator():
       faq_html(faqs),
       cta("QR codes that pull their weight",
           "Review codes on your receipts, Wi-Fi codes for guests, smart links on your marketing &mdash; we help Dorset businesses use the little things that make a real difference.",
-          primary=("Talk to a Techie", "/contact/"), secondary=("Business IT Support", "/business-it-support-subscriptions/")),
+          primary=("Talk to a Techie", "/contact/"), secondary=("See Business Plans", "/business-it-support-plans/")),
     ])
     def schema(s, _desc=desc, _faqs=faqs):
         return graph([crumb(s, "QR Code Generator"), webpage(s, "Free QR Code Generator", _desc),
@@ -16199,12 +16197,14 @@ broadband_checker()
 
 # ===================================================== PER-TOWN COMPUTER REPAIR (consumer intent)
 def repair_pages():
+    import town_pages
     REPAIRS = bp.REPAIR_TOWNS  # single source of truth — defined in build_pages.py
     # --- nearby-town links (local silo): rank the other repair towns by real distance ---
     _SUPP = {"it-support-bournemouth": [50.7192, -1.8808]}  # Bournemouth isn't in COORDS
     def _rcoord(its):
         return build_local.COORDS.get(its) or _SUPP.get(its)
     _RPTS = [(s, t, _rcoord(its)) for t, s, _n, its in REPAIRS]
+    _RPTS += [(t["slug"], t["name"], _rcoord(t["slug"])) for t in town_pages.TW.joined() if t["slug"] not in {r[0] for r in _RPTS}]   # one page now, repairs and support
     def _nearby_repairs(self_slug, self_coord, n=5):
         if not self_coord: return []
         scored = []
@@ -16215,6 +16215,8 @@ def repair_pages():
         return [(t, s) for _d, t, s in scored[:n]]
     wa_repair = (f' You can also <a href="{bp.WHATSAPP_LINK}" target="_blank" rel="noopener">send it on WhatsApp</a>.') if bp.WHATSAPP_NUMBER else ""
     for town, slug, nearby, it_slug in REPAIRS:
+        if town_pages.build(slug, _rcoord(it_slug)):   # joined up: its words are in town_words.py
+            continue
         desc = f"Broken or slow computer in {town}? Remote fixes, usually £60, free collection and a 12-month warranty. If we can't fix it, you pay nothing. Family-run since 1995."
         loc = bp.LOCAL_CONTENT.get(town, {})
         local_section = (f'''    <section class="section" aria-label="Local computer repair in {town}">
@@ -16666,7 +16668,7 @@ GAP_SERVICES = [
   "h1": 'IT consultancy for <em class="grad grad--cyan">Dorset</em> businesses',
   "lede": "Plain-English IT advice and a clear technology plan for your business &mdash; like having your own IT director, without the salary. We&rsquo;re based in Bournemouth and help small businesses in Christchurch, Poole and across Dorset choose the right systems, budget sensibly and stop firefighting.",
   "chips": ["Plain-English advice", "Your virtual IT manager", "No jargon, no pressure"],
-  "cta1": ("Book a Free IT Review", "/contact/"), "cta2": ("Business IT Support", "/business-it-support-subscriptions/"),
+  "cta1": ("Book a Free IT Review", "/contact/"), "cta2": ("See Business Plans", "/business-it-support-plans/"),
   "why_eyebrow": "WHY IT MATTERS", "why_title": "Technology that fits your business",
   "why_paras": [
     "Most small businesses don&rsquo;t need a full-time IT manager &mdash; but they do need someone who understands the business and can make sensible technology decisions. That&rsquo;s where we come in.",
@@ -16675,7 +16677,7 @@ GAP_SERVICES = [
   "do_eyebrow": "WHAT WE ADVISE ON", "do_title": "Guidance across your whole setup",
   "do_tiles": [("briefcase", "IT strategy &amp; roadmap", "A simple, prioritised plan for the next 12&ndash;24 months &mdash; no surprises."), ("cloud", "Cloud &amp; Microsoft 365", "The right mix of cloud, Microsoft 365 and on-site, sized to your team."), ("shield", "Security &amp; compliance", "Practical security and a path to Cyber Essentials, without overspending."), ("cpu", "Hardware &amp; budgeting", "When to upgrade, when to replace, and how to plan the cost."), ("server", "Growth &amp; new offices", "Scaling your IT as you hire, grow or move premises."), ("users", "Supplier &amp; licence reviews", "An independent check that you&rsquo;re on the right plans and not overpaying.")],
   "who_eyebrow": "WHO IT&rsquo;S FOR", "who_title": "A virtual IT director for growing businesses",
-  "who_cards": [("Small businesses without IT staff", "Get senior IT thinking without the cost of hiring."), ("Businesses that are growing", "Plan systems, security and budgets before problems appear."), ("Anyone tired of firefighting", "Swap reactive fixes for a proper plan."), ("Offices moving or expanding", "Get the IT right around the change &mdash; see <a href=\"/office-moves-it-relocation/\">office moves &amp; IT relocation</a>."), ("Owners who want clarity", "Clear advice you can actually act on."), ("Pairs with managed support", "Best alongside our <a href=\"/business-it-support-subscriptions/\">business IT support</a>.")],
+  "who_cards": [("Small businesses without IT staff", "Get senior IT thinking without the cost of hiring."), ("Businesses that are growing", "Plan systems, security and budgets before problems appear."), ("Anyone tired of firefighting", "Swap reactive fixes for a proper plan."), ("Offices moving or expanding", "Get the IT right around the change &mdash; see <a href=\"/office-moves-it-relocation/\">office moves &amp; IT relocation</a>."), ("Owners who want clarity", "Clear advice you can actually act on."), ("Pairs with managed support", "Best alongside our <a href=\"/business-it-support-plans/\">business IT support plans</a>.")],
   "how_title": "From review to roadmap",
   "how_steps": [("Free IT review", "We learn your business, your goals and your current setup."), ("Findings &amp; priorities", "We show you what&rsquo;s working, what&rsquo;s at risk and what to do first."), ("A clear roadmap", "A simple, costed plan you can follow at your own pace."), ("Ongoing guidance", "Regular check-ins as your virtual IT manager &mdash; we keep you on track.")],
   "faqs": [
@@ -16696,7 +16698,7 @@ GAP_SERVICES = [
   "h1": 'Office moves &amp; <em class="grad grad--cyan">IT relocation</em>',
   "lede": "Moving office? We move your IT safely and switch it back on with no drama &mdash; computers, servers, network, phones and broadband &mdash; so your team is up and running on day one, across Bournemouth, Poole and Dorset.",
   "chips": ["Minimal downtime", "Planned around you", "Up and running day one"],
-  "cta1": ("Plan Your Office Move", "/contact/"), "cta2": ("Business IT Support", "/business-it-support-subscriptions/"),
+  "cta1": ("Plan Your Office Move", "/contact/"), "cta2": ("See Business Plans", "/business-it-support-plans/"),
   "why_eyebrow": "WHY IT MATTERS", "why_title": "The part of a move that goes wrong",
   "why_paras": [
     "An office move is stressful enough without your IT failing on the first morning in the new place. Unplugging it is easy; getting it all working again &mdash; network, internet, phones, servers, printers &mdash; is where moves come unstuck.",
@@ -20930,7 +20932,7 @@ def downtime_cost_calculator():
       faq_html(faqs),
       cta("Stop downtime before it starts",
           "Proactive, monitored IT support that prevents problems and gets you back up fast when something does go wrong &mdash; from &pound;24.38/month per computer.",
-          primary=("Business IT Support","/business-it-support-subscriptions/"), secondary=("Talk to a Techie","/contact/")),
+          primary=("See Business Plans","/business-it-support-plans/"), secondary=("Talk to a Techie","/contact/")),
     ])
     def schema(s,_d=desc,_f=faqs):
         return graph([crumb(s,"Downtime Cost Calculator"), webpage(s,"Business Downtime Cost Calculator",_d),
@@ -21016,7 +21018,7 @@ def server_or_cloud_picker():
       faq_html(faqs),
       cta("Let&rsquo;s find the right setup together",
           "Whether it&rsquo;s cloud, a server or a hybrid, we&rsquo;ll design something that fits how you work &mdash; and look after it for you.",
-          primary=("Talk to a Techie","/contact/"), secondary=("Business IT Support","/business-it-support-subscriptions/")),
+          primary=("Talk to a Techie","/contact/"), secondary=("See Business Plans","/business-it-support-plans/")),
     ])
     def schema(s,_d=desc,_f=faqs):
         return graph([crumb(s,"Server or Cloud Picker"), webpage(s,"Do I Need a Server or the Cloud?",_d),
@@ -21606,7 +21608,7 @@ BIZ_SERVICES = [
   ],
   "faqs": [
     ("What are managed IT services?", "Managed IT services mean we look after your business technology proactively for a fixed monthly cost, rather than only fixing things when they break. That covers day-to-day support, monitoring and maintenance, Microsoft 365, cybersecurity, backups, and advice &mdash; so your IT just works and you can budget for it."),
-    ("How much do business IT services in Poole cost?", "Business IT support starts from &pound;24.38 per computer per month; Microsoft 365 business plans are <a href=\"/which-microsoft-365-plan/\">priced per plan</a>. There are no call-out fees and no long tie-ins &mdash; just one predictable monthly cost per computer. See our <a href=\"/business-it-support-subscriptions/\">business IT support plans</a> for what&rsquo;s included."),
+    ("How much do business IT services in Poole cost?", "Business IT support starts from &pound;24.38 per computer per month; Microsoft 365 business plans are <a href=\"/which-microsoft-365-plan/\">priced per plan</a>. There are no call-out fees and no long tie-ins &mdash; just one predictable monthly cost per computer. See our <a href=\"/business-it-support-plans/\">business IT support plans</a> for what&rsquo;s included."),
     ("Do you provide on-site IT services in Poole?", "Yes. Most issues are fixed remotely in minutes, and we provide on-site visits right across Poole &mdash; from the Quay and Hamworthy to Canford Heath, Broadstone and Upton &mdash; whenever hands-on help is needed, with no call-out fee."),
     ("Can you look after our server and network?", "Yes &mdash; we design, install, monitor and support <a href=\"/server-network-support/\">servers, networks, switches and business Wi-Fi</a>, keeping them fast, secure and reliable, whether you have one server or several sites to link together."),
     ("What about cybersecurity and Cyber Essentials?", "Cybersecurity is built into every plan &mdash; layered protection from ransomware, phishing and scams, plus multi-factor authentication and verified backups. We also help Poole businesses achieve <a href=\"/cyber-essentials/\">Cyber Essentials</a> certification, which many customers and contracts now require."),
@@ -21636,7 +21638,7 @@ BIZ_SERVICES = [
   "faqs": [
     ("What are managed IT services?", "Managed IT services mean we look after your business technology proactively for a fixed monthly cost, rather than only fixing things when they break. That covers day-to-day support, monitoring and maintenance, Microsoft 365, cybersecurity, backups and advice &mdash; so your IT just works and you can budget for it."),
     ("Do you provide IT solutions for Bournemouth businesses?", "Yes &mdash; we design, deliver and manage complete IT solutions for Bournemouth businesses: Microsoft 365, cybersecurity and Cyber Essentials, servers and networks, cloud and hosted desktops, backup, and business connectivity, all matched to how your business works and supported under one roof."),
-    ("How much do business IT services in Bournemouth cost?", "Business IT support starts from &pound;24.38 per computer per month; Microsoft 365 business plans are <a href=\"/which-microsoft-365-plan/\">priced per plan</a>. No call-out fees and no long tie-ins &mdash; just one predictable monthly cost per computer. See our <a href=\"/business-it-support-subscriptions/\">business IT support plans</a> for the detail."),
+    ("How much do business IT services in Bournemouth cost?", "Business IT support starts from &pound;24.38 per computer per month; Microsoft 365 business plans are <a href=\"/which-microsoft-365-plan/\">priced per plan</a>. No call-out fees and no long tie-ins &mdash; just one predictable monthly cost per computer. See our <a href=\"/business-it-support-plans/\">business IT support plans</a> for the detail."),
     ("Do you provide on-site IT services in Bournemouth?", "Yes. Most issues are fixed remotely in minutes, and we provide on-site visits across Bournemouth &mdash; the town centre, Boscombe, Winton, Charminster and Southbourne &mdash; whenever hands-on help is needed, with no call-out fee."),
     ("What about cybersecurity and Cyber Essentials?", "Cybersecurity is built into every plan &mdash; layered protection from ransomware, phishing and scams, multi-factor authentication and verified backups. We also help Bournemouth businesses achieve <a href=\"/cyber-essentials/\">Cyber Essentials</a> certification, which many customers and contracts now require."),
     ("Can you look after our server, network and Microsoft 365?", "Yes &mdash; <a href=\"/server-network-support/\">servers, networks and business Wi-Fi</a> plus full <a href=\"/microsoft-365-support/\">Microsoft 365</a> setup, migration and support (Outlook, Teams, OneDrive and SharePoint), all monitored and looked after for you."),
@@ -21675,7 +21677,7 @@ def business_it_services(d):
     content = "\n".join([
       hero(bc_sub("Services", "/services/", f"Business IT Services {town}"), f"// {town.upper()} &middot; BUSINESS IT",
            d["h1"], lede,
-           cta1=("Get a Free IT Review", "/contact/?topic=free-business-it-review"), cta2=("See Business Plans", "/business-it-support-subscriptions/"),
+           cta1=("Get a Free IT Review", "/contact/?topic=free-business-it-review"), cta2=("See Business Plans", "/business-it-support-plans/"),
            trustbar=True),
       f'''    <section class="section" aria-label="Managed IT services">
       <div class="wrap split-2">
@@ -21709,7 +21711,7 @@ def business_it_services(d):
         <p class="eyebrow mono">/04 &mdash; SIMPLE PRICING</p>
         <h2 class="section-title" data-title>One predictable monthly cost<span class="title-underline"></span></h2>
         <p>Business IT support starts from <strong>&pound;24.38 per computer per month</strong>; Microsoft 365 business plans are priced per plan. No call-out fees, no long tie-ins and no jargon &mdash; just proactive support and maintenance for your team, for a cost you can budget for.</p>
-        <p>See our <a href="/business-it-support-subscriptions/">business IT support plans</a> for what&rsquo;s included, <a href="/business-it-support-plans/">compare the plans</a>, or explore day-to-day <a href="/{twin}/">IT support in {town}</a>.</p>
+        <p>See our <a href="/business-it-support-plans/">business IT support plans</a> for what&rsquo;s included and how they compare, or explore day-to-day <a href="/{twin}/">IT support in {town}</a>.</p>
       </div>
     </section>''',
       f'''    <section class="section section--alt" aria-label="Local to {town}">
@@ -22624,7 +22626,7 @@ paint();}})();</script>
               <a class="button primary" href="{bp.subscribe_href('home-support')}"{' target="_blank" rel="noopener"' if str(bp.subscribe_href('home-support')).startswith('http') else ''}>Home Support &mdash; &pound;18.25/mo</a>
               <a class="button primary" href="{bp.subscribe_href('home-support-365')}"{' target="_blank" rel="noopener"' if str(bp.subscribe_href('home-support-365')).startswith('http') else ''}>+ Microsoft 365 &mdash; &pound;23.10/mo</a>
             </p>
-            <p style="color:var(--muted);font-size:.82rem;margin:.7rem 0 0">Each sets up <strong>one computer</strong>. More than one? <a href="/contact/?topic=home-it-support">Tell us</a> and we&rsquo;ll set the exact amount. On a business plan? <a href="/business-it-support-subscriptions/">See business support</a>.</p>
+            <p style="color:var(--muted);font-size:.82rem;margin:.7rem 0 0">Each sets up <strong>one computer</strong>. More than one? <a href="/contact/?topic=home-it-support">Tell us</a> and we&rsquo;ll set the exact amount. On a business plan? <a href="/business-it-support-plans/">See the business plans</a>.</p>
           </div>
         </div>
       </div>

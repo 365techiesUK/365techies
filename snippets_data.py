@@ -1077,17 +1077,9 @@ SNIPPETS = {
     # computer wants before anything else: same day, no call-out fee, the rating
     # and the number to ring. The Starlink angle on the New Forest title (Aug 2026)
     # sat at 3.1 for zero clicks, so it goes; the page still offers Starlink.
-    "it-support-christchurch": {
-        "title": "IT Support Christchurch and Highcliffe | No Call-Out Fee",
-        "desc": "Same-day IT support from the Quay to Mudeford and Highcliffe. No call-out fee, remote fixes in minutes, rated 4.9 on Google. Call 01202 775566.",
-    },
     "it-support-new-forest": {
         "title": "IT Support New Forest | Same-Day, No Call-Out Fee",
         "desc": "Same-day IT support across the New Forest, Lyndhurst to Lymington. No call-out fee, remote fixes in minutes, rated 4.9 on Google. Call 01202 775566.",
-    },
-    "it-support-poole": {
-        "title": "IT Support Poole | Home & Business, No Call-Out Fee",
-        "desc": "Same-day IT support and computer repairs for Poole homes and businesses. No call-out fee, remote fixes in minutes, rated 4.9 on Google. Call 01202 775566.",
     },
     "it-support-ringwood": {
         "title": "IT Support Ringwood | Same-Day, No Call-Out Fee",
@@ -1141,9 +1133,6 @@ SNIPPETS = {
     "our-values": {
         "title": "Our Values: How a Family-Run Dorset IT Team Works",
         "desc": "How our family-run Dorset IT team works and its promises: no upsell, honest independent advice, repair before replace, the same people every time.",
-    },
-    "computer-repair-wimborne": {
-        "desc": "Broken or slow computer in Wimborne, Colehill or Corfe Mullen? Free collection, 12-month warranty, and no fix means no fee. Family-run since 1995.",
     },
 
     # NB the two remaining amputated descriptions that still sit at a clickable

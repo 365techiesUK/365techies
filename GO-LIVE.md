@@ -166,7 +166,7 @@ old WordPress URLs. Key mappings:
 | `/email-hosting/`, `/website-email-hosting/` | `/web-design-hosting/` |
 | `/windows-11-upgrade-dell/` and the Win11 post | `/windows-11-support/` |
 | `/prices/`, `/products/` | `/pricing/` |
-| `/support/`, `/home-computer-support/` | `/home-it-support-subscriptions/` |
+| `/support/`, `/home-computer-support/` | `/home-it-support-plans/` |
 | `/book-now/` | `/book-service/` |
 | `/terms-of-service/` | `/terms/` |
 | `/privacy/` | `/privacy-policy/` |

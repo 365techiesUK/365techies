@@ -1,12 +1,6 @@
 # Choice tiles for the local town pages' first screen (26 Sep 2026), templated per page type by
 # scratchpad audit2/local_tiles.py: (colour, icon, title, line, tag, href). Hooked in build_pages.add().
 LOCAL_HERO_TILES = {
- 'business-it-support-subscriptions': [
-  ('hp-c-fix', 'briefcase', 'Business plans', 'Priority support for your whole team', 'FROM &pound;24.38', '/business-it-support-plans/'),
-  ('hp-c-care', 'gauge', 'Your own dashboard', 'See your IT at a glance', 'YOUR DASHBOARD', '#dashboard'),
-  ('hp-c-biz', 'gauge', 'Which plan suits us?', 'A few questions, a clear answer', 'QUICK QUESTIONS', '/plan-finder/'),
-  ('hp-c-buy', 'phone', 'Book a chat', 'Tell us how you work; we suggest the setup', 'NO OBLIGATION', '/contact/'),
- ],
  'computer-repair-beaminster': [
   ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
   ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
@@ -37,35 +31,11 @@ LOCAL_HERO_TILES = {
   ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
   ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-bridport/'),
  ],
- 'computer-repair-canford-heath': [
-  ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
-  ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
-  ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
-  ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
- ],
- 'computer-repair-christchurch': [
-  ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
-  ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
-  ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
-  ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-christchurch/'),
- ],
- 'computer-repair-corfe-mullen': [
-  ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
-  ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
-  ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
-  ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-corfe-mullen/'),
- ],
  'computer-repair-dorchester': [
   ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
   ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
   ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
   ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-dorchester/'),
- ],
- 'computer-repair-ferndown': [
-  ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
-  ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
-  ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
-  ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-ferndown/'),
  ],
  'computer-repair-gillingham': [
   ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
@@ -78,12 +48,6 @@ LOCAL_HERO_TILES = {
   ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
   ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
   ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-lyme-regis/'),
- ],
- 'computer-repair-poole': [
-  ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
-  ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
-  ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
-  ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-poole/'),
  ],
  'computer-repair-portland': [
   ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
@@ -121,12 +85,6 @@ LOCAL_HERO_TILES = {
   ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
   ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-swanage/'),
  ],
- 'computer-repair-upton': [
-  ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
-  ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
-  ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
-  ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-upton/'),
- ],
  'computer-repair-verwood': [
   ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
   ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
@@ -139,29 +97,11 @@ LOCAL_HERO_TILES = {
   ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
   ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-wareham/'),
  ],
- 'computer-repair-west-moors': [
-  ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
-  ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
-  ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
-  ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-west-moors/'),
- ],
- 'computer-repair-west-parley': [
-  ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
-  ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
-  ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
-  ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
- ],
  'computer-repair-weymouth': [
   ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
   ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
   ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
   ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-weymouth/'),
- ],
- 'computer-repair-wimborne': [
-  ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
-  ('hp-c-care', 'wrench', 'Slow or full of pop-ups?', 'Often fixed remotely, no collection needed', 'USUALLY &pound;60', '/remote-support/'),
-  ('hp-c-biz', 'star', 'Or a refurbished Dell', 'Business-grade laptops from &pound;510', 'READY TO USE', '/refurbished-laptops-dorset/'),
-  ('hp-c-buy', 'calendar', 'Stop it happening again', 'A full service every six weeks', '&pound;18.25 A MONTH', '/it-support-wimborne/'),
  ],
  'computer-repair-wool': [
   ('hp-c-fix', 'laptop', 'Book a collection', 'We collect it, find the fault, quote first', 'QUOTE BEFORE WORK', '/book-a-collection/'),
@@ -211,18 +151,6 @@ LOCAL_HERO_TILES = {
   ('hp-c-biz', 'home', 'Care homes', 'Reliable IT for staff and residents', 'CARE', '/it-support-for-care-homes/'),
   ('hp-c-buy', 'calendar', 'Business plans', 'Priority support for your whole team', 'FROM &pound;24.38', '/business-it-support-plans/'),
  ],
- 'it-support-christchurch': [
-  ('hp-c-fix', 'wrench', 'Fix it today, remotely', 'We connect to your Windows PC and sort it', 'USUALLY &pound;60, AGREED FIRST', '/remote-support/'),
-  ('hp-c-care', 'laptop', 'Needs a hands-on repair?', 'Collected, diagnosed and quoted before any work', 'BY COLLECTION', '/computer-repair-christchurch/'),
-  ('hp-c-biz', 'calendar', 'Looked after every month', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
-  ('hp-c-buy', 'briefcase', 'IT for your business', 'Local business IT support, near you', 'FROM &pound;24.38', '/business-it-support-christchurch/'),
- ],
- 'it-support-corfe-mullen': [
-  ('hp-c-fix', 'wrench', 'Fix it today, remotely', 'We connect to your Windows PC and sort it', 'USUALLY &pound;60, AGREED FIRST', '/remote-support/'),
-  ('hp-c-care', 'laptop', 'Needs a hands-on repair?', 'Collected, diagnosed and quoted before any work', 'BY COLLECTION', '/computer-repair-corfe-mullen/'),
-  ('hp-c-biz', 'calendar', 'Looked after every month', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
-  ('hp-c-buy', 'briefcase', 'IT for your business', 'Priority support for your whole team', 'FROM &pound;24.38', '/business-it-support-plans/'),
- ],
  'it-support-cost-guide': [
   ('hp-c-fix', 'book', 'What should it cost?', 'Questions people ask before a quote', 'PLAIN ENGLISH', '#faq'),
   ('hp-c-care', 'calendar', 'Our prices', 'Home &pound;18.25 a PC, business from &pound;24.38', 'PRICES UP FRONT', '/pricing/'),
@@ -240,12 +168,6 @@ LOCAL_HERO_TILES = {
   ('hp-c-care', 'wrench', 'Fix it today, remotely', 'We connect to your Windows PC and sort it', 'USUALLY &pound;60, AGREED FIRST', '/remote-support/'),
   ('hp-c-biz', 'calendar', 'Looked after every month', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
   ('hp-c-buy', 'briefcase', 'IT for your business', 'Priority support for your whole team', 'FROM &pound;24.38', '/business-it-support-plans/'),
- ],
- 'it-support-ferndown': [
-  ('hp-c-fix', 'wrench', 'Fix it today, remotely', 'We connect to your Windows PC and sort it', 'USUALLY &pound;60, AGREED FIRST', '/remote-support/'),
-  ('hp-c-care', 'laptop', 'Needs a hands-on repair?', 'Collected, diagnosed and quoted before any work', 'BY COLLECTION', '/computer-repair-ferndown/'),
-  ('hp-c-biz', 'calendar', 'Looked after every month', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
-  ('hp-c-buy', 'briefcase', 'IT for your business', 'Local business IT support, near you', 'FROM &pound;24.38', '/business-it-support-ferndown-industrial-estate/'),
  ],
  'it-support-for-architects': [
   ('hp-c-fix', 'briefcase', 'Business plans', 'Priority support for your whole team', 'FROM &pound;24.38', '/business-it-support-plans/'),
@@ -313,12 +235,6 @@ LOCAL_HERO_TILES = {
   ('hp-c-biz', 'calendar', 'Looked after every month', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
   ('hp-c-buy', 'briefcase', 'IT for your business', 'Priority support for your whole team', 'FROM &pound;24.38', '/business-it-support-plans/'),
  ],
- 'it-support-poole': [
-  ('hp-c-fix', 'wrench', 'Fix it today, remotely', 'We connect to your Windows PC and sort it', 'USUALLY &pound;60, AGREED FIRST', '/remote-support/'),
-  ('hp-c-care', 'laptop', 'Needs a hands-on repair?', 'Collected, diagnosed and quoted before any work', 'BY COLLECTION', '/computer-repair-poole/'),
-  ('hp-c-biz', 'calendar', 'Looked after every month', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
-  ('hp-c-buy', 'briefcase', 'IT for your business', 'Priority support for your whole team', 'FROM &pound;24.38', '/business-it-support-plans/'),
- ],
  'it-support-ringwood': [
   ('hp-c-fix', 'wrench', 'Fix it today, remotely', 'We connect to your Windows PC and sort it', 'USUALLY &pound;60, AGREED FIRST', '/remote-support/'),
   ('hp-c-care', 'laptop', 'Needs a hands-on repair?', 'Collected, diagnosed and quoted before any work', 'BY COLLECTION', '/computer-repairs/'),
@@ -367,12 +283,6 @@ LOCAL_HERO_TILES = {
   ('hp-c-biz', 'calendar', 'Looked after every month', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
   ('hp-c-buy', 'phone', 'Call us', '01202 775566, Mon&ndash;Fri 9&ndash;5', 'FASTEST', 'tel:+441202775566'),
  ],
- 'it-support-upton': [
-  ('hp-c-fix', 'wrench', 'Fix it today, remotely', 'We connect to your Windows PC and sort it', 'USUALLY &pound;60, AGREED FIRST', '/remote-support/'),
-  ('hp-c-care', 'laptop', 'Needs a hands-on repair?', 'Collected, diagnosed and quoted before any work', 'BY COLLECTION', '/computer-repair-upton/'),
-  ('hp-c-biz', 'calendar', 'Looked after every month', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
-  ('hp-c-buy', 'briefcase', 'IT for your business', 'Priority support for your whole team', 'FROM &pound;24.38', '/business-it-support-plans/'),
- ],
  'it-support-verwood': [
   ('hp-c-fix', 'wrench', 'Fix it today, remotely', 'We connect to your Windows PC and sort it', 'USUALLY &pound;60, AGREED FIRST', '/remote-support/'),
   ('hp-c-care', 'laptop', 'Needs a hands-on repair?', 'Collected, diagnosed and quoted before any work', 'BY COLLECTION', '/computer-repair-verwood/'),
@@ -388,12 +298,6 @@ LOCAL_HERO_TILES = {
  'it-support-weymouth': [
   ('hp-c-fix', 'wrench', 'Fix it today, remotely', 'We connect to your Windows PC and sort it', 'USUALLY &pound;60, AGREED FIRST', '/remote-support/'),
   ('hp-c-care', 'laptop', 'Needs a hands-on repair?', 'Collected, diagnosed and quoted before any work', 'BY COLLECTION', '/computer-repair-weymouth/'),
-  ('hp-c-biz', 'calendar', 'Looked after every month', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
-  ('hp-c-buy', 'briefcase', 'IT for your business', 'Priority support for your whole team', 'FROM &pound;24.38', '/business-it-support-plans/'),
- ],
- 'it-support-wimborne': [
-  ('hp-c-fix', 'wrench', 'Fix it today, remotely', 'We connect to your Windows PC and sort it', 'USUALLY &pound;60, AGREED FIRST', '/remote-support/'),
-  ('hp-c-care', 'laptop', 'Needs a hands-on repair?', 'Collected, diagnosed and quoted before any work', 'BY COLLECTION', '/computer-repair-wimborne/'),
   ('hp-c-biz', 'calendar', 'Looked after every month', 'A full service every six weeks', '&pound;18.25 A MONTH', '/home-it-support-plans/'),
   ('hp-c-buy', 'briefcase', 'IT for your business', 'Priority support for your whole team', 'FROM &pound;24.38', '/business-it-support-plans/'),
  ],

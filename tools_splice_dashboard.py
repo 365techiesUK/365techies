@@ -30,8 +30,6 @@ WRITE = "--write" in sys.argv
 # (slug, plan_band kind)
 PLAN_PAGES = [
     ("monthly-it-support", "both"),
-    ("home-it-support-subscriptions", "home"),
-    ("business-it-support-subscriptions", "business"),
     ("home-it-support-plans", "home"),
     ("business-it-support-plans", "business"),
 ]

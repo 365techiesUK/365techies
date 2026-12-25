@@ -8,6 +8,7 @@ card()       one plan card: price and button first, then what you get
 household()  "Two of you, or more than one computer?": puts a home together and shows the total
 six_weeks()  the service panel, with our laptop showing a written Service Report
 steps()      three steps, in words big enough to read
+who()        who a plan is for, in words, with a list beside it
 also()       what else comes with a plan
 dd()         the Direct Debit line
 
@@ -232,6 +233,28 @@ def steps(h, items):
     return f'''    <section class="pst" aria-labelledby="pst-h">
       <style data-no-theme>{_min(_STEPS_CSS)}</style>
       <div class="pst__in"><h2 id="pst-h" data-title>{h}</h2><ol data-stagger>{li}</ol></div>
+    </section>'''
+
+
+
+def who(label, eyebrow, h, paras, lead, items):
+    """Who a plan is for (24 Dec 2026: what was worth keeping from the two subscriptions pages)."""
+    p = "".join(f"          <p>{x}</p>\n" for x in paras)
+    li = "".join(f"            <li>{x}</li>\n" for x in items)
+    return f'''    <section class="section" id="who-its-for" aria-label="{label}">
+      <div class="wrap split-2">
+        <div data-reveal>
+          <p class="eyebrow mono">{eyebrow}</p>
+          <div class="prose">
+          <h2 class="section-title" style="text-wrap:balance" data-title>{h}<span class="title-underline"></span></h2>
+{p}          </div>
+        </div>
+        <div>
+          <p class="eyebrow mono">{lead}</p>
+          <ul class="checklist" data-stagger>
+{li}          </ul>
+        </div>
+      </div>
     </section>'''
 
 
